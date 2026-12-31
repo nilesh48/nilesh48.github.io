@@ -282,4 +282,5 @@ footer { border-top: 14px solid var(--table); padding: 28px clamp(16px, 4vw, 48p
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .roller { display: none; }
 }
+@media (max-width: 350px) { .home { display: none; } .bar nav { margin-left: 0; } .theme { margin-left: auto; } }
 @media print { .bar, .controls, .panel { display: none; } }

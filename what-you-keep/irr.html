@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>What was the return? | What do you keep?</title>
+  <meta name="description" content="Type dated money in and money out. See the yearly return (IRR), the multiple, the total gain, and the value on day one at a rate you choose.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="What was the return?">
+  <meta property="og:description" content="The yearly return (IRR), the multiple and the total gain of any list of dated payments, with the check shown line by line.">
+  <meta property="og:url" content="https://nilesh48.github.io/what-you-keep/irr.html">
+  <meta property="og:image" content="https://nilesh48.github.io/what-you-keep/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="What do you keep? Investment and tax calculators.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="more.css">
+  <script src="format.js" defer></script>
+  <script src="finance.js" defer></script>
+  <script src="page-tools.js" defer></script>
+  <script src="irr-rules.js" defer></script>
+  <script src="irr.js" defer></script>
+  <script src="copy.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="home-link wrap" aria-label="Portfolio"><a href="../">Nilesh K's projects</a></nav>
+
+  <main class="wrap" id="main" tabindex="-1">
+    <header class="top">
+      <h1>What was the return?</h1>
+      <p class="lead">In plain words: you put money in, and later money came back. This works out how much you earned a year.</p>
+      <p class="small">Educational model with invented data. Not tax, legal or investment advice.</p>
+    </header>
+    <nav class="tabs" aria-label="Calculators">
+      <a href="./">Return after tax</a>
+      <a href="tax.html">Tax this year</a>
+      <a href="irr.html" aria-current="page">IRR</a>
+      <a href="value.html">Present value</a>
+      <a href="fmv.html">Fair market value</a>
+    </nav>
+
+    <section class="desk roomy" aria-label="Calculator">
+      <div>
+        <noscript><p class="aside">Changing the numbers needs JavaScript. Without it, this page shows one finished example.</p></noscript>
+        <form class="asks" id="asks" novalidate>
+          <fieldset>
+            <legend>Choose an example</legend>
+            <div class="picks">
+              <button type="button" id="try-bdc" aria-pressed="true">BDC</button>
+              <button type="button" id="try-fund" aria-pressed="false">Private fund</button>
+              <button type="button" id="try-single" aria-pressed="false">One in, one out</button>
+              <button type="button" id="try-two" aria-pressed="false">Two answers</button>
+            </div>
+            <p class="hint" id="story">A BDC (business development company) is a fund that lends to smaller companies. Many trade like any share. Tansyfield Lending is invented: 1,000 shares bought at $20.00, paid $0.50 a share each quarter, sold at $19.20. The payments alone are 10% a year. The lower price at the end takes some of that back.</p>
+          </fieldset>
+          <fieldset>
+            <legend>Money in and money out</legend>
+            <div class="row-names" aria-hidden="true"><span>Date</span><span>In, $</span><span>Out, $</span></div>
+            <ol class="rows" id="rows">
+<li id="row-1"><input type="date" id="date-1" aria-label="Date, row 1" value="2024-01-16" min="1900-01-01" max="2199-12-31" autocomplete="off" aria-describedby="problem-1"><input type="text" inputmode="decimal" id="in-1" aria-label="Money in, row 1" value="20,000" autocomplete="off" aria-describedby="problem-1"><input type="text" inputmode="decimal" id="out-1" aria-label="Money out, row 1" value="" autocomplete="off" aria-describedby="problem-1"><button type="button" id="remove-1" aria-label="Remove row 1">×</button><p class="problem" id="problem-1" hidden></p></li>
+<li id="row-2"><input type="date" id="date-2" aria-label="Date, row 2" value="2024-03-28" min="1900-01-01" max="2199-12-31" autocomplete="off" aria-describedby="problem-2"><input type="text" inputmode="decimal" id="in-2" aria-label="Money in, row 2" value="" autocomplete="off" aria-describedby="problem-2"><input type="text" inputmode="decimal" id="out-2" aria-label="Money out, row 2" value="500" autocomplete="off" aria-describedby="problem-2"><button type="button" id="remove-2" aria-label="Remove row 2">×</button><p class="problem" id="problem-2" hidden></p></li>
+<li id="row-3"><input type="date" id="date-3" aria-label="Date, row 3" value="2024-06-28" min="1900-01-01" max="2199-12-31" autocomplete="off" aria-describedby="problem-3"><input type="text" inputmode="decimal" id="in-3" aria-label="Money in, row 3" value="" autocomplete="off" aria-describedby="problem-3"><input type="text" inputmode="decimal" id="out-3" aria-label="Money out, row 3" value="500" autocomplete="off" aria-describedby="problem-3"><button type="button" id="remove-3" aria-label="Remove row 3">×</button><p class="problem" id="problem-3" hidden></p></li>
+<li id="row-4"><input type="date" id="date-4" aria-label="Date, row 4" value="2024-09-30" min="1900-01-01" max="2199-12-31" autocomplete="off" aria-describedby="problem-4"><input type="text" inputmode="decimal" id="in-4" aria-label="Money in, row 4" value="" autocomplete="off" aria-describedby="problem-4"><input type="text" inputmode="decimal" id="out-4" aria-label="Money out, row 4" value="500" autocomplete="off" aria-describedby="problem-4"><button type="button" id="remove-4" aria-label="Remove row 4">×</button><p class="problem" id="problem-4" hidden></p></li>
+<li id="row-5"><input type="date" id="date-5" aria-label="Date, row 5" value="2024-12-31" min="1900-01-01" max="2199-12-31" autocomplete="off" aria-describedby="problem-5"><input type="text" inputmode="decimal" id="in-5" aria-label="Money in, row 5" value="" autocomplete="off" aria-describedby="problem-5"><input type="text" inputmode="decimal" id="out-5" aria-label="Money out, row 5" value="500" autocomplete="off" aria-describedby="problem-5"><button type="button" id="remove-5" aria-label="Remove row 5">×</button><p class="problem" id="problem-5" hidden></p></li>
+<li id="row-6"><input type="date" id="date-6" aria-label="Date, row 6" value="2025-03-31" min="1900-01-01" max="2199-12-31" autocomplete="off" aria-describedby="problem-6"><input type="text" inputmode="decimal" id="in-6" aria-label="Money in, row 6" value="" autocomplete="off" aria-describedby="problem-6"><input type="text" inputmode="decimal" id="out-6" aria-label="Money out, row 6" value="500" autocomplete="off" aria-describedby="problem-6"><button type="button" id="remove-6" aria-label="Remove row 6">×</button><p class="problem" id="problem-6" hidden></p></li>
+<li id="row-7"><input type="date" id="date-7" aria-label="Date, row 7" value="2025-06-30" min="1900-01-01" max="2199-12-31" autocomplete="off" aria-describedby="problem-7"><input type="text" inputmode="decimal" id="in-7" aria-label="Money in, row 7" value="" autocomplete="off" aria-describedby="problem-7"><input type="text" inputmode="decimal" id="out-7" aria-label="Money out, row 7" value="500" autocomplete="off" aria-describedby="problem-7"><button type="button" id="remove-7" aria-label="Remove row 7">×</button><p class="problem" id="problem-7" hidden></p></li>
+<li id="row-8"><input type="date" id="date-8" aria-label="Date, row 8" value="2025-09-30" min="1900-01-01" max="2199-12-31" autocomplete="off" aria-describedby="problem-8"><input type="text" inputmode="decimal" id="in-8" aria-label="Money in, row 8" value="" autocomplete="off" aria-describedby="problem-8"><input type="text" inputmode="decimal" id="out-8" aria-label="Money out, row 8" value="500" autocomplete="off" aria-describedby="problem-8"><button type="button" id="remove-8" aria-label="Remove row 8">×</button><p class="problem" id="problem-8" hidden></p></li>
+<li id="row-9"><input type="date" id="date-9" aria-label="Date, row 9" value="2025-12-31" min="1900-01-01" max="2199-12-31" autocomplete="off" aria-describedby="problem-9"><input type="text" inputmode="decimal" id="in-9" aria-label="Money in, row 9" value="" autocomplete="off" aria-describedby="problem-9"><input type="text" inputmode="decimal" id="out-9" aria-label="Money out, row 9" value="500" autocomplete="off" aria-describedby="problem-9"><button type="button" id="remove-9" aria-label="Remove row 9">×</button><p class="problem" id="problem-9" hidden></p></li>
+<li id="row-10"><input type="date" id="date-10" aria-label="Date, row 10" value="2026-01-15" min="1900-01-01" max="2199-12-31" autocomplete="off" aria-describedby="problem-10"><input type="text" inputmode="decimal" id="in-10" aria-label="Money in, row 10" value="" autocomplete="off" aria-describedby="problem-10"><input type="text" inputmode="decimal" id="out-10" aria-label="Money out, row 10" value="19,200" autocomplete="off" aria-describedby="problem-10"><button type="button" id="remove-10" aria-label="Remove row 10">×</button><p class="problem" id="problem-10" hidden></p></li></ol>
+            <div class="actions"><button type="button" id="add">Add a row</button><button type="button" class="plain" id="clear">Clear all rows</button></div>
+            <details id="paste-box">
+              <summary>Paste rows from a spreadsheet</summary>
+              <div class="field">
+                <label for="paste">One payment on each line: a date, then an amount</label>
+                <textarea id="paste" rows="6" spellcheck="false" autocomplete="off" aria-describedby="paste-hint pasted"></textarea>
+                <p class="hint" id="paste-hint">Put a tab or a comma between them. Money in has a minus sign, like 01/16/2024, -20000. The pasted rows replace the table.</p>
+              </div>
+              <button type="button" id="use-rows">Use these rows</button>
+              <p class="hint" id="pasted" role="status"></p>
+            </details>
+          </fieldset>
+          <fieldset>
+            <legend>Still own some of it?</legend>
+            <div class="pair">
+              <div class="field"><label for="held">What it is worth</label><span class="box"><span aria-hidden="true">$</span><input id="held" inputmode="decimal" autocomplete="off" value="" aria-describedby="problem-held held-hint"></span><p class="problem" id="problem-held" hidden></p></div>
+              <div class="field"><label for="held-date">On this date</label><input type="date" id="held-date" autocomplete="off" value="" min="1900-01-01" max="2199-12-31" aria-describedby="problem-held-date"></div>
+            </div>
+            <p class="problem" id="problem-held-date" hidden></p>
+            <p class="hint" id="held-hint">Leave this empty if everything was sold or paid back.</p>
+          </fieldset>
+          <fieldset>
+            <legend>A rate to compare with</legend>
+            <div class="field"><label for="rate">Your rate, a year</label><span class="box after"><input id="rate" inputmode="decimal" autocomplete="off" value="8" aria-describedby="problem-rate rate-hint"><span aria-hidden="true">%</span></span><p class="problem" id="problem-rate" hidden></p></div>
+            <p class="hint" id="rate-hint">What you want to earn, or what you could earn elsewhere.</p>
+          </fieldset>
+        </form>
+        <p class="peek" id="peek" aria-hidden="true">8.4% a year, 1.16×, $3,200 gained</p>
+      </div>
+
+      <div class="reply">
+        <h2 class="headline" id="headline">You earned 8.4% a year.</h2>
+        <p id="detail">You put in $20,000 and got back $23,200 over 2 years. That is $3,200 more than you put in.</p>
+        <dl class="figures">
+          <div class="kept"><dt id="irr-name">Yearly return (IRR)</dt><dd id="irr">8.4%</dd></div>
+          <div class="second"><dt>Multiple</dt><dd id="multiple">1.16×</dd></div>
+          <div class="second"><dt>Total gain</dt><dd id="gain">$3,200</dd></div>
+        </dl>
+        <p class="split" id="split" hidden></p>
+        <p class="aside" id="note" hidden></p>
+        <p class="sr" id="said" role="status"></p>
+
+        <div class="apart" id="flows-box">
+          <h3>Money in and out over time</h3>
+          <ul class="legend" aria-hidden="true"><li class="c-lost">Money in</li><li class="c-keep">Money out</li><li class="c-soft" id="held-key" hidden>Still owned</li></ul>
+          <div class="picture"><svg id="flows" role="img" width="100%" height="234" aria-label="Money in and out over time, from Jan 16, 2024 to Jan 15, 2026: 1 payment in, 9 payments out. The list of payments has each one."><line x1="48.24%" x2="48.24%" y1="24" y2="210" class="grid"></line><line x1="94.24%" x2="94.24%" y1="24" y2="210" class="grid"></line><text x="48.24%" y="228" class="middle">2025</text><rect x="4.00%" y="101.4" width="12" height="79.6" transform="translate(-6 0)" rx="2" class="paid"></rect><rect x="13.07%" y="97.4" width="12" height="3" transform="translate(-6 0)" rx="2" class="got"></rect><rect x="24.67%" y="97.4" width="12" height="3" transform="translate(-6 0)" rx="2" class="got"></rect><rect x="36.52%" y="97.4" width="12" height="3" transform="translate(-6 0)" rx="2" class="got"></rect><rect x="48.11%" y="97.4" width="12" height="3" transform="translate(-6 0)" rx="2" class="got"></rect><rect x="59.45%" y="97.4" width="12" height="3" transform="translate(-6 0)" rx="2" class="got"></rect><rect x="70.92%" y="97.4" width="12" height="3" transform="translate(-6 0)" rx="2" class="got"></rect><rect x="82.52%" y="97.4" width="12" height="3" transform="translate(-6 0)" rx="2" class="got"></rect><rect x="94.11%" y="97.4" width="12" height="3" transform="translate(-6 0)" rx="2" class="got"></rect><rect x="96.00%" y="24" width="12" height="76.4" transform="translate(-6 0)" rx="2" class="got"></rect><line x1="0" x2="100%" y1="100.4" y2="100.4" class="axis"></line><text x="96.00%" y="17" class="end strong" dx="6">$19,200 out</text><text x="4.00%" y="197" class="start strong" dx="-6">$20,000 in</text><text x="0" y="228" class="start">Jan 16, 2024</text><text x="100%" y="228" class="end">Jan 15, 2026</text></svg></div>
+        </div>
+
+        <h3 id="worth-title">What it is worth on day one, at 8% a year</h3>
+        <p id="worth">At 8% a year, the money out is worth $20,146 on day one. The money in is worth $20,000. The difference, $146, is the net present value (NPV). It is above zero, so the investment beat 8%.</p>
+        <div id="curve-box">
+          <p class="hint" id="curve-hint">The line is the net present value at each yearly rate. It crosses zero at the yearly return.</p>
+          <div class="picture"><svg id="curve" role="img" width="100%" height="230" aria-label="Net present value at each yearly rate. At 8% it is $146. It is zero at 8.4%."><line x1="8.45%" x2="8.45%" y1="26" y2="200" class="grid"></line><text x="8.45%" y="220" class="middle">0%</text><line x1="50.22%" x2="50.22%" y1="26" y2="200" class="grid"></line><text x="50.22%" y="220" class="middle">5%</text><line x1="91.99%" x2="91.99%" y1="26" y2="200" class="grid"></line><text x="91.99%" y="220" class="middle">10%</text><line x1="0" x2="100%" y1="159.8" y2="159.8" class="axis"></line><svg x="0" y="26" width="100%" height="174" viewBox="0 0 1000 1000" preserveAspectRatio="none" class="clip"><path d="M0 -55.9L8.3 -46L16.7 -36.1L25 -26.2L33.3 -16.3L41.7 -6.5L50 3.3L58.3 13L66.7 22.8L75 32.5L83.3 42.2L91.7 51.8L100 61.5L108.3 71.1L116.7 80.6L125 90.2L133.3 99.7L141.7 109.2L150 118.6L158.3 128.1L166.7 137.5L175 146.8L183.3 156.2L191.7 165.5L200 174.8L208.3 184.1L216.7 193.3L225 202.5L233.3 211.7L241.7 220.9L250 230L258.3 239.1L266.7 248.2L275 257.3L283.3 266.3L291.7 275.3L300 284.3L308.3 293.2L316.7 302.2L325 311.1L333.3 319.9L341.7 328.8L350 337.6L358.3 346.4L366.7 355.2L375 364L383.3 372.7L391.7 381.4L400 390.1L408.3 398.7L416.7 407.3L425 416L433.3 424.5L441.7 433.1L450 441.6L458.3 450.1L466.7 458.6L475 467.1L483.3 475.5L491.7 483.9L500 492.3L508.3 500.7L516.7 509L525 517.4L533.3 525.7L541.7 533.9L550 542.2L558.3 550.4L566.7 558.6L575 566.8L583.3 575L591.7 583.1L600 591.2L608.3 599.3L616.7 607.4L625 615.4L633.3 623.5L641.7 631.5L650 639.5L658.3 647.4L666.7 655.4L675 663.3L683.3 671.2L691.7 679.1L700 686.9L708.3 694.7L716.7 702.6L725 710.3L733.3 718.1L741.7 725.9L750 733.6L758.3 741.3L766.7 749L775 756.6L783.3 764.3L791.7 771.9L800 779.5L808.3 787.1L816.7 794.7L825 802.2L833.3 809.7L841.7 817.2L850 824.7L858.3 832.2L866.7 839.6L875 847L883.3 854.4L891.7 861.8L900 869.2L908.3 876.5L916.7 883.8L925 891.1L933.3 898.4L941.7 905.7L950 912.9L958.3 920.2L966.7 927.4L975 934.6L983.3 941.7L991.7 948.9L1000 956" class="line" vector-effect="non-scaling-stroke"></path></svg><line x1="75.28%" x2="75.28%" y1="20" y2="200" class="mark"></line><text x="75.28%" y="14" class="end strong">At 8%: $146</text><circle cx="75.28%" cy="154.1" r="4" class="dot ink"></circle><circle cx="78.87%" cy="159.8" r="5.5" class="dot"></circle><text x="78.87%" y="148.8" class="start strong" dx="6">8.4%</text></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Check it yourself</h2>
+      <p class="prose" id="check-text">At 8.4296% a year, all the money in is worth $20,000.00 on day one, and all the money out is worth $20,000.00. They are the same, so this is the yearly return.</p>
+      <div class="choice few" id="check-choices" role="radiogroup" aria-label="Which rate to check" hidden></div>
+      <div id="check-table"><div class="scroll"><table class="lines" data-copy="check-text">
+        <caption class="sr">Every payment brought back to day one</caption>
+        <thead><tr><th scope="col">Date</th><th scope="col" class="n years">Years</th><th scope="col" class="n">Amount</th><th scope="col" class="n">Divide by</th><th scope="col" class="n">Worth on <br>day one</th></tr></thead>
+        <tbody id="check-rows"><tr><th scope="row">Jan 16, 2024</th><td class="n years">0.000</td><td class="n">−$20,000.00</td><td class="n">1.000000</td><td class="n">−$20,000.00</td></tr><tr><th scope="row">Mar 28, 2024</th><td class="n years">0.197</td><td class="n">$500.00</td><td class="n">1.016093</td><td class="n">$492.08</td></tr><tr><th scope="row">Jun 28, 2024</th><td class="n years">0.449</td><td class="n">$500.00</td><td class="n">1.037033</td><td class="n">$482.14</td></tr><tr><th scope="row">Sep 30, 2024</th><td class="n years">0.707</td><td class="n">$500.00</td><td class="n">1.058874</td><td class="n">$472.20</td></tr><tr><th scope="row">Dec 31, 2024</th><td class="n years">0.959</td><td class="n">$500.00</td><td class="n">1.080695</td><td class="n">$462.67</td></tr><tr><th scope="row">Mar 31, 2025</th><td class="n years">1.205</td><td class="n">$500.00</td><td class="n">1.102478</td><td class="n">$453.52</td></tr><tr><th scope="row">Jun 30, 2025</th><td class="n years">1.455</td><td class="n">$500.00</td><td class="n">1.124949</td><td class="n">$444.46</td></tr><tr><th scope="row">Sep 30, 2025</th><td class="n years">1.707</td><td class="n">$500.00</td><td class="n">1.148132</td><td class="n">$435.49</td></tr><tr><th scope="row">Dec 31, 2025</th><td class="n years">1.959</td><td class="n">$500.00</td><td class="n">1.171794</td><td class="n">$426.70</td></tr><tr><th scope="row">Jan 15, 2026</th><td class="n years">2.000</td><td class="n">$19,200.00</td><td class="n">1.175697</td><td class="n">$16,330.73</td></tr><tr class="sum"><th scope="row" class="over">All money out, on day one</th><td class="years"></td><td></td><td></td><td class="n">$20,000.00</td></tr><tr><th scope="row" class="over">All money in, on day one</th><td class="years"></td><td></td><td></td><td class="n">−$20,000.00</td></tr><tr class="sum"><th scope="row" class="over">Difference (net present value)</th><td class="years"></td><td></td><td></td><td class="n">$0.00</td></tr></tbody>
+      </table></div>
+      <p class="small prose under">Divide by means (1 + the yearly return) to the power of the years. Years are days divided by 365. Money in has a minus sign. Each line is rounded to the cent, so a column can miss its total by a cent or two.</p></div>
+    </section>
+
+    <section class="two" aria-labelledby="race-name">
+      <div>
+        <h2 id="race-name">Why IRR and multiple can disagree</h2>
+        <p>The multiple counts how much money came back. The IRR also counts how fast. Here are two deals. Each takes $100,000 on day one and pays back once.</p>
+        <p class="race"><b id="race-head">Deal A wins on yearly return. Deal B wins on the multiple.</b> <span id="race-words">Deal B's money worked for 4 more years. Which is better depends on what you do next. To end with the same $200,000, the $130,000 from Deal A would have to earn 11.4% a year for those 4 years.</span></p>
+      </div>
+      <table class="deals">
+        <caption class="sr">Two deals compared</caption>
+        <thead><tr><td></td><th scope="col" class="n" id="name-a">Deal A</th><th scope="col" class="n" id="name-b">Deal B</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row" id="name-back">Pays back</th>
+            <td class="field"><span class="box"><span aria-hidden="true">$</span><input id="a-back" inputmode="numeric" autocomplete="off" value="130,000" aria-labelledby="name-a name-back" aria-describedby="problem-a-back"></span><p class="problem" id="problem-a-back" hidden></p></td>
+            <td class="field"><span class="box"><span aria-hidden="true">$</span><input id="b-back" inputmode="numeric" autocomplete="off" value="200,000" aria-labelledby="name-b name-back" aria-describedby="problem-b-back"></span><p class="problem" id="problem-b-back" hidden></p></td>
+          </tr>
+          <tr>
+            <th scope="row" id="name-years">After how many years</th>
+            <td class="field"><input id="a-years" inputmode="decimal" autocomplete="off" value="1" aria-labelledby="name-a name-years" aria-describedby="problem-a-years"><p class="problem" id="problem-a-years" hidden></p></td>
+            <td class="field"><input id="b-years" inputmode="decimal" autocomplete="off" value="5" aria-labelledby="name-b name-years" aria-describedby="problem-b-years"><p class="problem" id="problem-b-years" hidden></p></td>
+          </tr>
+          <tr><th scope="row">Yearly return (IRR)</th><td class="n" id="a-rate">30.0%</td><td class="n" id="b-rate">14.9%</td></tr>
+          <tr><th scope="row">Multiple</th><td class="n" id="a-times">1.30×</td><td class="n" id="b-times">2.00×</td></tr>
+          <tr><th scope="row">Total gain</th><td class="n" id="a-gain">$30,000</td><td class="n" id="b-gain">$100,000</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="two" aria-label="Method and limits">
+      <div>
+        <h2>How it is worked out</h2>
+        <ul class="left-out">
+          <li><b>Yearly return (IRR, internal rate of return).</b> The yearly rate at which money in and money out are worth the same on day one. This page looks at every rate from −99.99% to 1,000,000% and shows each one that fits.</li>
+          <li><b>Multiple.</b> Money out, plus the value still owned, divided by money in. Funds split it in two: DPI is what was paid out, and RVPI is what is left. Together they are TVPI.</li>
+          <li><b>Net present value (NPV).</b> Money out less money in, with both brought back to day one at the rate you choose.</li>
+          <li>Read them together. The multiple does not see time. The IRR does not see size: 30% on $100 and 30% on $1,000,000 look the same.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>What this leaves out</h2>
+        <ul class="left-out">
+          <li>Tax. <a href="./">Return after tax</a> shows what is left after it.</li>
+          <li>Fees that are not in the amounts you type. A fund's return before fees (gross) is higher than what its investors get (net).</li>
+          <li>A fund's own borrowing. If a fund borrows first and asks investors for money later, its IRR usually rises, even though interest costs money.</li>
+          <li>Risk. Two investments with the same IRR can be very different to own.</li>
+          <li>Inflation. <a href="value.html">Present value</a> shows amounts in today's money.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sources</h2>
+      <p class="small">All read on December 31, 2026.</p>
+      <ul class="sources">
+        <li>Net present value, IRR, and why some payments have more than one: US Office of Management and Budget, <a href="https://www.whitehouse.gov/wp-content/uploads/2025/12/a094.pdf">Circular A-94</a>, Appendix A.</li>
+        <li>Exact dates and years of 365 days: Microsoft Support, <a href="https://support.microsoft.com/en-us/excel/functions/xirr-function">XIRR</a> and <a href="https://support.microsoft.com/en-us/excel/functions/xnpv-function">XNPV</a>. The tests repeat the published examples of all three.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+  </footer>
+</body>
+</html>

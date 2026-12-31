@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Tax this year: what tax does investment income add?</title>
+  <meta name="description" content="Work out the tax on one year of interest, dividends and gains, line by line: federal brackets, net investment income tax, minimum tax, state tax and US tax for people abroad.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tax this year: what tax does investment income add?">
+  <meta property="og:description" content="See the tax on one year of investment income, line by line, and what the next dollar would cost.">
+  <meta property="og:url" content="https://nilesh48.github.io/what-you-keep/tax.html">
+  <meta property="og:image" content="https://nilesh48.github.io/what-you-keep/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="What do you keep? Investment and tax calculators.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="format.js" defer></script>
+  <script src="finance.js" defer></script>
+  <script src="rates.js" defer></script>
+  <script src="tax.js" defer></script>
+  <script src="invest.js" defer></script>
+  <script src="words.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="page.js" defer></script>
+  <script src="investor.js" defer></script>
+  <script src="year.js" defer></script>
+  <script src="copy.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="home-link wrap" aria-label="Portfolio"><a href="../">Nilesh K's projects</a></nav>
+
+  <main class="wrap" id="main" tabindex="-1">
+    <header class="top">
+      <h1>Tax this year</h1>
+      <p class="lead">In plain words: your money earned something this year. This shows who takes a piece of it, and why.</p>
+      <p class="small">Educational model with invented data. Not tax, legal or investment advice.</p>
+    </header>
+    <nav class="tabs" aria-label="Calculators">
+      <a href="./">Return after tax</a>
+      <a href="tax.html" aria-current="page">Tax this year</a>
+      <a href="irr.html">IRR</a>
+      <a href="value.html">Present value</a>
+      <a href="fmv.html">Fair market value</a>
+    </nav>
+
+    <noscript><section class="prose"><p>This calculator needs JavaScript. Here is one result. A single person in New York City with $200,000 of other income earns <b id="plain-total">$43,000</b> from investments in 2027. That adds <b id="plain-tax">$14,027</b> of tax.</p></section></noscript>
+
+    <section class="desk" aria-label="Calculator">
+      <div class="left">
+      <form class="asks" id="asks" novalidate>
+        <fieldset>
+          <legend>Investment income this year</legend>
+          <div class="fields">
+            <div class="pair">
+              <div class="field"><label for="qualified">Qualified dividends</label><span class="box"><span aria-hidden="true">$</span><input id="qualified" inputmode="numeric" autocomplete="off" value="8,000" aria-describedby="problem-qualified hint-qualified"></span><p class="hint" id="hint-qualified"><span data-who="us">1099-DIV, box 1b</span></p><p class="problem" id="problem-qualified" hidden></p></div>
+              <div class="field"><label for="ordinary">Other dividends</label><span class="box"><span aria-hidden="true">$</span><input id="ordinary" inputmode="numeric" autocomplete="off" value="1,000" aria-describedby="problem-ordinary hint-ordinary"></span><p class="hint" id="hint-ordinary"><span data-who="us">Box 1a less 1b and 5</span></p><p class="problem" id="problem-ordinary" hidden></p></div>
+              <div class="field"><label for="reit">REIT dividends</label><span class="box"><span aria-hidden="true">$</span><input id="reit" inputmode="numeric" autocomplete="off" value="3,000" aria-describedby="problem-reit hint-reit"></span><p class="hint" id="hint-reit"><span data-who="us">1099-DIV, box 5</span></p><p class="problem" id="problem-reit" hidden></p></div>
+              <div class="field"><label for="longDist">Gains paid by funds</label><span class="box"><span aria-hidden="true">$</span><input id="longDist" inputmode="numeric" autocomplete="off" value="6,000" aria-describedby="problem-longDist hint-longDist"></span><p class="hint" id="hint-longDist"><span data-who="us">1099-DIV, box 2a</span></p><p class="problem" id="problem-longDist" hidden></p></div>
+              <div class="field"><label for="interest">Interest</label><span class="box"><span aria-hidden="true">$</span><input id="interest" inputmode="numeric" autocomplete="off" value="5,000" aria-describedby="problem-interest hint-interest"></span><p class="hint" id="hint-interest"><span data-who="us">1099-INT, box 1</span></p><p class="problem" id="problem-interest" hidden></p></div>
+              <div class="field"><label for="treasury">US Treasury interest</label><span class="box"><span aria-hidden="true">$</span><input id="treasury" inputmode="numeric" autocomplete="off" value="4,000" aria-describedby="problem-treasury hint-treasury"></span><p class="hint" id="hint-treasury"><span data-who="us">1099-INT, box 3</span></p><p class="problem" id="problem-treasury" hidden></p></div>
+              <div class="field" data-who="us"><label for="muniHome">Tax-exempt interest, your state</label><span class="box"><span aria-hidden="true">$</span><input id="muniHome" inputmode="numeric" autocomplete="off" value="0" aria-describedby="problem-muniHome hint-muniHome"></span><p class="hint" id="hint-muniHome">1099-INT, box 8</p><p class="problem" id="problem-muniHome" hidden></p></div>
+              <div class="field" data-who="us"><label for="muniAway">Tax-exempt interest, other states</label><span class="box"><span aria-hidden="true">$</span><input id="muniAway" inputmode="numeric" autocomplete="off" value="0" aria-describedby="problem-muniAway hint-muniAway"></span><p class="hint" id="hint-muniAway">1099-INT, box 8</p><p class="problem" id="problem-muniAway" hidden></p></div>
+            </div>
+            <p class="hint" data-who="us">Funds report tax-exempt interest on Form 1099-DIV, box 12. Their year-end letter gives the share from the US Treasury. Type that share as Treasury interest, not as other dividends.</p>
+            <p class="hint" data-who="abroad" hidden>US payers report these to you on Form 1042-S, with the US tax they took.</p>
+            <p class="hint">Sales of shares. Type a loss with a minus sign.</p>
+            <div class="pair">
+              <div class="field"><label for="shortGain"><span data-who="us">Held one year or less</span><span data-who="IN" hidden>Held 24 months or less</span><span data-who="elsewhere" hidden>One sale</span></label><span class="box"><span aria-hidden="true">$</span><input id="shortGain" inputmode="text" autocomplete="off" value="-4,000" aria-describedby="problem-shortGain"></span><p class="problem" id="problem-shortGain" hidden></p></div>
+              <div class="field"><label for="longGain"><span data-who="us">Held more than one year</span><span data-who="IN" hidden>Held more than 24 months</span><span data-who="elsewhere" hidden>Another sale</span></label><span class="box"><span aria-hidden="true">$</span><input id="longGain" inputmode="text" autocomplete="off" value="20,000" aria-describedby="problem-longGain"></span><p class="problem" id="problem-longGain" hidden></p></div>
+              <div class="field" data-who="us"><label for="shortCarry">Short-term loss from past years</label><span class="box"><span aria-hidden="true">$</span><input id="shortCarry" inputmode="numeric" autocomplete="off" value="0" aria-describedby="problem-shortCarry"></span><p class="problem" id="problem-shortCarry" hidden></p></div>
+              <div class="field" data-who="us"><label for="longCarry">Long-term loss from past years</label><span class="box"><span aria-hidden="true">$</span><input id="longCarry" inputmode="numeric" autocomplete="off" value="0" aria-describedby="problem-longCarry"></span><p class="problem" id="problem-longCarry" hidden></p></div>
+            </div>
+            <div class="field" data-who="abroad" hidden><label for="source">Where the payouts come from</label><select id="source"><option value="fund">Stock funds</option><option value="share">Companies, including BDCs</option><option value="interest">Bond funds</option><option value="reit">REITs</option></select></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>The investor</legend>
+          <div class="fields">
+            <div class="field">
+              <div class="choice" role="radiogroup" aria-label="Who the investor is">
+                <label><input type="radio" name="who" value="us" checked>US taxpayer</label>
+                <label><input type="radio" name="who" value="abroad">Not a US taxpayer</label>
+              </div>
+              <p class="hint">US citizens, green card holders and US residents are US taxpayers, wherever they live.</p>
+            </div>
+            <div class="fields" data-who="us">
+              <div class="field"><label for="status">Filing status</label><select id="status"><option value="single">Single</option><option value="joint">Married, filing together</option><option value="separate">Married, filing separately</option><option value="head">Head of household</option></select></div>
+              <div class="pair">
+                <div class="field"><label for="income">Other income</label><span class="box"><span aria-hidden="true">$</span><input id="income" inputmode="numeric" autocomplete="off" value="200,000" aria-describedby="problem-income"></span><p class="problem" id="problem-income" hidden></p></div>
+                <div class="field"><span class="name" id="name-year">Tax rules of</span><div class="choice" role="radiogroup" aria-labelledby="name-year"><label><input type="radio" name="year" value="2026">2026</label><label><input type="radio" name="year" value="2027" checked>2027</label></div></div>
+              </div>
+              <p class="hint">Other income is salary and anything taxed like it, before deductions.</p>
+              <div class="field"><label for="state">Where you live</label><select id="state"></select></div>
+              <div class="field" id="field-stateRate" hidden><label for="stateRate">Your state's tax rate</label><span class="box after"><input id="stateRate" inputmode="decimal" autocomplete="off" value="5" aria-describedby="problem-stateRate"><span aria-hidden="true">%</span></span><p class="problem" id="problem-stateRate" hidden></p></div>
+            </div>
+            <div class="fields" data-who="abroad" hidden>
+              <div class="field"><label for="country">Where you live</label><select id="country"></select></div>
+              <div class="field" id="field-band-IN" hidden><label for="band-IN">Other income in India</label><select id="band-IN"></select></div>
+              <div class="field" id="field-band-GB" hidden><label for="band-GB">UK tax band</label><select id="band-GB"></select></div>
+              <label class="check" id="field-reporting" hidden><input type="checkbox" id="reporting" checked> The fund has UK reporting status</label>
+              <div class="field" id="field-home" hidden>
+                <div class="pair">
+                  <div class="field"><label for="homeDividends">Home tax on payouts</label><span class="box after"><input id="homeDividends" inputmode="decimal" autocomplete="off" value="0" aria-describedby="problem-homeDividends"><span aria-hidden="true">%</span></span><p class="problem" id="problem-homeDividends" hidden></p></div>
+                  <div class="field"><label for="homeGains">Home tax on gains</label><span class="box after"><input id="homeGains" inputmode="decimal" autocomplete="off" value="0" aria-describedby="problem-homeGains"><span aria-hidden="true">%</span></span><p class="problem" id="problem-homeGains" hidden></p></div>
+                </div>
+                <p class="hint">Leave these at 0 to see US tax only.</p>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+        <details data-who="us">
+          <summary>Itemized deductions</summary>
+          <div class="field"><label for="itemized">Total itemized deductions</label><span class="box"><span aria-hidden="true">$</span><input id="itemized" inputmode="numeric" autocomplete="off" value="0" aria-describedby="problem-itemized hint-itemized"></span><p class="hint" id="hint-itemized">Used only if larger than the standard deduction.</p><p class="problem" id="problem-itemized" hidden></p></div>
+        </details>
+        <button type="button" id="reset">Start again</button>
+      </form>
+      <p class="next-money" id="short" aria-hidden="true"></p>
+      </div>
+
+      <div class="answer" id="answer">
+        <h2 class="sr">The answer</h2>
+        <dl class="figures">
+          <div><dt>Tax this income adds</dt><dd id="tax"></dd></div>
+          <div class="second"><dt>Share of the income</dt><dd id="share"></dd></div>
+        </dl>
+        <p class="says" id="says" role="status"></p>
+
+        <h3>Where this income goes</h3>
+        <div class="bar" id="bar" aria-hidden="true"></div>
+        <ul class="legend amounts" id="parts"></ul>
+        <ul class="notes" id="notes"></ul>
+
+        <div data-who="us">
+          <h3>Tax on the next $1,000, as other income grows</h3>
+          <div class="field compare"><label for="kind" class="sr">Kind of income</label><select id="kind"></select></div>
+          <ul class="legend" id="rate-legend" aria-hidden="true"></ul>
+          <div class="chart" id="chart"></div>
+        </div>
+        <div data-who="abroad" hidden>
+          <h3>What a tax treaty changes</h3>
+          <p>US tax on this same income, by where the owner lives. Without a treaty, the US keeps 30% of dividends paid to people abroad.</p>
+          <table class="bars"><caption class="sr">US tax taken from this income, by country</caption><colgroup><col class="name"><col><col class="amount"></colgroup><thead class="sr"><tr><th scope="col">Country</th><td></td><th scope="col">US tax, and the rate on dividends</th></tr></thead><tbody id="treaties"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>What the next $1,000 would cost</h2>
+      <p class="prose">Tax on one more $1,000 of each kind of income, on top of everything above. The last column shows what is left of a 5% yield.</p>
+      <div class="scroll"><table class="paper" id="next" data-copy></table></div>
+    </section>
+
+    <section>
+      <h2>The tax return, line by line</h2>
+      <p class="prose" id="paper-says"></p>
+      <div class="scroll"><table class="paper" id="paper" data-copy></table></div>
+    </section>
+
+    <section class="halves" aria-label="Method and limits">
+      <div data-who="us">
+      <h2>Why the rate goes up in steps</h2>
+      <ul class="left-out" id="steps"></ul>
+      </div>
+      <div>
+      <h2>What this leaves out</h2>
+      <ul class="left-out">
+        <li data-who="us">Tax credits, business income, wages with their own payroll taxes, and stock options.</li>
+        <li data-who="us">Most state credits and special deductions, and local taxes outside New York City.</li>
+        <li data-who="us">The extra deductions for people aged 65 or older.</li>
+        <li data-who="us">Holding rules. Dividends on shares you held only briefly are taxed like wages. A loss waits if you buy the same shares within 30 days before or after the sale.</li>
+        <li data-who="us">Gains with their own top rates: collectibles, small business stock and real estate depreciation.</li>
+        <li data-who="us">Limits on itemized deductions. Type the amount that is allowed. The alternative minimum tax does not add back state taxes here, and states use their own standard deduction.</li>
+        <li data-who="us">Married people filing separately: if one itemizes, the other gets no standard deduction. In Washington, a couple shares one deduction for gains.</li>
+        <li data-who="us">Some states tax a fund's Treasury or municipal bond interest if the fund holds too few of these bonds. <a href="./">Return after tax</a> checks this.</li>
+        <li data-who="us">Benefits that shrink as income grows, such as the health insurance credit. More income can also make Social Security taxable. Tax-exempt interest counts for both.</li>
+        <li data-who="us">Interest on private activity bonds, a kind of municipal bond, counts for the alternative minimum tax.</li>
+        <li data-who="us">US taxpayers who live abroad: foreign tax, and the credit for it.</li>
+        <li data-who="abroad" hidden>Exchange rates, local allowances, and income that would reach a higher band at home.</li>
+        <li data-who="abroad" hidden>US rules for anyone who spends 183 days or more a year in the US. A treaty rate needs a form on file, Form W-8BEN.</li>
+        <li data-who="GB" hidden>Scotland's own rates, the relief for new residents in their first four years, and the higher tax on interest planned from April 2027: 24%, 44% and 49%.</li>
+        <li data-who="IN" hidden>People who are "not ordinarily resident". India has easier rules for their income from abroad.</li>
+      </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sources</h2>
+      <p class="small">All read on December 31, 2026.</p>
+      <ul class="sources">
+        <li>Federal rates and limits: IRS, <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">Revenue Procedure 2025-32</a> (2026) and <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf">Revenue Procedure 2026-35</a> (2027).</li>
+        <li>The federal rules are cited by section of the <a href="https://uscode.house.gov/us/usc/t26/">Internal Revenue Code, 26 U.S.C.</a></li>
+        <li>New York State and City: <a href="https://www.tax.ny.gov/pdf/current_forms/it/it2105i.pdf">Form IT-2105 instructions for 2026</a>, and <a href="https://www.nysenate.gov/legislation/laws/TAX/601">Tax Law section 601</a> for 2027. Funds with Treasury interest: <a href="https://www.tax.ny.gov/pdf/current_forms/it/it201i.pdf">Form IT-201 instructions</a>, line 28.</li>
+        <li>California: the state's <a href="https://edd.ca.gov/siteassets/files/pdf_pub_ctr/27methb.pdf">2027 payroll tax schedules</a>, which carry the 2026 brackets, and <a href="https://ota.ca.gov/wp-content/uploads/sites/54/2022/03/91sbe005.pdf">appeal decision 91-SBE-005</a> on funds.</li>
+        <li>New Jersey: <a href="https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf">2026 Form NJ-1040 instructions</a>, and <a href="https://www.nj.gov/treasury/taxation/pdf/pubs/tgi-ee/git5.pdf">bulletin GIT-5</a> on funds.</li>
+        <li>Illinois: <a href="https://tax.illinois.gov/content/dam/soi/en/web/tax/research/publications/pubs/documents/pub-101.pdf">Publication 101</a>. Pennsylvania: <a href="https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/dividends">Personal Income Tax Guide</a>. Washington: <a href="https://app.leg.wa.gov/rcw/default.aspx?cite=82.87">RCW 82.87</a>.</li>
+        <li>Massachusetts: General Laws, chapter 62, and the state's draft 2026 forms, both read only as search excerpts.</li>
+        <li>People who are not US taxpayers: 26 U.S.C. 871, and <a href="https://www.irs.gov/pub/irs-lbi/tax-treaty-table-1.pdf">IRS Tax Treaty Table 1</a>.</li>
+        <li>India: <a href="https://egazette.gov.in/WriteReadData/2025/265620.pdf">Income-tax Act, 2025</a>, <a href="https://egazette.gov.in/WriteReadData/2026/271439.pdf">Finance Act, 2026</a>, and article 25 of the <a href="https://www.irs.gov/pub/irs-trty/india.pdf">US-India tax treaty</a> for the credit.</li>
+        <li>United Kingdom: <a href="https://www.gov.uk/income-tax-rates">income tax</a>, <a href="https://www.gov.uk/tax-on-dividends">dividends</a>, <a href="https://www.gov.uk/capital-gains-tax/rates">capital gains</a>, the <a href="https://www.gov.uk/government/publications/approved-offshore-reporting-funds">list of reporting funds</a>, the tax office's manuals on <a href="https://www.gov.uk/hmrc-internal-manuals/investment-funds/ifm12224">other funds</a>, <a href="https://www.gov.uk/hmrc-internal-manuals/investment-funds/ifm13550">their losses</a> and <a href="https://www.gov.uk/hmrc-internal-manuals/savings-and-investment-manual/saim5210">payouts from companies</a>, and the <a href="https://www.gov.uk/government/publications/income-tax-changes-to-tax-rates-for-property-and-savings-income/income-tax-changes-to-tax-rates-for-property-and-savings-income">rates planned for 2027</a>.</li>
+        <li>Singapore: <a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/gains-from-sale-of-property-shares-and-financial-instruments">what is taxable</a>. United Arab Emirates: <a href="https://u.ae/en/information-and-services/finance-and-investment/taxation">taxation</a>.</li>
+        <li>Net investment income tax: 26 U.S.C. 1411. Alternative minimum tax: 26 U.S.C. 55 and 56. Capital losses: 26 U.S.C. 1211 and 1212.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+  </footer>
+</body>
+</html>

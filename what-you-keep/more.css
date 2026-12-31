@@ -1,0 +1,160 @@
+/* What the IRR, present value and fair market value pages need beyond style.css. */
+
+/* The answer beside the questions */
+.reply > * + h3, .reply > .apart { margin-top: 30px; }
+.reply h3 + p { margin-top: 4px; }
+.reply p { max-width: 62ch; text-wrap: pretty; }
+.reply .aside { margin-top: 18px; padding: 10px 14px; background: var(--tint); font-size: 0.9375rem; }
+.reply .split { margin-top: 12px; font-size: 0.9375rem; color: var(--soft); }
+@media (min-width: 60em) { .desk.roomy { grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); } }
+/* On a phone the answer is far below the questions, so a short one stays in sight. */
+.peek { display: none; }
+@media (max-width: 59.99em) {
+  .peek { display: block; position: sticky; bottom: 0; z-index: 3; margin: 20px -20px 0; padding: 11px 20px; background: var(--ink); color: var(--ground); font-weight: 700; }
+}
+
+/* One box of a pair can be hidden. The other then takes the whole row. */
+.pair .choice label { min-height: 42px; }
+.pair > .field:has(+ [hidden]), .pair > [hidden] + .field { grid-column: 1 / -1; }
+
+/* Two texts side by side */
+.two { display: grid; gap: 40px clamp(32px, 5vw, 72px); }
+@media (min-width: 60em) { .two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+
+/* Ready examples, and long lists of choices */
+.picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.picks button { font-size: 0.9375rem; }
+.picks button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+.picks + .hint { margin-top: 10px; }
+.triple { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: start; }
+.triple label { font-weight: 400; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-top: 10px; }
+.choice.tall { grid-auto-flow: row; grid-auto-columns: auto; }
+.choice.tall label { place-items: center start; padding-left: 14px; text-align: left; }
+.choice.tall label + label { border-left: 0; border-top: 1px solid var(--control); }
+.choice.few { max-width: 24rem; margin-top: 14px; }
+
+/* Rows of dates and amounts */
+.rows, .row-names { display: grid; gap: 6px; padding: 0; list-style: none; }
+.rows li, .row-names { grid-template-columns: minmax(0, 1.28fr) repeat(2, minmax(0, 1fr)) 34px; column-gap: 6px; }
+.rows li { display: grid; }
+.row-names { margin-bottom: 5px; font-size: 0.9375rem; font-weight: 600; }
+.row-names :nth-child(n + 2) { padding-right: 9px; text-align: right; }
+.rows input:not([type="range"]) { padding-inline: 9px; }
+.rows input[inputmode] { text-align: right; }
+.rows button { padding: 0; border-color: transparent; font-size: 1.25rem; font-weight: 400; color: var(--soft); }
+.rows .problem { grid-column: 1 / -1; font-size: 0.875rem; line-height: 1.35; }
+input[type="date"]::-webkit-calendar-picker-indicator { margin: 0; padding: 0; }
+textarea { display: block; min-height: 9.5rem; resize: vertical; line-height: 1.45; }
+details .field + button { margin-top: 10px; }
+@media (max-width: 30em) {
+  .rows li, .row-names { grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr)) 26px; column-gap: 4px; }
+  .rows input:not([type="range"]) { padding-inline: 6px; font-size: 1rem; }
+  .rows input[type="date"]::-webkit-calendar-picker-indicator { display: none; } /* a tap on the date opens the calendar */
+  .row-names :nth-child(n + 2) { padding-right: 6px; }
+}
+
+.c-none { --c: var(--line); }
+
+/* Tables of these pages */
+.under { margin-top: 12px; }
+.lines { max-width: 54rem; }
+.lines tbody th { white-space: nowrap; }
+.lines .over { max-width: 0; white-space: nowrap; } /* runs on over the empty cells beside it */
+@media (min-width: 40.01em) { .lines br { display: none; } }
+@media (max-width: 40em) {
+  .lines { font-size: 0.8125rem; }
+  .lines tbody th { white-space: normal; }
+  .lines .years { display: none; } /* so that the last column fits */
+  .lines td.n, .lines th.n, .ways td.n, .ways th.n { padding-left: 7px; }
+  .ways td.n { white-space: normal; } .ways td .small { white-space: nowrap; }
+  .lines th .small { font-size: inherit; }
+}
+.deals { margin-top: 0; }
+.deals thead td { border-top: 0; }
+.deals th, .deals td { vertical-align: middle; }
+.deals td.field { padding-block: 8px; padding-right: 0; padding-left: 14px; width: 34%; }
+.deals input { text-align: right; }
+.race { margin-top: 14px; }
+.two p { max-width: 62ch; }
+.two .next { margin-top: 10px; }
+h2 + .two { row-gap: 10px; margin-top: 12px; }
+.two:has(> .groups) { row-gap: 24px; }
+.groups .left-out { margin-top: 8px; }
+.groups .left-out + h3 { margin-top: 24px; }
+.two button { margin-top: 16px; }
+.ways { margin-top: 0; }
+.ways thead td { border-top: 0; }
+.ways .you > :first-child { box-shadow: -10px 0 0 var(--tint); } .ways .you > :last-child { box-shadow: 10px 0 0 var(--tint); }
+.reply .formula { margin-top: 8px; font-size: 1.125rem; font-weight: 600; line-height: 1.5; }
+sup { font-size: 0.75em; line-height: 0; }
+.steps td:nth-child(2) { font-variant-numeric: tabular-nums; }
+.steps tbody th { white-space: normal; }
+
+/* Four choices side by side. The lines stay level across all four. */
+.paths { display: grid; gap: 34px; margin-top: 22px; }
+.path { border-top: 2px solid var(--ink); padding-top: 12px; }
+.path h3 { font-size: 1.1875rem; letter-spacing: -0.015em; }
+.path .taxed { margin-top: 8px; font-size: 0.9375rem; line-height: 1.4; }
+.path .taxed b { display: block; font-size: 1.875rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.path svg { display: block; margin-top: 10px; }
+.path .got { fill: var(--keep); } .path .paid { fill: var(--lost); }
+.path dl { margin-top: 12px; }
+.path dl > div { padding-block: 10px; border-top: 1px solid var(--line); }
+.path dt { font-size: 0.875rem; color: var(--soft); }
+.path dd b { display: block; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.path dd span { display: block; margin-top: 2px; font-size: 0.9375rem; line-height: 1.4; }
+@media (min-width: 40em) { .paths { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; } }
+@media (min-width: 60em) { .paths { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 40em) {
+    .path { display: grid; grid-template-rows: subgrid; grid-row: span 7; row-gap: 0; align-content: start; }
+    .path dl { display: grid; grid-template-rows: subgrid; grid-row: span 4; }
+  }
+}
+
+/* Pictures. They stretch to any width, and their words keep their size. */
+.picture { position: relative; margin-top: 10px; }
+.picture svg { display: block; width: 100%; overflow: visible; } .picture .clip { overflow: hidden; }
+.picture text { fill: var(--soft); font-size: 13px; font-variant-numeric: tabular-nums; }
+.picture .strong { fill: var(--ink); font-weight: 700; } .picture .ink { fill: var(--ink); }
+.picture .end { text-anchor: end; } .picture .middle { text-anchor: middle; } .picture .start { text-anchor: start; }
+.picture .grid { stroke: var(--line); } .picture .axis { stroke: var(--control); }
+.picture .mark { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.picture .paid { fill: var(--lost); } .picture .got { fill: var(--keep); } .picture .held { fill: var(--keep-soft); }
+.picture .none { fill: var(--line); }
+.picture .area { fill: var(--keep-soft); }
+.picture .line { fill: none; stroke: var(--keep); stroke-width: 2.5; stroke-linejoin: round; }
+.picture .line.other { stroke: var(--lost); }
+.picture .dot { fill: var(--keep); stroke: var(--ground); stroke-width: 2; }
+.picture .dot.ink { fill: var(--ink); }
+.picture svg { touch-action: pan-y; }
+.pointer { position: absolute; top: 0; bottom: 0; z-index: 2; width: 0; border-left: 1px solid var(--soft); pointer-events: none; }
+.reading { position: absolute; top: 0; left: 8px; padding: 6px 10px; background: var(--ground); border: 1px solid var(--control); border-radius: 4px; font-size: 0.875rem; line-height: 1.35; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.reading.before { left: auto; right: 8px; }
+.reading b { display: block; }
+
+/* On paper: no buttons, no closed sections, and the four choices on one page */
+@media print {
+  .peek, .picks, .actions, .pointer, fieldset:has(> .picks) > legend, details:not([open]) { display: none !important; }
+  section { margin-top: 32px; }
+  footer { margin-top: 24px; break-inside: avoid; }
+  .asks > * + * { margin-top: 18px; }
+  .asks legend { margin-bottom: 6px; }
+  .fields > * + * { margin-top: 10px; }
+  .field input:not([type="radio"]), .rows input, .choice label, .pair .choice label { min-height: 30px; padding-block: 3px; }
+  .reply { margin-top: 28px; }
+  .two { display: block; }
+  .two > * + * { margin-top: 24px; }
+  h2 + .two > * + * { margin-top: 10px; }
+  .two > .groups + .groups { margin-top: 24px; }
+  .under, .lines tr:nth-last-child(-n + 3) { break-before: avoid; }
+  p, li, .field, .pair, #flows-box, #curve-box, #picture-box, #line-box, .deals, .ways, .paths, section:has(> .paths) { break-inside: avoid; }
+  .paths { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 18px; }
+  .path .taxed, .path dd span { font-size: 8.5pt; }
+  .path .taxed b { font-size: 1.375rem; }
+}
+@media (forced-colors: active) {
+  .picture svg { forced-color-adjust: none; }
+  .picks button[aria-pressed="true"], .choice label:has(input:checked) { outline: 3px solid Highlight; outline-offset: -3px; }
+}

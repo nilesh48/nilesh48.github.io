@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>What is it worth for tax? | What do you keep?</title>
+  <meta name="description" content="Fair market value of shares and funds for US gift, estate and donation tax, and what happens if you give, leave, donate or sell them.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="What is it worth for tax?">
+  <meta property="og:description" content="Fair market value for US gifts, estates and donations, and the basis the next owner gets, side by side.">
+  <meta property="og:url" content="https://nilesh48.github.io/what-you-keep/fmv.html">
+  <meta property="og:image" content="https://nilesh48.github.io/what-you-keep/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="What do you keep? Investment and tax calculators.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="more.css">
+  <script src="format.js" defer></script>
+  <script src="finance.js" defer></script>
+  <script src="page-tools.js" defer></script>
+  <script src="fmv-rules.js" defer></script>
+  <script src="fmv.js" defer></script>
+  <script src="copy.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="home-link wrap" aria-label="Portfolio"><a href="../">Nilesh K's projects</a></nav>
+
+  <main class="wrap" id="main" tabindex="-1">
+    <header class="top">
+      <h1>What is it worth for tax?</h1>
+      <p class="lead">In plain words: US tax law has its own rule for the price of something you give away, leave to family or donate. This finds that price, and shows what happens next.</p>
+      <p class="small">Educational model with invented data. Not tax, legal or investment advice.</p>
+    </header>
+    <nav class="tabs" aria-label="Calculators">
+      <a href="./">Return after tax</a>
+      <a href="tax.html">Tax this year</a>
+      <a href="irr.html">IRR</a>
+      <a href="value.html">Present value</a>
+      <a href="fmv.html" aria-current="page">Fair market value</a>
+    </nav>
+
+    <section class="desk" aria-label="Calculator">
+      <div>
+        <noscript><p class="aside">Changing the numbers needs JavaScript. Without it, this page shows one finished example.</p></noscript>
+        <form class="asks" id="asks" novalidate>
+          <fieldset>
+            <legend>Choose an example</legend>
+            <div class="picks">
+              <button type="button" id="try-gain" aria-pressed="true">Worth more now</button>
+              <button type="button" id="try-loss" aria-pressed="false">Worth less now</button>
+            </div>
+            <p class="hint" id="story">The example: 3,000 shares of Bramblewick, an invented BDC listed on an exchange. They cost $45,000 and are worth more now.</p>
+          </fieldset>
+          <fieldset>
+            <legend id="kind-name">What do you own?</legend>
+            <div class="fields">
+              <div class="choice tall" role="radiogroup" aria-labelledby="kind-name">
+                <label><input type="radio" name="kind" value="listed" checked>A listed share, ETF or listed BDC</label>
+                <label><input type="radio" name="kind" value="fund">A mutual fund</label>
+                <label><input type="radio" name="kind" value="private">Part of a private company or fund</label>
+              </div>
+              <div class="field" id="ask-shares"><label for="shares">Number of shares</label><input id="shares" inputmode="decimal" autocomplete="off" value="3,000" aria-describedby="problem-shares"><p class="problem" id="problem-shares" hidden></p></div>
+              <div class="field" id="ask-traded"><span class="name" id="traded-name">Did it trade on that day?</span><div class="choice" role="radiogroup" aria-labelledby="traded-name"><label><input type="radio" name="traded" value="yes" checked>Yes</label><label><input type="radio" name="traded" value="no">No</label></div><p class="hint">The day of the gift, the death or the donation.</p></div>
+              <div class="pair" id="ask-day">
+                <div class="field"><label for="dayHigh">Highest price</label><span class="box"><span aria-hidden="true">$</span><input id="dayHigh" inputmode="decimal" autocomplete="off" value="20.90" aria-describedby="problem-dayHigh"></span><p class="problem" id="problem-dayHigh" hidden></p></div>
+                <div class="field"><label for="dayLow">Lowest price</label><span class="box"><span aria-hidden="true">$</span><input id="dayLow" inputmode="decimal" autocomplete="off" value="20.30" aria-describedby="problem-dayLow"></span><p class="problem" id="problem-dayLow" hidden></p></div>
+              </div>
+              <div class="fields" id="ask-near" hidden>
+                <div class="field" role="group" aria-labelledby="before-name"><span class="name" id="before-name">The last trading day before</span>
+                  <div class="triple">
+                    <div class="field"><label for="beforeHigh">Highest</label><span class="box"><span aria-hidden="true">$</span><input id="beforeHigh" inputmode="decimal" autocomplete="off" value="20.10" aria-describedby="problem-beforeHigh"></span><p class="problem" id="problem-beforeHigh" hidden></p></div>
+                    <div class="field"><label for="beforeLow">Lowest</label><span class="box"><span aria-hidden="true">$</span><input id="beforeLow" inputmode="decimal" autocomplete="off" value="19.70" aria-describedby="problem-beforeLow"></span><p class="problem" id="problem-beforeLow" hidden></p></div>
+                    <div class="field"><label for="beforeDays">Days before</label><input id="beforeDays" inputmode="numeric" autocomplete="off" value="1" aria-describedby="problem-beforeDays"><p class="problem" id="problem-beforeDays" hidden></p></div>
+                  </div>
+                </div>
+                <div class="field" role="group" aria-labelledby="after-name"><span class="name" id="after-name">The next trading day after</span>
+                  <div class="triple">
+                    <div class="field"><label for="afterHigh">Highest</label><span class="box"><span aria-hidden="true">$</span><input id="afterHigh" inputmode="decimal" autocomplete="off" value="20.90" aria-describedby="problem-afterHigh"></span><p class="problem" id="problem-afterHigh" hidden></p></div>
+                    <div class="field"><label for="afterLow">Lowest</label><span class="box"><span aria-hidden="true">$</span><input id="afterLow" inputmode="decimal" autocomplete="off" value="20.50" aria-describedby="problem-afterLow"></span><p class="problem" id="problem-afterLow" hidden></p></div>
+                    <div class="field"><label for="afterDays">Days after</label><input id="afterDays" inputmode="numeric" autocomplete="off" value="1" aria-describedby="problem-afterDays"><p class="problem" id="problem-afterDays" hidden></p></div>
+                  </div>
+                </div>
+                <p class="hint">Count trading days only. For a gift on a Sunday, Friday is 1 day before and Monday is 1 day after.</p>
+              </div>
+              <div class="field" id="ask-redemption" hidden><label for="redemption">Redemption price that day</label><span class="box"><span aria-hidden="true">$</span><input id="redemption" inputmode="decimal" autocomplete="off" value="20.60" aria-describedby="problem-redemption"></span><p class="problem" id="problem-redemption" hidden></p></div>
+              <div class="field" id="ask-appraised" hidden><label for="appraised">Appraised value</label><span class="box"><span aria-hidden="true">$</span><input id="appraised" inputmode="decimal" autocomplete="off" value="61,800" aria-describedby="problem-appraised"></span><p class="problem" id="problem-appraised" hidden></p></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>What you paid</legend>
+            <div class="fields">
+              <div class="field"><label for="basis">Your basis, for all of it</label><span class="box"><span aria-hidden="true">$</span><input id="basis" inputmode="decimal" autocomplete="off" value="45,000" aria-describedby="problem-basis basis-hint"></span><p class="problem" id="problem-basis" hidden></p><p class="hint" id="basis-hint">What you paid, plus payouts that bought more shares, less any of your own money paid back. If it was a gift or left to you, use the basis you got with it.</p></div>
+              <div class="field"><span class="name" id="held-name">How long you held it</span><div class="choice" role="radiogroup" aria-labelledby="held-name"><label><input type="radio" name="held" value="short">A year or less</label><label><input type="radio" name="held" value="long" checked>More than a year</label></div></div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>What happens next</legend>
+            <div class="fields">
+              <div class="pair">
+                <div class="field"><span class="name" id="year-name">In the year</span><div class="choice" role="radiogroup" aria-labelledby="year-name"><label><input type="radio" name="year" value="2026">2026</label><label><input type="radio" name="year" value="2027" checked>2027</label></div></div>
+                <div class="field"><label for="later">Sold later for</label><span class="box"><span aria-hidden="true">$</span><input id="later" inputmode="decimal" autocomplete="off" value="70,000" aria-describedby="problem-later"></span><p class="problem" id="problem-later" hidden></p></div>
+              </div>
+              <label class="check"><input type="checkbox" id="split"> We are married, and we split the gift</label>
+            </div>
+          </fieldset>
+        </form>
+        <p class="peek" id="peek" aria-hidden="true">Worth $61,800 for tax</p>
+      </div>
+
+      <div class="reply">
+        <h2 class="headline" id="headline">The shares are worth $61,800 for tax.</h2>
+        <p id="detail">3,000 shares at $20.60. That is the middle of the day's highest and lowest price, not the closing price.</p>
+        <dl class="figures">
+          <div class="kept"><dt>Fair market value</dt><dd id="worth">$61,800</dd></div>
+          <div class="second"><dt>Your basis</dt><dd id="basis-shown">$45,000</dd></div>
+          <div class="second"><dt id="untaxed-name">Gain not taxed yet</dt><dd id="untaxed">$16,800</dd></div>
+        </dl>
+        <p class="aside" id="note">If nobody traded on that day, choose No. The rule then uses the days around it.</p>
+        <p class="sr" id="said" role="status"></p>
+
+        <div class="apart">
+          <h3>How the value is found</h3>
+          <table class="lines steps" data-copy="detail">
+            <caption class="sr">Every step to the value</caption>
+            <thead><tr><th scope="col">Step</th><th scope="col">Math</th><th scope="col" class="n">Result</th></tr></thead>
+            <tbody id="value-rows"><tr><th scope="row">Mean of the high and the low</th><td>($20.90 + $20.30) ÷ 2</td><td class="n">$20.60</td></tr><tr class="sum"><th scope="row">Fair market value</th><td>3,000 × $20.60</td><td class="n">$61,800.00</td></tr></tbody>
+          </table>
+        </div>
+
+        <div class="apart">
+          <h3>If you give it away and it is sold later</h3>
+          <p>A gift takes your basis with it. But if it is worth less than your basis on that day, the new owner gets two numbers: your basis to measure a gain, and the lower value to measure a loss. <span id="line-text">Here the value is not below your basis, so one number is enough. The new owner has a gain above $45,000 and a loss below it.</span></p>
+          <div id="line-box">
+            <ul class="legend" aria-hidden="true"><li class="c-lost">Loss</li><li class="c-none" id="none-key" hidden>Neither</li><li class="c-keep">Gain</li></ul>
+            <div class="picture"><svg id="line" role="img" width="100%" height="104" aria-label="Later sale prices on a line. Loss below $45,000, gain above it. A sale for $70,000 is a gain of $25,000."><rect x="0.00%" y="34" width="20.59%" height="26" class="paid"></rect><rect x="20.59%" y="34" width="79.41%" height="26" class="got"></rect><line x1="20.59%" x2="20.59%" y1="34" y2="67" class="axis"></line><text x="20.59%" y="80" class="start ink">$45,000 basis</text><line x1="79.41%" x2="79.41%" y1="24" y2="60" class="mark"></line><text x="79.41%" y="17" class="end strong">Sold for $70,000: $25,000 gain</text></svg></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Four things you can do with it</h2>
+      <p class="prose">The same investment, four choices. The large number is the gain or loss that counts for income tax, and whose it is.</p>
+      <div class="paths" id="paths"><article class="path"><h3>Give it away</h3><p class="taxed"><b>$25,000</b> <span>gain, taxed to the new owner, if sold later for $70,000</span></p><svg width="100%" height="10" aria-hidden="true"><rect width="100.0%" height="10" rx="2" class="got"></rect></svg><dl><div><dt>Income tax now</dt><dd><b>None</b><span>A gift is not a sale. The untaxed gain goes with it.</span></dd></div><div><dt>Next owner's basis</dt><dd><b>$45,000</b><span>Your basis goes with it, and so does the time you held it.</span></dd></div><div><dt>Gift tax</dt><dd><b>Uses $41,800</b><span>That is the part over the $20,000 yearly exclusion for one person. Report the gift on Form 709. This part comes off your lifetime amount of $15,480,000, and no tax is due until that is used up.</span></dd></div><div><dt>Remember</dt><dd><b>Your records</b><span>The new owner needs what you paid, when you bought, and the value on the day of the gift.</span></dd></div></dl></article><article class="path"><h3>Leave it at death</h3><p class="taxed"><b>$8,200</b> <span>gain, taxed to your heirs, if sold later for $70,000</span></p><svg width="100%" height="10" aria-hidden="true"><rect width="32.8%" height="10" rx="2" class="got"></rect></svg><dl><div><dt>Income tax now</dt><dd><b>None</b><span>Nobody pays income tax on the $16,800 gain up to that day.</span></dd></div><div><dt>Next owner's basis</dt><dd><b>$61,800</b><span>The value on the day of death.</span></dd></div><div><dt>Estate tax</dt><dd><b>Counts in your estate</b><span>Your estate and your earlier large gifts are added up. Up to $15,480,000, there is no US estate tax.</span></dd></div><div><dt>Remember</dt><dd><b>Always long-term</b><span>It does not matter how long you or your heirs held it.</span></dd></div></dl></article><article class="path"><h3>Donate it to a public charity</h3><p class="taxed"><b>$0</b> <span>no gain is taxed, and you may deduct the gift</span></p><svg width="100%" height="10" aria-hidden="true"><rect width="0.6%" height="10" rx="2" class="paid"></rect></svg><dl><div><dt>Income tax now</dt><dd><b>$61,800 deduction</b><span>The full value, because you held it for more than a year.</span></dd></div><div><dt>Next owner's basis</dt><dd><b>Does not matter</b><span>The charity owns it now.</span></dd></div><div><dt>Gift tax</dt><dd><b>None</b><span>Gifts to charity normally owe none.</span></dd></div><div><dt>Remember</dt><dd><b>Limits</b><span>You must itemize, and you need the charity's written receipt. One year's deduction stops at 30% of your adjusted gross income (AGI), and the rest waits for up to 5 years. The first 0.5% of AGI does not count.</span></dd></div></dl></article><article class="path"><h3>Sell it</h3><p class="taxed"><b>$16,800</b> <span>gain, taxed to you, now</span></p><svg width="100%" height="10" aria-hidden="true"><rect width="67.2%" height="10" rx="2" class="got"></rect></svg><dl><div><dt>Income tax now</dt><dd><b>On the gain</b><span>It is a long-term gain, with its own lower rates.</span></dd></div><div><dt>Next owner's basis</dt><dd><b>$61,800</b><span>What the buyer pays you.</span></dd></div><div><dt>Gift tax</dt><dd><b>None</b><span>A sale at full value is not a gift.</span></dd></div><div><dt>Remember</dt><dd><b>Your tax bill</b><span><a href="tax.html">Tax this year</a> works out the tax on a sale.</span></dd></div></dl></article></div>
+    </section>
+
+    <section>
+      <h2>When there is no quoted price</h2>
+      <div class="two">
+        <p>Part of a private company or a private fund has no daily price. The general rule is then the price that a willing buyer and a willing seller would agree on, when neither is forced and both know the facts.</p>
+        <div>
+          <p>The usual way to find it is a qualified appraisal. It looks at what the company owns, what it can earn and pay out, and how much control your part gives.</p>
+          <p class="next">For a rough number, use <a href="value.html">Present value</a>: bring the expected payouts back to today. That helps you understand an appraisal. It does not replace one.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>What this leaves out</h2>
+      <div class="two">
+        <div class="groups">
+          <h3>Gifts</h3>
+          <ul class="left-out">
+            <li>To a husband or wife. They normally take your basis, even when it is higher than the value, and there is normally no gift tax.</li>
+            <li>Other gifts. All gifts to one person in a year share one yearly exclusion, and large gifts from earlier years have used up part of the lifetime amount.</li>
+            <li>Gifts in trust. Many of them get no yearly exclusion.</li>
+          </ul>
+          <h3>Estates</h3>
+          <ul class="left-out">
+            <li>Shares owned together with a husband or wife. When one dies, normally only half of them gets a new basis. In a community property state, normally all of them do.</li>
+            <li>The unused lifetime amount of a husband or wife who died before you. It is added to yours if that estate asked for it on an estate tax return.</li>
+            <li>Dividends declared but not yet paid, and the choice to use the value six months later when that lowers the tax.</li>
+            <li>Shares given to someone who dies within a year and leaves them back to you. They keep the old basis.</li>
+            <li>Retirement accounts, and other income the person had not been taxed on. They get no new basis.</li>
+          </ul>
+        </div>
+        <div class="groups">
+          <h3>Donations and sales</h3>
+          <ul class="left-out">
+            <li>Donations to most private foundations. The yearly limit is 20%, and for anything without a public price the deduction stops at your basis.</li>
+            <li>The cut in itemized deductions for people in the 37% bracket, new in 2026.</li>
+            <li>Sales at a loss to close family. You cannot deduct that loss.</li>
+          </ul>
+          <h3>In every case</h3>
+          <ul class="left-out">
+            <li>State taxes on gifts, estates and inheritances.</li>
+            <li>People who are not US citizens or residents, or whose husband or wife is not. Other rules apply, and an estate return can be due above $60,000 of US property.</li>
+            <li>Companies and funds taxed as partnerships. Income, losses, payouts and debts change the basis every year. Part of a gain can be taxed at ordinary rates, and a donation cannot deduct that part.</li>
+            <li>Very large or controlling holdings, where the quoted price may not be right.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sources</h2>
+      <p class="small">All read on December 31, 2026.</p>
+      <ul class="sources">
+        <li>Listed shares, ETFs and BDCs: Treas. Reg. <a href="https://www.ecfr.gov/current/title-26/section-25.2512-2">§25.2512-2</a> (gifts) and <a href="https://www.ecfr.gov/current/title-26/section-20.2031-2">§20.2031-2</a> (estates). The tests repeat the regulation's own examples.</li>
+        <li>Mutual funds: Treas. Reg. <a href="https://www.ecfr.gov/current/title-26/section-25.2512-6">§25.2512-6(b)</a> and <a href="https://www.ecfr.gov/current/title-26/section-20.2031-8">§20.2031-8(b)</a>.</li>
+        <li>Willing buyer and willing seller: Treas. Reg. <a href="https://www.ecfr.gov/current/title-26/section-25.2512-1">§25.2512-1</a> and <a href="https://www.ecfr.gov/current/title-26/section-20.2031-1">§20.2031-1(b)</a>.</li>
+        <li>The next owner's basis: 26 U.S.C. <a href="https://uscode.house.gov/us/usc/t26/s1015/">1015</a> (gifts), <a href="https://uscode.house.gov/us/usc/t26/s1041/">1041</a> (to a husband or wife), <a href="https://uscode.house.gov/us/usc/t26/s1014/">1014</a> (death) and <a href="https://uscode.house.gov/us/usc/t26/s2040/">2040</a> (shares owned together), Treas. Reg. <a href="https://www.ecfr.gov/current/title-26/section-1.1015-1">§1.1015-1</a>, and IRS <a href="https://www.irs.gov/publications/p551">Publication 551</a>.</li>
+        <li>The yearly exclusion and the lifetime amount: IRS <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">Revenue Procedure 2025-32</a>, sections 4.42 and 2.14 (2026), and <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf">Revenue Procedure 2026-35</a>, sections 3.46 and 3.44 (2027). Form 709 and split gifts: <a href="https://www.irs.gov/instructions/i709">IRS instructions</a> and 26 U.S.C. <a href="https://uscode.house.gov/us/usc/t26/s2503/">2503</a> and <a href="https://uscode.house.gov/us/usc/t26/s2513/">2513</a>. Estates: 26 U.S.C. <a href="https://uscode.house.gov/us/usc/t26/s2010/">2010</a>, <a href="https://uscode.house.gov/us/usc/t26/s2032/">2032</a> and <a href="https://uscode.house.gov/us/usc/t26/s6018/">6018</a>.</li>
+        <li>Income tax on a gift: IRS <a href="https://www.irs.gov/businesses/small-businesses-self-employed/frequently-asked-questions-on-gift-taxes">questions on gift taxes</a>, and 26 U.S.C. <a href="https://uscode.house.gov/us/usc/t26/s102/">102</a>.</li>
+        <li>Donations: 26 U.S.C. <a href="https://uscode.house.gov/us/usc/t26/s170/">170</a> and <a href="https://uscode.house.gov/us/usc/t26/s68/">68</a>, IRS <a href="https://www.irs.gov/publications/p526">Publication 526</a>, <a href="https://www.irs.gov/publications/p561">Publication 561</a> and the <a href="https://www.irs.gov/instructions/i8283">instructions for Form 8283</a>.</li>
+        <li>Parts of a partnership: 26 U.S.C. <a href="https://uscode.house.gov/us/usc/t26/s705/">705</a> and <a href="https://uscode.house.gov/us/usc/t26/s751/">751</a>, and Treas. Reg. <a href="https://www.ecfr.gov/current/title-26/section-1.742-1">§1.742-1</a>.</li>
+        <li>Sales: 26 U.S.C. <a href="https://uscode.house.gov/us/usc/t26/s1222/">1222</a>, <a href="https://uscode.house.gov/us/usc/t26/s1211/">1211</a> and <a href="https://uscode.house.gov/us/usc/t26/s267/">267</a>, IRS <a href="https://www.irs.gov/publications/p550">Publication 550</a> on losses and buying back, and <a href="https://www.irs.gov/pub/irs-drop/rr-08-05.pdf">Revenue Ruling 2008-5</a> on an IRA that buys the shares.</li>
+        <li>How long the IRS can question a value: 26 U.S.C. <a href="https://uscode.house.gov/us/usc/t26/s6501/">6501</a> and Treas. Reg. <a href="https://www.ecfr.gov/current/title-26/section-301.6501(c)-1">§301.6501(c)-1(f)</a>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+  </footer>
+</body>
+</html>

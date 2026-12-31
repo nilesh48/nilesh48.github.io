@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>What is future money worth today? | What do you keep?</title>
+  <meta name="description" content="Present value, future value, equal payments, the yearly rate or the number of years, with every step of the math and the answer in today's money.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="What is future money worth today?">
+  <meta property="og:description" content="Present value and its four relatives, with every step shown in your own numbers.">
+  <meta property="og:url" content="https://nilesh48.github.io/what-you-keep/value.html">
+  <meta property="og:image" content="https://nilesh48.github.io/what-you-keep/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="What do you keep? Investment and tax calculators.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="more.css">
+  <script src="format.js" defer></script>
+  <script src="finance.js" defer></script>
+  <script src="page-tools.js" defer></script>
+  <script src="value-rules.js" defer></script>
+  <script src="value.js" defer></script>
+  <script src="copy.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="home-link wrap" aria-label="Portfolio"><a href="../">Nilesh K's projects</a></nav>
+
+  <main class="wrap" id="main" tabindex="-1">
+    <header class="top">
+      <h1>What is future money worth today?</h1>
+      <p class="lead">In plain words: money you get later is worth less than money you have now, because money now can grow. This works out how much less.</p>
+      <p class="small">Educational model with invented data. Not tax, legal or investment advice.</p>
+    </header>
+    <nav class="tabs" aria-label="Calculators">
+      <a href="./">Return after tax</a>
+      <a href="tax.html">Tax this year</a>
+      <a href="irr.html">IRR</a>
+      <a href="value.html" aria-current="page">Present value</a>
+      <a href="fmv.html">Fair market value</a>
+    </nav>
+
+    <section class="desk" id="desk" aria-label="Calculator">
+      <div>
+        <noscript><p class="aside">Changing the numbers needs JavaScript. Without it, this page shows one finished example.</p></noscript>
+        <form class="asks" id="asks" novalidate>
+          <fieldset>
+            <legend id="find-name">What do you want to find?</legend>
+            <div class="choice tall" role="radiogroup" aria-labelledby="find-name">
+              <label><input type="radio" name="find" value="today" checked>What it is worth today</label>
+              <label><input type="radio" name="find" value="later">What it is worth later</label>
+              <label><input type="radio" name="find" value="payment">The payment</label>
+              <label><input type="radio" name="find" value="rate">The yearly rate</label>
+              <label><input type="radio" name="find" value="years">The number of years</label>
+            </div>
+            <p class="hint" id="story">The example: a private loan pays you $400 a month for 5 years, then $20,000. What is that worth now, if you want 9% a year?</p>
+            <button type="button" class="plain" id="again" hidden>Show the example again</button>
+          </fieldset>
+          <fieldset>
+            <legend>The numbers</legend>
+            <div class="fields">
+              <div class="pair">
+                <div class="field" id="field-today" hidden><label for="today">Amount today</label><span class="box"><span aria-hidden="true">$</span><input id="today" inputmode="decimal" autocomplete="off" value="0" aria-describedby="problem-today"></span><p class="problem" id="problem-today" hidden></p></div>
+                <div class="field" id="field-end"><label for="end">Amount at the end</label><span class="box"><span aria-hidden="true">$</span><input id="end" inputmode="decimal" autocomplete="off" value="20,000" aria-describedby="problem-end"></span><p class="problem" id="problem-end" hidden></p></div>
+              </div>
+              <div class="field" id="field-payment"><label for="payment">Each payment</label><span class="box"><span aria-hidden="true">$</span><input id="payment" inputmode="decimal" autocomplete="off" value="400" aria-describedby="problem-payment"></span><p class="problem" id="problem-payment" hidden></p></div>
+              <div class="field"><span class="name" id="way-name">The payments are</span><div class="choice" role="radiogroup" aria-labelledby="way-name"><label><input type="radio" name="way" value="out" checked>Paid to you</label><label><input type="radio" name="way" value="in">Added by you</label></div></div>
+              <div class="field"><span class="name" id="often-name">How often</span><div class="choice" role="radiogroup" aria-labelledby="often-name"><label><input type="radio" name="often" value="1">Yearly</label><label><input type="radio" name="often" value="4">Quarterly</label><label><input type="radio" name="often" value="12" checked>Monthly</label></div></div>
+              <div class="field"><span class="name" id="when-name">When in each period</span><div class="choice" role="radiogroup" aria-labelledby="when-name"><label><input type="radio" name="when" value="end" checked>At the end</label><label><input type="radio" name="when" value="start">At the start</label></div></div>
+              <div class="pair">
+                <div class="field" id="field-years"><label for="years">Years</label><input id="years" inputmode="decimal" autocomplete="off" value="5" aria-describedby="problem-years"><p class="problem" id="problem-years" hidden></p></div>
+                <div class="field" id="field-rate"><label for="rate">Yearly rate</label><span class="box after"><input id="rate" inputmode="decimal" autocomplete="off" value="9" aria-describedby="problem-rate"><span aria-hidden="true">%</span></span><p class="problem" id="problem-rate" hidden></p></div>
+              </div>
+              <div class="field"><span class="name" id="kind-name">The yearly rate is</span><div class="choice" role="radiogroup" aria-labelledby="kind-name" aria-describedby="kind-hint"><label><input type="radio" name="kind" value="stated" checked>Stated</label><label><input type="radio" name="kind" value="effective">Effective</label></div><p class="hint" id="kind-hint">Stated: 12% a year is 1% each month. Effective: 12% is what a full year adds. <a href="#two-ways">See the difference</a>.</p></div>
+              <div class="field"><label for="inflation">Inflation, a year</label><span class="box after"><input id="inflation" inputmode="decimal" autocomplete="off" value="3" aria-describedby="problem-inflation"><span aria-hidden="true">%</span></span><p class="problem" id="problem-inflation" hidden></p></div>
+            </div>
+          </fieldset>
+        </form>
+        <p class="peek" id="peek" aria-hidden="true">It is worth $32,043 today.</p>
+      </div>
+
+      <div class="reply">
+        <h2 class="headline" id="headline" tabindex="-1">It is worth $32,043 today.</h2>
+        <p id="detail">$400 a month for 5 years, then $20,000, is $44,000 in all. You must wait for that money, and money you have now can grow 9% a year. So it is worth less today.</p>
+        <dl class="figures">
+          <div class="kept"><dt id="name-0">Worth today</dt><dd id="figure-0">$32,043</dd></div>
+          <div class="second" id="figure-box-1"><dt id="name-1">You get back, in all</dt><dd id="figure-1">$44,000</dd></div>
+          <div class="second" id="figure-box-2"><dt id="name-2">Growth</dt><dd id="figure-2">$11,957</dd></div>
+        </dl>
+        <p class="aside" id="note">The rate matters: at 8% a year it is $33,152, and at 10% a year it is $30,982.</p>
+        <p class="sr" id="said" role="status"></p>
+
+        <div class="apart" id="picture-box">
+          <h3 id="picture-name">What is left, while the payments are made</h3>
+          <ul class="legend" aria-hidden="true"><li class="c-keep">The amount</li><li class="c-lost" id="put-key" hidden>What you put in</li></ul>
+          <div class="picture"><svg id="balance" role="img" width="100%" height="228" aria-label="The amount over time: $32,043 today and $20,000 after 5 years. The table Year by year has every year."><svg x="0" y="26" width="100%" height="172" viewBox="0 0 1000 1000" preserveAspectRatio="none"><path d="M0 0L16.7 5L33.3 10L50 15.1L66.7 20.2L83.3 25.3L100 30.5L116.7 35.7L133.3 40.9L150 46.2L166.7 51.5L183.3 56.9L200 62.3L216.7 67.8L233.3 73.3L250 78.8L266.7 84.4L283.3 90L300 95.6L316.7 101.3L333.3 107.1L350 112.9L366.7 118.7L383.3 124.6L400 130.5L416.7 136.5L433.3 142.5L450 148.5L466.7 154.6L483.3 160.8L500 166.9L516.7 173.2L533.3 179.5L550 185.8L566.7 192.2L583.3 198.6L600 205.1L616.7 211.6L633.3 218.2L650 224.8L666.7 231.4L683.3 238.2L700 244.9L716.7 251.8L733.3 258.6L750 265.5L766.7 272.5L783.3 279.6L800 286.6L816.7 293.8L833.3 301L850 308.2L866.7 315.5L883.3 322.8L900 330.2L916.7 337.7L933.3 345.2L950 352.8L966.7 360.4L983.3 368.1L1000 375.8L1000 1000L0 1000Z" class="area"></path></svg><line x1="20.00%" x2="20.00%" y1="26" y2="198" class="grid"></line><text x="20.00%" y="220" class="middle">1</text><line x1="40.00%" x2="40.00%" y1="26" y2="198" class="grid"></line><text x="40.00%" y="220" class="middle">2</text><line x1="60.00%" x2="60.00%" y1="26" y2="198" class="grid"></line><text x="60.00%" y="220" class="middle">3</text><line x1="80.00%" x2="80.00%" y1="26" y2="198" class="grid"></line><text x="80.00%" y="220" class="middle">4</text><svg x="0" y="26" width="100%" height="172" viewBox="0 0 1000 1000" preserveAspectRatio="none"><path d="M0 0L16.7 5L33.3 10L50 15.1L66.7 20.2L83.3 25.3L100 30.5L116.7 35.7L133.3 40.9L150 46.2L166.7 51.5L183.3 56.9L200 62.3L216.7 67.8L233.3 73.3L250 78.8L266.7 84.4L283.3 90L300 95.6L316.7 101.3L333.3 107.1L350 112.9L366.7 118.7L383.3 124.6L400 130.5L416.7 136.5L433.3 142.5L450 148.5L466.7 154.6L483.3 160.8L500 166.9L516.7 173.2L533.3 179.5L550 185.8L566.7 192.2L583.3 198.6L600 205.1L616.7 211.6L633.3 218.2L650 224.8L666.7 231.4L683.3 238.2L700 244.9L716.7 251.8L733.3 258.6L750 265.5L766.7 272.5L783.3 279.6L800 286.6L816.7 293.8L833.3 301L850 308.2L866.7 315.5L883.3 322.8L900 330.2L916.7 337.7L933.3 345.2L950 352.8L966.7 360.4L983.3 368.1L1000 375.8" class="line" vector-effect="non-scaling-stroke"></path></svg><line x1="0" x2="100%" y1="198" y2="198" class="axis"></line><text x="0" y="17" class="start strong">$32,043 today</text><text x="100%" y="110.6" class="end strong">$20,000</text><text x="0" y="220" class="start">Today</text><text x="100%" y="220" class="end">5 years</text></svg></div>
+        </div>
+        <div class="apart" id="real-box">
+          <h3>In today's money</h3>
+          <p id="inflation-words">If prices rise 3% a year, the $20,000 at the end will buy what $17,252 buys today. The money grows 9.38% a year (the effective rate). After inflation, that is a real rate of 6.19% a year.</p>
+        </div>
+        <div class="apart" id="steps-box">
+          <h3>The math, step by step</h3>
+          <p class="formula" id="formula">today = end ÷ (1 + i)<sup><span class="sr"> to the power of </span>n</sup> + payment × (1 − 1 ÷ (1 + i)<sup><span class="sr"> to the power of </span>n</sup>) ÷ i</p>
+          <p class="hint" id="steps-hint">i is the rate for one month, and n is the number of months.</p>
+          <table class="lines steps" id="step-table" data-copy>
+            <caption class="sr">Every step with these numbers</caption>
+            <thead><tr><th scope="col">Step</th><th scope="col">Math</th><th scope="col" class="n">Result</th></tr></thead>
+            <tbody id="step-rows"><tr><th scope="row">Rate for one month</th><td>9% ÷ 12</td><td class="n">0.75%</td></tr><tr><th scope="row">Number of months</th><td>5 × 12</td><td class="n">60</td></tr><tr><th scope="row">What $1 grows to</th><td>(1 + 0.75%)<sup><span class="sr"> to the power of </span>60</sup></td><td class="n">1.565681</td></tr><tr><th scope="row">The end amount, today</th><td>$20,000 ÷ 1.565681</td><td class="n">$12,773.99</td></tr><tr><th scope="row">All payments, today</th><td>$400 × (1 − 1 ÷ 1.565681) ÷ 0.75%</td><td class="n">$19,269.35</td></tr><tr class="sum"><th scope="row">Worth today</th><td>$12,773.99 + $19,269.35</td><td class="n">$32,043.34</td></tr></tbody>
+          </table>
+          <p class="hint">Numbers are rounded here. The page calculates with every decimal, so a line can be off by a cent.</p>
+        </div>
+        <div class="apart" id="years-box">
+          <details>
+            <summary>Year by year</summary>
+            <div class="scroll"><table class="lines" id="year-table" data-copy>
+              <caption class="sr">The amount at the start and end of each year</caption>
+              <thead><tr><th scope="col">Year</th><th scope="col" class="n">Start</th><th scope="col" class="n">Growth</th><th scope="col" class="n">Payments</th><th scope="col" class="n">End</th></tr></thead>
+              <tbody id="year-rows"><tr><th scope="row">1</th><td class="n">$32,043.34</td><td class="n">$2,802.86</td><td class="n">−$4,800.00</td><td class="n">$30,046.20</td></tr><tr><th scope="row">2</th><td class="n">$30,046.20</td><td class="n">$2,615.50</td><td class="n">−$4,800.00</td><td class="n">$27,861.70</td></tr><tr><th scope="row">3</th><td class="n">$27,861.70</td><td class="n">$2,410.59</td><td class="n">−$4,800.00</td><td class="n">$25,472.29</td></tr><tr><th scope="row">4</th><td class="n">$25,472.29</td><td class="n">$2,186.44</td><td class="n">−$4,800.00</td><td class="n">$22,858.73</td></tr><tr><th scope="row">5</th><td class="n">$22,858.73</td><td class="n">$1,941.27</td><td class="n">−$4,800.00</td><td class="n">$20,000.00</td></tr><tr class="sum"><th scope="row">All</th><td class="n">$32,043.34</td><td class="n">$11,956.66</td><td class="n">−$24,000.00</td><td class="n">$20,000.00</td></tr></tbody>
+            </table></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="two" id="two-ways" aria-labelledby="ways-name">
+      <div>
+        <h2 id="ways-name">One yearly rate, two meanings</h2>
+        <p><b>Stated:</b> divide the yearly rate by 12 and add that much each month. The growth then grows too, so a full year adds more than the stated rate.</p>
+        <p class="next"><b>Effective:</b> the yearly rate is what a full year adds. Each month adds a little less than one twelfth of it.</p>
+        <p class="next">An IRR is an effective rate. <span id="ways-text">The table takes 9% a year, counted every month.</span> Before you compare two rates, ask which kind each one is.</p>
+      </div>
+      <table class="ways">
+        <caption class="sr">The same yearly rate read in two ways</caption>
+        <thead><tr><td></td><th scope="col" class="n">If it is stated</th><th scope="col" class="n">If it is effective</th></tr></thead>
+        <tbody id="way-rows"><tr><th scope="row">Rate for one month</th><td class="n">0.75%<span class="small">9% ÷ 12</span></td><td class="n">0.7207%<span class="small">1.09<sup><span class="sr"> to the power of </span>1 ÷ 12</sup> − 1</span></td></tr><tr><th scope="row">$100 after one year</th><td class="n">$109.38</td><td class="n">$109.00</td></tr><tr><th scope="row">The same rate, said the other way</th><td class="n">9.38% effective</td><td class="n">8.65% stated</td></tr><tr><th scope="row">Where you see it</th><td class="n">APR (loans)</td><td class="n">APY (savings)</td></tr></tbody>
+      </table>
+    </section>
+
+    <section class="two" aria-labelledby="fund-name">
+      <div>
+        <h2 id="fund-name">How funds use this: fair value</h2>
+        <p>Some funds, BDCs among them, own loans and shares that nobody trades. There is no market price, so the fund's board must set a fair value in good faith. It can hand this work to the fund's adviser and oversee it.</p>
+        <p class="next">One common way is the calculation on this page. Take what the investment is expected to pay, and bring it back to today at the rate a buyer would want. Here it pays $2,000 a quarter for 5 years and is then sold for $100,000.</p>
+        <p class="next"><b>The payouts are the same in every row. Only the rate changes.</b></p>
+        <button type="button" id="try-fund">Use these numbers above</button>
+      </div>
+      <table class="ways">
+        <caption class="sr">Fair value of the same payouts at three rates</caption>
+        <thead><tr><th scope="col">Yearly rate a buyer wants, stated</th><th scope="col" class="n">Payouts, today</th><th scope="col" class="n">Sale, today</th><th scope="col" class="n">Fair value</th></tr></thead>
+        <tbody id="fund-rows"><tr><th scope="row">8%</th><td class="n">$32,703</td><td class="n">$67,297</td><td class="n">$100,000</td></tr><tr class="you"><th scope="row">10%</th><td class="n">$31,178</td><td class="n">$61,027</td><td class="n">$92,205</td></tr><tr><th scope="row">12%</th><td class="n">$29,755</td><td class="n">$55,368</td><td class="n">$85,123</td></tr></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>What this leaves out</h2>
+      <ul class="left-out">
+        <li>The right rate. A riskier payment needs a higher rate, and choosing it is a judgment. This page only shows what a rate does.</li>
+        <li>Payments that change, or that come on uneven dates. The <a href="irr.html">IRR</a> page takes any dates and amounts.</li>
+        <li>Payments and growth on different calendars. Here growth is added each time a payment is due.</li>
+        <li>Tax and fees. <a href="./">Return after tax</a> shows what tax does to a return.</li>
+        <li>Rates and prices that change from year to year.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Sources</h2>
+      <p class="small">All read on December 31, 2026.</p>
+      <ul class="sources">
+        <li>Present value, and real and nominal rates: US Office of Management and Budget, <a href="https://www.whitehouse.gov/wp-content/uploads/2025/12/a094.pdf">Circular A-94</a>, Appendix A. The tests repeat its example in Appendix B.</li>
+        <li>Stated rate, the rate for one period times the number of periods in a year: <a href="https://www.ecfr.gov/current/title-12/part-1026">12 CFR part 1026, Appendix J</a>, on the annual percentage rate (APR) of loans.</li>
+        <li>Effective rate: <a href="https://www.ecfr.gov/current/title-12/part-1030">12 CFR part 1030, Appendix A</a>, on the annual percentage yield (APY) of savings accounts.</li>
+        <li>Fair value set in good faith by a fund's board, or by the adviser it names: <a href="https://www.ecfr.gov/current/title-17/section-270.2a-5">17 CFR 270.2a-5</a>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+  </footer>
+</body>
+</html>

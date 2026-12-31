@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dollar Run: a game about tax and money, by Nilesh K</title>
+  <meta name="description" content="A browser game. You are one dollar. Roll through five maps of tax, finance, tech, accountancy and economics, pick the right doors, and keep as many cents as you can.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dollar Run">
+  <meta property="og:description" content="You are one dollar. Roll to the exit, pick the right door at six forks, and keep as many cents as you can.">
+  <meta property="og:url" content="https://nilesh48.github.io/dollar-run/">
+  <meta property="og:image" content="https://nilesh48.github.io/dollar-run/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The title Dollar Run beside a floating path with numbered doors, a red fee block and a black coin that says 100.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="questions.js" defer></script>
+  <script src="maps.js" defer></script>
+  <script src="engine.js" defer></script>
+  <script src="draw.js" defer></script>
+  <script src="sound.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the game</a>
+  <nav class="home-link wrap" aria-label="Portfolio"><a href="../">Nilesh K's projects</a></nav>
+
+  <main id="main" tabindex="-1">
+    <section id="start" aria-labelledby="title">
+      <header class="top wrap">
+        <h1 id="title">Dollar Run</h1>
+        <p class="lead">In plain words: you are one dollar. Roll to the exit, pick the right door at six forks, and keep as many cents as you can.</p>
+      </header>
+      <h2 class="unseen">Choose a map</h2>
+      <div class="shelf">
+        <div class="roller" id="roller" aria-hidden="true"><span>$1.00</span></div>
+        <ul class="maps" id="maps"></ul>
+      </div>
+      <div class="how wrap">
+        <p class="by-key"><strong>To move:</strong> use the arrow keys or WASD, or click where you want to roll.</p>
+        <p class="by-touch"><strong>To move:</strong> tap where you want to roll, or drag.</p>
+        <p><strong>To win:</strong> a wrong door costs 10 cents and tells you why. Red blocks are fees. The questions change every time.</p>
+        <div class="choices">
+          <button type="button" class="switch" role="switch" aria-checked="false" data-switch="calm">Calm: only you move</button>
+          <button type="button" class="switch" role="switch" aria-checked="false" data-switch="sound">Sound</button>
+          <button type="button" class="plain" id="as-text">Play as text, without the map</button>
+        </div>
+      </div>
+      <noscript><p class="wrap">This game needs JavaScript, which is turned off in your browser.</p></noscript>
+    </section>
+
+    <section id="play" class="play" aria-labelledby="play-title" hidden>
+      <h2 id="play-title" class="unseen">The map</h2>
+      <div class="field">
+        <canvas id="board" aria-hidden="true"></canvas>
+        <div id="labels" aria-hidden="true"></div>
+      </div>
+      <div class="side">
+        <div class="score" id="score">
+          <p class="cents" id="number"><span id="cents">100</span><span class="unit">&cent;</span></p>
+          <div>
+            <p class="where" id="where"></p>
+            <ol class="steps" id="steps" aria-hidden="true"></ol>
+          </div>
+        </div>
+        <div class="panel" id="panel"></div>
+      </div>
+      <div class="switches">
+        <button type="button" class="switch extra" role="switch" aria-checked="false" data-switch="calm">Calm</button>
+        <button type="button" class="switch extra" role="switch" aria-checked="false" data-switch="sound">Sound</button>
+        <button type="button" class="switch" id="pause">Pause</button>
+      </div>
+    </section>
+
+    <section id="end" aria-labelledby="end-title" hidden></section>
+    <section id="text" aria-labelledby="text-title" hidden></section>
+  </main>
+
+  <p id="say" class="unseen" role="status"></p>
+
+  <footer class="wrap">
+    <p class="small prose">A learning game. Not tax, legal or investment advice. The questions follow the rules in force in the United States on December 31, 2026, and each one links to the source it was checked against. Your best results stay on this device.</p>
+    <p class="small prose">A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+  </footer>
+</body>
+</html>

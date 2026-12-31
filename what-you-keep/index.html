@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>What do you keep? Investment returns after tax</title>
+  <meta name="description" content="Follow an investment year by year and see what is left after federal, state and foreign tax: funds, BDCs, REITs, bonds and stocks, for investors in different places.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="What do you keep? Investment returns after tax">
+  <meta property="og:description" content="See what an investment returns after every tax, for investors in different places.">
+  <meta property="og:url" content="https://nilesh48.github.io/what-you-keep/">
+  <meta property="og:image" content="https://nilesh48.github.io/what-you-keep/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="What do you keep? Investment and tax calculators.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="format.js" defer></script>
+  <script src="finance.js" defer></script>
+  <script src="rates.js" defer></script>
+  <script src="tax.js" defer></script>
+  <script src="invest.js" defer></script>
+  <script src="words.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="page.js" defer></script>
+  <script src="investor.js" defer></script>
+  <script src="keep.js" defer></script>
+  <script src="copy.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="home-link wrap" aria-label="Portfolio"><a href="../">Nilesh K's projects</a></nav>
+
+  <main class="wrap" id="main" tabindex="-1">
+    <header class="top">
+      <h1>What do you keep?</h1>
+      <p class="lead">In plain words: an investment pays you money, and tax takes a bite each year. This shows how much is left for you.</p>
+      <p class="small">Educational model with invented data. Not tax, legal or investment advice.</p>
+    </header>
+    <nav class="tabs" aria-label="Calculators">
+      <a href="./" aria-current="page">Return after tax</a>
+      <a href="tax.html">Tax this year</a>
+      <a href="irr.html">IRR</a>
+      <a href="value.html">Present value</a>
+      <a href="fmv.html">Fair market value</a>
+    </nav>
+
+    <noscript><section class="prose"><p>This calculator needs JavaScript. Here is one result. A single person in New York City with $200,000 of other income puts $100,000 in a stock index fund for 10 years. It returns <b id="plain-before">8.0%</b> a year before tax and <b id="plain-after">6.0%</b> a year after tax.</p></section></noscript>
+
+    <section class="desk" aria-label="Calculator">
+      <div class="left">
+      <form class="asks" id="asks" novalidate>
+        <fieldset>
+          <legend>The investment</legend>
+          <div class="fields">
+            <div class="field"><label for="choice">What you buy</label><select id="choice" aria-describedby="about"></select><p class="hint" id="about"></p></div>
+            <div class="pair">
+              <div class="field"><label for="amount">Amount</label><span class="box"><span aria-hidden="true">$</span><input id="amount" inputmode="numeric" autocomplete="off" value="100,000" aria-describedby="problem-amount"></span><p class="problem" id="problem-amount" hidden></p></div>
+              <div class="field"><label for="years">Years held</label><input id="years" inputmode="numeric" autocomplete="off" value="10" aria-describedby="problem-years"><p class="problem" id="problem-years" hidden></p></div>
+            </div>
+            <div class="pair">
+              <div class="field" id="field-payout"><label for="payout">Paid out each year</label><span class="box after"><input id="payout" inputmode="decimal" autocomplete="off" value="1.2" aria-describedby="problem-payout"><span aria-hidden="true">%</span></span><p class="problem" id="problem-payout" hidden></p></div>
+              <div class="field"><label for="growth">Price change a year</label><span class="box after"><input id="growth" inputmode="text" autocomplete="off" value="6.8" aria-describedby="problem-growth"><span aria-hidden="true">%</span></span><p class="problem" id="problem-growth" hidden></p></div>
+            </div>
+            <p class="hint">In percent of the value at the start of the year, after the fund's own costs. These numbers are invented. Type your own.</p>
+            <div class="field" id="field-reinvest"><span class="name" id="name-reinvest">Payouts, after tax</span><div class="choice" role="radiogroup" aria-labelledby="name-reinvest"><label><input type="radio" name="reinvest" value="yes" checked>Buy more</label><label><input type="radio" name="reinvest" value="no">Take the cash</label></div></div>
+            <div class="field" id="field-interestRate" hidden><label for="interestRate">IRS interest rate on late tax</label><span class="box after"><input id="interestRate" inputmode="decimal" autocomplete="off" value="7" aria-describedby="problem-interestRate"><span aria-hidden="true">%</span></span><p class="problem" id="problem-interestRate" hidden></p></div>
+            <details id="mix">
+              <summary>What the payouts are made of</summary>
+              <p class="hint">Funds report these parts every year. They must add up to 100%.</p>
+              <div class="pair">
+                <div class="field"><label for="mix-interest">Ordinary, from US interest</label><span class="box after"><input id="mix-interest" inputmode="numeric" autocomplete="off" value="0" aria-describedby="problem-mix-interest"><span aria-hidden="true">%</span></span><p class="problem" id="problem-mix-interest" hidden></p></div>
+                <div class="field"><label for="mix-ordinary">Ordinary, other</label><span class="box after"><input id="mix-ordinary" inputmode="numeric" autocomplete="off" value="5" aria-describedby="problem-mix-ordinary"><span aria-hidden="true">%</span></span><p class="problem" id="problem-mix-ordinary" hidden></p></div>
+                <div class="field"><label for="mix-qualified">Qualified dividends</label><span class="box after"><input id="mix-qualified" inputmode="numeric" autocomplete="off" value="95" aria-describedby="problem-mix-qualified"><span aria-hidden="true">%</span></span><p class="problem" id="problem-mix-qualified" hidden></p></div>
+                <div class="field"><label for="mix-reit">REIT dividends</label><span class="box after"><input id="mix-reit" inputmode="numeric" autocomplete="off" value="0" aria-describedby="problem-mix-reit"><span aria-hidden="true">%</span></span><p class="problem" id="problem-mix-reit" hidden></p></div>
+                <div class="field"><label for="mix-longDist">Long-term gains</label><span class="box after"><input id="mix-longDist" inputmode="numeric" autocomplete="off" value="0" aria-describedby="problem-mix-longDist"><span aria-hidden="true">%</span></span><p class="problem" id="problem-mix-longDist" hidden></p></div>
+                <div class="field"><label for="mix-shortDist">Short-term gains</label><span class="box after"><input id="mix-shortDist" inputmode="numeric" autocomplete="off" value="0" aria-describedby="problem-mix-shortDist"><span aria-hidden="true">%</span></span><p class="problem" id="problem-mix-shortDist" hidden></p></div>
+                <div class="field"><label for="mix-treasury">US Treasury interest</label><span class="box after"><input id="mix-treasury" inputmode="numeric" autocomplete="off" value="0" aria-describedby="problem-mix-treasury"><span aria-hidden="true">%</span></span><p class="problem" id="problem-mix-treasury" hidden></p></div>
+                <div class="field"><label for="mix-muniHome">Tax-exempt, your state</label><span class="box after"><input id="mix-muniHome" inputmode="numeric" autocomplete="off" value="0" aria-describedby="problem-mix-muniHome"><span aria-hidden="true">%</span></span><p class="problem" id="problem-mix-muniHome" hidden></p></div>
+                <div class="field"><label for="mix-muniAway">Tax-exempt, other states</label><span class="box after"><input id="mix-muniAway" inputmode="numeric" autocomplete="off" value="0" aria-describedby="problem-mix-muniAway"><span aria-hidden="true">%</span></span><p class="problem" id="problem-mix-muniAway" hidden></p></div>
+                <div class="field"><label for="mix-capital">Your own money back</label><span class="box after"><input id="mix-capital" inputmode="numeric" autocomplete="off" value="0" aria-describedby="problem-mix-capital"><span aria-hidden="true">%</span></span><p class="problem" id="problem-mix-capital" hidden></p></div>
+              </div>
+              <p class="problem" id="problem-mix" role="status" hidden></p>
+            </details>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>The investor</legend>
+          <div class="fields">
+            <div class="field">
+              <div class="choice" role="radiogroup" aria-label="Who the investor is">
+                <label><input type="radio" name="who" value="us" checked>US taxpayer</label>
+                <label><input type="radio" name="who" value="abroad">Not a US taxpayer</label>
+              </div>
+              <p class="hint">US citizens, green card holders and US residents are US taxpayers, wherever they live.</p>
+            </div>
+            <div class="fields" data-who="us">
+              <div class="field"><label for="status">Filing status</label><select id="status"><option value="single">Single</option><option value="joint">Married, filing together</option><option value="separate">Married, filing separately</option><option value="head">Head of household</option></select></div>
+              <div class="pair">
+                <div class="field"><label for="income">Other income</label><span class="box"><span aria-hidden="true">$</span><input id="income" inputmode="numeric" autocomplete="off" value="200,000" aria-describedby="problem-income"></span><p class="problem" id="problem-income" hidden></p></div>
+                <div class="field"><span class="name" id="name-year">Tax rules of</span><div class="choice" role="radiogroup" aria-labelledby="name-year"><label><input type="radio" name="year" value="2026">2026</label><label><input type="radio" name="year" value="2027" checked>2027</label></div></div>
+              </div>
+              <p class="hint">Other income is salary and anything taxed like it, before deductions.</p>
+              <div class="field"><label for="state">Where you live</label><select id="state"></select></div>
+              <div class="field" id="field-stateRate" hidden><label for="stateRate">Your state's tax rate</label><span class="box after"><input id="stateRate" inputmode="decimal" autocomplete="off" value="5" aria-describedby="problem-stateRate"><span aria-hidden="true">%</span></span><p class="problem" id="problem-stateRate" hidden></p></div>
+            </div>
+            <div class="fields" data-who="abroad" hidden>
+              <div class="field"><label for="country">Where you live</label><select id="country"></select></div>
+              <div class="field" id="field-band-IN" hidden><label for="band-IN">Other income in India</label><select id="band-IN"></select></div>
+              <div class="field" id="field-band-GB" hidden><label for="band-GB">UK tax band</label><select id="band-GB"></select></div>
+              <label class="check" id="field-reporting" hidden><input type="checkbox" id="reporting" checked> The fund has UK reporting status</label>
+              <div class="field" id="field-home" hidden>
+                <div class="pair">
+                  <div class="field"><label for="homeDividends">Home tax on payouts</label><span class="box after"><input id="homeDividends" inputmode="decimal" autocomplete="off" value="0" aria-describedby="problem-homeDividends"><span aria-hidden="true">%</span></span><p class="problem" id="problem-homeDividends" hidden></p></div>
+                  <div class="field"><label for="homeGains">Home tax on gains</label><span class="box after"><input id="homeGains" inputmode="decimal" autocomplete="off" value="0" aria-describedby="problem-homeGains"><span aria-hidden="true">%</span></span><p class="problem" id="problem-homeGains" hidden></p></div>
+                </div>
+                <p class="hint">Leave these at 0 to see US tax only.</p>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+        <button type="button" id="reset">Start again</button>
+      </form>
+      <p class="next-money" id="short" aria-hidden="true"></p>
+      </div>
+
+      <div class="answer" id="answer">
+        <h2 class="sr">The answer</h2>
+        <dl class="figures">
+          <div class="before"><dt>Return a year, before tax</dt><dd id="before"></dd></div>
+          <div class="kept"><dt>After tax, yours</dt><dd id="after"></dd></div>
+        </dl>
+        <p class="says" id="says" role="status"></p>
+        <ul class="notes" id="notes"></ul>
+
+        <h3>Where the growth goes</h3>
+        <div class="bar" id="bar" aria-hidden="true"></div>
+        <ul class="legend amounts" id="parts"></ul>
+
+        <h3 id="chart-name">What you have, if you sell after each year</h3>
+        <ul class="legend" aria-hidden="true"><li class="c-before">Before tax</li><li class="c-soft">Lost to tax</li><li class="c-keep">After tax</li></ul>
+        <div class="chart" id="chart"></div>
+      </div>
+    </section>
+
+    <section class="halves" aria-label="Comparisons">
+      <div>
+        <h2>The same investment, another investor</h2>
+        <p class="prose" id="changes"></p>
+        <div class="choice compare" id="compare" role="radiogroup" aria-label="What changes">
+          <label><input type="radio" name="compare" value="place" checked>Place</label>
+          <label><input type="radio" name="compare" value="status">Filing status</label>
+          <label><input type="radio" name="compare" value="income">Other income</label>
+        </div>
+        <table class="bars"><caption class="sr">Yearly return after tax for other investors</caption><colgroup><col class="name"><col><col class="amount"></colgroup><thead class="sr"><tr><th scope="col">Investor</th><td></td><th scope="col">After tax</th></tr></thead><tbody id="others"></tbody></table>
+        <p class="hint" id="others-note"></p>
+      </div>
+      <div>
+        <h2>The same investor, another investment</h2>
+        <p class="prose">Each row uses that investment's starting numbers. Two funds with the same return before tax can leave you with different amounts.</p>
+        <ul class="legend" aria-hidden="true"><li class="c-keep">After tax</li><li class="c-soft">Lost to tax</li></ul>
+        <table class="bars"><caption class="sr">Yearly return of other investments for this investor</caption><colgroup><col class="name"><col><col class="amount"></colgroup><thead class="sr"><tr><th scope="col">Investment</th><td></td><th scope="col">After tax, and before tax</th></tr></thead><tbody id="choices"></tbody></table>
+      </div>
+    </section>
+
+    <section>
+      <h2>The tax in the year you sell</h2>
+      <p class="prose" id="paper-says"></p>
+      <div class="scroll"><table class="paper" id="paper" data-copy></table></div>
+    </section>
+
+    <section>
+      <h2>How each part of the payout is taxed</h2>
+      <div class="scroll"><table class="paper" id="rules"></table></div>
+    </section>
+
+    <section>
+      <details id="years-box">
+        <summary>Year by year</summary>
+        <div class="scroll"><table class="paper" id="by-year" data-copy></table></div>
+      </details>
+    </section>
+
+    <section class="halves" aria-label="Method and limits">
+      <div>
+      <h2>How it is worked out</h2>
+      <ul class="left-out">
+        <li>Each year's payout is taxed in that year, by what it is made of. After tax, it buys more of the investment, or you take the cash.</li>
+        <li>At the end, everything is sold one day after the last year. The gain is the sale price less what you paid. What you paid includes payouts that bought more.</li>
+        <li data-who="us">The tax is the difference between two tax returns: one with the investment and one without it. So brackets, limits and the alternative minimum tax all count.</li>
+        <li data-who="abroad" hidden>The US takes its tax out of some payouts. Your home country taxes the payouts and the gain by its own rules. It gives credit for the US tax, up to its own tax on the same payouts.</li>
+        <li>The return after tax is an <a href="irr.html">internal rate of return</a>. It is the one yearly rate that turns what you pay in into what you get back.</li>
+      </ul>
+      </div>
+      <div>
+      <h2>What this leaves out</h2>
+      <ul class="left-out">
+        <li>Real returns move up and down. The starting numbers are invented. They are not forecasts.</li>
+        <li>Tax rules change. This uses one year's rules, and the same other income, for every year.</li>
+        <li data-who="us">Retirement accounts. In a Roth account, none of this tax applies if you follow its rules.</li>
+        <li data-who="us">Shares you leave to your family or give to charity. The gain on them is normally not taxed as income.</li>
+        <li data-who="us">Itemized deductions, tax credits, help for low incomes, and local taxes outside New York City. <a href="tax.html">Tax this year</a> can use itemized deductions.</li>
+        <li data-who="us">Some gains paid by REITs are taxed at up to 25%. Payouts from a foreign fund are taxed like wages, with harsher rules for large ones.</li>
+        <li data-who="us">Washington's 9.9% tax on income above $1,000,000, which starts in 2028.</li>
+        <li data-who="us">Benefits that shrink as income grows, such as the health insurance credit. More income can also make Social Security taxable. Tax-exempt interest counts for both.</li>
+        <li data-who="us">Interest on private activity bonds, a kind of municipal bond, counts for the alternative minimum tax.</li>
+        <li data-who="us">US taxpayers who live abroad: foreign tax, and the credit for it.</li>
+        <li data-who="abroad" hidden>Exchange rates, local allowances, and income that would reach a higher band at home.</li>
+        <li data-who="abroad" hidden>US rules for anyone who spends 183 days or more a year in the US. A treaty rate needs a form on file, Form W-8BEN.</li>
+        <li data-who="GB" hidden>Scotland's own rates, the relief for new residents in their first four years, and the higher tax on interest planned from April 2027: 24%, 44% and 49%.</li>
+        <li data-who="IN" hidden>People who are "not ordinarily resident". India has easier rules for their income from abroad.</li>
+      </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sources</h2>
+      <p class="small">All read on December 31, 2026.</p>
+      <ul class="sources">
+        <li>Federal rates and limits: IRS, <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">Revenue Procedure 2025-32</a> (2026) and <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf">Revenue Procedure 2026-35</a> (2027).</li>
+        <li>The federal rules are cited by section of the <a href="https://uscode.house.gov/us/usc/t26/">Internal Revenue Code, 26 U.S.C.</a></li>
+        <li>New York State and City: <a href="https://www.tax.ny.gov/pdf/current_forms/it/it2105i.pdf">Form IT-2105 instructions for 2026</a>, and <a href="https://www.nysenate.gov/legislation/laws/TAX/601">Tax Law section 601</a> for 2027. Funds with Treasury interest: <a href="https://www.tax.ny.gov/pdf/current_forms/it/it201i.pdf">Form IT-201 instructions</a>, line 28.</li>
+        <li>California: the state's <a href="https://edd.ca.gov/siteassets/files/pdf_pub_ctr/27methb.pdf">2027 payroll tax schedules</a>, which carry the 2026 brackets, and <a href="https://ota.ca.gov/wp-content/uploads/sites/54/2022/03/91sbe005.pdf">appeal decision 91-SBE-005</a> on funds.</li>
+        <li>New Jersey: <a href="https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf">2026 Form NJ-1040 instructions</a>, and <a href="https://www.nj.gov/treasury/taxation/pdf/pubs/tgi-ee/git5.pdf">bulletin GIT-5</a> on funds.</li>
+        <li>Illinois: <a href="https://tax.illinois.gov/content/dam/soi/en/web/tax/research/publications/pubs/documents/pub-101.pdf">Publication 101</a>. Pennsylvania: <a href="https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/dividends">Personal Income Tax Guide</a>. Washington: <a href="https://app.leg.wa.gov/rcw/default.aspx?cite=82.87">RCW 82.87</a>.</li>
+        <li>Massachusetts: General Laws, chapter 62, and the state's draft 2026 forms, both read only as search excerpts.</li>
+        <li>People who are not US taxpayers: 26 U.S.C. 871, and <a href="https://www.irs.gov/pub/irs-lbi/tax-treaty-table-1.pdf">IRS Tax Treaty Table 1</a>.</li>
+        <li>India: <a href="https://egazette.gov.in/WriteReadData/2025/265620.pdf">Income-tax Act, 2025</a>, <a href="https://egazette.gov.in/WriteReadData/2026/271439.pdf">Finance Act, 2026</a>, and article 25 of the <a href="https://www.irs.gov/pub/irs-trty/india.pdf">US-India tax treaty</a> for the credit.</li>
+        <li>United Kingdom: <a href="https://www.gov.uk/income-tax-rates">income tax</a>, <a href="https://www.gov.uk/tax-on-dividends">dividends</a>, <a href="https://www.gov.uk/capital-gains-tax/rates">capital gains</a>, the <a href="https://www.gov.uk/government/publications/approved-offshore-reporting-funds">list of reporting funds</a>, the tax office's manuals on <a href="https://www.gov.uk/hmrc-internal-manuals/investment-funds/ifm12224">other funds</a>, <a href="https://www.gov.uk/hmrc-internal-manuals/investment-funds/ifm13550">their losses</a> and <a href="https://www.gov.uk/hmrc-internal-manuals/savings-and-investment-manual/saim5210">payouts from companies</a>, and the <a href="https://www.gov.uk/government/publications/income-tax-changes-to-tax-rates-for-property-and-savings-income/income-tax-changes-to-tax-rates-for-property-and-savings-income">rates planned for 2027</a>.</li>
+        <li>Singapore: <a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/gains-from-sale-of-property-shares-and-financial-instruments">what is taxable</a>. United Arab Emirates: <a href="https://u.ae/en/information-and-services/finance-and-investment/taxation">taxation</a>.</li>
+        <li>Foreign mutual funds (PFICs): 26 U.S.C. 1291. BDC and REIT payouts: 26 U.S.C. 852, 857 and 199A.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+  </footer>
+</body>
+</html>

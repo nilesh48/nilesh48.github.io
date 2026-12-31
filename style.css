@@ -83,7 +83,7 @@ article h2 a::after { content: "\00a0\2192"; font-weight: 500; }
 article:hover h2 a { text-decoration: underline; text-decoration-thickness: 3px; }
 article h2 a:focus-visible { outline: none; }
 article h2 a:focus-visible::before { outline: 3px solid var(--focus); outline-offset: -3px; }
-.edge h2 a:focus-visible::before, .dealt h2 a:focus-visible::before { outline-color: #ffffff; }
+.edge h2 a:focus-visible::before, .dealt h2 a:focus-visible::before, .kept h2 a:focus-visible::before { outline-color: #ffffff; }
 
 .question { font-size: 1.25rem; line-height: 1.35; font-weight: 600; text-wrap: pretty; }
 .plain { text-wrap: pretty; }
@@ -102,12 +102,13 @@ article h2 a:focus-visible::before { outline: 3px solid var(--focus); outline-of
 .flow .p5 .r { opacity: 0.72; }
 .tall, .names { display: none; }
 
-.fund .words, .edge .words {
+.fund .words, .edge .words, .kept .words, .game .words {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   gap: 14px clamp(28px, 5vw, 80px);
   padding: clamp(22px, 3vw, 44px) var(--edge) clamp(40px, 5vw, 72px);
 }
+.kept .words { padding: 0; }
 .words > div, .dealt .words, .layers .words { display: grid; gap: 12px; align-content: start; max-width: 40em; }
 
 /* The notice */
@@ -159,7 +160,20 @@ article h2 a:focus-visible::before { outline: 3px solid var(--focus); outline-of
 .steps .value { stroke: currentColor; stroke-width: 3; }
 .steps .stop { fill: var(--orange); stroke: var(--ground); stroke-width: 4; }
 
-/* 4 to 8. Five smaller pieces */
+/* 4. What do you keep? */
+
+.kept { margin-top: clamp(48px, 6vw, 92px); padding: clamp(32px, 4vw, 60px) var(--edge) clamp(40px, 5vw, 72px); background: #0b5c4b; color: #ffffff; }
+.kept .head { font-size: 1.125rem; font-weight: 650; }
+.kept .source { color: #cfe6df; }
+.coins { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px clamp(16px, 3vw, 48px); margin: 18px 0 clamp(26px, 3.4vw, 48px); }
+.coins li { text-align: center; }
+.coins strong { display: block; margin-top: 12px; font-size: clamp(2rem, 4.4vw, 4.25rem); font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+.coins b { display: block; margin-top: 6px; font-size: 1.125rem; font-weight: 650; }
+.coins .coin { fill: #ffffff; }
+.coins .tax { fill: none; stroke: #ffffff; stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; opacity: 0.75; }
+.coins .rim { fill: none; stroke: #0b5c4b; stroke-width: 2.5; opacity: 0.35; }
+
+/* 5 to 9. Five smaller pieces */
 
 .five {
   display: grid;
@@ -194,7 +208,7 @@ article h2 a:focus-visible::before { outline: 3px solid var(--focus); outline-of
 .years .down { fill: var(--orange); } .years .up { fill: var(--blue); }
 .years .axis { stroke: var(--ink); stroke-width: 1.5; }
 
-/* 9. The 2% Edge */
+/* 10. The 2% Edge */
 
 .edge { background: #155a98; color: #ffffff; }
 .edge .source { color: #d5e4f2; }
@@ -206,6 +220,15 @@ article h2 a:focus-visible::before { outline: 3px solid var(--focus); outline-of
 .table .theirs { opacity: 0.34; }
 .table .trail { fill: #f47230; opacity: 0.75; }
 .table .ball { fill: #f47230; }
+
+/* 11. Dollar Run. Each band is drawn by the game's own code, in the game's own colors. */
+
+.game .words { padding: clamp(48px, 6vw, 92px) var(--edge) clamp(28px, 3.4vw, 48px); }
+.worlds { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.worlds li { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.worlds img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.worlds b { padding: 0 0 8px clamp(12px, 1.4vw, 22px); font-size: 1.125rem; font-weight: 700; }
+.worlds li:first-child b { padding-left: var(--edge); }
 
 /* The list of tools */
 
@@ -241,8 +264,18 @@ footer a { font-weight: 600; }
 /* Phones */
 
 @media (max-width: 760px) {
-  .intro, .fund .words, .edge .words, .drafts, .tools { grid-template-columns: minmax(0, 1fr); }
+  .intro, .fund .words, .edge .words, .kept .words, .game .words, .drafts, .tools { grid-template-columns: minmax(0, 1fr); }
+  .coins { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .coins li { grid-column: span 2; }
+  .coins li:nth-child(4) { grid-column: 2 / span 2; }
+  .coins b { font-size: 1rem; line-height: 1.25; }
   .tools ul { grid-template-columns: minmax(0, 1fr); }
+  .worlds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .worlds img { aspect-ratio: 1; object-position: 50% 100%; }
+  .worlds li:nth-child(5) { grid-column: span 2; }
+  .worlds li:nth-child(5) img { aspect-ratio: 2; }
+  .worlds li:nth-child(n + 3) b { padding-top: 14px; }
+  .worlds li:nth-child(odd) b { padding-left: var(--edge); }
   .wide { display: none !important; }
   .tall { display: block; }
   .flow .dollar { font-size: 48px; }

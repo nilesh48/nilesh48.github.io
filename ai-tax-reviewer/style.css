@@ -107,7 +107,7 @@ li.hit, p.hit { font-weight: 400; padding: .2rem .4rem; }
 .chart .r:hover .tip, .chart .r:focus-visible .tip { display: block; }
 .axis { display: grid; grid-template-columns: minmax(10rem, 21rem) minmax(0, 1fr) 4.6rem; gap: .9rem; padding: 0 .3rem; color: var(--ink-2); font-size: .82rem; }
 .axis div { display: flex; justify-content: space-between; }
-.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 0 2.5rem; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 0 2.5rem; }
 details { margin: .7rem 0; }
 summary { cursor: pointer; padding: .35rem 0; font-weight: 600; }
 .type { border-top: 1px solid var(--line); padding: .2rem 0; margin: 0; }
