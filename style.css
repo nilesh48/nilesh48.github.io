@@ -108,7 +108,7 @@ article h2 a:focus-visible::before { outline: 3px solid var(--focus); outline-of
   gap: 14px clamp(28px, 5vw, 80px);
   padding: clamp(22px, 3vw, 44px) var(--edge) clamp(40px, 5vw, 72px);
 }
-.words > div, .dealt .words { display: grid; gap: 12px; align-content: start; max-width: 40em; }
+.words > div, .dealt .words, .layers .words { display: grid; gap: 12px; align-content: start; max-width: 40em; }
 
 /* The notice */
 
@@ -144,7 +144,22 @@ article h2 a:focus-visible::before { outline: 3px solid var(--focus); outline-of
 .deal .need { stroke: #14100d; stroke-width: 3; stroke-dasharray: 3 7; stroke-linecap: round; fill: none; }
 .deal .need.in { stroke: #f47230; }
 
-/* 3 to 7. Five smaller pieces */
+/* 3. Who gets paid first? */
+
+.layers {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 32px clamp(28px, 5vw, 80px);
+  align-items: center;
+  padding: clamp(48px, 6vw, 92px) var(--edge) 0;
+}
+.steps .paid { fill: var(--blue); }
+.steps .owed { fill: var(--blue); opacity: 0.3; }
+.steps .in { fill: #0b0b0b; }
+.steps .value { stroke: currentColor; stroke-width: 3; }
+.steps .stop { fill: var(--orange); stroke: var(--ground); stroke-width: 4; }
+
+/* 4 to 8. Five smaller pieces */
 
 .five {
   display: grid;
@@ -179,7 +194,7 @@ article h2 a:focus-visible::before { outline: 3px solid var(--focus); outline-of
 .years .down { fill: var(--orange); } .years .up { fill: var(--blue); }
 .years .axis { stroke: var(--ink); stroke-width: 1.5; }
 
-/* 8. The 2% Edge */
+/* 9. The 2% Edge */
 
 .edge { background: #155a98; color: #ffffff; }
 .edge .source { color: #d5e4f2; }
@@ -220,7 +235,7 @@ footer a { font-weight: 600; }
   .five article:nth-child(5) { grid-column: span 6; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 60px); }
   .five article:nth-child(5) svg { grid-row: 1 / span 4; margin: 0; }
   .wide text { font-size: 22px; }
-  .dealt { grid-template-columns: minmax(0, 1fr); }
+  .dealt, .layers { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Phones */
@@ -239,7 +254,7 @@ footer a { font-weight: 600; }
   .five { grid-template-columns: minmax(0, 1fr); }
   .five article, .five article:nth-child(n) { grid-column: auto; grid-template-columns: minmax(0, 1fr); }
   .five article:nth-child(5) svg { grid-row: auto; margin-bottom: 14px; }
-  .deal .head { font-size: 25px; }
+  .deal .head, .steps .head { font-size: 25px; }
 }
 
 /* Only for tools/preview-card.html, the picture shown with a shared link */

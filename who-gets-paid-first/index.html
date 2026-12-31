@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who gets paid first?</title>
+  <meta name="description" content="Move one slider, the value of a company, and see which lenders and owners get their money back. Then see how much of its interest the company can deduct. Invented data.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Who gets paid first?">
+  <meta property="og:description" content="Move one slider, the value of a company, and see which lenders and owners get their money back.">
+  <meta property="og:image" content="https://nilesh48.github.io/who-gets-paid-first/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Five steps going down, one for each group of lenders and owners. The money runs out in the third.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="engine.js" defer></script>
+  <script src="words.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="home-link wrap" aria-label="Portfolio"><a href="../">Nilesh K's projects</a></nav>
+
+  <main class="wrap" id="main" tabindex="-1">
+    <header class="top">
+      <h1>Who gets paid first?</h1>
+      <p class="lead">In plain words: when a company is sold, the people who put money into it are paid back in order, one group at a time, until the money runs out.</p>
+      <p class="small">Educational model with invented data. Not tax, legal or investment advice.</p>
+    </header>
+
+    <section aria-labelledby="tool-title">
+      <h2 id="tool-title">What is the company worth?</h2>
+      <p class="prose">Marrowby Clock Company is invented. Lenders and owners put in <span id="put-in">$200 million</span>. Move the slider to see who gets it back. You can also change the size of any layer.</p>
+      <noscript><p class="problem">The slider and the boxes need JavaScript. What you see below is the starting example.</p></noscript>
+
+      <div class="verdict steady">
+        <p class="headline" id="headline">At $130 million, the money runs out in the subordinated debt.</p>
+        <p id="detail">It gets back 50 cents on the dollar. Everyone ahead of it is repaid in full. Everyone behind it gets nothing.</p>
+      </div>
+
+      <div class="stack" id="stack" style="--max: 250; --value: 130">
+        <div class="row dial">
+          <label for="value">Value of the company</label>
+          <div class="plot">
+            <span class="bubble" id="bubble" aria-hidden="true">$130M</span>
+            <input type="range" id="value" min="0" max="250" step="1" value="130" autocomplete="off" aria-valuetext="$130 million">
+            <span class="drop" aria-hidden="true"></span>
+            <div class="marks" id="marks" aria-hidden="true"><span style="--at: 0">$0</span><span style="--at: 50">$50M</span><span style="--at: 100">$100M</span><span style="--at: 150">$150M</span><span style="--at: 200">$200M</span><span style="--at: 250">$250M</span></div>
+          </div>
+        </div>
+        <div class="row heads" aria-hidden="true">
+          <span>Layer, in order of payment</span>
+          <span>Size, $ millions</span>
+          <span class="plot"><span class="drop"></span></span>
+          <span class="right">Gets back</span>
+        </div>
+
+        <ol role="list">
+          <li class="row layer passed flows" id="layer-0" style="--start: 0; --size: 80; --gets: 80">
+            <div class="name"><p class="title">Secured loan</p><p>Lenders with a claim on the company's assets.</p></div>
+            <div class="size"><label for="size-0"><span class="sr">Secured loan: </span>Size, $&nbsp;millions</label><input type="number" id="size-0" value="80" min="0" max="1000" step="any" inputmode="decimal" autocomplete="off" aria-describedby="problem-size-0"></div>
+            <div class="plot" aria-hidden="true"><span class="drop"></span><span class="owed"></span><span class="paid"></span><span class="dot"></span></div>
+            <p class="share"><span class="sr">Gets back </span><span id="share-0">100%</span></p>
+            <p class="amounts"><span id="amounts-0">$80M of $80M</span> <span class="tag">Money runs out here</span></p>
+            <p class="problem" id="problem-size-0" role="alert" hidden></p>
+          </li>
+          <li class="row layer passed flows" id="layer-1" style="--start: 80; --size: 40; --gets: 40">
+            <div class="name"><p class="title">Unsecured bonds</p><p>Lenders with only the company's promise to pay.</p></div>
+            <div class="size"><label for="size-1"><span class="sr">Unsecured bonds: </span>Size, $&nbsp;millions</label><input type="number" id="size-1" value="40" min="0" max="1000" step="any" inputmode="decimal" autocomplete="off" aria-describedby="problem-size-1"></div>
+            <div class="plot" aria-hidden="true"><span class="drop"></span><span class="owed"></span><span class="paid"></span><span class="dot"></span></div>
+            <p class="share"><span class="sr">Gets back </span><span id="share-1">100%</span></p>
+            <p class="amounts"><span id="amounts-1">$40M of $40M</span> <span class="tag">Money runs out here</span></p>
+            <p class="problem" id="problem-size-1" role="alert" hidden></p>
+          </li>
+          <li class="row layer last stop" id="layer-2" style="--start: 120; --size: 20; --gets: 10">
+            <div class="name"><p class="title">Subordinated debt</p><p>Lenders who agreed to wait behind the others.</p></div>
+            <div class="size"><label for="size-2"><span class="sr">Subordinated debt: </span>Size, $&nbsp;millions</label><input type="number" id="size-2" value="20" min="0" max="1000" step="any" inputmode="decimal" autocomplete="off" aria-describedby="problem-size-2"></div>
+            <div class="plot" aria-hidden="true"><span class="drop"></span><span class="owed"></span><span class="paid"></span><span class="dot"></span></div>
+            <p class="share"><span class="sr">Gets back </span><span id="share-2">50%</span></p>
+            <p class="amounts"><span id="amounts-2">$10M of $20M</span> <span class="tag">Money runs out here</span></p>
+            <p class="problem" id="problem-size-2" role="alert" hidden></p>
+          </li>
+          <li class="row layer" id="layer-3" style="--start: 140; --size: 20; --gets: 0">
+            <div class="name"><p class="title">Preferred stock</p><p>Owners who are paid before common stock.</p></div>
+            <div class="size"><label for="size-3"><span class="sr">Preferred stock: </span>Size, $&nbsp;millions</label><input type="number" id="size-3" value="20" min="0" max="1000" step="any" inputmode="decimal" autocomplete="off" aria-describedby="problem-size-3"></div>
+            <div class="plot" aria-hidden="true"><span class="drop"></span><span class="owed"></span><span class="paid"></span><span class="dot"></span></div>
+            <p class="share"><span class="sr">Gets back </span><span id="share-3">0%</span></p>
+            <p class="amounts"><span id="amounts-3">$0 of $20M</span> <span class="tag">Money runs out here</span></p>
+            <p class="problem" id="problem-size-3" role="alert" hidden></p>
+          </li>
+          <li class="row layer" id="layer-4" style="--start: 160; --size: 40; --gets: 0">
+            <div class="name"><p class="title">Common stock</p><p>Owners who come last and keep what is left.</p></div>
+            <div class="size"><label for="size-4"><span class="sr">Common stock: </span>Size, $&nbsp;millions</label><input type="number" id="size-4" value="40" min="0" max="1000" step="any" inputmode="decimal" autocomplete="off" aria-describedby="problem-size-4"></div>
+            <div class="plot" aria-hidden="true"><span class="drop"></span><span class="owed"></span><span class="paid"></span><span class="dot"></span></div>
+            <p class="share"><span class="sr">Gets back </span><span id="share-4">0%</span></p>
+            <p class="amounts"><span id="amounts-4">$0 of $40M</span> <span class="tag">Money runs out here</span></p>
+            <p class="problem" id="problem-size-4" role="alert" hidden></p>
+          </li>
+        </ol>
+        <div class="row total">
+          <p class="title">Total</p>
+          <p class="sum" id="total-in">$200M</p>
+          <p class="share"><span class="sr">Gets back </span><span id="total-share">65%</span></p>
+          <p class="amounts" id="total-amounts">$130M of $200M</p>
+        </div>
+      </div>
+
+      <div class="under">
+        <ul class="legend" role="list" aria-hidden="true">
+          <li><span class="swatch is-paid"></span>Paid back</li>
+          <li><span class="swatch is-owed"></span>Not paid back</li>
+          <li><span class="swatch is-stop"></span>Where the money runs out</li>
+        </ul>
+        <button type="button" id="reset">Back to the starting numbers</button>
+      </div>
+      <p class="small prose">When a company cannot repay its debt, finance people call the layer where the money runs out the fulcrum security. Its lenders often end up owning the company.</p>
+    </section>
+
+    <section aria-labelledby="tax-title">
+      <h2 id="tax-title">How much of its interest can the company deduct?</h2>
+      <p class="prose">Interest lowers a company's taxable income, but only up to a yearly limit. <span class="whole">Section 163(j)</span> of the tax code sets that limit at 30% of adjusted taxable income. A 2025 law, <span class="whole">Public Law 119-21,</span> made the limit larger for many companies: for tax years beginning after <span class="whole">December 31, 2024,</span> depreciation and amortization no longer reduce that income first. Interest over the limit carries forward to later years, but a change of owners can limit its use.</p>
+
+      <div class="tax">
+        <fieldset>
+          <legend>Change the numbers</legend>
+          <div class="box">
+            <label for="rate-0">Secured loan interest rate,&nbsp;%</label>
+            <input type="number" id="rate-0" value="8.5" min="0" max="30" step="any" inputmode="decimal" autocomplete="off" aria-describedby="note-rate-0 problem-rate-0">
+            <p class="note" id="note-rate-0"><span id="interest-0">$6,800,000</span> a year</p>
+            <p class="problem" id="problem-rate-0" role="alert" hidden></p>
+          </div>
+          <div class="box">
+            <label for="rate-1">Unsecured bond interest rate,&nbsp;%</label>
+            <input type="number" id="rate-1" value="10" min="0" max="30" step="any" inputmode="decimal" autocomplete="off" aria-describedby="note-rate-1 problem-rate-1">
+            <p class="note" id="note-rate-1"><span id="interest-1">$4,000,000</span> a year</p>
+            <p class="problem" id="problem-rate-1" role="alert" hidden></p>
+          </div>
+          <div class="box">
+            <label for="rate-2">Subordinated debt interest rate,&nbsp;%</label>
+            <input type="number" id="rate-2" value="13" min="0" max="30" step="any" inputmode="decimal" autocomplete="off" aria-describedby="note-rate-2 problem-rate-2">
+            <p class="note" id="note-rate-2"><span id="interest-2">$2,600,000</span> a year</p>
+            <p class="problem" id="problem-rate-2" role="alert" hidden></p>
+          </div>
+          <div class="box">
+            <label for="earnings">Earnings before interest, depreciation and amortization, $ millions</label>
+            <input type="number" id="earnings" value="25" min="-1000" max="1000" step="any" autocomplete="off" aria-describedby="note-earnings problem-earnings">
+            <p class="note" id="note-earnings">For one year, as figured for tax</p>
+            <p class="problem" id="problem-earnings" role="alert" hidden></p>
+          </div>
+          <div class="box">
+            <label for="depreciation">Depreciation and amortization, $ millions</label>
+            <input type="number" id="depreciation" value="9" min="0" max="1000" step="any" inputmode="decimal" autocomplete="off" aria-describedby="note-depreciation problem-depreciation">
+            <p class="note" id="note-depreciation">For the same year</p>
+            <p class="problem" id="problem-depreciation" role="alert" hidden></p>
+          </div>
+        </fieldset>
+
+        <div class="answer">
+          <div class="verdict">
+            <p class="headline" id="tax-headline">The company pays $13.4 million in interest and can deduct $7.5 million of it this year.</p>
+            <p id="tax-detail">The other $5.9 million carries forward to later years. That adds $1,239,000 to this year's federal tax. Under the rule for 2022 to 2024, it could have deducted only $4.8 million.</p>
+          </div>
+
+          <div class="meter" id="meter-now" style="--share: 55.97">
+            <p class="title">Years beginning in 2025 or later</p>
+            <p class="share"><span class="sr">Deductible: </span><span id="now-share">56%</span></p>
+            <div class="bar" aria-hidden="true"><span></span></div>
+            <p class="amounts" id="now-amounts">$7.5M of $13.4M</p>
+          </div>
+          <div class="meter" id="meter-before" style="--share: 35.82">
+            <p class="title">Years beginning in 2022 to 2024</p>
+            <p class="share"><span class="sr">Deductible: </span><span id="before-share">35.8%</span></p>
+            <div class="bar" aria-hidden="true"><span></span></div>
+            <p class="amounts" id="before-amounts">$4.8M of $13.4M</p>
+          </div>
+          <ul class="legend" role="list" aria-hidden="true">
+            <li><span class="swatch is-paid"></span>Deductible this year</li>
+            <li><span class="swatch is-owed"></span>Carried to later years</li>
+          </ul>
+          <p class="small prose">The slider does not change this part. The interest follows the debt, and the limit follows the earnings, not the price. Dividends on preferred and common stock are not deductible, so they are not counted here.</p>
+        </div>
+      </div>
+
+      <table>
+        <caption>The calculation, line by line</caption>
+        <thead>
+          <tr><td>Tax years beginning in</td><th scope="col">2025 or later</th><th scope="col">2022 to 2024</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><b>1</b>Interest for the year</th><td id="line-1-now">$13,400,000</td><td id="line-1-before">$13,400,000</td></tr>
+          <tr><th scope="row"><b>2</b>Earnings before interest, depreciation and amortization</th><td id="line-2-now">$25,000,000</td><td id="line-2-before">$25,000,000</td></tr>
+          <tr class="differs"><th scope="row"><b>3</b>Depreciation and amortization subtracted</th><td id="line-3-now">$0</td><td id="line-3-before">$9,000,000</td></tr>
+          <tr><th scope="row"><b>4</b>Adjusted taxable income: line 2 less <span class="whole">line 3</span></th><td id="line-4-now">$25,000,000</td><td id="line-4-before">$16,000,000</td></tr>
+          <tr><th scope="row"><b>5</b>Limit: 30% of line 4, never below zero</th><td id="line-5-now">$7,500,000</td><td id="line-5-before">$4,800,000</td></tr>
+          <tr class="result"><th scope="row"><b>6</b>Deductible this year: the smaller of lines 1 and 5</th><td id="line-6-now">$7,500,000</td><td id="line-6-before">$4,800,000</td></tr>
+          <tr><th scope="row"><b>7</b>Carried to later years: line 1 less <span class="whole">line 6</span></th><td id="line-7-now">$5,900,000</td><td id="line-7-before">$8,600,000</td></tr>
+          <tr><th scope="row"><b>8</b>Extra federal tax this year because of the limit, at 21%</th><td id="line-8-now">$1,239,000</td><td id="line-8-before">$1,806,000</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="limits-title">
+      <h2 id="limits-title">What this leaves out</h2>
+      <p class="prose">Real cases are messier. This page shows the basic order and the basic limit, and nothing more.</p>
+      <div class="pair">
+        <div>
+          <h3>Who is paid</h3>
+          <ul>
+            <li><strong>Where the order comes from.</strong> In bankruptcy, the Bankruptcy Code sets it and enforces agreements to wait. In other sales, contracts, the company's charter and state law do. Here the subordinated debt waits behind both other lenders.</li>
+            <li><strong>Costs that come first.</strong> Any sale has fees, and may have tax. In bankruptcy, court and adviser costs, some wages and some taxes are paid ahead of the unsecured layers. A new loan can even rank ahead of the secured loan.</li>
+            <li><strong>Deals.</strong> A layer can agree to take less, or to let a layer behind it keep something. Some preferred stock can turn into common stock when that pays more.</li>
+            <li><strong>Collateral that falls short.</strong> Here the secured loan has a claim on the whole company. In real life it may cover only some assets, and any shortfall stands beside the bonds.</li>
+            <li><strong>Other creditors.</strong> Suppliers, landlords and others often stand beside the bonds.</li>
+            <li><strong>Amounts that build up.</strong> No unpaid interest, unpaid dividends, fees or early payment charges. Lenders and preferred stock are owed only what they put in.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>The interest limit</h3>
+          <ul>
+            <li><strong>The company.</strong> A US C corporation, which pays its own income tax. Its average yearly gross receipts are above the small-business line: $32&nbsp;million for tax years beginning in 2026, $33&nbsp;million for 2027. It is not in an excepted business, such as a regulated utility, or real estate or farming that has elected out.</li>
+            <li><strong>The debt.</strong> The tax law treats all of it as debt, and no other limit on interest applies. The interest is paid in cash every year and is not added to the cost of an asset.</li>
+            <li><strong>A change of owners.</strong> When a company is sold, or its lenders take it over, section 382 can cap how much of the carried interest it uses each year.</li>
+            <li><strong>Not counted.</strong> Interest income, interest on dealer inventory loans, interest or losses carried in from earlier years, foreign subsidiaries, and state tax.</li>
+            <li><strong>The rate.</strong> Federal tax at 21%. A loss counts as zero taxable income.</li>
+            <li><strong>Forgiven debt.</strong> Debt that is never repaid can count as taxable income for the company, with exceptions in bankruptcy and insolvency.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="sources-title">
+      <h2 id="sources-title">Sources</h2>
+      <p class="prose">Read on December 31, 2026.</p>
+      <div class="pair sources">
+        <div>
+          <h3>Who is paid</h3>
+          <ul>
+            <li><a href="https://uscode.house.gov/us/usc/t11/s725/">11 U.S.C. §725</a> and <a href="https://uscode.house.gov/us/usc/t11/s726/">§726</a>: in a liquidation, property with a lien on it is handled first. The rest is paid in order, and anything left goes back to the company.</li>
+            <li><a href="https://uscode.house.gov/us/usc/t11/s507/">11 U.S.C. §507</a>: costs, wages and taxes that come first</li>
+            <li><a href="https://uscode.house.gov/us/usc/t11/s364/">11 U.S.C. §364(d)</a>: new loans that can rank ahead of the secured loan</li>
+            <li><a href="https://uscode.house.gov/us/usc/t11/s506/">11 U.S.C. §506</a>: secured only up to the value of the collateral</li>
+            <li><a href="https://uscode.house.gov/us/usc/t11/s510/">11 U.S.C. §510</a>: agreements to wait behind another lender</li>
+            <li><a href="https://uscode.house.gov/us/usc/t11/s1129/">11 U.S.C. §1129</a>: what a layer can agree to in a reorganization, and the rule when it does not agree</li>
+          </ul>
+        </div>
+        <div>
+          <h3>The interest limit</h3>
+          <ul>
+            <li><a href="https://uscode.house.gov/us/usc/t26/s163/">26 U.S.C. §163(j)</a>: the limit, the carryforward and adjusted taxable income</li>
+            <li><a href="https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm">Public Law 119-21, section 70303</a> (July 4, 2025): the change for tax years beginning after December 31, 2024</li>
+            <li><a href="https://www.irs.gov/pub/irs-drop/fs-2026-14.pdf">IRS Fact Sheet 2026-14</a> (August 2026): the IRS explains the change</li>
+            <li><a href="https://www.irs.gov/instructions/i8990">IRS instructions for Form 8990</a> (December 2025): the form that figures the limit</li>
+            <li><a href="https://www.ecfr.gov/current/title-26/section-1.163(j)-2">Treas. Reg. §1.163(j)-2</a>: the limit and the carryforward</li>
+            <li><a href="https://www.ecfr.gov/current/title-26/section-1.163(j)-1">Treas. Reg. §1.163(j)-1(b)(1)</a>: adjusted taxable income. It does not show the 2025 change yet. The law controls.</li>
+            <li><a href="https://uscode.house.gov/us/usc/t26/s382/">26 U.S.C. §382(d)(3)</a>: carried interest after a change of owners</li>
+            <li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">Rev. Proc. 2025-32, section 4.30</a>, and <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf">Rev. Proc. 2026-35, section 3.32</a>: the small-business line for 2026 and for 2027</li>
+            <li><a href="https://uscode.house.gov/us/usc/t26/s11/">26 U.S.C. §11(b)</a>: the 21% rate</li>
+            <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/forming-a-corporation">IRS, Forming a corporation</a>: no deduction for dividends</li>
+            <li><a href="https://uscode.house.gov/us/usc/t26/s61/">26 U.S.C. §61(a)(11)</a> and <a href="https://uscode.house.gov/us/usc/t26/s108/">§108</a>: forgiven debt</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <!-- Screen readers hear each new result here, once, after a short pause. -->
+    <p class="sr" id="said" role="status"></p>
+  </main>
+
+  <footer class="wrap">
+    <p class="small prose">A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+  </footer>
+</body>
+</html>

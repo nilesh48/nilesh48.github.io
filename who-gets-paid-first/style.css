@@ -1,0 +1,336 @@
+:root {
+  color-scheme: light;
+  --ground: #ffffff;
+  --tint: #f1f4f7;
+  --ink: #14181c;
+  --soft: #555e67;
+  --line: #d3d8dc;
+  --control: #78828b;
+  --focus: #1c5fd4;
+  --paid: #257de0;
+  --owed: #bdd7f6;
+  --stop: #e2571a;
+  --bad: #b3261e;
+  --thumb: 28px;
+  --bar: 20px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --ground: #121619;
+    --tint: #1c2227;
+    --ink: #f0f2f4;
+    --soft: #a9b2ba;
+    --line: #333b42;
+    --control: #7d8891;
+    --focus: #8ab4ff;
+    --paid: #338ced;
+    --owed: #24456b;
+    --stop: #ef7a3c;
+    --bad: #ff8f86;
+  }
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 12px; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 1.0625rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+[hidden] { display: none !important; }
+h1, h2, h3, p, ul, ol, fieldset, legend { margin: 0; padding: 0; }
+ol, ul.legend { list-style: none; }
+fieldset { border: 0; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+main:focus { outline: none; }
+
+.wrap { max-width: 1160px; margin-inline: auto; padding-inline: 20px; }
+.prose { max-width: 68ch; text-wrap: pretty; }
+.small { font-size: 0.9375rem; color: var(--soft); }
+.right { text-align: right; }
+.whole { white-space: nowrap; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 18px; top: -80px; z-index: 5; padding: 10px 14px; background: var(--ink); color: var(--ground); }
+.skip:focus { top: 10px; }
+
+nav.home-link { padding-top: 14px; font-size: .875rem; }
+.home-link a { display: inline-block; padding: .15rem 0; color: var(--soft); text-decoration: none; }
+.home-link a::before { content: "\2190\00a0"; }
+.home-link a:hover { color: var(--ink); text-decoration: underline; }
+
+/* Headings and text */
+.top { padding-top: 20px; }
+h1 { font-size: clamp(2.75rem, 1.7rem + 4.6vw, 5rem); font-weight: 800; line-height: 1; letter-spacing: -0.045em; margin-left: -0.04em; text-wrap: balance; }
+.lead { max-width: 40em; margin-top: 16px; font-size: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem); line-height: 1.4; text-wrap: pretty; }
+.top .small { margin-top: 10px; }
+section { margin-top: clamp(44px, 6vw, 72px); }
+.top + section { margin-top: 36px; }
+h2 { font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem); font-weight: 780; line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
+h2 + p { margin-top: 10px; }
+h3 { font-size: 1.0625rem; font-weight: 700; }
+strong, b { font-weight: 700; }
+
+.verdict { margin-top: 20px; }
+.headline { max-width: 34em; font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.625rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; text-wrap: balance; }
+.verdict p + p { margin-top: 6px; }
+/* Room for the longest answer, so the slider does not move while it is used */
+.steady { min-height: 8.5rem; text-wrap: pretty; }
+@media (max-width: 24.3125em) { .steady { min-height: 10rem; } }
+@media (min-width: 31.25em) { .steady { min-height: 7.25rem; } }
+@media (min-width: 56.25em) { .steady { min-height: 5.5rem; } }
+@media (min-width: 62.5em) { .steady { min-height: 4rem; } }
+.problem { color: var(--bad); font-size: 0.9375rem; }
+noscript .problem { margin-top: 16px; }
+
+/* The staircase. Everything in a .plot shares one scale: 0 to --max, in millions. */
+.stack { margin-top: 14px; }
+.plot { position: relative; }
+.row { padding-inline: 12px; margin-inline: -12px; }
+
+.dial label { font-weight: 700; }
+.dial .plot { --above: 2.125rem; padding-top: var(--above); }
+.bubble {
+  position: absolute; top: 0.25rem; left: calc(var(--value) / var(--max) * 100%);
+  transform: translateX(calc(var(--value) / var(--max) * -100%));
+  font-size: 1.25rem; font-weight: 750; line-height: 1.4; letter-spacing: -0.01em; font-variant-numeric: tabular-nums;
+}
+/* The thumb's center sits exactly on the scale, so the input is one thumb wider than the plot. */
+input[type="range"] {
+  --edge: calc(var(--thumb) / 2);
+  --here: calc(var(--edge) + (100% - var(--thumb)) * var(--value) / var(--max));
+  --track: linear-gradient(to right, transparent var(--edge), var(--paid) var(--edge) var(--here), var(--line) var(--here) calc(100% - var(--edge)), transparent calc(100% - var(--edge)));
+  -webkit-appearance: none; appearance: none;
+  position: relative; z-index: 2; display: block;
+  width: calc(100% + var(--thumb)); height: 44px; margin: 0 calc(var(--thumb) / -2);
+  background: none; cursor: grab;
+}
+input[type="range"]:active { cursor: grabbing; }
+input[type="range"]:focus-visible { outline: none; }
+input[type="range"]::-webkit-slider-runnable-track { height: 8px; background: var(--track); }
+input[type="range"]::-moz-range-track { height: 8px; background: var(--track); }
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: var(--thumb); height: var(--thumb); margin-top: calc((8px - var(--thumb)) / 2);
+  border: 3px solid var(--ground); border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 1px var(--control);
+}
+input[type="range"]::-moz-range-thumb {
+  box-sizing: border-box; width: var(--thumb); height: var(--thumb);
+  border: 3px solid var(--ground); border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 1px var(--control);
+}
+input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--focus); }
+input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px var(--focus); }
+
+.marks { position: relative; height: 1.5rem; font-size: 0.8125rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+.marks span { position: absolute; left: calc(var(--at) / var(--max) * 100%); transform: translateX(-50%); padding-inline: 3px; background: var(--ground); }
+.marks span:first-child { transform: none; padding-left: 0; }
+
+/* One layer */
+.layer {
+  --row: var(--ground);
+  display: grid; grid-template-columns: minmax(9rem, 1fr) auto; column-gap: 12px; align-items: center;
+  grid-template-areas: "title share" "about about" "plot plot" "size amounts" "problem problem";
+  padding-block: 8px; border-top: 1px solid var(--line); background: var(--row);
+}
+.layer.stop { --row: var(--tint); }
+.name { display: contents; }
+.name .title { grid-area: title; }
+.name p + p { grid-area: about; font-size: 0.875rem; line-height: 1.35; color: var(--soft); }
+.title { font-weight: 700; line-height: 1.3; }
+ol { counter-reset: place; }
+.layer { counter-increment: place; }
+.layer .title::before { content: counter(place) ".\00a0"; }
+
+.size { grid-area: size; display: flex; flex-direction: row-reverse; align-items: center; justify-content: flex-end; gap: 8px; }
+.size label { font-size: 0.8125rem; color: var(--soft); }
+.size input[type="number"] { flex: none; width: 4.75rem; }
+.layer .plot { grid-area: plot; height: 32px; }
+.row .share { grid-area: share; }
+.row .amounts { grid-area: amounts; }
+.layer .problem { grid-area: problem; padding-top: 6px; }
+
+.share { font-size: 1.375rem; font-weight: 750; line-height: 1.2; letter-spacing: -0.02em; text-align: right; font-variant-numeric: tabular-nums; }
+.amounts { font-size: 0.875rem; line-height: 1.35; color: var(--soft); text-align: right; font-variant-numeric: tabular-nums; }
+.tag { display: block; font-weight: 700; color: var(--ink); white-space: nowrap; visibility: hidden; }
+.stop .tag { visibility: visible; }
+.tag::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--stop); }
+
+.owed, .paid { position: absolute; top: calc(50% - var(--bar) / 2); left: calc(var(--start) / var(--max) * 100%); height: var(--bar); border-radius: 4px; }
+.owed { width: calc(var(--size) / var(--max) * 100%); background: var(--owed); }
+.paid { width: calc(var(--gets) / var(--max) * 100%); background: var(--paid); }
+.stop .paid { border-start-end-radius: 0; border-end-end-radius: 0; }
+/* When the owners get more than they put in, a thin gap shows where their own money ends. */
+.gains .paid::after { content: ""; position: absolute; inset-block: 0; left: calc(var(--size) / var(--gets) * 100%); width: 2px; background: var(--row); }
+
+.drop { position: absolute; top: 0; left: calc(var(--value) / var(--max) * 100%); width: 2px; margin-left: -1px; background: var(--ink); }
+.dial .drop { top: calc(var(--above) + 22px); bottom: 0; }
+.heads .drop, .passed .drop { bottom: 0; }
+.last .drop { bottom: 50%; }
+.layer:not(.passed, .last) .drop { display: none; }
+.dot { display: none; position: absolute; top: 50%; left: calc(var(--value) / var(--max) * 100%); width: 18px; height: 18px; margin: -9px 0 0 -9px; border: 2px solid var(--row); border-radius: 50%; background: var(--stop); }
+.stop .dot { display: block; }
+
+.heads { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 4px; font-size: 0.8125rem; color: var(--soft); }
+.total {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center;
+  grid-template-areas: "name share" "name amounts"; border-top: 2px solid var(--ink); padding-block: 10px;
+}
+.total .title { grid-area: name; }
+.total .sum { display: none; }
+.under { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; padding-top: 10px; }
+.under + p { margin-top: 14px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.875rem; color: var(--soft); }
+.swatch { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; }
+.is-paid { background: var(--paid); }
+.is-owed { background: var(--owed); }
+.is-stop { border-radius: 50%; background: var(--stop); }
+
+/* Boxes and the button */
+input[type="number"] {
+  width: 6rem; padding: 8px 10px; border: 1px solid var(--control); border-radius: 6px;
+  background: var(--ground); color: var(--ink); font: inherit; font-size: 1rem; font-variant-numeric: tabular-nums;
+}
+input[type="number"][aria-invalid="true"] { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+button {
+  padding: 9px 16px; border: 1px solid var(--control); border-radius: 6px; background: none; color: var(--ink);
+  font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer;
+}
+button:hover { background: var(--tint); }
+
+/* The interest limit */
+.tax { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 24px; }
+.tax .answer { order: -1; }
+.tax .verdict { margin-top: 0; }
+legend { font-weight: 700; }
+.box { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: center; padding-block: 10px; border-top: 1px solid var(--line); }
+legend + .box { margin-top: 8px; }
+.box label { grid-column: 1; line-height: 1.35; }
+.box input { grid-column: 2; grid-row: 1 / span 2; }
+.box .note { grid-column: 1; font-size: 0.875rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+.box .problem { grid-column: 1 / -1; padding-top: 6px; }
+
+.meter { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: end; margin-top: 20px; }
+.meter .bar { grid-column: 1 / -1; height: var(--bar); margin-top: 6px; border-radius: 4px; background: var(--owed); overflow: hidden; }
+.meter .bar span { display: block; width: calc(var(--share) * 1%); height: 100%; background: var(--paid); border-inline-end: 2px solid var(--ground); }
+.meter .bar.full span, .meter .bar.empty span { border: 0; }
+.meter .amounts { grid-column: 1 / -1; margin-top: 4px; text-align: left; }
+.answer .legend { margin-top: 14px; }
+.answer .small { margin-top: 14px; }
+
+table { width: 100%; margin-top: 32px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+caption { padding-bottom: 8px; font-weight: 700; text-align: left; }
+th, td { padding: 9px 0 9px 14px; border-top: 1px solid var(--line); text-align: right; vertical-align: top; font-weight: 400; }
+thead th, thead td { border-top: 0; vertical-align: bottom; font-size: 0.875rem; line-height: 1.3; color: var(--soft); }
+tbody th, thead td { padding-left: 0; text-align: left; }
+tbody th { position: relative; padding-left: 1.6em; }
+tbody th b { position: absolute; left: 0; color: var(--soft); font-weight: 400; }
+.result th, .result td { font-weight: 700; }
+.result th b { font-weight: 400; }
+
+/* The two lists at the end */
+.pair { display: grid; gap: 28px 56px; margin-top: 20px; }
+.pair ul { padding-left: 1.1em; }
+.pair li { margin-top: 8px; text-wrap: pretty; }
+.sources li { font-size: 0.9375rem; }
+footer { margin-top: 56px; padding-block: 20px 48px; }
+footer p { padding-top: 16px; border-top: 1px solid var(--line); max-width: none; }
+
+/* One layer under the other, up to the width of a small tablet */
+@media (max-width: 56.1875em) {
+  .heads > :nth-child(2), .heads .plot { display: none; }
+  .size label { width: min-content; line-height: 1.35; }
+  .layer .amounts { position: relative; align-self: start; }
+  .tag { position: absolute; top: 100%; right: 0; }
+  .marks { font-size: 0.75rem; }
+  .marks span:last-child { transform: translateX(-70%); }
+  /* The slider stays in view while the five layers scroll under it */
+  .dial { position: sticky; top: 0; z-index: 3; padding-top: 6px; background: var(--ground); }
+  .dial .plot { --above: 1.75rem; }
+  .bubble { top: 0; }
+  .layer input { scroll-margin-top: 9.5rem; }
+}
+
+@media (max-width: 47.4375em) {
+  table { font-size: 0.875rem; }
+  thead th { font-size: 0.8125rem; }
+  td, thead th { padding-left: 10px; }
+  thead td { padding-left: 0; }
+}
+
+@media (max-width: 22.4375em) {
+  table { font-size: 0.8125rem; }
+  td, thead th { padding-left: 8px; }
+  tbody th { overflow-wrap: anywhere; hyphens: auto; }
+}
+
+@media (max-width: 21.5625em) {
+  .size input[type="number"] { width: 3.75rem; padding-inline: 7px; }
+  .tag { font-size: 0.8125rem; }
+}
+
+@media (min-width: 47.5em) {
+  .wrap { padding-inline: 24px; }
+  .pair { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 56.25em) {
+  :root { --bar: 24px; }
+
+  /* Four columns, the same in every row, so the slider and the bars share one scale */
+  .row { display: grid; grid-template-columns: 15.5rem 7.5rem minmax(0, 1fr) 11.5rem; column-gap: 24px; }
+  .dial { align-items: start; }
+  .dial label { grid-column: 1 / 3; padding-top: calc(1.3125rem + 22px); }
+  .dial .plot { grid-column: 3; }
+  .marks { height: 2rem; }
+  .heads { padding-bottom: 0; font-size: 0.875rem; align-items: end; }
+  .heads > * { padding-bottom: 8px; }
+  .heads .plot { align-self: stretch; }
+  .layer {
+    grid-template-areas: "name size plot share" "name size plot amounts" "problem problem problem problem";
+    padding-block: 0;
+  }
+  .name { display: block; grid-area: name; padding-block: 14px; }
+  .size input[type="number"] { width: 6rem; }
+  .size label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .layer .plot { align-self: stretch; height: auto; }
+  .row .share { align-self: end; padding-top: 10px; }
+  .row .amounts { align-self: start; padding-bottom: 10px; }
+  .layer .problem { padding: 0 0 12px; }
+  .total { grid-template-areas: "name size plot share" "name size plot amounts"; padding-block: 0; }
+  .total .sum { grid-area: size; display: block; padding-left: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* The money falls from one step to the next */
+  .layer .plot::before, .layer .plot::after { content: ""; position: absolute; width: 2px; background: var(--owed); }
+  .layer .plot::before { top: 0; bottom: 50%; left: calc(var(--start) / var(--max) * 100% - 1px); }
+  .layer .plot::after { top: 50%; bottom: 0; left: calc((var(--start) + var(--size)) / var(--max) * 100% - 1px); }
+  .layer:first-child .plot::before, .layer:last-child .plot::after { display: none; }
+  .flows .plot::after, .flows + .layer .plot::before { background: var(--paid); }
+}
+
+/* Where the scale is short, label only its two ends and one point between */
+@media (max-width: 24.3125em), (min-width: 56.25em) and (max-width: 69.9375em) {
+  .marks span:nth-child(even):not(:last-child), .marks span:nth-last-child(2) { display: none; }
+}
+
+@media (min-width: 58.75em) {
+  .tax { grid-template-columns: 340px minmax(0, 1fr); gap: 48px; }
+  .tax .answer { order: 0; }
+}
+
+/* High-contrast settings: the visitor's own colors, one for each meaning */
+@media (forced-colors: active) {
+  :root {
+    --ground: Canvas; --tint: Canvas; --ink: CanvasText; --soft: CanvasText; --line: GrayText; --control: CanvasText;
+    --focus: Highlight; --paid: LinkText; --owed: GrayText; --stop: CanvasText;
+  }
+  .plot, .swatch, .tag::before, .meter .bar { forced-color-adjust: none; }
+}
+
+/* On paper: keep the bars, and do not cut a row or the table in two */
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .layer, .meter, .box, table, li { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+}

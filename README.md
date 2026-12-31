@@ -6,6 +6,7 @@ The website of Nilesh K, a US tax professional: <https://nilesh48.github.io/>
 |---|---|
 | [Fund Tax Engine](https://nilesh48.github.io/fund-tax-engine/) | Who gets the cash, and who reports the taxable gain, when a private equity fund sells a company |
 | [Deal Table](https://nilesh48.github.io/deal-table/) | One price, taxed in different ways: deal or no deal |
+| [Who gets paid first?](https://nilesh48.github.io/who-gets-paid-first/) | Who gets their money back when a company is sold for less than it owes |
 | [Tax Disclosure Explorer](https://nilesh48.github.io/tax-disclosure-explorer/) | The income tax that large US public companies actually pay |
 | [Second Look](https://nilesh48.github.io/second-look/) | A 2021 portfolio spreadsheet, checked again |
 | [K-1 Review Benchmark](https://nilesh48.github.io/ai-tax-reviewer/) | How many planted mistakes a reviewer finds in partnership tax forms |
