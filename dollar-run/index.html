@@ -5,21 +5,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Dollar Run: a game about tax and money, by Nilesh K</title>
-  <meta name="description" content="A browser game. You are one dollar. Roll through five maps of tax, finance, tech, accountancy and economics, pick the right doors, and keep as many cents as you can.">
+  <meta name="description" content="A browser game. You are one dollar in a coffee shop. Roll through its story, or through five maps of tax, finance, tech, accountancy and economics, and keep as many cents as you can.">
   <meta name="color-scheme" content="light dark">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Dollar Run">
-  <meta property="og:description" content="You are one dollar. Roll to the exit, pick the right door at six forks, and keep as many cents as you can.">
+  <meta property="og:description" content="You are one dollar. Roll through the story of a coffee shop, pick the right doors, and keep as many cents as you can.">
   <meta property="og:url" content="https://nilesh48.github.io/dollar-run/">
   <meta property="og:image" content="https://nilesh48.github.io/dollar-run/preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The title Dollar Run beside a floating path with numbered doors, a red fee block and a black coin that says 100.">
+  <meta property="og:image:alt" content="The title Dollar Run beside a floating path with numbered doors, a coffee shop, a few people and a black coin with a face.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
   <script src="questions.js" defer></script>
   <script src="maps.js" defer></script>
+  <script src="story.js" defer></script>
   <script src="engine.js" defer></script>
   <script src="draw.js" defer></script>
   <script src="sound.js" defer></script>
@@ -27,23 +29,35 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to the game</a>
-  <nav class="home-link wrap" aria-label="Portfolio"><a href="../">Nilesh K's projects</a></nav>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Dollar Run</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover><ol>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> Split a fund's sale between its partners</a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> Find a price that works for both sides</a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> Sell a company and see who is repaid</a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> Five calculators for investments and tax</a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> Look up what a company paid in income tax</a></li>
+<li><a href="../second-look/"><b>Second Look</b> Correct an old portfolio and watch it change</a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> Find the mistake in a set of tax forms</a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> See which new tax rules may be about you</a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> See if a zone fund beats paying the tax now</a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> Work out what a small edge is worth</a></li>
+<li><a href="../dollar-run/" aria-current="page"><b>Dollar Run</b> A game: you are one dollar in a coffee shop</a></li>
+</ol></div></nav>
 
   <main id="main" tabindex="-1">
     <section id="start" aria-labelledby="title">
       <header class="top wrap">
         <h1 id="title">Dollar Run</h1>
-        <p class="lead">In plain words: you are one dollar. Roll to the exit, pick the right door at six forks, and keep as many cents as you can.</p>
+        <p class="lead">In plain words: you are one dollar. Roll through a business, pick the right doors, and keep as many cents as you can.</p>
       </header>
-      <h2 class="unseen">Choose a map</h2>
-      <div class="shelf">
-        <div class="roller" id="roller" aria-hidden="true"><span>$1.00</span></div>
-        <ul class="maps" id="maps"></ul>
-      </div>
+      <h2 class="unseen">The story</h2>
+      <div id="story"></div>
+      <h2 class="wrap or">Or play one subject: six rooms, from easy to hard</h2>
+      <ul class="maps" id="maps"></ul>
       <div class="how wrap">
         <p class="by-key"><strong>To move:</strong> use the arrow keys or WASD, or click where you want to roll.</p>
         <p class="by-touch"><strong>To move:</strong> tap where you want to roll, or drag.</p>
-        <p><strong>To win:</strong> a wrong door costs 10 cents and tells you why. Red blocks are fees. The questions change every time.</p>
+        <p><strong>To win:</strong> a wrong door costs 10 cents and tells you why. A right one gives back 2 you lost on the way. The questions change every time.</p>
         <div class="choices">
           <button type="button" class="switch" role="switch" aria-checked="false" data-switch="calm">Calm: only you move</button>
           <button type="button" class="switch" role="switch" aria-checked="false" data-switch="sound">Sound</button>

@@ -12,6 +12,10 @@ const day = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 /* ---------------------------------------------------------------- package */
+// The practice sets from easy to hard, by their number in the data. The groups hold sets with and
+// without a mistake, so a place in the list gives nothing away.
+const LEVELS = [["Start here", [2, 9, 14]], ["Harder", [8, 12, 5, 11, 1]], ["Hardest", [6, 10, 3, 13, 7, 4]]];
+D.demo = LEVELS.flatMap(([, sets]) => sets).map((n) => D.demo[n - 1]);
 let now = 0, showTies = false, revealed = false;
 const openParts = new Set(["Partners", "Schedules K-1, side by side"]);  // the rest open on request
 
@@ -28,11 +32,11 @@ function render() {
   const ties = (key, extra) => {
     if (!showTies) return "";
     const t = card.tie_outs[key];
-    if (!t) return '<td class="tie tie-first"></td><td class="tie"></td><td class="tie check"></td>';
+    if (!t) return '<td class="tie"></td><td class="tie"></td><td class="tie tie-last"></td>';
     const diff = t.difference === 0 ? "ties" : t.ok ? `${money(t.difference)}, rounding` : `<strong class="bad">off ${money(t.difference)}</strong>`;
-    return `<td class="n tie tie-first">${money(t.k1_total)}</td><td class="n tie">${money(t.partnership)}</td><td class="n tie check">${diff}</td>`;
+    return `<td class="n tie">${diff}</td><td class="n tie">${money(t.k1_total)}</td><td class="n tie tie-last">${money(t.partnership)}</td>`;
   };
-  const row = (name, path, get, key, cls) => `<tr><th scope="row">${name}</th>${ids.map((id) => cell(`k1s.${id}.${path}`, get(p.k1s[id]), cls)).join("")}${ties(key)}</tr>`;
+  const row = (name, path, get, key, cls) => `<tr><th scope="row">${name}</th>${ties(key)}${ids.map((id) => cell(`k1s.${id}.${path}`, get(p.k1s[id]), cls)).join("")}</tr>`;
   const group = (name) => `<tr class="group"><th scope="rowgroup" colspan="${ids.length + 1 + (showTies ? 3 : 0)}">${name}</th></tr>`;
   const amount = (v) => (v === undefined || v === 0 ? '<span aria-label="zero or blank">–</span>' : money(v));
 
@@ -42,7 +46,7 @@ function render() {
   const J = { beginning: "Item J, percentages at the beginning of the year", ending: "Item J, percentages at the end of the year" };
 
   const k1Table = `<table class="k1"><caption>One column per partner. Deductions and distributions are shown as positive numbers.</caption>
-    <thead><tr><th scope="col">Schedule K-1</th>${p.partners.map((x) => `<th scope="col" class="n">${x.id}</th>`).join("")}${showTies ? '<th scope="col" class="n tie tie-first">K-1 total</th><th scope="col" class="n tie">Partnership</th><th scope="col" class="n tie check">Check</th>' : ""}</tr></thead><tbody>
+    <thead><tr><th scope="col">Schedule K-1</th>${showTies ? '<th scope="col" class="n tie">Check</th><th scope="col" class="n tie">K-1 total</th><th scope="col" class="n tie tie-last">Partnership</th>' : ""}${p.partners.map((x) => `<th scope="col" class="n">${x.id}</th>`).join("")}</tr></thead><tbody>
     ${Object.keys(J).map((when) => group(J[when]) + ["profit", "loss", "capital"].map((k) => row(k[0].toUpperCase() + k.slice(1), `item_J.${when}.${k}`, (r) => r.item_J[when][k] + "%")).join("")).join("")}
     ${group("Item K1, share of debt at year end")}
     ${Object.keys(K1).map((k) => row(K1[k], `item_K1.${k}`, (r) => amount(r.item_K1[k]), `item_K1.${k}`)).join("")}
@@ -71,7 +75,7 @@ function render() {
     ${part("Partnership agreement", `${list(p.agreement.clauses)}`)}
     ${part("Income and expense detail", `<div class="scroll" tabindex="0" role="region" aria-label="Income and expense detail"><table><thead><tr><th scope="col">Item</th><th scope="col">Bought</th><th scope="col">Sold</th><th scope="col" class="n">Amount</th><th scope="col">Reported on line</th></tr></thead><tbody>
     ${p.income_and_expense_detail.map((d, i) => `<tr><th scope="row">${d.ref}: ${esc(d.description)}</th><td>${d.acquired || ""}</td><td>${d.sold || ""}</td><td class="n">${money(d.amount)}</td>${cell(`income_and_expense_detail[${i}].reported_on_lines`, d.reported_on_lines.map((x) => (D.lines.find((l) => l.id === x) || { code: x }).code).join(" and "), "")}</tr>`).join("")}</tbody></table></div>`)}
-    ${part("Schedules K-1, side by side", `<button type="button" id="ties" class="tie-toggle" aria-pressed="${showTies}">${showTies ? "Hide" : "Show"} the tie-outs</button>
+    ${part("Schedules K-1, side by side", `<button type="button" id="ties" class="tie-toggle" aria-pressed="${showTies}">${showTies ? "Hide the check of the totals" : "Check the totals"}</button>
     <div class="scroll" tabindex="0" role="region" aria-label="Schedules K-1, side by side">${k1Table}</div>`)}
     ${statements.length ? part("Statements attached to the K-1s", `<ul>${statements.join("")}</ul>`) : ""}
     ${part("Schedules K-2 and K-3", `<p>${esc(p.schedules_K2_K3.note)}</p>${list(p.schedules_K2_K3.partner_notices.map((n) => n.notice))}`)}
@@ -82,7 +86,7 @@ function render() {
     ${part("Schedule M-2, partners' capital", `${pairs(m2, M2, "schedule_M2")}`)}
     ${part("Partnership debt at year end", `${pairs(debt, K1, "liabilities_at_year_end")}${debt.descriptions.length ? list(debt.descriptions) : ""}`)}
     ${part("Footnotes", `${list(p.footnotes)}`)}
-    ${part("What this package leaves out", `<p>${esc(p.scope_note)}</p>`)}`;
+    ${part("What this set leaves out", `<p>${esc(p.scope_note)}</p>`)}`;
   $("ties").onclick = () => { showTies = !showTies; render(); $("ties").focus(); };
   const parts = [...$("package").querySelectorAll(".part")], whole = () => parts.every((x) => x.open);
   const label = () => { $("spread").textContent = whole() ? "Close all schedules" : "Open all schedules"; };
@@ -112,7 +116,7 @@ function place(path) {
 $("hint").onclick = () => {
   const spots = [...new Set(D.demo[now].errors.flatMap((e) => e.marks).map(place).filter(Boolean))].slice(0, 4);
   const said = spots.length > 1 ? spots.slice(0, -1).join(", ") + " and " + spots.at(-1) : spots[0];
-  $("hint-text").textContent = spots.length ? `Look closely at ${said}.` : "Show the tie-outs and read the footnotes. Not every package has an error.";
+  $("hint-text").textContent = spots.length ? `Look closely at ${said}.` : "Check the totals and read the footnotes. Not every set has an error.";
 };
 
 function reveal(answer) {
@@ -121,9 +125,9 @@ function reveal(answer) {
   render();
   const found = answer ? errors.findIndex((e) => answer in e.accepts) : -1;
   let mine;
-  if (clean) mine = answer ? ['bad', "False alarm. This package is clean."] : ["good", "Right. This package is clean."];
-  else if (!answer) mine = ["bad", `Missed. This package has ${plural(errors.length, "error", "errors")}.`];
-  else if (found < 0) mine = ["bad", `Not that. This package has ${plural(errors.length, "error", "errors")}, and your answer does not point to ${errors.length === 1 ? "it" : "either"}.`];
+  if (clean) mine = answer ? ['bad', "False alarm. Nothing is wrong in this set."] : ["good", "Right. Nothing is wrong in this set."];
+  else if (!answer) mine = ["bad", `Missed. This set has ${plural(errors.length, "error", "errors")}.`];
+  else if (found < 0) mine = ["bad", `Not that. This set has ${plural(errors.length, "error", "errors")}, and your answer does not point to ${errors.length === 1 ? "it" : "either"}.`];
   else mine = ["good", (errors[found].accepts[answer] === "exact" ? "You caught it." : "Close enough to count. You named a direct result of the error.") + (errors.length > 1 ? " There is one more." : "")];
 
   const facts = errors.map((e) => `
@@ -143,13 +147,14 @@ function reveal(answer) {
     ${oddities.length ? `<h4>Unusual here, but correct</h4>${list(oddities.map((o) => o[0].toUpperCase() + o.slice(1)))}` : ""}
     <h4>Fixed-rules checker</h4><p>${theirs}</p>
     ${baseline.findings.length ? `<ul>${baseline.findings.map((f) => `<li><strong>${words[f.verdict]}:</strong> ${esc(f.message)}</li>`).join("")}</ul>` : ""}
-    <h4>AI reviewer</h4><p>${D.ai ? "See the scores below." : "Not yet run."}</p>
-    <div class="row"><button type="button" id="again" class="primary">Next package</button></div></div>`;
+    ${D.ai ? "<h4>AI reviewer</h4><p>See the scores below.</p>" : ""}
+    <div class="row"><button type="button" id="again" class="primary">Next set</button></div></div>`;
   $("again").onclick = () => { open(now + 1); $("try").scrollIntoView(); $("pick").focus({ preventScroll: true }); };
   $("verdict").focus({ preventScroll: window.innerWidth > 992 });
 }
 
-$("pick").innerHTML = D.demo.map((c, i) => `<option value="${i}">${i + 1} of ${D.demo.length}: ${esc(c.package.partnership.name)}</option>`).join("");
+let seen = 0;
+$("pick").innerHTML = LEVELS.map(([name, sets]) => `<optgroup label="${name}">${sets.map(() => { const i = seen++; return `<option value="${i}">${i + 1} of ${D.demo.length}: ${esc(D.demo[i].package.partnership.name)}</option>`; }).join("")}</optgroup>`).join("");
 $("type").innerHTML = '<option value="">Choose</option>' + D.categories.map((c) => `<option value="${c.id}">${esc(c.label)}</option>`).join("");
 $("pick").onchange = (e) => open(+e.target.value);
 $("prev").onclick = () => open(now - 1);
@@ -170,10 +175,9 @@ const all = kindsOf(() => true), never = D.kinds.filter((k) => k.fresh.count ===
 const flagged = F.clean_with_false_alarm, oneInTen = (x) => (x * 100).toFixed(1) + "%";
 const tile = (k, v, d, cls = "") => `<div class="tile"><p class="k">${k}</p><p class="v ${cls}">${v}</p><p class="d">${d}</p></div>`;
 $("headline").innerHTML =
-  tile("Fixed rules: kinds of error caught", `${all.count} of ${all.of}`, `These are caught every time. The other ${never.length} never are. In the test set, that means ${B.caught.count} of ${B.caught.of} errors.`) +
-  tile("Fixed rules: clean packages wrongly flagged", oneInTen(flagged.share), `${count(flagged.count)} of ${count(flagged.of)} clean packages in ${F.sets} new sets. In the test set, ${B.clean_with_false_alarm.count} of ${B.clean_with_false_alarm.of}.`) +
-  (A ? tile("Claude: errors caught", pct(A.caught.share), `${A.caught.count} of ${A.caught.of}. Clean packages wrongly flagged: ${A.clean_with_false_alarm.count} of ${A.clean_with_false_alarm.of}.`)
-     : tile("AI reviewer (Claude)", "Not yet run", "Built and tested with pretend replies. There are no AI scores yet.", "words"));
+  tile("Kinds of mistake it catches", `${all.count} of ${all.of}`, `It finds these every time. It never finds the other ${never.length}, because only the words give them away, and it does not read sentences. In the main test it caught ${B.caught.count} of ${B.caught.of} mistakes.`) +
+  tile("False alarms", oneInTen(flagged.share), `of correct sets were flagged by mistake: ${count(flagged.count)} of ${count(flagged.of)}. In the main test, ${B.clean_with_false_alarm.count} of ${B.clean_with_false_alarm.of}.`) +
+  (A ? tile("Claude: errors caught", pct(A.caught.share), `${A.caught.count} of ${A.caught.of}. Clean packages wrongly flagged: ${A.clean_with_false_alarm.count} of ${A.clean_with_false_alarm.of}.`) : "");
 
 const bars = (title, rows) => `<h3>${title}</h3><div class="chart" role="list" aria-label="${title}">${rows.map(([name, s]) => `
   <div class="r" role="listitem" tabindex="0"><span class="name">${esc(name)}</span>

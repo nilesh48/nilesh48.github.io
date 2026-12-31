@@ -1,0 +1,61 @@
+/* The bar at the top of every project: the way back, the name of this project,
+   and a menu of all projects. One file for all sites. It is written by
+   portfolio-home/tools/menu.py, so change it there. No script is needed. */
+
+:root { --site-bar: 2.75rem; }
+
+.site-bar, .site-bar * { box-sizing: border-box; min-width: 0; }
+.site-bar {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; gap: 0 1.1rem;
+  height: var(--site-bar); max-width: none; margin: 0; padding: 0 clamp(14px, 4vw, 48px);
+  background: #14181c; color: #ffffff; border-bottom: 1px solid #39424a;
+  font: 600 0.9375rem/1.2 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0; text-transform: none; -webkit-font-smoothing: antialiased;
+}
+.site-bar a { color: #ffffff; background: none; border: 0; text-decoration: none; }
+.site-bar > a { display: inline-flex; align-items: center; height: 100%; padding: 0; white-space: nowrap; font: inherit; }
+.site-bar > a:first-child::before { content: "\2190"; margin-right: 0.4em; }
+.site-bar > a:first-child { font-weight: 500; color: #d5dbe0; }
+.site-bar > .here { padding-left: 1.1rem; position: relative; font-weight: 750; }
+.site-bar > .here::before { content: ""; position: absolute; left: 0; top: 30%; height: 40%; border-left: 1px solid #7d8790; }
+.site-bar > a:hover, .site-bar li a:hover b { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 2px; color: #ffffff; }
+.site-bar :focus-visible { outline: 3px solid #8ab4ff; outline-offset: -3px; border-radius: 2px; }
+
+.site-bar button {
+  all: unset; box-sizing: border-box; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.5em; height: 1.95rem; margin-left: auto; padding: 0 0.8rem;
+  background: #ffffff; color: #14181c; border-radius: 2px; white-space: nowrap; font-weight: 700;
+}
+.site-bar button::after { content: ""; width: 0.42em; height: 0.42em; margin-top: -0.25em; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.site-bar button:hover { background: #ffd04d; }
+.site-bar button:focus-visible { outline: 3px solid #8ab4ff; outline-offset: 2px; }
+
+.all-projects {
+  position: fixed; inset: var(--site-bar) 0 auto auto; width: min(47rem, 100vw); max-height: calc(100vh - var(--site-bar)); max-height: calc(100dvh - var(--site-bar));
+  margin: 0; padding: 0.7rem clamp(14px, 4vw, 48px) 1.1rem 0.7rem; overflow: auto; border: 0; background: #14181c; color: #ffffff;
+}
+.all-projects::backdrop { background: rgba(0, 0, 0, 0.4); }
+.all-projects ol { margin: 0; padding: 0; list-style: none; counter-reset: project; }
+.all-projects li { margin: 0; padding: 0; counter-increment: project; break-inside: avoid; }
+.all-projects li a { position: relative; display: block; padding: 0.55rem 0.7rem 0.6rem 2.9rem; font: 400 0.9375rem/1.35 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: #c4ccd3; }
+.all-projects li a::before { content: counter(project); position: absolute; left: 0.7rem; top: 0.52rem; width: 1.5rem; text-align: right; font-weight: 700; font-size: 1.0625rem; font-variant-numeric: tabular-nums; color: #96a1ab; }
+.all-projects b { display: block; font-size: 1.0625rem; font-weight: 700; color: #ffffff; }
+.all-projects a:hover { background: #262d34; }
+.all-projects a[aria-current] { background: #ffffff; color: #434c54; }
+.all-projects a[aria-current] b, .all-projects a[aria-current]::before, .site-bar li a[aria-current]:hover b { color: #14181c; }
+
+/* An older browser that does not know this kind of menu keeps the link home. */
+@supports not selector(:popover-open) {
+  .site-bar button, .all-projects { display: none; }
+}
+
+@media (min-width: 700px) {
+  .all-projects ol { columns: 2; column-gap: 0.6rem; }
+}
+@media (max-width: 639px) {
+  .site-bar > .here { display: none; }
+  .all-projects { padding: 0.5rem 0.4rem 1.2rem; }
+}
+.skip { z-index: 60 !important; } /* the link that skips to the content comes before the bar */
+@media print { .site-bar { display: none; } }

@@ -30,7 +30,6 @@
   const minus = "−";
   const millions = (v, places = 1) => (v < 0 ? minus : "") + "$" + Math.abs(v / 1e6).toFixed(places) + "M";
   const close = (v) => (Math.abs(v) < 950000 ? dollars(Math.round(v / 1e4) * 1e4) : millions(v));
-  const cushion = (v) => (Math.abs(v) < 950000 ? close(Math.abs(v)) : millions(Math.abs(v), 2));
   const dollars = (v) => (v < -0.5 ? minus : "") + "$" + Math.round(Math.abs(v)).toLocaleString("en-US");
   const percent = (v, places = 1) => (v < 0 ? minus : "") + (Math.abs(v) * 100).toFixed(places) + "%";
   const SHORT = { shares: "share purchase", election: "share purchase taxed as assets", assets: "asset purchase" };
@@ -234,8 +233,7 @@
     $("seller-says").textContent = now.seller_accepts
       ? "That works for us." : "We are " + close(-now.seller_gap) + " short. No.";
     $("buyer-figure").textContent = now.buyer_return === null ? "n/a" : percent(now.buyer_return);
-    $("buyer-need").textContent = "a year. It needs " + percent(full.required_return) + " and " + (now.buyer_accepts ? "clears" : "misses")
-      + " it by " + cushion(now.buyer_npv) + " in today's money.";
+    $("buyer-need").textContent = "a year. It needs " + percent(full.required_return) + ".";
     $("buyer-says").textContent = now.buyer_accepts ? "I can pay that." : "That is too much for me.";
     const verdict = $("verdict");
     const text = now.deal ? "Deal" : now.seller_accepts ? "Buyer walks away" : now.buyer_accepts ? "Owners walk away" : "Both walk away";

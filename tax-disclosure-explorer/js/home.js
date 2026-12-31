@@ -16,8 +16,8 @@ async function start() {
   try { [f, index] = await Promise.all([load("data/findings.json"), load("data/companies.json")]); }
   catch (error) { fail(app, error); return; }
   const name = (cik) => index.find((e) => e.cik === cik)?.name ?? "one company";
-  app.replaceChildren(...[lead(f), second(f), where(f), deeper("Go deeper", "Four more findings, and how far to trust them.",
-    [totals(f, name), charge(f, name), cash(f), quality(f), trust(f)]), closing(f)].filter(Boolean));
+  app.replaceChildren(...[lead(f), second(f), where(f), deeper("Go deeper", "Other ways to measure the change, four more findings, and how far to trust them.",
+    [otherWays(f), totals(f, name), charge(f, name), cash(f), quality(f), trust(f)]), closing(f)].filter(Boolean));
   wakeFolds();
 }
 
@@ -64,15 +64,22 @@ function measures(c, national) {
 }
 
 function lead(f) {
-  const c = f.comparison.year_1, five = c.federal_without["5"], n = f.national;
+  const c = f.comparison.year_1, five = c.federal_without["5"];
   return el("section", {},
     el("h1", { style: "max-width:28ch" }, `At ${count(c.median_companies)} large US companies, the typical federal income tax payment ${moved(c.median_federal_change)} in a year`),
     el("p", {}, "In plain words: how much income tax big US companies say they paid, to which governments, and whether it went up or down."),
-    el("p", { class: "lede" }, `Added together, the payments of all ${count(c.companies)} ${moved(c.federal.change)}, from ${money(c.federal.before)} to ${money(c.federal.after)}. ${five.share_of_change === null ? "Without the five largest falls" : `The five largest falls equal ${pct(five.share_of_change, 0)} of that. Without them`}, the total ${moved(five.change)}.`),
+    el("p", {}, `That is the middle company. Added together, the payments ${moved(c.federal.change)}${five.share_of_change > .5 ? ", mostly because of five very large companies" : ""}. `, el("a", { href: "#measures" }, "See it measured in other ways"), "."),
     el("div", { class: "actions" }, el("a", { class: "btn", href: "companies.html" }, "Look up a company"),
       el("a", { class: "btn ghost", href: "method.html" }, "How the numbers are made")),
-    el("div", { class: "panel" }, measures(c, n)),
     el("p", { class: "quiet small", style: "margin-top:1.4rem" }, "This shows what changed, not why. The companies chose to give the earlier year, so they are not a random sample. ", el("a", { href: "#trust" }, "How far to trust this")));
+}
+
+function otherWays(f) {
+  const c = f.comparison.year_1, five = c.federal_without["5"], more = c.companies - c.median_companies;
+  return fold("The same change, measured in other ways", "One large company can move a total, so here are the typical company, the total, and the total without the largest falls", [
+    el("p", {}, `${count(c.companies)} companies gave the earlier year as well. ${count(c.median_companies)} of them paid federal tax in it, and the typical payment above is the middle one of those. The other ${count(more)} paid nothing or got a refund that year, so they have no percentage. They are in the totals.`),
+    el("p", {}, `Added together, the payments of all ${count(c.companies)} ${moved(c.federal.change)}, from ${money(c.federal.before)} to ${money(c.federal.after)}. ${five.share_of_change === null ? "Without the five largest falls" : `The five largest falls equal ${pct(five.share_of_change, 0)} of that. Without them`}, the total ${moved(five.change)}.`),
+    el("div", { class: "panel" }, measures(c, f.national))], "measures");
 }
 
 function trust(f) {

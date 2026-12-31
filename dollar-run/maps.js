@@ -50,6 +50,7 @@ const MAPS = [
         scenery: [
           ["courthouse", 18, 1],
           ["forms", 15.5, 12],
+          ["clerk", 13.2, 9.4],
           ["forms", 16, -7],
         ],
         yard: [
@@ -208,6 +209,7 @@ const MAPS = [
           ["tower", 18.5, 2],
           ["highrise", 17.5, -5],
           ["coins", 15, 7],
+          ["banker", 12.8, 5],
         ],
         yard: [
           "~~~#G#~~~",
@@ -250,6 +252,7 @@ const MAPS = [
         scenery: [
           ["tower", 18.5, -2],
           ["vault", 16.5, 4],
+          ["banker", 13.2, 2.6],
         ],
         yard: [
           "##G######",
@@ -364,6 +367,7 @@ const MAPS = [
           ["servers", 17.5, 3],
           ["cloud", 16.5, -4],
           ["chip", 16.5, 10],
+          ["coder", 13.6, 8],
         ],
         yard: [
           "~~~...~~~",
@@ -518,6 +522,7 @@ const MAPS = [
         scenery: [
           ["cabinet", 16.5, -3],
           ["books", 15.5, 4],
+          ["clerk", 13.2, 2.4],
         ],
         yard: [
           "####G####",
@@ -658,6 +663,8 @@ const MAPS = [
         scenery: [
           ["shop", 17, -2],
           ["house", 16, 4],
+          ["guest", 13.4, 1.4],
+          ["guest2", 13.6, 5.6],
         ],
         yard: [
           ".........",
@@ -674,6 +681,7 @@ const MAPS = [
         scenery: [
           ["shop", 16.5, -5],
           ["shop", 16.5, 2],
+          ["guest3", 13.2, 0],
         ],
         yard: [
           ".........",

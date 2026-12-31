@@ -25,7 +25,6 @@
 
 <header>
   <p>Nilesh K</p>
-  <nav aria-label="On this page"><a href="#made">How these were made</a></nav>
 </header>
 
 <main>
@@ -36,42 +35,25 @@
   </section>
 
   <nav class="list" id="tools" aria-label="All projects">
-    <div>
-      <h2>Tax</h2>
-      <ul>
-        <li><a href="fund-tax-engine/">Fund Tax Engine</a> <span>Split a fund's sale between its partners</span></li>
-        <li><a href="tax-disclosure-explorer/">Tax Disclosure Explorer</a> <span>Look up what a company paid in income tax</span></li>
-        <li><a href="ai-tax-reviewer/">K-1 Review Benchmark</a> <span>Find the mistake in a set of tax forms</span></li>
-        <li><a href="tax-radar/">Tax Radar</a> <span>See which new tax rules may be about you</span></li>
-        <li><a href="opportunity-zone-planner/">Opportunity Zone Planner</a> <span>See if a zone fund beats paying the tax now</span></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Deals and investing</h2>
-      <ul>
-        <li><a href="deal-table/">Deal Table</a> <span>Find a price that works for both sides</span></li>
-        <li><a href="who-gets-paid-first/">Who gets paid first?</a> <span>Sell a company and see who is repaid</span></li>
-        <li><a href="second-look/">Second Look</a> <span>Correct an old portfolio and watch it change</span></li>
-        <li><a href="two-percent-edge/">The 2% Edge</a> <span>Work out what a small edge is worth</span></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Calculators</h2>
-      <ul>
-        <li><a href="what-you-keep/">Return after tax</a> <span>What an investment leaves you</span></li>
-        <li><a href="what-you-keep/tax.html">Tax this year</a> <span>Tax on a year of investment income</span></li>
-        <li><a href="what-you-keep/irr.html">IRR</a> <span>Yearly return on money in and out</span></li>
-        <li><a href="what-you-keep/value.html">Present value</a> <span>What future money is worth today</span></li>
-        <li><a href="what-you-keep/fmv.html">Fair market value</a> <span>What shares are worth for tax</span></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Game</h2>
-      <ul>
-        <li><a href="dollar-run/">Dollar Run</a> <span>Roll one dollar through five maps</span></li>
-      </ul>
-    </div>
+<ol>
+<li><a href="fund-tax-engine/">Fund Tax Engine</a> <span>Split a fund's sale between its partners</span></li>
+<li><a href="deal-table/">Deal Table</a> <span>Find a price that works for both sides</span></li>
+<li><a href="who-gets-paid-first/">Who gets paid first?</a> <span>Sell a company and see who is repaid</span></li>
+<li><a href="what-you-keep/">What do you keep?</a> <span>Five calculators: <a href="what-you-keep/">return after tax</a>, <a href="what-you-keep/tax.html">tax this year</a>, <a href="what-you-keep/irr.html">IRR</a>, <a href="what-you-keep/value.html">present value</a>, <a href="what-you-keep/fmv.html">fair market value</a></span></li>
+<li><a href="tax-disclosure-explorer/">Tax Disclosure Explorer</a> <span>Look up what a company paid in income tax</span></li>
+<li><a href="second-look/">Second Look</a> <span>Correct an old portfolio and watch it change</span></li>
+<li><a href="ai-tax-reviewer/">K-1 Review Benchmark</a> <span>Find the mistake in a set of tax forms</span></li>
+<li><a href="tax-radar/">Tax Radar</a> <span>See which new tax rules may be about you</span></li>
+<li><a href="opportunity-zone-planner/">Opportunity Zone Planner</a> <span>See if a zone fund beats paying the tax now</span></li>
+<li><a href="two-percent-edge/">The 2% Edge</a> <span>Work out what a small edge is worth</span></li>
+<li><a href="dollar-run/">Dollar Run</a> <span>A game: you are one dollar in a coffee shop</span></li>
+</ol>
   </nav>
+
+  <section class="drafts" id="made" aria-label="How these were made">
+    <h2>How these were made</h2>
+    <p>Nilesh set the goal and decided three open tax questions. Claude, an AI system, wrote the code, the text and the tests. The data is invented, public, or from a 2021 spreadsheet in Nilesh's earlier work. <strong>Nilesh has not yet reviewed the finished projects.</strong></p>
+  </section>
 
   <div id="projects" tabindex="-1">
 
@@ -111,11 +93,6 @@
       </div>
     </div>
   </article>
-
-  <section class="drafts" id="made" aria-label="How these were made">
-    <h2>How these were made</h2>
-    <p>Nilesh set the goal and decided three open tax questions. Claude, an AI system, wrote the code, the text and the tests. The data is invented, public, or from a 2021 spreadsheet in Nilesh's earlier work. <strong>Nilesh has not yet reviewed the finished projects.</strong></p>
-  </section>
 
   <article class="dealt">
     <div class="words">
@@ -184,7 +161,7 @@
       <div>
         <p class="question">Five people buy the same fund. How much of its growth does each one keep after tax?</p>
         <p class="plain"><b>For a five-year-old:</b> Five children grow the same apple tree on five different streets. Each street takes some of the apples, and some streets take more than others.</p>
-        <p>The fund returns <strong>8.0%</strong> a year. After tax, the investor in Singapore keeps <strong>7.6%</strong> and the one in New York City <strong>6.0%</strong>. Five calculators show why.</p>
+        <p>The fund returns <strong>8.0%</strong> a year. After tax, the investor in Singapore keeps <strong>94¢</strong> of each dollar of growth, and the one in New York City <strong>68¢</strong>. Five calculators show why.</p>
         <p class="source">Topics: federal, state and foreign tax on investments, BDCs, PFICs, IRR, fair market value. Uses invented investments and official tax rates.</p>
       </div>
     </div>
@@ -388,9 +365,9 @@
     <div class="words">
       <h2><a href="dollar-run/">Dollar Run</a></h2>
       <div>
-        <p class="question">Can you roll one dollar through five maps and still have it at the end?</p>
-        <p class="plain"><b>For a five-year-old:</b> You roll a coin through five playgrounds. Red boxes knock cents out of it, and every door asks a question. Try to get home with all 100.</p>
-        <p>A game for the browser, with a rule of its own on every map. All <strong>83 questions</strong> come with a short answer and a source.</p>
+        <p class="question">Can you roll one dollar through a business and still have it at the end?</p>
+        <p class="plain"><b>For a five-year-old:</b> You are a coin in a coffee shop. You roll from room to room. Red boxes knock cents out of you, and every door asks a question. Try to get home with all 100.</p>
+        <p>A game for the browser: the story of a coffee shop, from its first day to its sale, and five maps with a rule of their own. All <strong>98 questions</strong> come with a short answer and a source.</p>
         <p class="source">Topics: tax, deals, venture capital, private credit, technology, accounting, economics.</p>
       </div>
     </div>
@@ -405,7 +382,7 @@
 
   </div>
 
-  <p class="earlier">Earlier college work: <a href="https://docs.google.com/presentation/d/1sGhuMcnvs4fsjo0SVRjmAkJb2FUqUCWQ/edit?usp=sharing">The Chinese Miracle</a> (2020), corrected in 2026 with Claude's help.</p>
+  <p class="earlier">Earlier college work: <a href="https://docs.google.com/presentation/d/1sGhuMcnvs4fsjo0SVRjmAkJb2FUqUCWQ/edit?usp=sharing">The Chinese Miracle</a> (Google Slides, 2020), corrected in 2026 with Claude's help.</p>
 </main>
 
 <footer>

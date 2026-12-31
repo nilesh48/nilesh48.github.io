@@ -18,6 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
   <script src="folds.js" defer></script>
   <script src="format.js" defer></script>
   <script src="finance.js" defer></script>
@@ -33,10 +34,24 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to the page</a>
-  <nav class="home-link wrap" aria-label="Portfolio"><a href="../">Nilesh K's projects</a></nav>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">What do you keep?</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover><ol>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> Split a fund's sale between its partners</a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> Find a price that works for both sides</a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> Sell a company and see who is repaid</a></li>
+<li><a href="../what-you-keep/" aria-current="page"><b>What do you keep?</b> Five calculators for investments and tax</a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> Look up what a company paid in income tax</a></li>
+<li><a href="../second-look/"><b>Second Look</b> Correct an old portfolio and watch it change</a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> Find the mistake in a set of tax forms</a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> See which new tax rules may be about you</a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> See if a zone fund beats paying the tax now</a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> Work out what a small edge is worth</a></li>
+<li><a href="../dollar-run/"><b>Dollar Run</b> A game: you are one dollar in a coffee shop</a></li>
+</ol></div></nav>
 
   <main class="wrap" id="main" tabindex="-1">
     <header class="top">
+      <p class="which">Calculator 1 of 5: return after tax</p>
       <h1>What do you keep?</h1>
       <p class="lead">In plain words: an investment pays you money, and tax takes a bite each year. This shows how much is left for you.</p>
       <p class="small">Educational model with invented data. Not tax, legal or investment advice.</p>

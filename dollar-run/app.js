@@ -21,13 +21,19 @@ const App = (() => {
   const button = (text, className, onclick) => make("button", { type: "button", className, onclick }, text);
   const cents = (n) => `${n} ${n === 1 ? "cent" : "cents"}`;
 
+  // The story comes first, then the five subjects.
+  const ALL = [STORY, ...MAPS];
+  const byId = (id) => ALL.find((one) => one.id === id);
+  // The rooms that make up a map, by what they are called on the screen.
+  const PART = (one) => (one === STORY ? "chapter" : "fork");
+
   // ------------------------------------------- what this device remembers
 
   const KEY = "dollar-run:v1";
   const saved = { best: {}, text: {}, seen: {}, calm: null, sound: false };
   try {
     const old = JSON.parse(localStorage.getItem(KEY)) || {};
-    for (const map of MAPS) {
+    for (const map of ALL) {
       for (const list of ["best", "text"]) {
         const number = (old[list] || {})[map.id];
         if (Number.isInteger(number) && number >= 0 && number <= Engine.FULL) saved[list][map.id] = number;
@@ -119,7 +125,7 @@ const App = (() => {
   }
   function followAddress() {
     const name = location.hash.slice(1);
-    if (MAPS.some((map) => map.id === name)) start(name);
+    if (byId(name)) start(name);
     else if (name === "text") textMenu();
     else show("start");
   }
@@ -134,24 +140,27 @@ const App = (() => {
   const cards = [];
   function buildCards() {
     $("maps").style.setProperty("--n", MAPS.length);
-    for (const map of MAPS) {
+    for (const map of ALL) {
+      const story = map === STORY;
       const canvas = make("canvas");
       canvas.setAttribute("aria-hidden", "true");
       const best = make("span", { className: "best" });
       const card = make(
         "button",
-        { type: "button", className: `map ${map.accent}` },
+        { type: "button", className: `${story ? "story" : "map"} ${map.accent}` },
+        ...(story ? [make("span", { className: "tag" }, "Start here")] : []),
         make("span", { className: "name" }, map.name),
-        make("span", { className: "line" }, map.line),
-        make("span", { className: "go" }, make("span", { className: "play-word" }, "Play"), best),
+        make("span", { className: "line" }, story ? "She opens a shop, builds an app, gets an offer, sells, and pays the tax. You are the first dollar in her till." : map.line),
+        make("span", { className: "go" }, make("span", { className: "play-word" }, story ? "Play the story" : "Play"), best),
         canvas
       );
       card.addEventListener("click", () => {
         open(map.id);
         wipe(card, () => start(map.id));
       });
-      $("maps").append(make("li", {}, card));
-      const entry = { map, card, canvas, best, board: Draw.board(canvas), game: Engine.newGame(map, QUESTIONS, { seed: 5 }), up: 0, goal: 0 };
+      if (story) $("story").append(card);
+      else $("maps").append(make("li", {}, card));
+      const entry = { map, story, card, canvas, best, board: Draw.board(canvas), game: Engine.newGame(map, QUESTIONS, { seed: 5 }), up: 0, goal: 0 };
       for (const event of ["pointerenter", "focus"]) card.addEventListener(event, () => lift(entry, 1));
       for (const event of ["pointerleave", "blur"]) card.addEventListener(event, () => lift(entry, 0));
       cards.push(entry);
@@ -160,7 +169,7 @@ const App = (() => {
 
   // Each card shows the real map. Pointing at it travels up the path.
   function drawCard(entry) {
-    const { canvas, game: still, map } = entry;
+    const { canvas, game: still, map, story } = entry;
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
     if (!w || !h) return;
@@ -170,16 +179,17 @@ const App = (() => {
       canvas.height = Math.round(h * dpr);
     }
     // The first room or two, with the coin at the start, fill the picture.
-    const band = small.matches;
-    const box = boxOf(still.world.rooms.slice(0, band ? 1 : 2));
-    const low = band ? 8 : 58; // room for the Play button
-    const T = Math.min((w - 16) / box.wide, (h - low - 6) / box.high, 13);
+    const band = small.matches && !story;
+    const count = story ? 3 : band ? 1 : 2;
+    const box = boxOf(still.world.rooms.slice(0, count));
+    const low = band || story ? 8 : 58; // room for the Play button
+    const T = Math.min((w - 16) / box.wide, (h - low - 6) / box.high, story ? 26 : 13) * (story ? 1.25 : 1);
     const from = { a: box.a, b: box.b };
-    const last = boxOf(still.world.rooms.slice(4, 6));
+    const last = boxOf(still.world.rooms.slice(-count));
     const t = entry.up * entry.up * (3 - 2 * entry.up);
     const a = from.a + (last.a - from.a) * t;
     const b = from.b + (last.b - from.b) * t;
-    const view = { T, dpr, w, h, x: b + a / 2, y: b - a / 2, focusX: w / 2, focusY: (h - low + 6) / 2, plain: true };
+    const view = { T, dpr, w, h, x: b + a / 2, y: b - a / 2, focusX: w / 2, focusY: (h - low + 6) / 2, plain: !story };
     entry.board.frame(still, view, map.accent, night.matches);
   }
 
@@ -196,15 +206,13 @@ const App = (() => {
     for (const entry of cards) {
       drawCard(entry);
       const best = saved.best[entry.map.id];
-      entry.best.textContent = best === undefined ? "" : `Best: ${best}\u00a2`;
+      entry.best.textContent = best === undefined ? "" : `Best: ${best}\u00a2, ${Engine.rank(best)}`;
     }
-    rollTo(cards[0].card, true);
   }
 
   let lifting = 0;
   function lift(entry, goal) {
     entry.goal = goal;
-    if (goal) rollTo(entry.card);
     if (quiet.matches || lifting) return;
     let before = performance.now();
     const move = (now) => {
@@ -212,7 +220,7 @@ const App = (() => {
       before = now;
       let busy = false;
       for (const one of cards) {
-        const step = one.goal ? dt / 5 : -dt / 0.6;
+        const step = one.goal ? dt / (one.story ? 8 : 5) : -dt / 0.6;
         const next = Math.max(0, Math.min(1, one.up + step));
         if (next !== one.up) {
           one.up = next;
@@ -223,16 +231,6 @@ const App = (() => {
       lifting = busy && screen === "start" ? requestAnimationFrame(move) : 0;
     };
     lifting = requestAnimationFrame(move);
-  }
-
-  // The coin on the shelf rolls to the map you point at.
-  function rollTo(card, now = false) {
-    const roller = $("roller");
-    const x = card.offsetLeft + (touch.matches ? 0 : 20);
-    const turn = (x / (roller.offsetWidth / 2 || 32)) * 57.3;
-    roller.classList.toggle("still", now || quiet.matches);
-    roller.style.setProperty("--x", `${x}px`);
-    roller.style.setProperty("--turn", `${turn}deg`);
   }
 
   // The color of the map you chose grows until it fills the screen.
@@ -267,10 +265,10 @@ const App = (() => {
   const free = { x: 0, y: 0 }; // the middle of the part no text covers
 
   function start(id, seed = Math.floor(Math.random() * 2 ** 32)) {
-    map = MAPS.find((one) => one.id === id);
+    map = byId(id);
     game = Engine.newGame(map, QUESTIONS, { seed, calm: calm(), seen: saved.seen[id] || [] });
     remember(game.run);
-    fx = { lift: 0, speed: 0, squash: 0, skew: 0, facing: 1, rim: 0, shown: Engine.FULL, dust: [], bits: [], words: [], ring: 0, pulse: 0, sink: 0, radius: 24, mark: null, way: 0 };
+    fx = { lift: 0, speed: 0, squash: 0, skew: 0, facing: 1, rim: 0, shown: Engine.FULL, dust: [], bits: [], words: [], ring: 0, pulse: 0, sink: 0, radius: 24, mark: null, way: 0, time: 0, alive: false, cheer: 0, hurt: 0, look: { x: 0, y: 0 } };
     paused = false;
     ending = 0;
     pressed.clear();
@@ -278,7 +276,7 @@ const App = (() => {
     lastAnswer = null;
     show("play");
     $("play").className = `play ${map.accent}`;
-    $("play-title").textContent = `The ${map.name} map`;
+    $("play-title").textContent = map === STORY ? map.name : `The ${map.name} map`;
     document.title = `${map.name}: Dollar Run`;
     $("steps").replaceChildren(...map.forks.map(() => make("li")));
     showCents();
@@ -343,6 +341,7 @@ const App = (() => {
     }
     const door = ["Digit1", "Digit2", "Digit3", "Numpad1", "Numpad2", "Numpad3"].indexOf(event.code) % 3;
     if (door >= 0 && game.phase === "fork") pick(door);
+    if (event.code === "KeyH" && game.phase === "fork") helpOut();
     const free = !event.target.closest("a, button");
     if (game.phase === "told" && free && (key === "Enter" || key === "Space")) {
       event.preventDefault();
@@ -399,6 +398,7 @@ const App = (() => {
       // Anywhere near a door means that door.
       let near = null;
       game.doors[game.room].forEach((door, i) => {
+        if (game.run.forks[game.room].out === i) return;
         const at = board.place(view, door.middle.x, door.middle.y, Draw.WALL / 2);
         const far = Math.hypot(at.left - left, at.top - top);
         if (far < Math.max(34, view.T * 1.15) && (!near || far < near.far)) near = { i, far };
@@ -416,6 +416,17 @@ const App = (() => {
     fx.mark = null;
     Engine.chooseDoor(game, door);
   }
+
+  // Two cents close one wrong door, on the map and in the panel.
+  function helpOut() {
+    const event = Engine.helpOut(game);
+    if (!event) return;
+    lose({ ...event, x: game.coin.x, y: game.coin.y }, "fee");
+    makeLabels();
+    ask(game.room);
+    tell(`Door ${event.door + 1} is closed. It was wrong. That cost ${cents(event.lost)}.`);
+  }
+  const helpText = () => make("span", {}, "Close one wrong door", make("b", {}, `\u2212${Engine.HELP}\u00a2`));
 
   function rollOn() {
     Engine.rollOn(game);
@@ -479,6 +490,7 @@ const App = (() => {
     number.classList.remove("drop");
     void number.offsetWidth; // starts the small shake again
     number.classList.add("drop");
+    if (event.lost && sound !== "tick") fx.hurt = 0.8;
   }
 
   // --------------------------------------------------- the panel's words
@@ -506,21 +518,45 @@ const App = (() => {
     return line;
   }
 
+  // The small picture beside some questions. It repeats the question's numbers.
+  function exhibit({ rows, bars, time }) {
+    if (rows) {
+      return make("dl", { className: "show rows" }, ...rows.map(([name, value]) => make("div", { className: value === "?" ? "asked" : "" }, make("dt", {}, name), make("dd", {}, value))));
+    }
+    if (bars) {
+      const most = Math.max(...bars.map((bar) => bar[1]));
+      return make(
+        "dl",
+        { className: "show bars" },
+        ...bars.map(([name, size, value]) => {
+          const bar = make("i");
+          bar.style.setProperty("--size", String(size / most));
+          return make("div", {}, make("dt", {}, name), make("dd", {}, bar, make("span", {}, value)));
+        })
+      );
+    }
+    return make("ol", { className: "show time" }, ...time.map(([name, when]) => make("li", {}, make("b", {}, name), make("span", {}, when))));
+  }
+
   function doorButton(text, i, onclick) {
     return make("button", { type: "button", className: "door", data: { door: i }, onclick }, make("span", { className: "n" }, String(i + 1)), make("span", {}, text));
   }
 
   function enterRoom(k) {
     const { plan } = game.world.rooms[k];
+    if (k) game.run.after[k - 1] = game.run.cents;
+    // Every chapter of the story has its own color.
+    if (plan.accent) $("play").className = `play ${plan.accent}`;
     [...$("steps").children].forEach((li, i) => {
       const fork = game.run.forks[i];
       li.className = fork.chosen === null ? (i === k ? "now" : "") : fork.chosen === fork.right ? "right" : "wrong";
     });
     // A phone has room for the short form only.
-    const place = plan.last ? "the exit" : `fork ${k + 1} of ${map.forks.length}`;
+    const place = plan.last ? "the exit" : `${PART(map)} ${k + 1} of ${map.forks.length}`;
+    const short = place[0].toUpperCase() + place.slice(1);
     $("where").replaceChildren(
-      make("span", { className: "long" }, `${map.name}${plan.wing ? `, ${plan.wing}` : ""}: ${place}`),
-      make("span", { className: "short" }, place[0].toUpperCase() + place.slice(1))
+      make("span", { className: "long" }, map === STORY ? short : `${map.name}${plan.wing ? `, ${plan.wing}` : ""}: ${place}`),
+      make("span", { className: "short" }, short)
     );
     makeLabels();
     hint();
@@ -531,16 +567,18 @@ const App = (() => {
     if (game.state[index].asked && !plan.last) return;
     const inside = [];
     if (lastAnswer) inside.push(...lastAnswer);
-    if (plan.last) inside.push(make("p", { className: "hint" }, "The exit. Roll in."));
+    if (plan.last) inside.push(make("p", { className: "hint" }, map.exit || "The exit. Roll in."));
     else {
-      inside.push(make("p", { className: "hint" }, game.calm && plan.calm ? plan.calm : plan.say));
+      const say = game.calm && plan.calm ? plan.calm : plan.say;
+      if (plan.tale) inside.push(make("h3", { className: "chapter" }, plan.title), make("p", { className: "tale" }, plan.tale));
+      inside.push(make("p", { className: "hint" }, say));
       if (index === 0) inside.push(make("p", { className: "small keys" }, touch.matches ? "Tap where you want to roll, or drag." : "Arrow keys or WASD, or click where you want to roll."));
     }
     fill("hint", ...inside);
   }
 
   function ask(k) {
-    const { question, doors } = game.run.forks[k];
+    const { question, doors, out } = game.run.forks[k];
     lastAnswer = null;
     finger = null;
     fx.mark = null;
@@ -548,12 +586,24 @@ const App = (() => {
     const list = make("div", { className: "doors" });
     doors.forEach((text, i) => {
       const one = doorButton(text, i, () => pick(i));
-      for (const event of ["pointerenter", "focus"]) one.addEventListener(event, () => (game.aim = i));
+      if (i === out) shutDoor(one);
+      for (const event of ["pointerenter", "focus"]) one.addEventListener(event, () => (game.aim = i === out ? null : i));
       list.append(one);
     });
-    fill("question", title, list, make("p", { className: "small keys" }, touch.matches ? "Tap a door, here or on the map." : `Roll into a door, or press ${doors.length === 2 ? "1 or 2" : "1, 2 or 3"}.`));
+    const inside = [title, list];
+    if (question.show) inside.splice(1, 0, exhibit(question.show));
+    if (Engine.canHelp(game.run, k)) {
+      const aid = make("button", { type: "button", className: "aid", onclick: helpOut }, helpText());
+      inside.push(aid);
+    }
+    inside.push(make("p", { className: "small keys" }, touch.matches ? "Tap a door, here or on the map." : `Roll into a door, or press ${doors.length === 2 ? "1 or 2" : "1, 2 or 3"}.`));
+    fill("question", ...inside);
     makeLabels();
     title.focus({ preventScroll: true });
+  }
+  function shutDoor(one) {
+    one.disabled = true;
+    one.classList.add("shut");
   }
 
   function told(event) {
@@ -562,7 +612,7 @@ const App = (() => {
     [...$("steps").children][event.fork].className = event.right ? "right" : "wrong";
     labels.forEach((label) => label.door !== undefined && label.element.classList.add(label.door === fork.right ? "yes" : "no"));
     if (event.right) {
-      lastAnswer = [make("p", { className: "answer" }, make("strong", {}, "Right. "), question.why), sourceLine(question)];
+      lastAnswer = [make("p", { className: "answer" }, make("strong", {}, event.back ? `Right, and ${cents(event.back)} back. ` : "Right. "), question.why), sourceLine(question)];
       const mine = lastAnswer;
       setTimeout(() => {
         if (lastAnswer !== mine) return;
@@ -571,6 +621,8 @@ const App = (() => {
       }, 12000);
       fill("hint", ...lastAnswer);
       $("labels").classList.add("used");
+      if (event.back) word(event, `+${event.back}\u00a2`, true);
+      fx.cheer = 1.6;
       hop(4.6);
       burst(event.x, event.y, 18);
       Sound.play("right");
@@ -636,6 +688,7 @@ const App = (() => {
     if (game.phase === "fork") {
       const { doors } = game.run.forks[game.room];
       game.doors[game.room].forEach((door, i, all) => {
+        if (game.run.forks[game.room].out === i) return;
         const text = make("span", {}, doors[i]);
         const element = add(door.tile, Draw.WALL + 0.2, "", "at-door", { door: i, lean: all.length === 2 ? i * 1.4 - 0.7 : (i - 1) * 0.55 });
         element.append(make("b", {}, String(i + 1)), text);
@@ -648,6 +701,7 @@ const App = (() => {
         if (t.kind === "gate" && !state.solved) add(t, Draw.BLOCK + 0.25, "", "at-gate", { gate: true });
         if (t.kind === "toll") add(t, 1.25, `${plan.toll.name}: \u2212${plan.toll.cost}\u00a2`, "at-toll");
         if (t.kind === "plate") add(t, 0.3, plan.plates[t.order], "at-plate", { plate: t });
+        if (t.kind === "number" && plan.names) add(t, 0.45, plan.names[t.amount], "at-plate", { plate: t });
       }
     }
     $("labels").classList.remove("used");
@@ -817,7 +871,7 @@ const App = (() => {
   }
   function burst(x, y, count) {
     if (quiet.matches) return;
-    const { tones } = Draw.palette(map.accent, night.matches);
+    const { tones } = Draw.palette(game.world.rooms[game.room].plan.accent || map.accent, night.matches);
     for (let i = 0; i < count; i++) {
       const angle = Math.random() * Math.PI * 2;
       const fast = 1 + Math.random() * 2.6;
@@ -828,6 +882,10 @@ const App = (() => {
   function animate(now, dt) {
     const { coin } = game;
     fx.pulse = quiet.matches ? 0.5 : (Math.sin(now / 160) + 1) / 2;
+    fx.alive = !quiet.matches && !game.calm;
+    fx.time += dt;
+    fx.cheer = Math.max(0, fx.cheer - dt);
+    fx.hurt = Math.max(0, fx.hurt - dt);
 
     // A small bounce, and a small squash when it lands.
     if (fx.speed || fx.lift > 0) {
@@ -847,6 +905,8 @@ const App = (() => {
     const speed = Math.hypot(coin.vx, coin.vy);
     const slope = speed > 0.4 ? ((2 * across * down) / (across * across + down * down)) * 0.34 * Math.min(1, speed / 4) : 0;
     fx.skew += (slope - fx.skew) * (1 - Math.exp(-dt * 10));
+    const see = speed > 0.6 ? { x: across / (speed * 1.42), y: down / (speed * 1.42) } : { x: 0, y: 0 };
+    for (const axis of ["x", "y"]) fx.look[axis] += (see[axis] - fx.look[axis]) * (1 - Math.exp(-dt * 8));
     if (Math.abs(across) > 0.8) fx.facing += (Math.sign(across) - fx.facing) * (1 - Math.exp(-dt * 12));
     fx.rim += (coin.turn - fx.way) * (across < -0.3 ? -1 : 1);
     fx.way = coin.turn;
@@ -884,7 +944,7 @@ const App = (() => {
         showCents();
       }
     }
-    fx.ring = map.inflation && !game.calm && game.phase === "roll" && !game.world.rooms[game.room].plan.last ? Math.max(0.001, game.inflation) : 0;
+    fx.ring = Engine.inflates(game) && !game.calm && game.phase === "roll" ? Math.max(0.001, game.inflation) : 0;
     if (fx.mark && !game.trail.length) fx.mark = null;
 
     if (ending) {
@@ -911,13 +971,17 @@ const App = (() => {
     ["toll", "leaving early"],
     ["order", "wrong order"],
     ["inflation", "inflation"],
+    ["help", "help with a door"],
   ];
 
   function ended(run, played, result, asText) {
     const missed = Engine.missed(run);
     const kept = run.cents === Engine.FULL ? "all 100 cents" : cents(run.cents);
     const causes = CAUSES.filter(([key]) => run.lost[key]);
-    const next = MAPS[(MAPS.indexOf(played) + 1) % MAPS.length];
+    const story = played === STORY;
+    // After the story: the subject of the first chapter that went wrong.
+    const weak = story ? played.rooms[Math.max(0, run.forks.findIndex((fork) => missed.includes(fork)))].subject : null;
+    const next = story ? byId(weak) : MAPS[(MAPS.indexOf(played) + 1) % MAPS.length];
 
     const dots = make("div", { className: "dots" });
     dots.setAttribute("role", "img");
@@ -926,7 +990,7 @@ const App = (() => {
     for (let i = 0; i < Engine.FULL; i++) dots.append(make("i", { className: i < run.cents ? "" : `lost ${lost[i - run.cents] || ""}` }));
 
     const again = button("Play again", "main", () => (asText ? textRun(played.id) : start(played.id)));
-    const onward = button(`Next map: ${next.name}`, "main", () => {
+    const onward = button(story ? (missed.length ? `Practice: ${next.name}` : `Next: ${next.name}`) : `Next map: ${next.name}`, "main", () => {
       open(asText ? "text" : next.id);
       if (asText) textRun(next.id);
       else start(next.id);
@@ -942,8 +1006,8 @@ const App = (() => {
         make(
           "div",
           { className: "wrap" },
-          make("div", {}, title, make("p", { className: "best" }, result.better ? "A new best on this map." : `Your best on ${asText ? "this map as text" : "this map"}: ${cents(result.best)}.`), make("div", { className: "choices" }, again, onward, button("All maps", "plain", home))),
-          make("div", { className: "where-gone" }, dots, make("ul", {}, ...(listed.length ? listed : [make("li", {}, "Nothing lost.")])))
+          make("div", {}, title, ...(story ? [make("p", { className: "ending" }, STORY.endings.find(([least]) => run.cents >= least)[1])] : []), make("p", { className: "best" }, make("span", { className: "rank" }, Engine.rank(run.cents)), result.better ? "A new best." : `Your best${asText ? " as text" : ""}: ${cents(result.best)}.`), make("div", { className: "choices" }, again, onward, button("All maps", "plain", home))),
+          make("div", { className: "where-gone" }, story ? journey(run) : dots, make("ul", {}, ...(listed.length ? listed : [make("li", {}, "Nothing lost.")])))
         )
       ),
       make(
@@ -963,6 +1027,19 @@ const App = (() => {
     title.focus({ preventScroll: true });
   }
 
+  // The way of the dollar through the story: what was left after each chapter.
+  function journey(run) {
+    const list = make("ol", { className: "journey" });
+    STORY.rooms.forEach((room, k) => {
+      const left = run.after[k] ?? run.cents;
+      const bar = make("i");
+      bar.style.setProperty("--size", String(left / Engine.FULL));
+      const fork = run.forks[k];
+      list.append(make("li", { className: room.accent }, make("span", { className: "title" }, room.title), make("span", { className: "track" }, bar), make("span", { className: "left" }, `${left}\u00a2`), make("span", { className: "unseen" }, fork.chosen === fork.right ? " Right door." : " Wrong door.")));
+    });
+    return list;
+  }
+
   function reviewed({ question, doors, chosen, right }, wrong) {
     return make(
       "li",
@@ -979,7 +1056,7 @@ const App = (() => {
   function textMenu() {
     open("text");
     const list = make("ul", { className: "text-maps" });
-    for (const one of MAPS) {
+    for (const one of ALL) {
       const best = saved.text[one.id];
       list.append(make("li", {}, button(best === undefined ? one.name : `${one.name}, best ${cents(best)}`, "plain", () => textRun(one.id))));
     }
@@ -994,7 +1071,7 @@ const App = (() => {
 
   function textRun(id, seed = Math.floor(Math.random() * 2 ** 32)) {
     open("text");
-    const subject = MAPS.find((one) => one.id === id);
+    const subject = byId(id);
     const run = Engine.newRun(subject, QUESTIONS, seed, saved.seen[id] || []);
     remember(run);
     game = null;
@@ -1005,7 +1082,17 @@ const App = (() => {
       const fork = run.forks[k];
       const title = make("h2", { id: "text-title", tabIndex: -1 }, fork.question.ask);
       const doors = make("div", { className: "doors" }, ...fork.doors.map((text, i) => doorButton(text, i, () => choose(k, i))));
-      $("text").replaceChildren(make("p", { className: "where" }, `${subject.name}: question ${k + 1} of ${run.forks.length}. You have ${cents(run.cents)}.`), title, doors, button("Leave", "plain", textMenu));
+      if (fork.out !== null) shutDoor(doors.children[fork.out]);
+      const { title: name, tale } = subject.rooms[k];
+      const aid = make("button", { type: "button", className: "aid", onclick: () => Engine.help(run, k) && question(k) }, helpText());
+      $("text").replaceChildren(
+        make("p", { className: "where" }, `${subject.name}: question ${k + 1} of ${run.forks.length}. You have ${cents(run.cents)}.`),
+        ...(tale ? [make("p", { className: "tale" }, make("strong", {}, `${name}. `), tale)] : []),
+        title,
+        ...(fork.question.show ? [exhibit(fork.question.show)] : []),
+        doors,
+        make("div", { className: "choices" }, ...(Engine.canHelp(run, k) ? [aid] : []), button("Leave", "plain", textMenu))
+      );
       show("text");
       title.focus({ preventScroll: true });
     }
@@ -1013,8 +1100,9 @@ const App = (() => {
     function choose(k, i) {
       const fork = run.forks[k];
       const event = Engine.answer(run, k, i);
+      run.after[k] = run.cents;
       const last = k === run.forks.length - 1;
-      const title = make("h2", { id: "text-title", tabIndex: -1 }, event.right ? "Right." : `Not that one. It cost you ${cents(event.lost)}.`);
+      const title = make("h2", { id: "text-title", tabIndex: -1 }, event.right ? (event.back ? `Right, and ${cents(event.back)} back.` : "Right.") : `Not that one. It cost you ${cents(event.lost)}.`);
       $("text").replaceChildren(
         make("p", { className: "where" }, `${subject.name}: question ${k + 1} of ${run.forks.length}. You have ${cents(run.cents)}.`),
         title,

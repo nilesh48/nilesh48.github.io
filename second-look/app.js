@@ -14,7 +14,7 @@ function el(tag, attrs = {}, ...inside) {
 
 const version = (drop, same, least) => R.versions.find((v) => v.drop === drop && v.same === same && v.min === least);
 const first = version(false, false, 2);
-const corrected = version(true, true, 5);
+const corrected = version(true, true, 2);
 const byWeight = (a, b) => b[1] - a[1];
 
 // Roles are written out because the phone layout changes how rows are displayed.
@@ -37,7 +37,7 @@ for (const c of order) {
   const old = first.weights[c] || 0;
   if (old) track.append(el("i", { class: "mark", style: `left:${old / TOP * 100}%` }));
   const now = cell();
-  const row = el("tr", { role: "row" }, name(c, `${R.companies[c].years} returns`), cell(track), cell(old ? pct(old) : "–"), now);
+  const row = el("tr", { role: "row" }, name(c, `${R.companies[c].years} years`), cell(track), cell(old ? pct(old) : "–"), now);
   rows[c] = { row, bar, why, now, old };
   $("weights").tBodies[0].append(row);
 }
@@ -62,14 +62,14 @@ function showMoney() {
   $("verdict").textContent = v === first
     ? `This is the 2021 model. It buys ${count} companies. The largest holding is Company ${top}, with ${pct(share)}.`
     : `${Math.round(v.moved)}% of the money moves. The model now buys ${count} companies. The largest holding is Company ${top}, with ${pct(share)}.`;
-  $("reset").textContent = v === first ? "Apply both corrections" : "Show the 2021 model";
+  $("old").setAttribute("aria-pressed", String(v === first));
+  $("new").setAttribute("aria-pressed", String(v === corrected));
 }
 $("choices").addEventListener("change", showMoney);
 $("choices").addEventListener("submit", (e) => e.preventDefault());
-$("reset").addEventListener("click", () => {
-  const back = $("reset").textContent.startsWith("Show");
-  $("drop").checked = $("same").checked = !back;
-  $("least").value = back ? "2" : "5";
+for (const [id, both] of [["old", false], ["new", true]]) $(id).addEventListener("click", () => {
+  $("drop").checked = $("same").checked = both;
+  $("least").value = "2";
   showMoney();
 });
 showMoney();

@@ -17,6 +17,8 @@ const Engine = (() => {
   const WRONG_DOOR = 10; // cents
   const WRONG_ORDER = 2; // cents
   const INTEREST = 2; // cents
+  const HELP = 2; // cents, for closing one wrong door
+  const REWARD = 2; // cents that a right door gives back
 
   const RADIUS = 0.3; // of the coin, in tiles
   const SPEED = 6.6; // tiles a second
@@ -65,7 +67,7 @@ const Engine = (() => {
       const question = free.find((q) => wanted.includes(q.group)) || free[0];
       taken.add(question.id);
       const doors = shuffle([question.right, ...question.wrong], random);
-      return { question, doors, right: doors.indexOf(question.right), chosen: null };
+      return { question, doors, right: doors.indexOf(question.right), chosen: null, out: null };
     });
   }
 
@@ -75,8 +77,9 @@ const Engine = (() => {
     return {
       map: map.id,
       cents: FULL,
-      lost: { door: 0, fee: 0, toll: 0, order: 0, inflation: 0 },
+      lost: { door: 0, fee: 0, toll: 0, order: 0, inflation: 0, help: 0 },
       forks: draw(map, questions, seed, seen),
+      after: [], // the cents that were left after each room
     };
   }
 
@@ -104,14 +107,44 @@ const Engine = (() => {
     return cents;
   }
 
+  // A right door gives back cents that were lost on the way, but never the ones
+  // that a wrong door took.
+  function reward(run) {
+    let left = REWARD;
+    for (const cause of ["fee", "inflation", "order", "toll", "help"]) {
+      const cents = Math.min(left, run.lost[cause]);
+      run.lost[cause] -= cents;
+      run.cents += cents;
+      left -= cents;
+    }
+    return REWARD - left;
+  }
+
+  // Closes one wrong door for two cents. Only where three doors are open.
+  const canHelp = (run, fork) => {
+    const it = run.forks[fork];
+    return Boolean(it) && it.chosen === null && it.out === null && it.doors.length > 2;
+  };
+  function help(run, fork, random = Math.random) {
+    if (!canHelp(run, fork)) return null;
+    const it = run.forks[fork];
+    const wrong = it.doors.map((_, i) => i).filter((i) => i !== it.right);
+    it.out = wrong[Math.floor(random() * wrong.length)];
+    return { type: "help", fork, door: it.out, lost: charge(run, "help", HELP) };
+  }
+
   // Records the answer at a fork. Each fork can be answered once.
   function answer(run, fork, door) {
     const it = run.forks[fork];
-    if (!it || it.chosen !== null || !(door in it.doors)) return null;
+    if (!it || it.chosen !== null || !(door in it.doors) || door === it.out) return null;
     it.chosen = door;
     const right = door === it.right;
-    return { type: "door", fork, door, right, lost: right ? 0 : charge(run, "door", WRONG_DOOR) };
+    return { type: "door", fork, door, right, lost: right ? 0 : charge(run, "door", WRONG_DOOR), back: right ? reward(run) : 0 };
   }
+
+  // A title for the end, from the cents that are left.
+  const RANKS = [[100, "Perfect dollar"], [90, "Partner"], [75, "Director"], [60, "Manager"], [40, "Associate"], [0, "Intern"]];
+  const rank = (cents) => RANKS.find(([least]) => cents >= least)[1];
 
   const missed = (run) => run.forks.filter((f) => f.chosen !== null && f.chosen !== f.right);
 
@@ -411,9 +444,20 @@ const Engine = (() => {
     return game.trail;
   }
 
+  // Closes a wrong door on the map. The coin forgets it, if it was on its way.
+  function helpOut(game) {
+    if (game.phase !== "fork") return null;
+    const event = help(game.run, game.room, game.random);
+    if (event && game.lean === event.door) game.trail = [];
+    if (event && game.lean === event.door) game.lean = null;
+    if (event && game.aim === event.door) game.aim = null;
+    return event;
+  }
+  const closed = (game, door) => game.run.forks[game.room].out === door;
+
   // Sends the coin to a door, as if someone had rolled it there.
   function chooseDoor(game, door) {
-    if (game.phase !== "fork" || !(door in game.doors[game.room])) return [];
+    if (game.phase !== "fork" || !(door in game.doors[game.room]) || closed(game, door)) return [];
     const { front } = game.doors[game.room][door];
     game.trail = route(game, front.x, front.y);
     game.lean = door;
@@ -552,6 +596,7 @@ const Engine = (() => {
     let best = null;
     let most = -Infinity;
     game.doors[game.room].forEach((door, i) => {
+      if (closed(game, i)) return;
       const u = door.u + 0.5 - here.u;
       const v = room.wall + 0.2 - here.v;
       const fit = (u * across + v * ahead) / Math.hypot(u, v);
@@ -683,7 +728,8 @@ const Engine = (() => {
     const tile = game.world.tileAt(game.coin.x, game.coin.y);
     if (!tile || tile === game.tile) return;
     game.tile = tile;
-    if (tile.room !== game.room && tile.kind !== "bridge") {
+    // While a question is open, its room stays the room of the game, even if the coin rolls back.
+    if (tile.room !== game.room && tile.kind !== "bridge" && game.phase !== "fork") {
       game.room = tile.room;
       events.push({ type: "room", room: tile.room });
     }
@@ -777,7 +823,7 @@ const Engine = (() => {
     const forward = want.x * room.ahead.x + want.y * room.ahead.y;
     const inFront = Math.abs(game.doors[game.room][i].u + 0.5 - here.u) < 0.3;
     const touching = here.v > room.wall - RADIUS - 0.05;
-    if (game.asked < THINK || !touching || !inFront || forward < 0.6) {
+    if (game.asked < THINK || !touching || !inFront || forward < 0.6 || closed(game, i)) {
       game.push = { door: null, time: 0 };
       return;
     }
@@ -859,9 +905,15 @@ const Engine = (() => {
     });
   }
 
+  // How many seconds a cent lasts in this room, or nothing where prices rest.
+  function inflates(game) {
+    const { plan } = game.world.rooms[game.room];
+    return plan.last ? 0 : plan.inflation || game.world.map.inflation || 0;
+  }
+
   function inflation(game, dt, events) {
-    const every = game.world.map.inflation;
-    if (!every || !game.moved || game.world.rooms[game.room].plan.last) return;
+    const every = inflates(game);
+    if (!every || !game.moved) return;
     game.inflation += dt / every;
     if (game.inflation < 1) return;
     game.inflation -= 1;
@@ -873,6 +925,8 @@ const Engine = (() => {
     FULL,
     WRONG_DOOR,
     WRONG_ORDER,
+    HELP,
+    REWARD,
     RADIUS,
     SPEED,
     MIDDLE,
@@ -883,6 +937,10 @@ const Engine = (() => {
     draw,
     newRun,
     answer,
+    canHelp,
+    help,
+    helpOut,
+    rank,
     missed,
     build,
     newGame,
@@ -891,6 +949,7 @@ const Engine = (() => {
     rollTo,
     chooseDoor,
     rollOn,
+    inflates,
     solid,
     balance,
     sideOf,

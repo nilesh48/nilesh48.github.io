@@ -17,15 +17,29 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23191919'/%3E%3Cpath d='M3 4h10v2H3zM3 8h6v2H3zM3 12h3v1H3z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="projects.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="home-link wrap" aria-label="Portfolio"><a href="../">Nilesh K's projects</a></nav>
+<nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Fund Tax Engine</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover><ol>
+<li><a href="../fund-tax-engine/" aria-current="page"><b>Fund Tax Engine</b> Split a fund's sale between its partners</a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> Find a price that works for both sides</a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> Sell a company and see who is repaid</a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> Five calculators for investments and tax</a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> Look up what a company paid in income tax</a></li>
+<li><a href="../second-look/"><b>Second Look</b> Correct an old portfolio and watch it change</a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> Find the mistake in a set of tax forms</a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> See which new tax rules may be about you</a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> See if a zone fund beats paying the tax now</a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> Work out what a small edge is worth</a></li>
+<li><a href="../dollar-run/"><b>Dollar Run</b> A game: you are one dollar in a coffee shop</a></li>
+</ol></div></nav>
 <header class="top">
   <div class="wrap top-in">
     <a class="name" href="#dollar">Fund Tax Engine</a>
     <nav aria-label="Sections">
-      <a href="#inputs">Change the deal</a><a href="#k1">K-1s</a><a href="#cash">Cash</a><a href="#ties">Tie-outs</a><a href="#limits">Limits</a><a href="#about">Sources</a>
+      <a href="#inputs">Pick a sale</a><a href="#k1">K-1s</a><a href="#cash">Cash</a><a href="#ties">Checks</a><a href="#limits">Limits</a><a href="#about">Law and sources</a>
     </nav>
   </div>
 </header>
@@ -35,29 +49,26 @@
   <h1 id="h-dollar">Follow one dollar from a fund's sale to every partner's K-1</h1>
   <p class="intro">In plain words: five partners own a company together and sell it. This shows who gets the cash, and who must report the profit on a tax form called a K-1.</p>
   <p>The two answers differ, because the deal decides the cash and tax law decides the profit. The fund here is invented.</p>
+  <div class="pick" id="inputs">
+    <h2 id="h-inputs">Pick a sale</h2>
+    <div class="presets" id="presets" role="group" aria-labelledby="h-inputs"></div>
+    <p class="preset-note" id="preset-note"></p>
+  </div>
   <p class="old" data-old></p>
   <figure class="figure">
     <figcaption id="dollar-title"></figcaption>
     <div id="dollar-chart" class="chart"></div>
-    <ul class="key" id="dollar-key" aria-label="Order of payment"></ul>
+    <ul class="key who" id="partner-key" aria-label="Cash and gain of each partner"></ul>
     <p class="take" id="dollar-take"></p>
-    <details class="more"><summary>Show the amounts</summary>
+    <details class="more"><summary>Show the amounts and the order of payment</summary>
+      <ul class="key" id="dollar-key" aria-label="Order of payment"></ul>
       <div class="table-scroll"><table class="data" id="dollar-table"></table></div>
       <p>The fund pools its cash, so the picture shares this dollar the way all of the year's cash was shared.</p>
     </details>
   </figure>
   <p class="hint">Select any underlined number to see how it was worked out, with the rule and its source.</p>
-</section>
-
-<section class="wrap" id="inputs" aria-labelledby="h-inputs">
-  <h2 id="h-inputs">Change the deal</h2>
-  <p>Pick a ready-made case. Everything on the page follows it.</p>
-  <div class="presets" id="presets" role="group" aria-label="Ready-made cases"></div>
-  <p class="preset-note" id="preset-note"></p>
-  <details class="more"><summary>Set your own numbers</summary><form class="controls" id="controls" autocomplete="off"></form></details>
+  <details class="more own"><summary>Set your own numbers</summary><form class="controls" id="controls" autocomplete="off"></form></details>
   <div class="status" id="status" role="status" aria-live="polite"></div>
-  <p class="old" data-old></p>
-  <div class="stats" id="stats"></div>
 </section>
 
 <section class="wrap" id="k1" aria-labelledby="h-k1">
@@ -75,6 +86,13 @@
 
 <section class="wrap" id="deeper" aria-labelledby="h-deeper">
   <div class="deeper-head"><div><h2 id="h-deeper">Go deeper</h2><p>The work behind the answer. Open the parts you want.</p></div><button type="button" id="open-all" class="quiet">Open every part</button></div>
+<details class="fold" id="rules-bite">
+  <summary><h2>Four places where tax law changes the answer</h2><span>Carried interest, the endowment and the foreign investor</span></summary>
+  <div class="inside">
+  <p class="old" data-old></p>
+  <div class="stats" id="stats"></div>
+  </div>
+</details>
 <details class="fold" id="cash">
   <summary><h2 id="h-cash">Who gets the cash</h2><span>Four payment steps, in order, for each of five years</span></summary>
   <div class="inside">
@@ -88,7 +106,7 @@
   </div>
 </details>
 <details class="fold" id="ties">
-  <summary><h2 id="h-ties">Does it tie out?</h2><span id="tie-tease">Every total is worked out two ways, and the two must agree</span></summary>
+  <summary><h2 id="h-ties">Checks: does it tie out?</h2><span id="tie-tease">Every total is worked out two ways, and the two must agree</span></summary>
   <div class="inside">
   <p class="old" data-old></p>
   <p id="tie-summary" class="tie-summary"></p>
@@ -97,7 +115,7 @@
   </div>
 </details>
 <details class="fold" id="limits">
-  <summary><h2 id="h-limits">What it will not do</h2><span>When the facts are outside the model, it stops and says why</span></summary>
+  <summary><h2 id="h-limits">Limits: what it will not do</h2><span>When the facts are outside the model, it stops and says why</span></summary>
   <div class="inside">
   <p>A wrong answer that looks right is the worst result in tax. When a fact is outside version 1, the engine stops and says why. Try one.</p>
   <div class="refuse">
@@ -122,7 +140,7 @@
   </div>
 </details>
 <details class="fold" id="about">
-  <summary><h2 id="h-about">Checks, law and sources</h2><span>How it was tested, recent law that matters here, and the source of every rule</span></summary>
+  <summary><h2 id="h-about">Law and sources</h2><span>How it was tested, recent law that matters here, and the source of every rule</span></summary>
   <div class="inside">
   <ul class="plain">
     <li>Claude worked two small funds step by step, on paper-style schedules, before running the engine on them. The engine matches both to the dollar.</li>

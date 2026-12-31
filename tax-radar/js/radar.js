@@ -47,7 +47,7 @@ function begin() {
   if (/^\d{4}-\d{2}-\d{2}$/.test(day || "") && day >= firstDay() && day < easternDate(Date.now())) view.asOf = day;
 
   const choices = [["", "Everyone"], ...data.groups.map((group) => [group.id, group.label])];
-  $("#chips").append(...choices.map(([id, label]) => el("button", { type: "button", class: "chip", "data-id": id, onclick: () => choose(id) }, label)));
+  $("#chips").append(...choices.map(([id, label]) => el("button", { type: "button", class: "chip", "data-id": id, onclick: () => choose(id) }, label, el("span", { class: "dates" }))));
   $("#pick").append(...choices.map(([id, label]) => el("option", { value: id }, label)));
   $("#pick").addEventListener("change", (event) => choose(event.target.value));
   $("#topic").append(el("option", { value: "" }, "All topics"), ...data.topics.map((topic) => el("option", { value: topic.id }, topic.label)));
@@ -74,7 +74,7 @@ function begin() {
     if (now && now !== width) { width = now; drawDisc(); }
   }).observe($("#disc"));
 
-  setInterval(tick, 1000);
+  setInterval(tick, 10000);
   showAll();
   openFromAddress();
 }
@@ -107,54 +107,67 @@ function showAll() {
 }
 
 function showDates() {
+  showCounts();
   showNext();
   showSoon();
   showAsOf();
 }
 
-// ---------- the countdown ----------
+// How many dates are coming for each group, on its button and in the phone's list.
+function showCounts() {
+  const coming = upcoming();
+  const dates = (id) => (id ? coming.filter((event) => has(items[event.item].groups, id)) : coming).length;
+  for (const chip of document.querySelectorAll(".chip")) {
+    const n = dates(chip.dataset.id);
+    $(".dates", chip).replaceChildren(String(n), el("span", { class: "visually-hidden" }, n === 1 ? " date" : " dates"));
+  }
+  for (const option of $("#pick").options) option.textContent = `${option.value ? groupNames[option.value] : "Everyone"} (${count(dates(option.value), "date")})`;
+}
+
+// ---------- the next date ----------
 let target = null;
+const MEANING = {
+  comments: "This is the last day to send the government your view of this document.",
+  effective: "On this day the document takes legal effect.",
+  hearing: "On this day the government listens to the public's views on a proposed rule.",
+};
+const called = (id) => groupNames[id].replace(/^(?!US\b)./, (letter) => letter.toLowerCase());
 
 function showNext() {
-  const mine = upcoming().filter((event) => forMe(items[event.item]));
-  const everyone = upcoming();
+  const everyone = upcoming(), mine = everyone.filter((event) => forMe(items[event.item]));
   const place = $("#next");
-  target = mine[0] || everyone[0] || null;
+  target = mine[0] || null;
   if (!target) {
-    place.replaceChildren(el("h2", {}, "No future date is on record"), el("p", { class: "soft" }, "The documents published so far give no date after this day."));
+    const any = everyone[0];
+    place.replaceChildren(
+      el("h2", {}, view.group ? `No date is coming up for ${called(view.group)}` : "No future date is on record"),
+      el("p", { class: "soft" }, view.group ? "That is normal. Below are the newest documents for this group." : "The documents published so far give no date after this day."),
+      ...(any && view.group ? [el("p", { class: "small soft" }, `The next date for any group is ${showDate(any.date)}: `, el("button", { type: "button", class: "title-btn", onclick: () => open(any.item) }, headline(items[any.item])), ".")] : []));
     return;
   }
   const item = items[target.item];
-  const lead = mine[0]
-    ? `Next date for ${view.group ? groupNames[view.group].replace(/^(?!US\b)./, (letter) => letter.toLowerCase()) : "everyone"}`
-    : `No coming date was matched to ${groupNames[view.group].replace(/^(?!US\b)./, (letter) => letter.toLowerCase())}. The next date for any group`;
-  const same = (mine[0] ? mine : everyone).filter((event) => event.date === target.date).length - 1;
+  const same = mine.filter((event) => event.date === target.date).length - 1;
   place.replaceChildren(
-    el("p", { class: "lead" }, lead),
+    el("p", { class: "lead" }, `Next date for ${view.group ? called(view.group) : "everyone"}`),
     el("div", { class: "clock", id: "clock", role: "timer", "aria-live": "off" }),
     el("p", { class: "what" }, markIcon(target.type), `${COMING[target.type]} ${showDate(target.date, "full")}`),
     el("h2", {}, el("button", { type: "button", class: "title-btn", onclick: () => open(item.id) }, headline(item))),
     el("p", { class: "small soft" }, [item.name, data.kinds[item.kind].toLowerCase(), same > 0 ? `${count(same, "more date")} on the same day` : ""].filter(Boolean).join(" · ")),
-    el("p", { class: "small soft" }, target.type === "comments"
-      ? "The document gives a day, not an hour. The clock runs to the end of that day in Washington, DC."
-      : "The clock runs to the start of that day in Washington, DC."));
+    el("p", { class: "small" }, MEANING[target.type]));
   tick();
 }
 
+// Whole days, as in the list below. In the last two days, hours and minutes in Washington, DC.
 function tick() {
   const clock = $("#clock");
   if (!clock || !target) return;
-  if (view.asOf) {
-    const days = daysBetween(today(), target.date);
-    clock.className = "clock days-only";
-    clock.replaceChildren(el("div", {}, el("b", {}, String(days)), el("span", {}, `${days === 1 ? "day" : "days"} after ${showDate(today(), "medium")}`)));
-    return;
-  }
-  const left = Date.parse(target.at) - Date.now();
-  if (left <= 0) { showAll(); return; }
-  const parts = [[Math.floor(left / DAY), "day"], [Math.floor(left / 3600000) % 24, "hour"], [Math.floor(left / 60000) % 60, "minute"], [Math.floor(left / 1000) % 60, "second"]];
-  clock.className = "clock";
-  clock.replaceChildren(...parts.map(([value, name], place) => el("div", {}, el("b", {}, place ? String(value).padStart(2, "0") : String(value)), el("span", {}, value === 1 ? name : name + "s"))));
+  const left = Date.parse(target.at) - Date.now(), days = daysBetween(today(), target.date);
+  if (!view.asOf && left <= 0) { showAll(); return; }
+  const hour = Math.floor(left / 3600000), minute = Math.floor(left / 60000) % 60;
+  const parts = view.asOf ? [[days, `${days === 1 ? "day" : "days"} after ${showDate(today(), "medium")}`]]
+    : days > 2 ? [[days, "days from today"]]
+    : [[hour, hour === 1 ? "hour" : "hours"], [minute, `${minute === 1 ? "minute" : "minutes"}, on Washington, DC time`]];
+  clock.replaceChildren(...parts.map(([value, name]) => el("div", {}, el("b", {}, String(value)), el("span", {}, name))));
 }
 
 // ---------- coming up ----------
@@ -168,14 +181,15 @@ function showSoon() {
         el("p", { class: "what" }, markIcon(event.type), `${COMING[event.type]} · ${item.name}`),
         el("button", { type: "button", class: "title-btn", onclick: () => open(item.id) }, headline(item))));
   };
-  $("#soon").replaceChildren(...(mine.length ? (view.allDates ? mine : mine.slice(0, PAGE)).map(line) : [el("li", { style: "display:block" }, "No coming date was matched to this group.")]));
+  $("#soon").replaceChildren(...(mine.length ? (view.allDates ? mine : mine.slice(0, PAGE)).map(line) : []));
+  $("#coming-head").hidden = !mine.length;
   $("#soon-more").replaceChildren(...(mine.length > PAGE ? [el("button", { type: "button", class: "btn", onclick: () => { view.allDates = !view.allDates; showSoon(); $("#soon-more button").focus(); } },
     view.allDates ? "Show fewer dates" : `Show all ${mine.length} dates`)] : []));
   // The rules match some documents to no group. Those can still concern the reader, so a line here always says that they exist.
   const loose = view.group ? coming.filter((event) => !items[event.item].groups.length) : [];
   $("#loose").replaceChildren(...(loose.length ? [el("details", { class: "others" }, el("summary", {}, `${count(loose.length, "more date")} matched to no group, which may concern you`), el("ul", { class: "soon" }, loose.map(line)))] : []));
   // With few dates to show there is room for the newest documents as well.
-  const newest = mine.length <= 3 ? published(today(), 365).slice(0, 3) : [];
+  const newest = mine.length <= 3 ? published(today(), 365).slice(0, mine.length ? 3 : 5) : [];
   $("#latest").replaceChildren(...(newest.length ? [el("h3", {}, "Latest published"), el("ul", { class: "soon" }, newest.map((item) => el("li", {},
     el("div", { class: "when" }, el("b", {}, showDate(item.published, "medium")), el("span", {}, howFar(-daysBetween(item.published, today())))),
     el("div", {}, el("p", { class: "what" }, markIcon("changed"), `${data.kinds[item.kind]} · ${item.name}`),
@@ -468,7 +482,7 @@ function row(item, day) {
       item.effective_quote && !data.events.some((event) => event.item === item.id && event.type === "effective") &&
         el("p", { class: "small soft" }, `On its effective date it says: “${clip(item.effective_quote, 190)}”`),
       later.length > 0 && el("p", { class: "small later" }, `Read it together with ${later.map((change) => change.name).join(" and ")}, which came later and changed how this applies.`),
-      warnings(item, day).length > 0 && el("p", { class: "pro" }, "Needs a professional reader"),
+      warnings(item, day).length > 0 && el("p", { class: "pro" }, "Read the full document. ", el("a", { href: "method.html#reader" }, "Why?")),
       mine && el("p", { class: "why" }, `Listed for this group because: ${lower(mine.why[0].text)}${mine.why.length > 1 ? `, and ${count(mine.why.length - 1, "more reason")}` : ""}.`)));
 }
 

@@ -30,7 +30,7 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--site-bar) + 1rem); }
 body {
   margin: 0; background: var(--page); color: var(--ink);
   font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -49,10 +49,6 @@ li + li { margin-top: .35rem; }
 .small { font-size: .875rem; }
 .skip { position: absolute; left: -99rem; }
 .skip:focus { left: 1rem; top: .5rem; background: var(--surface); padding: .5rem .8rem; z-index: 9; }
-nav.home-link { padding-block: .45rem; font-size: .875rem; }
-.home-link a { display: inline-block; padding: .15rem 0; color: var(--ink-2); text-decoration: none; }
-.home-link a::before { content: "\2190\00a0"; }
-.home-link a:hover { color: var(--ink); text-decoration: underline; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Header and footer */
@@ -192,3 +188,8 @@ input[type="search"], select { font: inherit; font-weight: 400; color: var(--ink
 .fold > summary { color: var(--ink); font-size: 1rem; padding-block: .95rem; }
 .deeper-head p, .fold p { max-width: 74ch; }
 .onward { margin-top: 1.4rem; padding-top: .9rem; border-top: 1px solid var(--line); color: var(--ink); }
+/* On a wide screen the bar above already shows the name. */
+@media (min-width: 640px) { .brand { display: none; } .top nav { margin-right: auto; } }
+/* On a phone the year goes under the name, so the tax paid is in view. */
+.end-under { display: none; }
+@media (max-width: 34rem) { th.end, td.end { display: none; } .end-under { display: block; } }

@@ -91,7 +91,7 @@ function s(tag, attrs, text) {
 function drawDollar() {
   const d = state.data.dollar, box = $("dollar-chart");
   const table = $("dollar-table");
-  if (!d) { box.replaceChildren(); table.replaceChildren(); $("dollar-key").replaceChildren(); $("dollar-title").textContent = "Nothing is sold in this case."; $("dollar-take").textContent = ""; return; }
+  if (!d) { box.replaceChildren(); table.replaceChildren(); $("dollar-key").replaceChildren(); $("partner-key").replaceChildren(); $("dollar-title").textContent = "Nothing is sold in this case."; $("dollar-take").textContent = ""; return; }
   const loss = d.gain_tenths < 0, n = d.year;
   $("dollar-title").textContent = `Each $1.00 from selling ${d.investment} in ${n}`;
 
@@ -170,6 +170,9 @@ function drawDollar() {
 
   $("dollar-key").replaceChildren(...d.tiers.map((t, i) => h("li", {}, h("span", { class: "swatch", style: `background:var(--t${i + 1})`, "aria-hidden": "true" }),
     `${i ? i + ". " : ""}${t.label} `, num(`${n}.w.${traceOf[t.key]}`, cents(t.tenths)))));
+
+  // every partner by name, because a narrow bar has no room for one
+  $("partner-key").replaceChildren(...d.partners.map((p) => h("li", {}, swatch(p.id), h("b", {}, p.name), h("span", {}, `${cents(p.cash)} in cash`), h("span", {}, `${cents(p.gain)} of ${loss ? "loss" : "gain"}`))));
 
   // cash to gain
   const total = Math.abs(d.gain_tenths), scale = total > 1000 ? 1000 / total : 1;
@@ -343,8 +346,10 @@ function draw() { drawDollar(); drawStats(); drawYears(); drawCash(); drawLifeti
 function drawStats() {
   const n = state.data.years[state.data.years.length - 1];
   $("stats").replaceChildren(...[
-    [`${n}.w.carry`, `carried interest paid in ${n}`], [`${n}.B7`, "of the general partner's long-term gain becomes short-term"],
-    [`${n}.k1.endowment.1`, "of the endowment's income is taxable business income"], [`${n}.t1446`, "withheld on the foreign investor's business income"],
+    [`${n}.w.carry`, `carried interest paid in ${n}. This is the general partner's share of the profit, for running the fund.`],
+    [`${n}.B7`, "of that profit was held three years or less, so it is taxed at the higher short-term rates."],
+    [`${n}.k1.endowment.1`, "of business income reaches the endowment. An endowment usually pays no tax, but it does on this part."],
+    [`${n}.t1446`, "is held back from the foreign investor and sent to the IRS, because its share of the business income is taxed in the US."],
   ].map(([id, text]) => h("div", { class: "stat" }, h("b", {}, cell(id) ? num(id) : "$0"), h("span", {}, text))));
 }
 function drawYears() {
@@ -399,7 +404,7 @@ function drawForm() {
         h("div", { class: "cap" }, h("span", {}, "Beginning capital account"), num(L.begin), h("span", {}, "Capital contributed"), num(L.contributed), h("span", {}, "Current-year net income (loss)"), num(L.income),
           h("span", {}, "Withdrawals and distributions"), num(L.distributed, `(${usd(cell(L.distributed).v)})`), h("span", { class: "end" }, "Ending capital account"), h("span", { class: "end" }, num(L.end)))),
       h("div", {}, h("div", { class: "part" }, "Part III  Partner's share of the year's items"), h("div", { class: "boxes" }, h("div", {}, LEFT.map(boxOf)), h("div", {}, RIGHT.map(boxOf))))),
-    h("div", { class: "form-foot" }, "Boxes and codes follow the 2026 form for every year shown, with two exceptions: box 19 uses code F only from 2025, and box 13 uses code ZZ for individuals only from 2026. The real 2022 form used code W where this page shows AE, and code AH where it shows AM. On a small screen, empty boxes are hidden."));
+    h("div", { class: "form-foot" }, "Boxes and codes follow the 2026 form for every year shown, with two exceptions: box 19 uses code F only from 2025, and box 13 uses code ZZ for individuals only from 2026. The real 2022 form used code W where this page shows AE, and code AH where it shows AM. Boxes with nothing in them are left out here."));
   const statements = k.statements.filter((x) => x.rows.length && x.rows.every((r) => r[2]));
   const open = new Set([...$("statements").children].filter((x) => x.open).map((x) => x.dataset.title));  // a statement the reader opened stays open
   $("statements").replaceChildren(...statements.map((x) => h("details", { class: "statement", "data-title": x.title, open: open.has(x.title) }, h("summary", {}, h("h3", {}, x.title)),

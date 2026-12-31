@@ -180,7 +180,116 @@ const Draw = (() => {
 
   // The things beside the path. Each stands on the ground and is written once,
   // facing left. Turned around, it faces right. "size" is [width, depth, height].
+  // "live" adds what moves, a few shapes on top of the finished picture. "hops"
+  // is for people, who cheer when a door was right.
+  const PEOPLE = {
+    maya: { skin: "#c98a5e", hair: "#2a1a14", shirt: "#ffffff", apron: "#c22c22", bun: true },
+    guest: { skin: "#f0c6a0", hair: "#7a4a22", shirt: "#3f7fbf" },
+    guest2: { skin: "#8a5a3c", hair: "#17110e", shirt: "#e9b949" },
+    guest3: { skin: "#e3ab82", hair: "#c9ced3", shirt: "#5a9a78" },
+    coder: { skin: "#eec39a", hair: "#17110e", shirt: "#5b5f97", screen: true },
+    banker: { skin: "#e3b18b", hair: "#4a3020", shirt: "#232a31", tie: "#c22c22", bag: true },
+    clerk: { skin: "#a8704a", hair: "#17110e", shirt: "#4a5a68", tie: "#ffffff", paper: true },
+  };
+  function person(look) {
+    return {
+      size: [1, 0.6, 2.35],
+      hops: true,
+      build(m) {
+        const cloth = shades(look.shirt);
+        const skin = shades(look.skin);
+        const hair = shades(look.hair);
+        m.box(0.24, 0.12, 0, 0.22, 0.32, 0.62, "ink");
+        m.box(0.54, 0.12, 0, 0.22, 0.32, 0.62, "ink");
+        m.box(0.02, 0.16, 0.66, 0.16, 0.26, 0.66, cloth);
+        m.box(0.16, 0.08, 0.6, 0.68, 0.42, 0.8, cloth);
+        m.box(0.82, 0.16, 0.66, 0.16, 0.26, 0.66, cloth);
+        m.front(0.16, 0.5, 0.6, 0.68, (q) => {
+          if (look.apron) {
+            q(0.1, -0.12, 0.48, 0.66, look.apron);
+            q(0.16, 0.54, 0.06, 0.26, look.apron);
+            q(0.46, 0.54, 0.06, 0.26, look.apron);
+          }
+          if (look.tie) q(0.3, 0.3, 0.09, 0.48, look.tie);
+        });
+        m.box(0.24, 0.06, 1.42, 0.52, 0.44, 0.5, skin);
+        m.box(0.2, 0.02, 1.84, 0.6, 0.5, 0.2, hair);
+        m.box(0.2, 0.02, 1.5, 0.6, 0.14, 0.4, hair);
+        if (look.bun) m.box(0.36, 0.1, 2.02, 0.28, 0.28, 0.24, hair);
+        m.front(0.24, 0.5, 1.42, 0.52, (q) => {
+          q(0.11, 0.2, 0.07, 0.11, INK);
+          q(0.34, 0.2, 0.07, 0.11, INK);
+        });
+        if (look.bag) m.box(0.86, 0.2, 0.3, 0.12, 0.38, 0.32, shades("#8a5a30"));
+        if (look.screen || look.paper) {
+          m.box(0.22, 0.52, 0.86, 0.56, 0.06, 0.4, look.paper ? "paper" : "ink");
+          m.front(0.22, 0.58, 0.86, 0.56, (q) => [0, 1, 2].forEach((i) => q(0.08, 0.08 + i * 0.1, i === 1 ? 0.24 : 0.36, 0.04, look.paper ? "#7b8791" : m.colors.accent)));
+        }
+      },
+    };
+  }
+
+  // The three shades of a box from one color.
+  function shades(hex) {
+    const part = (i) => parseInt(hex.slice(i, i + 2), 16);
+    const mix = (k) => `#${[1, 3, 5].map((i) => Math.round(part(i) * k).toString(16).padStart(2, "0")).join("")}`;
+    return [hex, mix(0.84), mix(0.68)];
+  }
+
   const MODELS = {
+    ...Object.fromEntries(Object.entries(PEOPLE).map(([name, look]) => [name, person(look)])),
+    cafe: {
+      size: [3.8, 2.9, 4.1],
+      build(m) {
+        m.box(0, 0, 0, 3.8, 2.3, 2, "paper");
+        m.box(0.12, 0.12, 2, 3.56, 2.06, 0.2, "ink");
+        m.front(0, 2.3, 0, 3.8, (q) => {
+          q(0.3, 0, 0.75, 1.15, INK);
+          q(0.92, 0.5, 0.06, 0.16, "#ffffff");
+          q(1.4, 0.4, 2.1, 0.75, "#3b4a57");
+          q(1.4, 0.32, 2.1, 0.08, INK);
+          for (let i = 0; i < 4; i++) q(1.56 + i * 0.5, 0.4, 0.22, 0.26, i % 2 ? "#ffffff" : m.tone("fee")[0]);
+        });
+        m.awning(0, 2.3, 1.25, 3.8, 0.55, 0.4);
+        m.cup(1.9, 1.15, 2.2, 0.72, 1.05);
+      },
+      live(m, time) {
+        m.steam(1.9, 1.15, 3.3, time, 0.2, 1.3);
+      },
+    },
+    cups: {
+      size: [2.6, 1.6, 1.7],
+      build(m) {
+        m.cup(0.75, 0.6, 0, 0.6, 0.95);
+        m.cup(1.95, 0.95, 0, 0.42, 0.62);
+      },
+      live(m, time) {
+        m.steam(0.75, 0.6, 1, time, 0.15, 0.9);
+      },
+    },
+    phone: {
+      size: [2.1, 0.35, 3.9],
+      build(m) {
+        m.box(0, 0, 0, 2.1, 0.35, 3.9, "ink");
+        m.front(0, 0.35, 0, 2.1, (q) => {
+          q(0.12, 0.14, 1.86, 3.6, "#ffffff");
+          q(0.12, 3.1, 1.86, 0.64, m.colors.accent);
+          q(0.3, 3.32, 0.95, 0.18, INK);
+          for (let i = 0; i < 3; i++) {
+            q(0.28, 2.42 - i * 0.66, 0.42, 0.46, "#dfe4e8");
+            q(0.39, 2.5 - i * 0.66, 0.2, 0.26, "#6b3f22");
+            q(0.84, 2.68 - i * 0.66, 0.9 - i * 0.14, 0.12, INK);
+            q(0.84, 2.48 - i * 0.66, 0.55, 0.09, "#9aa5ae");
+          }
+          q(0.28, 0.32, 1.54, 0.5, INK);
+        });
+      },
+      live(m, time) {
+        // A new order lights up, one after the other.
+        const i = Math.floor(time * 1.4) % 3;
+        m.front(0, 0.35, 0, 2.1, (q) => q(1.55, 2.44 - i * 0.66, 0.26, 0.26, "#00b894"));
+      },
+    },
     courthouse: {
       size: [4.4, 3.4, 3],
       build(m) {
@@ -275,6 +384,13 @@ const Draw = (() => {
           });
         }
       },
+      live(m, time) {
+        for (let i = 0; i < 3; i++) {
+          m.front(i * 1.4, 1.3, 0, 1.3, (q) => {
+            for (let r = 0; r < 8; r++) if (Math.sin(time * (3 + ((r * 5 + i) % 4)) + r * 2 + i) > 0.2) q(0.22 + (r % 2) * 0.16, 0.27 + r * 0.32, 0.09, 0.09, "#ffd04d");
+          });
+        }
+      },
     },
     chip: {
       size: [3, 3, 0.4],
@@ -289,6 +405,7 @@ const Draw = (() => {
     },
     cloud: {
       size: [3.4, 1.2, 3.4],
+      drifts: true,
       build(m) {
         m.cloud(1.7, 0.6, 2.1, 1.25);
       },
@@ -372,6 +489,10 @@ const Draw = (() => {
         m.windows(3.6, 2.4, 1.3, 6, 2, "#ffffff");
         m.box(0.35, 0.35, 1.3, 0.5, 0.5, 1.9, "paper");
         m.box(1.35, 0.35, 1.3, 0.5, 0.5, 1.4, "paper");
+      },
+      live(m, time) {
+        m.steam(0.6, 0.6, 3.25, time, 0.32, 1.9);
+        m.steam(1.6, 0.6, 2.75, time + 0.6, 0.28, 1.7);
       },
     },
     containers: {
@@ -486,6 +607,58 @@ const Draw = (() => {
         pen.shape([p(x, y + d, z), p(x + w, y + d, z), p(x + w, y + d / 2, z + h), p(x, y + d / 2, z + h)], turned ? right : left);
         pen.shape([p(x + w, y + d, z), p(x + w, y, z), p(x + w, y + d / 2, z + h)], turned ? paperLeft : paperRight);
       },
+      // A round cup with a handle, full of coffee.
+      cup(x, y, z, r, high) {
+        const [cx, cy] = at(x, y);
+        const { ctx, T, X, Y } = pen;
+        const wide = r * T * Math.SQRT2;
+        const low = wide * 0.74;
+        const px = X(cx, cy);
+        const foot = Y(cx, cy, z);
+        const rim = Y(cx, cy, z + high);
+        ctx.beginPath();
+        ctx.ellipse(px + wide * 0.96, (foot + rim) / 2, wide * 0.36, high * T * 0.28, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = paperRight;
+        ctx.lineWidth = Math.max(1.5, wide * 0.17);
+        ctx.stroke();
+        const side = (from, to, fill) => {
+          // A band of the cup between two heights, each from 0 to 1.
+          const w = (t) => low + (wide - low) * t;
+          const h = (t) => foot + (rim - foot) * t;
+          ctx.beginPath();
+          ctx.moveTo(px - w(to), h(to));
+          ctx.lineTo(px - w(from), h(from));
+          ctx.ellipse(px, h(from), w(from), w(from) / 2, 0, Math.PI, 0, true);
+          ctx.lineTo(px + w(to), h(to));
+          ctx.ellipse(px, h(to), w(to), w(to) / 2, 0, 0, Math.PI, false);
+          ctx.fillStyle = fill;
+          ctx.fill();
+        };
+        side(0, 1, paperLeft);
+        side(0.32, 0.68, colors.tones.fee[1]);
+        const oval = (k, fill) => {
+          ctx.beginPath();
+          ctx.ellipse(px, rim, wide * k, (wide * k) / 2, 0, 0, Math.PI * 2);
+          ctx.fillStyle = fill;
+          ctx.fill();
+        };
+        oval(1, paperTop);
+        oval(0.82, "#5a3218");
+      },
+      // Puffs that rise and fade.
+      steam(x, y, z, time, size, rise) {
+        const [cx, cy] = at(x, y);
+        const { ctx, T, X, Y } = pen;
+        for (let i = 0; i < 4; i++) {
+          const t = (time * 0.3 + i / 4) % 1;
+          ctx.globalAlpha = 0.75 * Math.min(1, t * 5) * (1 - t);
+          ctx.beginPath();
+          ctx.arc(X(cx, cy) + Math.sin(t * 5 + i * 2) * T * 0.14, Y(cx, cy, z + t * rise), (size + size * 1.3 * t) * T, 0, Math.PI * 2);
+          ctx.fillStyle = "#ffffff";
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      },
       cloud(x, y, z, r) {
         const { ctx, T, X, Y } = pen;
         const [cx, cy] = at(x, y);
@@ -589,20 +762,52 @@ const Draw = (() => {
     let pen = null;
     let world = null;
     let rooms = [];
-    let sprites = new Map();
     let look = "";
+
+    // In the story every room has its own color. A kit holds everything that
+    // depends on it, and "use" says which one the next lines draw with.
+    let kits = new Map();
+    function use(kit) {
+      colors = kit.colors;
+      pen = kit.pen;
+    }
 
     function prepare(game, view, accent, dark) {
       const now = `${view.T}|${view.dpr}|${accent}|${dark}`;
       if (now === look && world === game.world) return;
-      if (now !== look) sprites = new Map();
+      if (now !== look) kits = new Map();
       look = now;
       T = view.T;
       dpr = view.dpr;
-      colors = palette(accent, dark);
-      pen = penFor(ctx, T, colors);
       world = game.world;
-      rooms = world.rooms.map((room) => ({ room, ...outline(world, room, T), scenery: placeScenery(room) }));
+      let own = accent;
+      rooms = world.rooms.map((room) => {
+        own = room.plan.accent || own;
+        if (!kits.has(own)) {
+          const tones = palette(own, dark);
+          kits.set(own, { accent: own, colors: tones, pen: penFor(ctx, T, tones), sprites: new Map() });
+        }
+        return { room, kit: kits.get(own), ...outline(world, room, T), scenery: placeScenery(room) };
+      });
+      use(rooms[0].kit);
+    }
+
+    // The ground. Where the color changes, the border runs under the bridge.
+    function ground() {
+      let x = Infinity;
+      let y = Infinity;
+      const far = 300;
+      rooms.forEach(({ room, kit }, k) => {
+        if (k) {
+          const { bridge } = rooms[k - 1].room;
+          if (room.odd) x = bridge.x + 0.5;
+          else y = bridge.y + 0.5;
+          if (kit !== rooms[k - 1].kit) {
+            const [a, b] = [Math.min(x, bridge.x + far), Math.min(y, bridge.y + far)];
+            pen.shape([[a, b, -FLOAT], [a, b - far * 2, -FLOAT], [a - far * 2, b - far * 2, -FLOAT], [a - far * 2, b, -FLOAT]], kit.colors.field);
+          }
+        }
+      });
     }
 
     // Pulls a value toward its goal, for doors and tiles that move a little.
@@ -728,19 +933,28 @@ const Draw = (() => {
       const state = game.state[room.index];
       const { tones } = colors;
       const doors = game.doors[room.index] || [];
+      const add = (depth, paint) =>
+        list.push({
+          depth,
+          paint: () => {
+            use(entry.kit);
+            paint();
+          },
+        });
       for (const t of room.tiles) {
         const { x, y } = t;
         const depth = x + y + 1;
         if (t.kind === "wall") {
           const high = t.v === room.wall ? WALL : room.plan.high || BLOCK;
-          list.push({ depth, paint: () => pen.box(x, y, 0, 1, 1, high, colors.wall, true) });
+          add(depth, () => pen.box(x, y, 0, 1, 1, high, colors.wall, true));
         } else if (t.kind === "gate") {
           const up = ease(t, state.solved ? 0 : 1, dt, 9);
-          if (up > 0.03) list.push({ depth, paint: () => gate(t, room, BLOCK * up) });
+          if (up > 0.03) add(depth, () => gate(t, room, BLOCK * up));
         } else if (t.kind === "door") {
           const i = doors.findIndex((d) => d.tile === t);
-          if (i < 0) {
-            list.push({ depth, paint: () => pen.box(x, y, 0, 1, 1, WALL, colors.wall, true) });
+          // No door here, or one that was closed for two cents.
+          if (i < 0 || game.run.forks[room.index].out === i) {
+            add(depth, () => pen.box(x, y, 0, 1, 1, WALL, colors.wall, true));
             continue;
           }
           const open = game.open.has(t);
@@ -753,17 +967,17 @@ const Draw = (() => {
             const right = fork.right === i;
             pen.onTop(x + 0.04, y + 0.04, 0.001, 0.92, 0.92, right ? colors.accent : tones.fee[0]);
           }
-          if (up > 0.03) list.push({ depth, paint: () => door(t, room, i, WALL * up, aimed, seen && fork.right === i) });
+          if (up > 0.03) add(depth, () => door(t, room, i, WALL * up, aimed, seen && fork.right === i));
         } else if (t.kind === "toll") {
           const { side } = room;
           const c = { x: x + 0.5, y: y + 0.5 };
           for (const s of [-0.46, 0.46]) {
             const px = c.x + side.x * s - 0.07;
             const py = c.y + side.y * s - 0.07;
-            list.push({ depth: px + py + 0.14, paint: () => pen.box(px, py, 0, 0.14, 0.14, 1.05, tones.fee) });
+            add(px + py + 0.14, () => pen.box(px, py, 0, 0.14, 0.14, 1.05, tones.fee));
           }
         } else if (t.kind === "interest" && !game.calm && !game.on.has(t)) {
-          list.push({ depth, paint: () => token(t, fx) });
+          add(depth, () => token(t, fx));
         }
       }
     }
@@ -865,8 +1079,50 @@ const Draw = (() => {
       }
       ctx.stroke();
       const text = String(fx ? fx.shown : game.run.cents);
-      label(text, 0, 0, r * (text.length > 2 ? 0.74 : 0.98) * small, colors.coin.text);
+      label(text, 0, ry * 0.26, r * (text.length > 2 ? 0.66 : 0.8) * small, colors.coin.text);
+      face(rx, ry, fx, c);
       ctx.restore();
+    }
+
+    // Two eyes that look where the coin goes. They blink, they shut after a
+    // hit, and they smile after a right door.
+    function face(rx, ry, fx, c) {
+      const look = fx ? fx.look : { x: 0.4, y: -0.2 };
+      const happy = fx && fx.cheer > 0;
+      const hurt = !happy && (c.safe > 0.7 || (fx && fx.hurt > 0));
+      const shut = fx && fx.alive && fx.time % 3.4 < 0.12;
+      ctx.strokeStyle = colors.coin.text;
+      ctx.fillStyle = colors.coin.text;
+      ctx.lineWidth = Math.max(1.2, rx * 0.085);
+      for (const side of [-1, 1]) {
+        const x = side * rx * 0.25 + look.x * rx * 0.07;
+        const y = -ry * 0.36 + look.y * ry * 0.05;
+        const s = rx * 0.13;
+        ctx.beginPath();
+        if (hurt) {
+          ctx.moveTo(x + side * s, y - s);
+          ctx.lineTo(x - side * s * 0.7, y);
+          ctx.lineTo(x + side * s, y + s);
+          ctx.stroke();
+        } else if (happy) {
+          ctx.moveTo(x - s, y + s * 0.5);
+          ctx.lineTo(x, y - s * 0.6);
+          ctx.lineTo(x + s, y + s * 0.5);
+          ctx.stroke();
+        } else if (shut) {
+          ctx.moveTo(x - s, y);
+          ctx.lineTo(x + s, y);
+          ctx.stroke();
+        } else {
+          ctx.ellipse(x, y, s, s * 1.25, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(x + look.x * s * 0.42, y + look.y * s * 0.5, s * 0.5, 0, Math.PI * 2);
+          ctx.fillStyle = colors.coin.face;
+          ctx.fill();
+          ctx.fillStyle = colors.coin.text;
+        }
+      }
     }
 
     function shadow(x, y, r, lift) {
@@ -898,19 +1154,25 @@ const Draw = (() => {
       const ox = view.focusX - pen.X(view.x, view.y);
       const oy = view.focusY - pen.Y(view.x, view.y);
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.fillStyle = colors.field;
+      ctx.fillStyle = rooms[0].kit.colors.field;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.setTransform(dpr, 0, 0, dpr, Math.round(ox * dpr), Math.round(oy * dpr));
+      ground();
 
       const edge = { left: -ox - T * 2, right: view.w - ox + T * 2, top: -oy - T * 2, bottom: view.h - oy + T * 3 };
       const seen = rooms.filter(({ box }) => box.right > edge.left && box.left < edge.right && box.bottom + T * 2 > edge.top && box.top < edge.bottom);
 
       if (!view.plain) for (const entry of rooms) sign(entry);
-      ctx.fillStyle = colors.low;
-      for (const { path } of seen) ctx.fill(path.shadow);
+      for (const { path, kit } of seen) {
+        ctx.fillStyle = kit.colors.low;
+        ctx.fill(path.shadow);
+      }
 
       const list = [];
+      const alive = fx && fx.alive;
       for (const entry of rooms) {
+        const { kit } = entry;
+        use(kit);
         for (const s of entry.scenery) {
           const left = pen.X(s.x, s.y + s.b);
           const right = pen.X(s.x + s.a, s.y);
@@ -918,10 +1180,24 @@ const Draw = (() => {
           if (right < edge.left || left > edge.right || bottom < edge.top || pen.Y(s.x, s.y, 6) > edge.bottom) continue;
           // A flat shadow, then the picture of the model.
           pen.shape([[s.x, s.y + s.b, -FLOAT], [s.x + s.a, s.y + s.b, -FLOAT], [s.x + s.a + 0.9, s.y + s.b - 0.5, -FLOAT], [s.x + s.a + 0.9, s.y - 0.5, -FLOAT], [s.x + s.a, s.y, -FLOAT], [s.x, s.y, -FLOAT]], colors.low);
-          const art = sprite(sprites, s.name, s.turned, T, colors, dpr);
-          const px = pen.X(s.x, s.y) - art.left;
-          const py = pen.Y(s.x, s.y, -FLOAT) - art.top;
-          list.push({ depth: s.x + s.y + (s.a + s.b) / 2 - 2, paint: () => ctx.drawImage(art.canvas, px, py, art.wide, art.high) });
+          const art = sprite(kit.sprites, s.name, s.turned, T, colors, dpr);
+          const model = MODELS[s.name];
+          const own = Math.abs(s.x * 1.7 + s.y); // so that they do not all move together
+          let px = pen.X(s.x, s.y) - art.left;
+          let py = pen.Y(s.x, s.y, -FLOAT) - art.top;
+          if (alive && model.drifts) px += Math.sin(fx.time * 0.5 + own) * T * 0.5;
+          if (alive && model.hops) py -= Math.abs(Math.sin(fx.time * (fx.cheer > 0 ? 8 : 2.2) + own)) * T * (fx.cheer > 0 ? 0.55 : 0.09);
+          list.push({
+            depth: s.x + s.y + (s.a + s.b) / 2 - 2,
+            paint: () => {
+              ctx.drawImage(art.canvas, px, py, art.wide, art.high);
+              if (!alive || !model.live) return;
+              ctx.save();
+              ctx.translate(kit.pen.X(s.x, s.y), kit.pen.Y(s.x, s.y, -FLOAT));
+              model.live(modelTools(kit.pen, s.turned), fx.time + own);
+              ctx.restore();
+            },
+          });
         }
       }
       // These come first, so the path never disappears under them.
@@ -931,6 +1207,7 @@ const Draw = (() => {
 
       for (const entry of seen) {
         const { path } = entry;
+        use(entry.kit);
         ctx.fillStyle = colors.slab[0];
         ctx.fill(path.left);
         ctx.fillStyle = colors.slab[1];
@@ -947,6 +1224,8 @@ const Draw = (() => {
         floor(entry, game, fx, dt);
       }
 
+      const here = rooms[game.room].kit;
+      use(here);
       if (fx) {
         for (const d of fx.dust) pen.disc(d.x, d.y, 0, 0.16 * d.life, colors.dark ? "rgba(240, 242, 244, 0.35)" : "rgba(20, 24, 28, 0.22)");
         if (fx.mark) {
@@ -967,7 +1246,11 @@ const Draw = (() => {
         ctx.stroke();
       }
 
-      for (const entry of seen) raised(list, entry, game, fx, dt);
+      for (const entry of seen) {
+        use(entry.kit);
+        raised(list, entry, game, fx, dt);
+      }
+      use(here);
       if (!game.calm) {
         for (const f of game.fees) {
           if (f.size < 0.1) continue;
@@ -982,6 +1265,7 @@ const Draw = (() => {
       list.push({ depth: c.x + c.y, paint: () => coin(game, fx) });
       list.sort((a, b) => a.depth - b.depth);
       for (const it of list) it.paint();
+      use(here);
 
       if (fx) {
         for (const b of fx.bits) {

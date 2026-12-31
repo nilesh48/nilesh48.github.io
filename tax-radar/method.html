@@ -15,12 +15,26 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23122033'/%3E%3Ccircle cx='12' cy='12' r='6' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M12 12 20 5' stroke='%23f47230' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="projects.css">
 <script type="module" src="js/method.js"></script>
 <script src="js/folds.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<nav class="home-link wrap" aria-label="Portfolio"><a href="../">Nilesh K's projects</a></nav>
+<nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Tax Radar</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover><ol>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> Split a fund's sale between its partners</a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> Find a price that works for both sides</a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> Sell a company and see who is repaid</a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> Five calculators for investments and tax</a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> Look up what a company paid in income tax</a></li>
+<li><a href="../second-look/"><b>Second Look</b> Correct an old portfolio and watch it change</a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> Find the mistake in a set of tax forms</a></li>
+<li><a href="../tax-radar/" aria-current="true"><b>Tax Radar</b> See which new tax rules may be about you</a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> See if a zone fund beats paying the tax now</a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> Work out what a small edge is worth</a></li>
+<li><a href="../dollar-run/"><b>Dollar Run</b> A game: you are one dollar in a coffee shop</a></li>
+</ol></div></nav>
 <header class="bar"><div class="wrap">
   <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M12 12 19 5" stroke="var(--comments)" stroke-width="2.6"/></svg>Tax Radar</a>
   <nav aria-label="Pages"><a href="index.html">Radar</a><a href="trends.html">Trends</a><a href="method.html" aria-current="page">How it works</a></nav>
@@ -87,7 +101,7 @@
   </div>
 </details>
 <details class="fold" id="reader">
-  <summary><h2>“Needs a professional reader”</h2><span>When a summary cannot settle something important</span></summary>
+  <summary><h2>“Read the full document”</h2><span>When a summary cannot settle something important</span></summary>
   <div class="inside prose">
     <p>This mark appears when an abstract cannot settle something important. The reasons are: the document announces rules that are still to come, or mentions reliance, an election, transition relief, applicability dates or a reportable transaction; official dates disagree, do not exist or had to be read from the text; a final rule may finish only part of a proposal; the official source gives no abstract; the document is long; or the rules found no topic. A document without the mark still needs to be read before anyone acts on it.</p>
   </div>
@@ -114,7 +128,7 @@
 <details class="fold" id="updates">
   <summary><h2>When an update fails</h2><span>The last good data stays, and a notice says so</span></summary>
   <div class="inside prose">
-    <p>The site is set to read both sources once a day. Each source is read separately. If one does not answer or sends something that cannot be read, or the new data does not pass the checks, the last good data stays and a notice at the top of every page says that it is out of date. Every bulletin that is read again is compared with its last copy: one missing entry is kept and marked, more than one stops the update. The same notice appears when the last complete update is more than two days old.</p>
+    <p>The site is set to read both sources three times a day. Each source is read separately. If one does not answer or sends something that cannot be read, or the new data does not pass the checks, the last good data stays and a notice at the top of every page says that it is out of date. Every bulletin that is read again is compared with its last copy: one missing entry is kept and marked, more than one stops the update. The same notice appears when the last complete update is more than two days old.</p>
     <div id="changes"></div>
   </div>
 </details>

@@ -38,10 +38,6 @@ button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; background: var(--card); padding: .5rem 1rem; z-index: 9; }
-nav.home-link { max-width: 70rem; margin: 0 auto; padding: .7rem 1.25rem 0; font-size: .875rem; }
-.home-link a { display: inline-block; padding: .15rem 0; color: var(--soft); text-decoration: none; }
-.home-link a::before { content: "\2190\00a0"; }
-.home-link a:hover { color: var(--ink); text-decoration: underline; }
 
 .top, main { max-width: 70rem; margin: 0 auto; padding: 0 1.25rem; }
 .top { display: flex; align-items: center; gap: 1.5rem; padding-top: .9rem; padding-bottom: .9rem; }
@@ -247,7 +243,6 @@ tr.head th { background: var(--sunk); font-weight: 700; }
   .company { margin-bottom: .8rem; }
   .sides { grid-template-columns: 1fr 1fr; gap: .6rem; }
   .middle { grid-column: 1 / -1; order: -1; gap: .35rem; }
-  .middle label { display: none; }
   .side { padding: .65rem .75rem; } .says { font-size: .92rem; margin-top: .3rem; line-height: 1.35; }
   .rail { margin-top: .8rem; padding: 0 .6rem; }
   .rail-head { display: block; } .legend { display: flex; justify-content: space-between; margin: 0 -.6rem; font-size: .78rem; } .legend .key { margin-right: .3rem; }
@@ -265,3 +260,7 @@ tr.head th { background: var(--sunk); font-weight: 700; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bar, .zone { transition: none; } }
 @media (forced-colors: active) { .bar, .zone, .stack i, .key, .trade i, .mark { forced-color-adjust: none; } }
+html { scroll-padding-top: calc(var(--site-bar) + .75rem); }
+/* On a wide screen the bar above already shows the name. */
+@media (min-width: 46.01rem) { .brand { display: none; } .top nav { margin-left: 0; } .top .quiet { margin-left: auto; } }
+#extra { margin-top: 1rem; }

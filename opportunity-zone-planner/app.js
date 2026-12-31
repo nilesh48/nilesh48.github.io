@@ -134,8 +134,8 @@ function show(d) {
   }
   const extra = Number(d.extra_cash.total);
   $("tile-note").textContent = "What is left after all tax" + (extra
-    ? `, less ${usd(extra)} of other money put into each choice to pay tax along the way. `
-    : ". ") + "Yearly returns are measured on the full gain before tax.";
+    ? `, not counting the ${usd(extra)} of other money each choice used to pay tax along the way. `
+    : ". ") + "Yearly returns count from the full gain before tax.";
 
   drawAll();
   showYearTable(d);

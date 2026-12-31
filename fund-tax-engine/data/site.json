@@ -57,30 +57,30 @@
  "presets": [
   {
    "id": "base",
-   "name": "Base case",
-   "note": "A strong sale. The carried interest is paid in full.",
+   "name": "A strong sale",
+   "note": "Software Co. sells for $112 million. The general partner's share of the profit, called carried interest, is paid in full.",
    "inputs": {}
   },
   {
    "id": "weak",
    "name": "A weak sale",
-   "note": "Software Co. sells for $60 million, so no carried interest is paid.",
+   "note": "Software Co. sells for $60 million, so the general partner is paid no share of the profit (carried interest).",
    "inputs": {
     "software_price": 60000000
    }
   },
   {
    "id": "longer",
-   "name": "Bakery held longer",
-   "note": "Bakery Co. was bought in 2023, so its gain passes the three-year test.",
+   "name": "Bakery Co. held longer",
+   "note": "Bakery Co. was bought in 2023, a year earlier. Its gain passes the three-year test, so the general partner's share of it keeps the lower tax rate.",
    "inputs": {
     "bakery_year": 2023
    }
   },
   {
    "id": "nocatchup",
-   "name": "No catch-up",
-   "note": "The general partner earns 20% only on profit above the preferred return.",
+   "name": "No catch-up step",
+   "note": "The step that lets the general partner catch up is removed. It then earns 20% only on profit above the investors' 8% a year.",
    "inputs": {
     "catch_up": "0"
    }

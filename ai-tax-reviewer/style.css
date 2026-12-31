@@ -13,7 +13,7 @@
   }
 }
 * { box-sizing: border-box; }
-html { scroll-padding-top: 4rem; }
+html { scroll-padding-top: calc(var(--site-bar) + 4rem); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
 .wrap { max-width: 76rem; margin: 0 auto; padding-inline: 1.25rem; }
@@ -21,12 +21,8 @@ a { color: var(--accent); }
 :focus-visible { outline: 3px solid var(--series); outline-offset: 2px; border-radius: 2px; }
 .skip { position: absolute; left: -99rem; background: var(--surface); padding: .6rem 1rem; z-index: 9; }
 .skip:focus { left: 1rem; top: .5rem; }
-nav.home-link { padding-top: .5rem; font-size: .875rem; }
-.home-link a { display: inline-block; padding: .15rem 0; color: var(--ink-2); text-decoration: none; }
-.home-link a::before { content: "\2190\00a0"; }
-.home-link a:hover { color: var(--ink); text-decoration: underline; }
 
-.top { position: sticky; top: 0; z-index: 5; background: var(--page); border-bottom: 1px solid var(--line); }
+.top { position: sticky; top: var(--site-bar); z-index: 5; background: var(--page); border-bottom: 1px solid var(--line); }
 .bar { display: flex; flex-wrap: wrap; gap: .1rem 1.5rem; align-items: center; justify-content: space-between; padding-block: .55rem; }
 .brand { margin: 0; font-weight: 650; }
 nav { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; }
@@ -78,7 +74,7 @@ label select { display: block; width: 100%; margin-top: .2rem; color: var(--ink)
 button.plain { background: none; border-color: transparent; padding-inline: 0; text-decoration: underline; text-underline-offset: .2em; }
 .hint { margin: .5rem 0 0; }
 .hint:empty { display: none; }
-.answer { position: sticky; top: 4rem; background: var(--surface); border: 1px solid var(--line-strong); padding: 1rem 1.15rem 1.15rem; max-height: calc(100vh - 5rem); overflow: auto; }
+.answer { position: sticky; top: calc(var(--site-bar) + 4rem); background: var(--surface); border: 1px solid var(--line-strong); padding: 1rem 1.15rem 1.15rem; max-height: calc(100vh - var(--site-bar) - 5rem); overflow: auto; }
 .answer h3 { margin: 0 0 .5rem; }
 .answer label { margin-bottom: .7rem; }
 .row { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -98,8 +94,7 @@ td.n, th.n { text-align: right; white-space: nowrap; }
 .k1 th[scope="row"] { font-weight: 400; min-width: 11rem; position: sticky; left: 0; background: var(--surface); }
 .k1 tr.group th { font-weight: 650; padding-top: .8rem; border-bottom-color: var(--line-strong); }
 .k1 .tie { background: color-mix(in srgb, var(--band) 55%, var(--surface)); }
-.k1 .tie-first { border-left: 1px solid var(--line-strong); }
-.k1 .check { position: sticky; right: 0; border-left: 1px solid var(--line-strong); }
+.k1 .tie-last { border-right: 1px solid var(--line-strong); }
 td.hit, li.hit, p.hit { background: var(--mark); box-shadow: inset 0 0 0 1.5px var(--mark-line); font-weight: 650; }
 li.hit, p.hit { font-weight: 400; padding: .2rem .4rem; }
 .tie-toggle { margin: .5rem 0; }
@@ -154,7 +149,6 @@ pre { background: var(--surface); border: 1px solid var(--line); padding: .7rem 
   section { padding-block: 2rem; }
   .paper { margin-inline: -1rem; border-inline: 0; padding-inline: 1rem; }
   .k1 th[scope="row"] { min-width: 8.6rem; max-width: 8.6rem; }
-  .k1 .check { position: static; }
   .chart .r, .axis { grid-template-columns: minmax(0, 1fr) 4.4rem; gap: .1rem .7rem; }
   .chart .name { grid-column: 1 / -1; }
   .axis > span:first-child { display: none; }
@@ -164,3 +158,6 @@ pre { background: var(--surface); border: 1px solid var(--line); padding: .7rem 
   .picker .grow { order: -1; flex-basis: 100%; }
 }
 @media (forced-colors: active) { .chart .fill { background: Highlight; } td.hit { outline: 2px solid Highlight; } }
+@media (max-width: 40rem) { html { scroll-padding-top: calc(var(--site-bar) + .75rem); } .top { position: static; } }
+/* On a wide screen the bar above already shows the name. */
+@media (min-width: 640px) { .brand { display: none; } }

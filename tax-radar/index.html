@@ -15,11 +15,25 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23122033'/%3E%3Ccircle cx='12' cy='12' r='6' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M12 12 20 5' stroke='%23f47230' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="projects.css">
 <script type="module" src="js/radar.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the radar</a>
-<nav class="home-link wrap" aria-label="Portfolio"><a href="../">Nilesh K's projects</a></nav>
+<nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Tax Radar</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover><ol>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> Split a fund's sale between its partners</a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> Find a price that works for both sides</a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> Sell a company and see who is repaid</a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> Five calculators for investments and tax</a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> Look up what a company paid in income tax</a></li>
+<li><a href="../second-look/"><b>Second Look</b> Correct an old portfolio and watch it change</a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> Find the mistake in a set of tax forms</a></li>
+<li><a href="../tax-radar/" aria-current="page"><b>Tax Radar</b> See which new tax rules may be about you</a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> See if a zone fund beats paying the tax now</a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> Work out what a small edge is worth</a></li>
+<li><a href="../dollar-run/"><b>Dollar Run</b> A game: you are one dollar in a coffee shop</a></li>
+</ol></div></nav>
 <header class="bar"><div class="wrap">
   <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M12 12 19 5" stroke="var(--comments)" stroke-width="2.6"/></svg>Tax Radar</a>
   <nav aria-label="Pages"><a href="index.html" aria-current="page">Radar</a><a href="trends.html">Trends</a><a href="method.html">How it works</a></nav>
@@ -33,6 +47,7 @@
     <h1>What is changing in US federal tax rules for you?</h1>
     <p class="lede">In plain words: tax rules keep changing. Pick who you are to see what is new, what starts next and which proposals you can still comment on. Every line links to the official document.</p>
     <div class="chips" id="chips" role="group" aria-label="Who are you?"></div>
+    <p class="small soft counts">The number is how many dates are coming up.</p>
     <div class="pick"><label for="pick">Who are you?</label><select id="pick"></select></div>
   </section>
 
@@ -52,11 +67,11 @@
     <section class="next" aria-label="Next dates">
       <div id="next"></div>
       <div class="coming">
-        <div class="block-head"><h2 id="soon-title">Coming up</h2><a id="calendar" download>Add to your calendar</a></div>
+        <div class="block-head" id="coming-head"><h2 id="soon-title">Coming up</h2><a id="calendar" download>Add to your calendar</a></div>
         <ul class="soon" id="soon"></ul>
         <div class="more" id="soon-more"></div>
-        <div id="loose"></div>
         <div id="latest"></div>
+        <div id="loose"></div>
       </div>
     </section>
   </div>

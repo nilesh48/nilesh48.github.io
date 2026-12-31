@@ -54,6 +54,9 @@ function matches(e) {
   return true;
 }
 
+// In the list a figure of $100 million or more needs no decimal. The company's own page has every figure in full.
+const short = (n) => (n !== null && Math.abs(n) >= 1e8 ? count(Math.round(n / 1e6)) : millions(n));
+
 const COLUMNS = [
   { key: "name", label: "Company", get: (e) => e.name },
   { key: "end", label: "Year ended", get: (e) => e.end },
@@ -96,7 +99,7 @@ function showList() {
       const order = typeof x === "string" ? x.localeCompare(y) : x - y;
       return state.down ? -order : order;
     });
-    const head = el("tr", {}, COLUMNS.map((c) => el("th", { scope: "col", class: c.num ? "n" : null,
+    const head = el("tr", {}, COLUMNS.map((c) => el("th", { scope: "col", class: c.num ? "n" : c.key === "end" ? "end" : null,
       "aria-sort": c.key === state.sort ? (state.down ? "descending" : "ascending") : null },
     el("button", { type: "button", onclick: () => {
       if (state.sort === c.key) state.down = !state.down; else { state.sort = c.key; state.down = Boolean(c.num); }
@@ -106,15 +109,16 @@ function showList() {
     const body = rows.slice(0, state.shown).map((e) => el("tr", {},
       el("th", { scope: "row" }, el("a", { href: `#${e.cik}` }, e.name),
         e.tickers[0] ? el("span", { class: "quiet small" }, ` ${e.tickers[0]}`) : null,
+        el("span", { class: "quiet small end-under", "aria-hidden": "true" }, `Year ended ${day(e.end)}`),
         state.q.trim() && formerly(e, state.q) ? el("span", { class: "quiet small" }, ` formerly ${formerly(e, state.q)}`) : null,
         HOME_TAG[e.home] ? [" ", el("span", { class: "tag calc" }, HOME_TAG[e.home])] : null,
         e.misscaled ? [" ", el("span", { class: "tag warn" }, "unit may be wrong")] : null,
         e.sign_doubt ? [" ", el("span", { class: "tag warn" }, "sign may be wrong")] : null,
         e.label_doubt ? [" ", el("span", { class: "tag warn" }, "label may be wrong")] : null,
         e.status === "does_not_tie" ? [" ", el("span", { class: "tag warn" }, "parts do not add up")] : null),
-      el("td", { class: "n" }, day(e.end)), el("td", { class: "n" }, millions(e.total)),
+      el("td", { class: "n end" }, day(e.end)), el("td", { class: "n" }, short(e.total)),
       PARTS.map((p) => el("td", { class: "n" }, pct(share(e, p.key), 0))),
-      el("td", { class: "n" }, millions(e.expense))));
+      el("td", { class: "n" }, short(e.expense))));
     results.replaceChildren(...[
       el("p", { class: "small quiet", role: "status" }, rows.length
         ? `${count(rows.length)} ${rows.length === 1 ? "company" : "companies"}. Federal, state and foreign are shares of the total paid; a dash means the figure is not in this data. \u201cFederal\u201d is US federal tax unless the company carries a home-country label.`

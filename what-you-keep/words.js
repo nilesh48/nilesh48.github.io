@@ -33,7 +33,7 @@ const Words = (() => {
     const b = before.rate, a = after.rate;
     if (a === null) return "Tax and losses take everything.";
     const same = rate(b) === rate(a);
-    if (b > 0.0005 && a > 0.0005) return same ? `Tax takes nothing. You keep all ${rate(b)} a year.` : `You keep ${rate(a)} of the ${rate(b)} a year.`;
+    if (b > 0.0005 && a > 0.0005) return same ? `Tax takes nothing. You keep all ${rate(b)} a year.` : `${rate(b)} a year becomes ${rate(a)} after tax.`;
     if (b > 0.0005) return `It returns ${rate(b)} a year before tax. After tax you ${a < -0.0005 ? `lose ${rate(-a)} a year` : "get nothing"}.`;
     if (same) return b < -0.0005 ? `You lose ${rate(-b)} a year, before and after tax.` : "It returns nothing, before or after tax.";
     return a > b ? `You lose ${rate(-b)} a year before tax. A tax deduction for the loss makes it ${rate(-a)}.` : `You lose ${rate(-b)} a year before tax, and ${rate(-a)} after it.`;

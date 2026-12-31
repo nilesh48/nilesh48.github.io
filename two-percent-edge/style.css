@@ -32,7 +32,7 @@
   --text: "Avenir Next", "Segoe UI", Roboto, system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 58px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--site-bar) + 58px); -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--floor); color: var(--ink); font: 400 1.0625rem/1.55 var(--text); }
 h1, h2, h3 { font-family: var(--narrow); font-weight: 700; line-height: 1.04; margin: 0; text-wrap: balance; letter-spacing: -.005em; }
 p { margin: 0 0 1em; max-width: 64ch; text-wrap: pretty; }
@@ -43,17 +43,12 @@ a:hover { text-decoration-thickness: 2px; }
 .small { font-size: .875rem; color: var(--soft); }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 12px; top: 12px; z-index: 20; background: var(--ink); color: var(--floor); padding: 10px 14px; }
-nav.home-link { padding: 7px clamp(16px, 4vw, 48px); font-size: .875rem; }
-.home-link a { display: inline-block; padding: .15rem 0; color: var(--soft); text-decoration: none; }
-.home-link a::before { content: "\2190\00a0"; }
-.home-link a:hover { color: var(--ink); text-decoration: underline; }
 [hidden] { display: none !important; }
 
 /* top bar */
-.bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 18px; height: 50px; padding: 0 clamp(16px, 4vw, 48px); background: var(--floor); border-bottom: 1px solid var(--rule); }
+.bar { position: sticky; top: var(--site-bar); z-index: 10; display: flex; align-items: center; gap: 18px; height: 50px; padding: 0 clamp(16px, 4vw, 48px); background: var(--floor); border-bottom: 1px solid var(--rule); }
 .home { font: 700 1.125rem var(--narrow); text-decoration: none; white-space: nowrap; }
 .bar nav { display: flex; align-items: center; margin-left: auto; }
-.bar nav a .short { display: none; }
 .bar nav a { display: grid; place-items: center; min-width: 30px; padding: 0 9px; height: 44px; text-decoration: none; font: 600 .95rem var(--narrow); color: var(--soft); border-bottom: 3px solid transparent; }
 .bar nav a:hover { color: var(--ink); }
 .bar nav a[aria-current] { color: var(--ink); border-color: var(--you); }
@@ -276,6 +271,22 @@ th:first-child { text-align: left; } thead th { font-weight: 600; }
 .heat button[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--ink); }
 .plain { padding-left: 1.1em; margin: 0; max-width: 70ch; } .plain li { margin-bottom: .7em; } .plain li::marker { color: var(--you); }
 
+/* chapters five to eight open on request, each under its own painted title */
+.deeper { padding: clamp(28px, 4vw, 48px) 0 0; }
+.deeper-head { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px) 20px; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: end; justify-content: space-between; }
+.deeper-head h2 { font-size: clamp(2rem, 4vw, 3rem); } .deeper-head p { margin: .4em 0 0; }
+.leaf, .leaf:last-of-type { border: 0; }
+.leaf + .leaf { margin-top: 8px; }
+.leaf.chapter { padding-bottom: 0; } .leaf[open] { padding-bottom: clamp(48px, 7vw, 96px); }
+.leaf > summary.field { grid-template-columns: clamp(38px, 5vw, 64px) minmax(0, 1fr) auto; gap: clamp(14px, 3vw, 40px); padding: clamp(28px, 2.4vw, 32px) clamp(28px, 5vw, 60px); }
+.leaf > summary.field .no { grid-column: 1; order: 0; } .leaf > summary.field span { color: var(--paint); } .leaf .no .numeral { height: clamp(52px, 5.4vw, 72px); }
+.leaf > summary > div { grid-column: 2; }
+.leaf > summary h2 { font-size: clamp(1.5rem, 2.8vw, 2.2rem); } .leaf > summary p { font-size: 1.05rem; margin-top: .35em; max-width: 70ch; }
+.leaf > summary:hover h2 { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .15em; }
+.leaf > summary.field::after { position: static; z-index: 1; grid-column: 3; grid-row: 1; width: auto; background: none; opacity: 1; color: var(--paint); font: 400 3rem/1 var(--text); }
+.leaf > summary:focus-visible { outline-offset: -5px; }
+.made { max-width: 1180px; margin: 0 auto; padding: clamp(28px, 4vw, 48px) clamp(16px, 4vw, 48px); }
+
 /* the net */
 .crossing { position: relative; background: var(--ink); color: var(--floor); padding: clamp(48px, 6vw, 80px) clamp(24px, 8vw, 110px); overflow: hidden; }
 :root[data-theme="dark"] .crossing { background: #04090c; color: #e8f0f3; }
@@ -291,7 +302,7 @@ footer { border-top: 14px solid var(--table); padding: 28px clamp(16px, 4vw, 48p
 .noscript { padding: 20px; }
 
 @media (max-width: 720px) {
-  .bar { gap: 8px; padding: 0 12px; } .bar nav a { min-width: 24px; padding: 0; } .bar nav a .long { display: none; } .bar nav a .short { display: inline; } .home { font-size: 1rem; } .netmark { margin: 0 3px; }
+  .bar { gap: 8px; padding: 0 12px; } .bar nav { overflow-x: auto; scrollbar-width: none; flex: 1; } .bar nav a { padding: 0 8px; } .netmark { flex: none; margin: 0 4px; }
   .theme { padding: 4px 7px; min-height: 36px; } .theme .long { display: none; } .theme .short { display: block; }
   .hero { gap: 10px; } .lede { max-width: none; margin: 1em 0 .6em; } .by { max-width: none; margin-bottom: 4px; }
   .court canvas { height: min(44vh, 420px); } .wideonly { display: none; }
@@ -304,5 +315,8 @@ footer { border-top: 14px solid var(--table); padding: 28px clamp(16px, 4vw, 48p
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .roller { display: none; }
 }
-@media (max-width: 350px) { .home { display: none; } .bar nav { margin-left: 0; } .theme { margin-left: auto; } }
 @media print { .bar, .controls, .panel { display: none; } }
+/* On a wide screen the bar above already shows the name. */
+.bar nav { margin-left: -9px; } .bar .theme { margin-left: auto; }
+@media (min-width: 640px) { .bar:not(:has(nav)) { display: none; } }
+.leaf .roller { display: none; }

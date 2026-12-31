@@ -35,10 +35,6 @@ button, select, input { font: inherit; color: inherit; }
 .num { font-variant-numeric: tabular-nums; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: .5rem; background: var(--surface); padding: .5rem 1rem; z-index: 9; }
-nav.home-link { padding-block: .45rem; font-size: .875rem; }
-.home-link a { display: inline-block; padding: .15rem 0; color: var(--soft); text-decoration: none; }
-.home-link a::before { content: "\2190\00a0"; }
-.home-link a:hover { color: var(--ink); text-decoration: underline; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* top bar */
@@ -59,6 +55,8 @@ nav.home-link { padding-block: .45rem; font-size: .875rem; }
 .who p.lede { color: var(--soft); margin-top: .35rem; max-width: 92ch; }
 .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
 .chip { border: 1px solid var(--line-strong); background: transparent; border-radius: 999px; padding: .3rem .78rem; cursor: pointer; font-size: .9rem; line-height: 1.35; }
+.chip .dates { margin-left: .4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.counts { margin-top: .5rem; }
 .chip:hover { border-color: var(--ink); background: var(--surface); }
 .chip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .pick { display: none; margin-top: 1rem; }
@@ -109,7 +107,6 @@ select, input[type="search"], input[type="date"] { background: var(--surface); b
 .clock div { display: grid; }
 .clock b { font-size: clamp(2.4rem, 5.4vw, 3.6rem); line-height: 1; font-weight: 700; letter-spacing: -.03em; }
 .clock span { color: var(--soft); font-size: .875rem; margin-top: .2rem; }
-.clock.days-only b { font-size: clamp(2.6rem, 6vw, 4rem); }
 .next h2 { margin-bottom: .2rem; }
 .next .what { display: flex; align-items: center; gap: .45rem; font-weight: 640; }
 .next .what svg { width: 14px; height: 14px; flex: none; }
@@ -206,7 +203,7 @@ footer p { max-width: 90ch; } footer p + p { margin-top: .5rem; }
   .coming .block-head { margin-top: 0; }
 }
 @media (max-width: 640px) {
-  .chips { display: none; } .pick { display: block; } .pick select { width: 100%; font-size: 1.05rem; }
+  .chips, .counts { display: none; } .pick { display: block; } .pick select { width: 100%; font-size: 1.05rem; }
   .who { padding-block: 1.1rem .9rem; }
   .freshness { margin-left: 0; flex-basis: 100%; }
   .keys { display: flex; justify-content: space-between; gap: .6rem; margin-bottom: .5rem; }
@@ -238,3 +235,6 @@ footer p { max-width: 90ch; } footer p + p { margin-top: .5rem; }
 .fold > summary h2 { font-size: 1.2rem; }
 .onward { margin-top: 1.4rem; padding-top: .9rem; border-top: 1px solid var(--line); color: var(--ink); }
 #soon-more:empty { display: none; }
+html { scroll-padding-top: calc(var(--site-bar) + .75rem); }
+/* On a wide screen the bar above already shows the name. */
+@media (min-width: 640px) { .brand { display: none; } .freshness { margin-left: auto; } }
