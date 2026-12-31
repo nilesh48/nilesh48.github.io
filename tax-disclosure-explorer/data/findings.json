@@ -1,0 +1,845 @@
+{
+ "as_of": "2026-12-30",
+ "selection": {
+  "as_of": "2026-12-30",
+  "public_float_minimum": "700000000",
+  "candidates": 2114,
+  "included": 1706,
+  "excluded": {
+   "Holding companies, funds, trusts and REITs (SIC 67)": 123,
+   "Does not file Form 10-K": 88,
+   "Securities, commodities and investment advice (SIC 62)": 87,
+   "Partnership": 26,
+   "No industry code listed (mostly funds and trusts)": 23,
+   "Covered report filed, but no US dollar income tax figures in the SEC's data file": 17,
+   "No annual report yet for a year the new rule covers": 15,
+   "Listed large filer with no usable public float in this data (named below)": 13,
+   "Public float below $700 million once a wrong unit is corrected": 10,
+   "Public float below $700 million in the covered annual report": 3,
+   "Left out by the author to avoid a possible conflict of interest": 2,
+   "Subsidiary that files one report together with its listed parent": 1
+  },
+  "no_size_figure": [
+   {
+    "cik": 1441683,
+    "ticker": "APPN",
+    "name": "Appian Corp"
+   },
+   {
+    "cik": 821130,
+    "ticker": "AD",
+    "name": "Array Digital Infrastructure, Inc."
+   },
+   {
+    "cik": 12208,
+    "ticker": "BIO",
+    "name": "Bio-Rad Laboratories, Inc."
+   },
+   {
+    "cik": 887733,
+    "ticker": "CENT",
+    "name": "Central Garden & PET Co"
+   },
+   {
+    "cik": 1888447,
+    "ticker": "EE",
+    "name": "Excelerate Energy, Inc."
+   },
+   {
+    "cik": 1754301,
+    "ticker": "FOXA",
+    "name": "Fox Corp"
+   },
+   {
+    "cik": 43920,
+    "ticker": "GEF",
+    "name": "Greif, Inc"
+   },
+   {
+    "cik": 907242,
+    "ticker": "MCRI",
+    "name": "Monarch Casino & Resort Inc"
+   },
+   {
+    "cik": 1564708,
+    "ticker": "NWSA",
+    "name": "News Corp"
+   },
+   {
+    "cik": 1070081,
+    "ticker": "PTCT",
+    "name": "PTC Therapeutics, Inc."
+   },
+   {
+    "cik": 91142,
+    "ticker": "AOS",
+    "name": "Smith A O Corp"
+   },
+   {
+    "cik": 1051512,
+    "ticker": "TDS",
+    "name": "Telephone & Data Systems Inc"
+   },
+   {
+    "cik": 1336917,
+    "ticker": "UAA",
+    "name": "Under Armour, Inc."
+   }
+  ],
+  "no_tax_figures": [
+   {
+    "cik": 16875,
+    "ticker": "CP",
+    "name": "Canadian Pacific Kansas City Ltd"
+   },
+   {
+    "cik": 21076,
+    "ticker": "CLX",
+    "name": "Clorox Co"
+   },
+   {
+    "cik": 201533,
+    "ticker": "CMS-PB",
+    "name": "Consumers Energy Co"
+   },
+   {
+    "cik": 1596993,
+    "ticker": "LPG",
+    "name": "Dorian LPG Ltd."
+   },
+   {
+    "cik": 895728,
+    "ticker": "ENB",
+    "name": "Enbridge Inc"
+   },
+   {
+    "cik": 7323,
+    "ticker": "EAI",
+    "name": "Entergy Arkansas, LLC"
+   },
+   {
+    "cik": 1677576,
+    "ticker": "IIPR",
+    "name": "Innovative Industrial Properties Inc"
+   },
+   {
+    "cik": 1936258,
+    "ticker": "NAMS",
+    "name": "NewAmsterdam Pharma Co N.V."
+   },
+   {
+    "cik": 81023,
+    "ticker": "PNMXO",
+    "name": "Public Service Co of New Mexico"
+   },
+   {
+    "cik": 1758009,
+    "ticker": "QUBT",
+    "name": "Quantum Computing Inc."
+   },
+   {
+    "cik": 2041610,
+    "ticker": "SKYD",
+    "name": "Skydance Corp"
+   },
+   {
+    "cik": 92103,
+    "ticker": "SCE-PG",
+    "name": "Southern California Edison Co"
+   },
+   {
+    "cik": 1126956,
+    "ticker": "SR",
+    "name": "Spire Inc"
+   },
+   {
+    "cik": 1476150,
+    "ticker": "TRNO",
+    "name": "Terreno Realty Corp"
+   }
+  ]
+ },
+ "subsidiaries": [
+  {
+   "name": "CNA Financial Corp",
+   "parent": "Loews Corp"
+  },
+  {
+   "name": "Enact Holdings, Inc.",
+   "parent": "Genworth Financial Inc"
+  },
+  {
+   "name": "Mobileye Global Inc.",
+   "parent": "Intel Corp"
+  },
+  {
+   "name": "Viper Energy, Inc.",
+   "parent": "Diamondback Energy, Inc."
+  }
+ ],
+ "coverage": {
+  "companies": 1706,
+  "first_covered_year": 1706,
+  "earliest_year_end": "2025-12-25",
+  "latest_year_end": "2026-11-01",
+  "calendar_2025": 1266,
+  "company_years": 21509
+ },
+ "home_countries": {
+  "companies": {
+   "us": 1608,
+   "other": 88,
+   "unclear": 10
+  },
+  "federal_figure": {
+   "us": 1314,
+   "other": 50,
+   "unclear": 3
+  }
+ },
+ "national": {
+  "year": 2025,
+  "before": 489413355185,
+  "after": 424293227933,
+  "change": -0.1331
+ },
+ "where": {
+  "all": {
+   "companies": 935,
+   "total": 417639269365,
+   "federal": 189953752900,
+   "state": 40635912354,
+   "foreign": 86675575111,
+   "rest": 100374029000,
+   "federal_share": 0.4548,
+   "state_share": 0.0973,
+   "foreign_share": 0.2075,
+   "rest_share": 0.2403
+  },
+  "fully_split": {
+   "companies": 612,
+   "total": 218604582365,
+   "federal": 106098953900,
+   "state": 25831490354,
+   "foreign": 86675575111,
+   "rest": -1437000,
+   "federal_share": 0.4853,
+   "state_share": 0.1182,
+   "foreign_share": 0.3965,
+   "rest_share": 0
+  },
+  "federal_reported": {
+   "companies": 1222,
+   "total": 492402165365,
+   "federal_share": 0.4772
+  },
+  "without_ten_largest": {
+   "companies": 925,
+   "total": 278566269365,
+   "federal": 127820752900,
+   "state": 29015912354,
+   "foreign": 57354575111,
+   "rest": 64375029000,
+   "federal_share": 0.4589,
+   "state_share": 0.1042,
+   "foreign_share": 0.2059,
+   "rest_share": 0.2311
+  },
+  "median_federal_share": 0.4797,
+  "rest_against_foreign": {
+   "companies": 308,
+   "rest": 99213039000,
+   "current_foreign": 115038560000,
+   "ratio": 0.8624,
+   "median_ratio": 0.9744
+  }
+ },
+ "sectors": [
+  {
+   "sector": "Manufacturing",
+   "all_companies": 697,
+   "companies": 411,
+   "total": 193316682665,
+   "federal": 79645893000,
+   "state": 11145449054,
+   "foreign": 37819736611,
+   "rest": 64705604000,
+   "federal_share": 0.412,
+   "state_share": 0.0577,
+   "foreign_share": 0.1956,
+   "rest_share": 0.3347
+  },
+  {
+   "sector": "Services",
+   "all_companies": 353,
+   "companies": 197,
+   "total": 92798175000,
+   "federal": 44517600000,
+   "state": 10948472000,
+   "foreign": 10749850000,
+   "rest": 26582253000,
+   "federal_share": 0.4797,
+   "state_share": 0.118,
+   "foreign_share": 0.1158,
+   "rest_share": 0.2865
+  },
+  {
+   "sector": "Finance, insurance and real estate",
+   "all_companies": 272,
+   "companies": 122,
+   "total": 60483674000,
+   "federal": 30133122000,
+   "state": 7194772000,
+   "foreign": 21042979000,
+   "rest": 2112801000,
+   "federal_share": 0.4982,
+   "state_share": 0.119,
+   "foreign_share": 0.3479,
+   "rest_share": 0.0349
+  },
+  {
+   "sector": "Retail trade",
+   "all_companies": 96,
+   "companies": 59,
+   "total": 34583474700,
+   "federal": 19020046900,
+   "state": 6388773300,
+   "foreign": 7269766500,
+   "rest": 1904888000,
+   "federal_share": 0.55,
+   "state_share": 0.1847,
+   "foreign_share": 0.2102,
+   "rest_share": 0.0551
+  },
+  {
+   "sector": "Transport, communications and utilities",
+   "all_companies": 145,
+   "companies": 76,
+   "total": 18706283000,
+   "federal": 9892866000,
+   "state": 3362830000,
+   "foreign": 3843674000,
+   "rest": 1606913000,
+   "federal_share": 0.5289,
+   "state_share": 0.1798,
+   "foreign_share": 0.2055,
+   "rest_share": 0.0859
+  },
+  {
+   "sector": "Mining, oil and gas",
+   "all_companies": 65,
+   "companies": 22,
+   "total": 8983763000,
+   "federal": 1337974000,
+   "state": 123107000,
+   "foreign": 5083682000,
+   "rest": 2439000000,
+   "federal_share": 0.1489,
+   "state_share": 0.0137,
+   "foreign_share": 0.5659,
+   "rest_share": 0.2715
+  },
+  {
+   "sector": "Wholesale trade",
+   "all_companies": 39,
+   "companies": 30,
+   "total": 5809298000,
+   "federal": 3280325000,
+   "state": 918600000,
+   "foreign": 800455000,
+   "rest": 809918000,
+   "federal_share": 0.5647,
+   "state_share": 0.1581,
+   "foreign_share": 0.1378,
+   "rest_share": 0.1394
+  },
+  {
+   "sector": "Construction",
+   "all_companies": 32,
+   "companies": 15,
+   "total": 2921788000,
+   "federal": 2117126000,
+   "state": 543878000,
+   "foreign": 65432000,
+   "rest": 195352000,
+   "federal_share": 0.7246,
+   "state_share": 0.1861,
+   "foreign_share": 0.0224,
+   "rest_share": 0.0669
+  }
+ ],
+ "federal_trend": {
+  "companies": 573,
+  "years": [
+   {
+    "year": 2018,
+    "current_federal": 98636085479,
+    "pretax_domestic": 376472053881,
+    "rate": 0.262
+   },
+   {
+    "year": 2019,
+    "current_federal": 60336300000,
+    "pretax_domestic": 375885902000,
+    "rate": 0.1605
+   },
+   {
+    "year": 2020,
+    "current_federal": 52527105000,
+    "pretax_domestic": 235963714000,
+    "rate": 0.2226
+   },
+   {
+    "year": 2021,
+    "current_federal": 90796788000,
+    "pretax_domestic": 656986249000,
+    "rate": 0.1382
+   },
+   {
+    "year": 2022,
+    "current_federal": 132915390000,
+    "pretax_domestic": 580242174000,
+    "rate": 0.2291
+   },
+   {
+    "year": 2023,
+    "current_federal": 141942795000,
+    "pretax_domestic": 601104187000,
+    "rate": 0.2361
+   },
+   {
+    "year": 2024,
+    "current_federal": 146088213000,
+    "pretax_domestic": 663410380000,
+    "rate": 0.2202
+   },
+   {
+    "year": 2025,
+    "current_federal": 111682576000,
+    "pretax_domestic": 807419687000,
+    "rate": 0.1383
+   }
+  ],
+  "federal_change": -0.2355,
+  "income_change": 0.2171,
+  "fell": 383,
+  "rose": 181,
+  "income_rose": 326,
+  "median_federal_change": -0.3297,
+  "median_federal_companies": 513,
+  "median_income_change": 0.0454,
+  "median_income_companies": 447,
+  "federal_without": {
+   "1": {
+    "ciks": [
+     1326801
+    ],
+    "amount": -6749000000,
+    "share_of_change": 0.1962,
+    "before": 136519213000,
+    "after": 108862576000,
+    "change": -0.2026
+   },
+   "5": {
+    "ciks": [
+     1326801,
+     19617,
+     2488,
+     732717,
+     732712
+    ],
+    "amount": -15993000000,
+    "share_of_change": 0.4648,
+    "before": 121954213000,
+    "after": 103541576000,
+    "change": -0.151
+   },
+   "10": {
+    "ciks": [
+     1326801,
+     19617,
+     2488,
+     732717,
+     732712,
+     51143,
+     104169,
+     200406,
+     858877,
+     1108524
+    ],
+    "amount": -21621000000,
+    "share_of_change": 0.6284,
+    "before": 113388213000,
+    "after": 100603576000,
+    "change": -0.1128
+   }
+  },
+  "income_without": {
+   "1": {
+    "ciks": [
+     1045810
+    ],
+    "amount": 45725000000,
+    "share_of_change": 0.3175,
+    "before": 585954380000,
+    "after": 684238687000,
+    "change": 0.1677
+   },
+   "5": {
+    "ciks": [
+     1045810,
+     200406,
+     14272,
+     1326801,
+     1437107
+    ],
+    "amount": 102200000000,
+    "share_of_change": 0.7097,
+    "before": 546806380000,
+    "after": 588615687000,
+    "change": 0.0765
+   },
+   "10": {
+    "ciks": [
+     1045810,
+     200406,
+     14272,
+     1326801,
+     1437107,
+     732717,
+     50863,
+     12927,
+     882095,
+     789019
+    ],
+    "amount": 147571000000,
+    "share_of_change": 1.0247,
+    "before": 494385380000,
+    "after": 490823687000,
+    "change": -0.0072
+   }
+  }
+ },
+ "cash_trend": {
+  "companies": 1018,
+  "years": [
+   {
+    "year": 2018,
+    "paid_total": 236139700326,
+    "expense": 262404262880,
+    "pretax": 1280797534461,
+    "paid_to_expense": 0.8999,
+    "paid_to_pretax": 0.1844,
+    "median_paid_to_expense": 0.8746,
+    "median_companies": 892
+   },
+   {
+    "year": 2019,
+    "paid_total": 265668931381,
+    "expense": 246402371621,
+    "pretax": 1360199447643,
+    "paid_to_expense": 1.0782,
+    "paid_to_pretax": 0.1953,
+    "median_paid_to_expense": 0.9444,
+    "median_companies": 893
+   },
+   {
+    "year": 2020,
+    "paid_total": 257194033365,
+    "expense": 188681982799,
+    "pretax": 969629970800,
+    "paid_to_expense": 1.3631,
+    "paid_to_pretax": 0.2652,
+    "median_paid_to_expense": 0.9975,
+    "median_companies": 821
+   },
+   {
+    "year": 2021,
+    "paid_total": 365974276674,
+    "expense": 357160894909,
+    "pretax": 1991228459065,
+    "paid_to_expense": 1.0247,
+    "paid_to_pretax": 0.1838,
+    "median_paid_to_expense": 0.9881,
+    "median_companies": 905
+   },
+   {
+    "year": 2022,
+    "paid_total": 416855496749,
+    "expense": 363002194140,
+    "pretax": 1774765136101,
+    "paid_to_expense": 1.1484,
+    "paid_to_pretax": 0.2349,
+    "median_paid_to_expense": 0.993,
+    "median_companies": 931
+   },
+   {
+    "year": 2023,
+    "paid_total": 453122429139,
+    "expense": 352747991683,
+    "pretax": 1910951111919,
+    "paid_to_expense": 1.2845,
+    "paid_to_pretax": 0.2371,
+    "median_paid_to_expense": 1.0793,
+    "median_companies": 906
+   },
+   {
+    "year": 2024,
+    "paid_total": 508297145114,
+    "expense": 419501172740,
+    "pretax": 2096709674984,
+    "paid_to_expense": 1.2117,
+    "paid_to_pretax": 0.2424,
+    "median_paid_to_expense": 1.0643,
+    "median_companies": 924
+   },
+   {
+    "year": 2025,
+    "paid_total": 493291321339,
+    "expense": 473164386838,
+    "pretax": 2311006136516,
+    "paid_to_expense": 1.0425,
+    "paid_to_pretax": 0.2135,
+    "median_paid_to_expense": 0.9218,
+    "median_companies": 926
+   }
+  ],
+  "start": 2022,
+  "without_ten": {
+   "ciks": [
+    320193,
+    1326801,
+    1067983,
+    1652044,
+    1166691,
+    19617,
+    93410,
+    34088,
+    804328,
+    50863
+   ],
+   "2022": 1.1426,
+   "2025": 1.1204
+  }
+ },
+ "quality": {
+  "companies": 1706,
+  "status": {
+   "partial": 676,
+   "ties": 448,
+   "no_split": 212,
+   "does_not_tie": 13,
+   "over": 21,
+   "nothing": 61,
+   "two_parts_tie": 224,
+   "no_total": 51
+  },
+  "reports": {
+   "paid_total": 1594,
+   "paid_federal": 1367,
+   "paid_state": 1065,
+   "paid_foreign": 589,
+   "expense": 1701,
+   "pretax": 1636,
+   "etr_reported": 1671
+  },
+  "three_parts_and_total": 461,
+  "misscaled": 5,
+  "sign_doubts": 25,
+  "label_doubts": 5,
+  "unexplained": 12,
+  "unexplained_ciks": [
+   32604,
+   1534504,
+   1601046,
+   90896,
+   89439,
+   12659,
+   1089063,
+   912615,
+   4457,
+   733269,
+   1534675,
+   1836981
+  ]
+ },
+ "labels": {
+  "wrong": [
+   "Elevance Health, Inc.",
+   "Lowes Companies Inc",
+   "Paycom Software, Inc.",
+   "Universal Display Corp"
+  ],
+  "right": [
+   "First Citizens Bancshares Inc",
+   "Select Medical Holdings Corp"
+  ],
+  "not_read": [
+   "CVB Financial Corp"
+  ]
+ },
+ "lists": {
+  "paid_total": {
+   "tag": "IncomeTaxesPaidNet",
+   "in_list_overall": 3737,
+   "in_own_file": 1410,
+   "also_in_list": 1360,
+   "share_listed": 0.9645
+  },
+  "paid_federal": {
+   "tag": "IncomeTaxPaidFederalAfterRefundReceived",
+   "in_list_overall": 306,
+   "in_own_file": 1200,
+   "also_in_list": 84,
+   "share_listed": 0.07
+  },
+  "paid_state": {
+   "tag": "IncomeTaxPaidStateAndLocalAfterRefundReceived",
+   "in_list_overall": 219,
+   "in_own_file": 938,
+   "also_in_list": 65,
+   "share_listed": 0.0693
+  },
+  "paid_foreign": {
+   "tag": "IncomeTaxPaidForeignAfterRefundReceived",
+   "in_list_overall": 137,
+   "in_own_file": 525,
+   "also_in_list": 41,
+   "share_listed": 0.0781
+  }
+ },
+ "comparison": {
+  "year_1": {
+   "companies": 450,
+   "same_report": 449,
+   "total": {
+    "companies": 450,
+    "before": 222705086700,
+    "after": 187454513700,
+    "change": -0.1583
+   },
+   "federal": {
+    "companies": 450,
+    "before": 138658132000,
+    "after": 93728399900,
+    "change": -0.324
+   },
+   "state": {
+    "companies": 321,
+    "before": 22212142700,
+    "after": 19750222300,
+    "change": -0.1108
+   },
+   "foreign": {
+    "companies": 184,
+    "before": 36786637000,
+    "after": 40504677500,
+    "change": 0.1011
+   },
+   "fell": 248,
+   "rose": 180,
+   "same": 22,
+   "median_federal_change": -0.1446,
+   "median_companies": 398,
+   "largest_fall": {
+    "cik": 1067983,
+    "amount": -14729000000,
+    "share_sales": {
+     "accession": "0001193125-26-083899",
+     "years": [
+      {
+       "year": 2023,
+       "amount": 40631000000
+      },
+      {
+       "year": 2024,
+       "amount": 143359000000
+      },
+      {
+       "year": 2025,
+       "amount": 30686000000
+      }
+     ]
+    }
+   },
+   "without_largest_fall": {
+    "total": {
+     "companies": 449,
+     "before": 194161086700,
+     "after": 173476513700,
+     "change": -0.1065
+    },
+    "federal": {
+     "companies": 449,
+     "before": 112176132000,
+     "after": 81975399900,
+     "change": -0.2692
+    },
+    "state": {
+     "companies": 320,
+     "before": 21321142700,
+     "after": 18925222300,
+     "change": -0.1124
+    },
+    "foreign": {
+     "companies": 183,
+     "before": 35615637000,
+     "after": 39104677500,
+     "change": 0.098
+    }
+   },
+   "federal_without": {
+    "1": {
+     "ciks": [
+      1067983
+     ],
+     "amount": -14729000000,
+     "share_of_change": 0.3278,
+     "before": 112176132000,
+     "after": 81975399900,
+     "change": -0.2692
+    },
+    "5": {
+     "ciks": [
+      1067983,
+      1652044,
+      1166691,
+      1018724,
+      19617
+     ],
+     "amount": -36535000000,
+     "share_of_change": 0.8132,
+     "before": 75149132000,
+     "after": 66754399900,
+     "change": -0.1117
+    },
+    "10": {
+     "ciks": [
+      1067983,
+      1652044,
+      1166691,
+      1018724,
+      19617,
+      732712,
+      732717,
+      896878,
+      1534701,
+      1099800
+     ],
+     "amount": -42763900000,
+     "share_of_change": 0.9518,
+     "before": 65268332000,
+     "after": 63102499900,
+     "change": -0.0332
+    }
+   },
+   "no_research_expense": {
+    "companies": 322,
+    "amount": -35784941100
+   }
+  },
+  "year_2": {
+   "companies": 0
+  }
+ }
+}

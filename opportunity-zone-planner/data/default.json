@@ -1,0 +1,1040 @@
+{
+ "ok": true,
+ "window": {
+  "start": "2026-10-15",
+  "end": "2027-04-12",
+  "text": "The window is open from January 1, 2027 to April 12, 2027."
+ },
+ "years": 10,
+ "verdict": {
+  "winner": "zone",
+  "close": true,
+  "headline": "On these numbers, the two choices are close to even after 10 years. The fund is $3,454 ahead.",
+  "detail": "Half a point of yearly growth, or less, would change who is ahead. The two tie if the fund grows about 5.95% a year before fees. The form is set to 6%.",
+  "short": "close to even, fund ahead by $3,454",
+  "note": "This is arithmetic on the numbers entered. It is not a recommendation."
+ },
+ "risk": "Both choices are assumed to grow alike, 6% a year before fees. Risk is not counted. An opportunity fund is usually hard to sell early and may be riskier than an ordinary investment.",
+ "zone": {
+  "keep": "694985.63",
+  "after_tax": "827085.63",
+  "before_tax": "850215.10",
+  "sale_tax": "23129.47",
+  "annual_return": "2.96"
+ },
+ "ordinary": {
+  "keep": "691531.52",
+  "after_tax": "823631.52",
+  "before_tax": "924992.49",
+  "sale_tax": "101360.97",
+  "annual_return": "2.92"
+ },
+ "gap": "3454.11",
+ "extra_cash": {
+  "now": "25000.00",
+  "year5": "107100.00",
+  "total": "132100.00"
+ },
+ "break_even": {
+  "status": "found",
+  "rate": "5.95",
+  "entered": "6.00"
+ },
+ "split": {
+  "tax_rules": "162720.89",
+  "fees": "-133015.73",
+  "growth_and_income": "-26251.05",
+  "total": "3454.11"
+ },
+ "by_year": [
+  {
+   "year": 2,
+   "zone": "391395.12",
+   "ordinary": "400430.55",
+   "gap": "-9035.43",
+   "winner": "ordinary"
+  },
+  {
+   "year": 3,
+   "zone": "414571.45",
+   "ordinary": "425115.14",
+   "gap": "-10543.69",
+   "winner": "ordinary"
+  },
+  {
+   "year": 4,
+   "zone": "439134.80",
+   "ordinary": "451607.61",
+   "gap": "-12472.81",
+   "winner": "ordinary"
+  },
+  {
+   "year": 5,
+   "zone": "477072.85",
+   "ordinary": "480040.41",
+   "gap": "-2967.56",
+   "winner": "ordinary"
+  },
+  {
+   "year": 6,
+   "zone": "502499.04",
+   "ordinary": "516579.77",
+   "gap": "-14080.73",
+   "winner": "ordinary"
+  },
+  {
+   "year": 7,
+   "zone": "529494.84",
+   "ordinary": "555795.29",
+   "gap": "-26300.45",
+   "winner": "ordinary"
+  },
+  {
+   "year": 8,
+   "zone": "558162.00",
+   "ordinary": "597882.95",
+   "gap": "-39720.95",
+   "winner": "ordinary"
+  },
+  {
+   "year": 9,
+   "zone": "588609.24",
+   "ordinary": "643053.10",
+   "gap": "-54443.86",
+   "winner": "ordinary"
+  },
+  {
+   "year": 10,
+   "zone": "694985.63",
+   "ordinary": "691531.52",
+   "gap": "3454.11",
+   "winner": "zone"
+  },
+  {
+   "year": 11,
+   "zone": "740215.18",
+   "ordinary": "743560.51",
+   "gap": "-3345.33",
+   "winner": "ordinary"
+  },
+  {
+   "year": 12,
+   "zone": "788085.81",
+   "ordinary": "799400.09",
+   "gap": "-11314.28",
+   "winner": "ordinary"
+  },
+  {
+   "year": 13,
+   "zone": "838760.77",
+   "ordinary": "859329.35",
+   "gap": "-20568.58",
+   "winner": "ordinary"
+  },
+  {
+   "year": 14,
+   "zone": "892413.84",
+   "ordinary": "923647.83",
+   "gap": "-31233.99",
+   "winner": "ordinary"
+  },
+  {
+   "year": 15,
+   "zone": "949230.15",
+   "ordinary": "992677.02",
+   "gap": "-43446.87",
+   "winner": "ordinary"
+  }
+ ],
+ "when": "From year 2 to 15, the fund is ahead only for a sale after 10 years.",
+ "grid": {
+  "years": [
+   3,
+   5,
+   7,
+   10,
+   15,
+   20,
+   30
+  ],
+  "rows": [
+   {
+    "growth": "0.00",
+    "entered": false,
+    "cells": [
+     {
+      "years": 3,
+      "gap": "-76675.79",
+      "winner": "ordinary"
+     },
+     {
+      "years": 5,
+      "gap": "-117994.72",
+      "winner": "ordinary"
+     },
+     {
+      "years": 7,
+      "gap": "-192470.27",
+      "winner": "ordinary"
+     },
+     {
+      "years": 10,
+      "gap": "-322446.67",
+      "winner": "ordinary"
+     },
+     {
+      "years": 15,
+      "gap": "-601447.45",
+      "winner": "ordinary"
+     },
+     {
+      "years": 20,
+      "gap": "-987481.81",
+      "winner": "ordinary"
+     },
+     {
+      "years": 30,
+      "gap": "-2284937.74",
+      "winner": "ordinary"
+     }
+    ]
+   },
+   {
+    "growth": "2.00",
+    "entered": false,
+    "cells": [
+     {
+      "years": 3,
+      "gap": "-55149.45",
+      "winner": "ordinary"
+     },
+     {
+      "years": 5,
+      "gap": "-82251.61",
+      "winner": "ordinary"
+     },
+     {
+      "years": 7,
+      "gap": "-143928.33",
+      "winner": "ordinary"
+     },
+     {
+      "years": 10,
+      "gap": "-242112.90",
+      "winner": "ordinary"
+     },
+     {
+      "years": 15,
+      "gap": "-476518.67",
+      "winner": "ordinary"
+     },
+     {
+      "years": 20,
+      "gap": "-816416.15",
+      "winner": "ordinary"
+     },
+     {
+      "years": 30,
+      "gap": "-2011209.64",
+      "winner": "ordinary"
+     }
+    ]
+   },
+   {
+    "growth": "4.00",
+    "entered": false,
+    "cells": [
+     {
+      "years": 3,
+      "gap": "-33277.70",
+      "winner": "ordinary"
+     },
+     {
+      "years": 5,
+      "gap": "-44133.89",
+      "winner": "ordinary"
+     },
+     {
+      "years": 7,
+      "gap": "-88492.27",
+      "winner": "ordinary"
+     },
+     {
+      "years": 10,
+      "gap": "-129857.17",
+      "winner": "ordinary"
+     },
+     {
+      "years": 15,
+      "gap": "-288423.20",
+      "winner": "ordinary"
+     },
+     {
+      "years": 20,
+      "gap": "-534653.45",
+      "winner": "ordinary"
+     },
+     {
+      "years": 30,
+      "gap": "-1466748.25",
+      "winner": "ordinary"
+     }
+    ]
+   },
+   {
+    "growth": "6.00",
+    "entered": true,
+    "cells": [
+     {
+      "years": 3,
+      "gap": "-10543.69",
+      "winner": "ordinary"
+     },
+     {
+      "years": 5,
+      "gap": "-2967.56",
+      "winner": "ordinary"
+     },
+     {
+      "years": 7,
+      "gap": "-26300.45",
+      "winner": "ordinary"
+     },
+     {
+      "years": 10,
+      "gap": "3454.11",
+      "winner": "zone"
+     },
+     {
+      "years": 15,
+      "gap": "-43446.87",
+      "winner": "ordinary"
+     },
+     {
+      "years": 20,
+      "gap": "-133350.94",
+      "winner": "ordinary"
+     },
+     {
+      "years": 30,
+      "gap": "-549397.66",
+      "winner": "ordinary"
+     }
+    ]
+   },
+   {
+    "growth": "8.00",
+    "entered": false,
+    "cells": [
+     {
+      "years": 3,
+      "gap": "13069.22",
+      "winner": "zone"
+     },
+     {
+      "years": 5,
+      "gap": "41427.87",
+      "winner": "zone"
+     },
+     {
+      "years": 7,
+      "gap": "43326.56",
+      "winner": "zone"
+     },
+     {
+      "years": 10,
+      "gap": "161302.14",
+      "winner": "zone"
+     },
+     {
+      "years": 15,
+      "gap": "274370.01",
+      "winner": "zone"
+     },
+     {
+      "years": 20,
+      "gap": "435977.00",
+      "winner": "zone"
+     },
+     {
+      "years": 30,
+      "gap": "1003657.91",
+      "winner": "zone"
+     }
+    ]
+   },
+   {
+    "growth": "10.00",
+    "entered": false,
+    "cells": [
+     {
+      "years": 3,
+      "gap": "37577.85",
+      "winner": "zone"
+     },
+     {
+      "years": 5,
+      "gap": "89240.15",
+      "winner": "zone"
+     },
+     {
+      "years": 7,
+      "gap": "121122.14",
+      "winner": "zone"
+     },
+     {
+      "years": 10,
+      "gap": "347663.83",
+      "winner": "zone"
+     },
+     {
+      "years": 15,
+      "gap": "685064.53",
+      "winner": "zone"
+     },
+     {
+      "years": 20,
+      "gap": "1240187.27",
+      "winner": "zone"
+     },
+     {
+      "years": 30,
+      "gap": "3617928.87",
+      "winner": "zone"
+     }
+    ]
+   }
+  ]
+ },
+ "one_change": [
+  {
+   "label": "Your numbers, unchanged",
+   "gap": "3454.11",
+   "change": "0.00",
+   "winner": "zone",
+   "rules": []
+  },
+  {
+   "label": "Fund fee is a tenth of a point higher (1.6% a year)",
+   "gap": "-4062.97",
+   "change": "-7517.08",
+   "winner": "ordinary",
+   "rules": []
+  },
+  {
+   "label": "Fund fee is half a point higher (2% a year)",
+   "gap": "-33500.75",
+   "change": "-36954.86",
+   "winner": "ordinary",
+   "rules": []
+  },
+  {
+   "label": "Fund charges the same fee as the ordinary investment, and no upfront fee",
+   "gap": "134303.45",
+   "change": "130849.34",
+   "winner": "zone",
+   "rules": []
+  },
+  {
+   "label": "Fund grows one point slower (5% a year)",
+   "gap": "-66040.03",
+   "change": "-69494.14",
+   "winner": "ordinary",
+   "rules": []
+  },
+  {
+   "label": "Fund shrinks 3% a year before fees",
+   "gap": "-421208.91",
+   "change": "-424663.02",
+   "winner": "ordinary",
+   "rules": []
+  },
+  {
+   "label": "You have to sell after 7 years",
+   "gap": "-26300.45",
+   "change": "-29754.56",
+   "winner": "ordinary",
+   "rules": []
+  },
+  {
+   "label": "You have to sell after 4 years",
+   "gap": "-12472.81",
+   "change": "-15926.92",
+   "winner": "ordinary",
+   "rules": []
+  },
+  {
+   "label": "You hold for 20 years",
+   "gap": "-133350.94",
+   "change": "-136805.05",
+   "winner": "ordinary",
+   "rules": []
+  },
+  {
+   "label": "Fund income gets the 20% deduction (federal rate 29.6% instead of 37%)",
+   "gap": "14881.05",
+   "change": "11426.94",
+   "winner": "zone",
+   "rules": [
+    "R-QBI"
+   ]
+  },
+  {
+   "label": "Federal rate is five points higher when the gain is taxed (25%)",
+   "gap": "-26371.10",
+   "change": "-29825.21",
+   "winner": "ordinary",
+   "rules": []
+  },
+  {
+   "label": "Your state follows the federal rules",
+   "gap": "35921.14",
+   "change": "32467.03",
+   "winner": "zone",
+   "rules": []
+  },
+  {
+   "label": "The fund is a qualified rural fund (30% forgiven)",
+   "gap": "35002.58",
+   "change": "31548.47",
+   "winner": "zone",
+   "rules": []
+  }
+ ],
+ "cash_call": {
+  "applies": true,
+  "tax": "107100.00",
+  "received": "33429.53",
+  "shortfall": "73670.47",
+  "date": "2032-02-01",
+  "due": "2033-04-15",
+  "now": "25000.00",
+  "text": "The postponed gain is taxed on February 1, 2032, while the money is still in the fund. The bill is $107,100, due with the 2032 return by April 15, 2033. By then the fund's payouts would have built up to about $33,430 after tax. The other $73,670 must come from somewhere else."
+ },
+ "timeline": [
+  {
+   "date": "2026-10-15",
+   "date_text": "October 15, 2026",
+   "what": "Asset sold",
+   "zone": "$500,000.00 gain can be postponed",
+   "ordinary": "$500,000.00 gain is taxed",
+   "rules": [
+    "R-ELIGIBLE",
+    "R-DEFER"
+   ]
+  },
+  {
+   "date": "2027-02-01",
+   "date_text": "February 1, 2027",
+   "what": "Investment date",
+   "zone": "Invest $500,000.00 in the fund",
+   "ordinary": "Invest $381,000.00",
+   "rules": [
+    "R-START"
+   ]
+  },
+  {
+   "date": "2027-04-12",
+   "date_text": "April 12, 2027",
+   "what": "180-day window closes",
+   "zone": "Last day to invest",
+   "ordinary": "",
+   "rules": [
+    "R-180"
+   ]
+  },
+  {
+   "date": "2027-04-15",
+   "date_text": "April 15, 2027",
+   "what": "2026 tax return due",
+   "zone": "Elect on Form 8949. State tax of $25,000.00 is still due",
+   "ordinary": "Tax on the gain: $144,000.00",
+   "rules": [
+    "R-DUE",
+    "R-FORMS",
+    "R-RATES",
+    "R-NIIT",
+    "M-STATE"
+   ]
+  },
+  {
+   "date": "2032-02-01",
+   "date_text": "February 1, 2032",
+   "what": "Five years",
+   "zone": "$50,000.00 forgiven. $450,000.00 becomes taxable",
+   "ordinary": "",
+   "rules": [
+    "R-FIVE",
+    "R-STEP10",
+    "R-LESSER"
+   ]
+  },
+  {
+   "date": "2033-04-15",
+   "date_text": "April 15, 2033",
+   "what": "2032 tax return due",
+   "zone": "Tax on the postponed gain: $107,100.00, paid from other money",
+   "ordinary": "",
+   "rules": [
+    "R-DUE",
+    "R-CHARACTER"
+   ]
+  },
+  {
+   "date": "2037-02-01",
+   "date_text": "February 1, 2037",
+   "what": "Sale after 10 years",
+   "zone": "Sold. $311,063.66 of gain is free of federal tax",
+   "ordinary": "Sold. $351,947.81 of growth is taxed",
+   "rules": [
+    "R-TEN"
+   ]
+  },
+  {
+   "date": "2038-04-15",
+   "date_text": "April 15, 2038",
+   "what": "2037 tax return due",
+   "zone": "Tax on the sale: $23,129.47",
+   "ordinary": "Tax on the sale: $101,360.97",
+   "rules": [
+    "R-DUE"
+   ]
+  }
+ ],
+ "flags": [
+  {
+   "level": "ok",
+   "title": "The 180-day window is met",
+   "text": "The investment is made 70 days before the window closes, April 12, 2027.",
+   "rules": [
+    "R-180"
+   ]
+  },
+  {
+   "level": "warn",
+   "title": "State tax is due now in both choices",
+   "text": "You entered a state that does not follow the federal rules. $25,000 of state tax must come from other money if the whole gain goes into the fund. Check your state's law.",
+   "rules": [
+    "M-STATE"
+   ]
+  },
+  {
+   "level": "info",
+   "title": "The fund is assumed to be a partnership",
+   "text": "So its yearly fees lower the investor's tax basis as well as the fund's value. For federal tax this no longer matters after ten years, when basis is reset. They lower state basis by $90,318. A fund set up as a corporation or REIT works differently: its fees do not lower the shareholder's basis.",
+   "rules": [
+    "R-FEEBASIS",
+    "M-PARTNER"
+   ]
+  },
+  {
+   "level": "open",
+   "title": "Postponing the year-five tax again is not settled",
+   "text": "The IRS has ruled this out for old-program gain taxed on December 31, 2026. It has not said what applies on the new five-year date. The model assumes the tax is due.",
+   "rules": [
+    "R-AGAIN"
+   ]
+  },
+  {
+   "level": "open",
+   "title": "Regulations for the new rules are still to come",
+   "text": "The statute is in force, but the final regulations still contain old dates. Notice 2026-40 says how the IRS will treat investments from January 1, 2027.",
+   "rules": [
+    "R-REGGAP"
+   ]
+  }
+ ],
+ "steps": {
+  "zone": [
+   {
+    "label": "Gain invested in the fund",
+    "amount": "500000.00",
+    "how": "The whole gain. No federal tax yet.",
+    "rules": [
+     "R-DEFER",
+     "R-START"
+    ],
+    "kind": ""
+   },
+   {
+    "label": "Upfront fee",
+    "amount": "-10000.00",
+    "how": "2% of $500,000.00",
+    "rules": [
+     "M-UPFRONT",
+     "R-FEES"
+    ],
+    "kind": ""
+   },
+   {
+    "label": "Fund growth over 10 years",
+    "amount": "361273.37",
+    "how": "6% of each year's opening value",
+    "rules": [
+     "M-YEARS"
+    ],
+    "kind": ""
+   },
+   {
+    "label": "Yearly fund fees over 10 years",
+    "amount": "-90318.33",
+    "how": "1.5% of each year's opening value",
+    "rules": [
+     "R-FEES"
+    ],
+    "kind": ""
+   },
+   {
+    "label": "Fund value at the sale",
+    "amount": "760955.04",
+    "how": "Sum of the lines above",
+    "rules": [],
+    "kind": "total"
+   },
+   {
+    "label": "Fund income paid out",
+    "amount": "120424.46",
+    "how": "2% of each year's opening value",
+    "rules": [
+     "M-INCOME"
+    ],
+    "kind": ""
+   },
+   {
+    "label": "Tax on that income",
+    "amount": "-55154.40",
+    "how": "Each year at federal 37% + 3.8% + state 5%",
+    "rules": [
+     "R-RATES",
+     "R-NIIT"
+    ],
+    "kind": ""
+   },
+   {
+    "label": "Earned by reinvesting that income",
+    "amount": "23990.00",
+    "how": "Held in the ordinary investment: growth and income, less fees and tax",
+    "rules": [
+     "M-INCOME"
+    ],
+    "kind": ""
+   },
+   {
+    "label": "Owned before the sale tax",
+    "amount": "850215.10",
+    "how": "Fund value plus reinvested income",
+    "rules": [],
+    "kind": "total"
+   },
+   {
+    "label": "Tax on the fund's gain at the sale",
+    "amount": "-17563.67",
+    "how": "Value $760,955.04 less basis $760,955.04, the value on the sale date: $0.00 is taxed. Without the ten-year election the gain would be $311,063.66. State basis $500,000.00 less $90,318.33 of yearly fees is $409,681.67. On $0.00: federal 20% = $0.00, 3.8% net investment income tax = $0.00, state 5% on $351,273.37 = $17,563.67",
+    "rules": [
+     "R-TEN",
+     "M-STATE",
+     "R-FEEBASIS"
+    ],
+    "kind": ""
+   },
+   {
+    "label": "Tax on the reinvested income at the sale",
+    "amount": "-5565.80",
+    "how": "On $19,325.68: federal 20% = $3,865.14, 3.8% net investment income tax = $734.38, state 5% = $966.28",
+    "rules": [
+     "R-RATES",
+     "R-NIIT"
+    ],
+    "kind": ""
+   },
+   {
+    "label": "After-tax money at the end",
+    "amount": "827085.63",
+    "how": "",
+    "rules": [],
+    "kind": "total"
+   },
+   {
+    "label": "Less: state tax paid at the start with other money",
+    "amount": "-25000.00",
+    "how": "State 5% of $500,000.00",
+    "rules": [
+     "M-STATE",
+     "M-SAMECASH"
+    ],
+    "kind": ""
+   },
+   {
+    "label": "Less: tax on the postponed gain, paid in year five with other money",
+    "amount": "-107100.00",
+    "how": "Lower of gain $500,000.00 and fund value $610,629.16 is the gain, $500,000.00, less $50,000.00 forgiven = $450,000.00. On $450,000.00: federal 20% = $90,000.00, 3.8% net investment income tax = $17,100.00",
+    "rules": [
+     "R-FIVE",
+     "R-LESSER",
+     "R-STEP10",
+     "R-CHARACTER",
+     "M-SAMECASH"
+    ],
+    "kind": ""
+   },
+   {
+    "label": "What the opportunity fund choice leaves",
+    "amount": "694985.63",
+    "how": "",
+    "rules": [],
+    "kind": "grand"
+   }
+  ],
+  "ordinary": [
+   {
+    "label": "Gain",
+    "amount": "500000.00",
+    "how": "",
+    "rules": [],
+    "kind": ""
+   },
+   {
+    "label": "Tax on the gain now",
+    "amount": "-144000.00",
+    "how": "On $500,000.00: federal 20% = $100,000.00, 3.8% net investment income tax = $19,000.00, state 5% = $25,000.00",
+    "rules": [
+     "R-RATES",
+     "R-NIIT",
+     "M-TAXDATE"
+    ],
+    "kind": ""
+   },
+   {
+    "label": "Same other money as the fund choice, at the start",
+    "amount": "25000.00",
+    "how": "Matches the state tax paid with other money",
+    "rules": [
+     "M-SAMECASH"
+    ],
+    "kind": ""
+   },
+   {
+    "label": "Invested at the start",
+    "amount": "381000.00",
+    "how": "",
+    "rules": [],
+    "kind": "total"
+   },
+   {
+    "label": "Same other money as the fund choice, in year five",
+    "amount": "107100.00",
+    "how": "Matches the tax paid with other money",
+    "rules": [
+     "M-SAMECASH"
+    ],
+    "kind": ""
+   },
+   {
+    "label": "Growth over 10 years",
+    "amount": "357913.01",
+    "how": "6% of each year's opening value",
+    "rules": [
+     "M-YEARS"
+    ],
+    "kind": ""
+   },
+   {
+    "label": "Income, reinvested",
+    "amount": "119304.33",
+    "how": "2% of each year's opening value",
+    "rules": [
+     "M-INCOME"
+    ],
+    "kind": ""
+   },
+   {
+    "label": "Tax on that income",
+    "amount": "-34359.65",
+    "how": "Each year at federal 20% + 3.8% + state 5%",
+    "rules": [
+     "R-RATES",
+     "R-NIIT"
+    ],
+    "kind": ""
+   },
+   {
+    "label": "Yearly fees",
+    "amount": "-5965.20",
+    "how": "0.1% of each year's opening value",
+    "rules": [
+     "R-FEES"
+    ],
+    "kind": ""
+   },
+   {
+    "label": "Owned before the sale tax",
+    "amount": "924992.49",
+    "how": "Sum of the lines above",
+    "rules": [],
+    "kind": "total"
+   },
+   {
+    "label": "Tax on growth at the sale",
+    "amount": "-101360.97",
+    "how": "Value $924,992.49 less basis $573,044.68. On $351,947.81: federal 20% = $70,389.56, 3.8% net investment income tax = $13,374.02, state 5% = $17,597.39",
+    "rules": [
+     "R-RATES",
+     "R-NIIT",
+     "R-LONG"
+    ],
+    "kind": ""
+   },
+   {
+    "label": "After-tax money at the end",
+    "amount": "823631.52",
+    "how": "",
+    "rules": [],
+    "kind": "total"
+   },
+   {
+    "label": "Less: the same other money put in",
+    "amount": "-132100.00",
+    "how": "",
+    "rules": [
+     "M-SAMECASH"
+    ],
+    "kind": ""
+   },
+   {
+    "label": "What paying the tax now leaves",
+    "amount": "691531.52",
+    "how": "",
+    "rules": [],
+    "kind": "grand"
+   }
+  ]
+ },
+ "balances": [
+  {
+   "year": 0,
+   "date": "2027-02-01",
+   "fund": "490000.00",
+   "side": "0.00",
+   "ordinary": "381000.00",
+   "added": "0.00"
+  },
+  {
+   "year": 1,
+   "date": "2028-02-01",
+   "fund": "512050.00",
+   "side": "5311.60",
+   "ordinary": "408904.44",
+   "added": "0.00"
+  },
+  {
+   "year": 2,
+   "date": "2029-02-01",
+   "fund": "535092.25",
+   "side": "11251.24",
+   "ordinary": "438852.61",
+   "added": "0.00"
+  },
+  {
+   "year": 3,
+   "date": "2030-02-01",
+   "fund": "559171.41",
+   "side": "17875.69",
+   "ordinary": "470994.18",
+   "added": "0.00"
+  },
+  {
+   "year": 4,
+   "date": "2031-02-01",
+   "fund": "584334.12",
+   "side": "25246.31",
+   "ordinary": "505489.79",
+   "added": "0.00"
+  },
+  {
+   "year": 5,
+   "date": "2032-02-01",
+   "fund": "610629.16",
+   "side": "33429.53",
+   "ordinary": "542511.87",
+   "added": "107100.00"
+  },
+  {
+   "year": 6,
+   "date": "2033-02-01",
+   "fund": "638107.47",
+   "side": "42497.12",
+   "ordinary": "697189.44",
+   "added": "0.00"
+  },
+  {
+   "year": 7,
+   "date": "2034-02-01",
+   "fund": "666822.31",
+   "side": "52526.68",
+   "ordinary": "748251.60",
+   "added": "0.00"
+  },
+  {
+   "year": 8,
+   "date": "2035-02-01",
+   "fund": "696829.32",
+   "side": "63602.07",
+   "ordinary": "803053.55",
+   "added": "0.00"
+  },
+  {
+   "year": 9,
+   "date": "2036-02-01",
+   "fund": "728186.64",
+   "side": "75813.91",
+   "ordinary": "861869.20",
+   "added": "0.00"
+  },
+  {
+   "year": 10,
+   "date": "2037-02-01",
+   "fund": "760955.04",
+   "side": "89260.06",
+   "ordinary": "924992.49",
+   "added": "0.00"
+  }
+ ],
+ "checks": [
+  {
+   "title": "Postponed gain",
+   "left_label": "Gain postponed",
+   "left": "500000.00",
+   "right_label": "Forgiven + taxed + never taxed because the fund lost value",
+   "right": "500000.00",
+   "difference": "0.00",
+   "ties": true
+  },
+  {
+   "title": "Opportunity fund choice",
+   "left_label": "Money in + earnings − fees − every tax",
+   "left": "827085.63",
+   "right_label": "After-tax money at the end",
+   "right": "827085.63",
+   "difference": "0.00",
+   "ties": true
+  },
+  {
+   "title": "Ordinary choice",
+   "left_label": "Money in + earnings − fees − every tax",
+   "left": "823631.52",
+   "right_label": "After-tax money at the end",
+   "right": "823631.52",
+   "difference": "0.00",
+   "ties": true
+  },
+  {
+   "title": "What makes the difference",
+   "left_label": "Tax rules + fees + growth and income",
+   "left": "3454.11",
+   "right_label": "Gap between the two choices",
+   "right": "3454.11",
+   "difference": "0.00",
+   "ties": true
+  }
+ ]
+}

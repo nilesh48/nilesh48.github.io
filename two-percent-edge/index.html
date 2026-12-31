@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 2% Edge: table tennis, luck and repeated decisions</title>
+<meta name="description" content="An interactive story. Win 52 points in every 100 and see what that small edge becomes over a match, a tournament and 500 decisions.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The 2% Edge: table tennis, luck and repeated decisions">
+<meta property="og:description" content="An interactive story. Win 52 points in every 100 and see what that small edge becomes over a match, a tournament and 500 decisions.">
+<meta property="og:image" content="https://nilesh48.github.io/two-percent-edge/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The page after a match: a blue table with 52 painted on one half and 48 on the other, beside the title The 2% Edge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23145a96'/%3E%3Cpath d='M16 0v32' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='21' cy='13' r='6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the story</a>
+<nav class="home-link" aria-label="Portfolio"><a href="../">Nilesh K's projects</a></nav>
+
+<header class="bar">
+  <a class="home" href="#top">The 2% Edge</a>
+  <nav aria-label="Chapters">
+    <a href="#climb" aria-label="Chapter 1, the climb">1</a><a href="#luck" aria-label="Chapter 2, luck">2</a><a href="#hidden" aria-label="Chapter 3, hidden skill">3</a><span class="netmark" aria-hidden="true"></span><a href="#size" aria-label="Chapter 4, size">4</a><a href="#costs" aria-label="Chapter 5, costs">5</a><a href="#breaks" aria-label="Chapter 6, where the comparison breaks">6</a><a href="#player" aria-label="Chapter 7, the player">7</a><a href="#proof" aria-label="Chapter 8, the proof">8</a>
+  </nav>
+  <button class="theme" type="button" data-theme-button><span class="long">Dark mode</span><svg class="short" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-labelledby="title">
+  <div class="hero-words">
+    <h1 id="title">The <span class="big2">2%</span> Edge</h1>
+    <p class="lede">Win <strong>52</strong> points out of every 100 and you look almost equal to your opponent. Play a match and see. Then watch what that small edge turns into over a tournament, and over 500 decisions.</p>
+    <p class="by">By Nilesh K, who competed in table tennis at national level and captained a university team for three years.<span class="wideonly"> Every chance on this page is calculated exactly. A separate simulation repeated 92 results to test the method.</span></p>
+  </div>
+
+  <div class="play">
+    <div class="board" aria-hidden="true">
+      <div class="side you"><span class="who"><i class="bat"></i>You<i class="serve" data-serve="0"></i></span><span class="games" data-games="0">0</span><span class="flip" data-flip="0">0</span></div>
+      <div class="side them"><span class="flip" data-flip="1">0</span><span class="games" data-games="1">0</span><span class="who"><i class="serve" data-serve="1"></i>Opponent<i class="bat"></i></span></div>
+    </div>
+    <div class="court"><canvas id="arena" role="img" aria-label="A blue table seen from behind your end. Your chance of winning a point is painted on your half and your opponent's on theirs."></canvas></div>
+    <div class="controls">
+      <button class="go" type="button" id="b-point">Serve the first point</button>
+      <button type="button" id="b-game">Finish the game</button>
+      <button type="button" id="b-match">Finish the match</button>
+      <button type="button" id="b-new" hidden>New match</button>
+    </div>
+    <p class="say" id="say" role="status" aria-live="polite">Best of seven games. First to 11, two clear points needed.</p>
+  </div>
+
+  <div class="hero-foot">
+    <label class="slide wide" for="s-both"><span>Your chance of winning each point <b data-v="p">52%</b></span>
+      <input type="range" min="40" max="60" value="52" step="1" id="s-both"></label>
+    <figure class="livefig">
+      <figcaption>Your live chance of winning the match <span data-v="live-now"></span></figcaption>
+      <div id="c-live"></div>
+    </figure>
+  </div>
+  <p class="small">The rallies are drawn for looks. Only the winner of each point is real, drawn at random with the chance you set.</p>
+</section>
+
+<div id="story"></div>
+
+<section class="chapter" id="climb">
+  <div class="field"><span class="no" data-num="1"></span><div><h2>A small edge climbs</h2>
+    <p>A match is many points, and an edge gets to work on every one of them.</p></div><i class="roller" aria-hidden="true"></i></div>
+  <div class="body">
+    <div class="panel sliders">
+      <label class="slide" for="s-serve"><span>On your serve, you win <b data-v="ps">52%</b></span><input type="range" min="40" max="65" value="52" id="s-serve"></label>
+      <label class="slide" for="s-return"><span>On their serve, you win <b data-v="pr">52%</b></span><input type="range" min="40" max="65" value="52" id="s-return"></label>
+      <fieldset class="pick"><legend>Match length</legend>
+        <label><input type="radio" name="len" value="5"> Best of 5</label><label><input type="radio" name="len" value="7" checked> Best of 7</label></fieldset>
+      <button type="button" class="quiet" id="b-club">Try a real club player</button>
+    </div>
+
+    <ol class="rungs" aria-label="Your chance at each level">
+      <li><span class="num" data-num-v="points"></span><b>of points</b></li>
+      <li><span class="num" data-num-v="game"></span><b>of games to 11</b></li>
+      <li><span class="num" data-num-v="match"></span><b>of <span data-v="len">best-of-seven</span> matches</b></li>
+      <li><span class="num" data-num-v="title"></span><b>of 128-player knockouts</b></li>
+    </ol>
+    <p class="big" data-v="climb-say"></p>
+
+    <figure>
+      <figcaption>The longer the contest, the steeper the climb</figcaption>
+      <p class="legend" aria-hidden="true"><i class="k r1"></i>Game <i class="k r2"></i>Match <i class="k r3"></i>128-player knockout <i class="k you dotk"></i>You</p>
+      <div id="c-climb"></div>
+    </figure>
+
+    <details class="why"><summary>How these numbers are worked out</summary>
+      <p><strong>From 10-10.</strong> Each player serves once in every pair of points. Win both and you win. Lose both and you lose. Share them and you are level again. So your chance is <em>win both ÷ (win both + lose both)</em>. At <span data-v="ps">52%</span> on serve and <span data-v="pr">52%</span> on return that is <strong data-v="deuce"></strong>.</p>
+      <p><strong>A game.</strong> Start from every score that ends the game and work back to 0-0. The chance at each score is <em>chance of winning the next point × chance from the better score + chance of losing it × chance from the worse score</em>.</p>
+      <p><strong>A match and a knockout.</strong> The same step, counting games instead of points. A 128-player knockout has seven rounds, and you must win all seven. This assumes every opponent is as strong as this one.</p>
+      <p>Rules: <a href="#src-ittf">ITTF Laws 2.11.1, 2.12.1, 2.13.3 and 2.13.6</a>. Method: <a href="#src-dominicy">Dominicy, Ley and Swan (2013)</a>.</p>
+    </details>
+
+    <div class="pair">
+      <figure>
+        <figcaption>How each game ends</figcaption>
+        <p class="legend" aria-hidden="true"><i class="k you"></i>You win <i class="k them"></i>You lose</p>
+        <div id="c-scores"></div>
+        <p class="tie" data-v="scores-tie"></p>
+      </figure>
+      <div class="aside">
+        <h3>Who should serve first?</h3>
+        <p>Set your serve and return chances far apart, then change who serves first.</p>
+        <fieldset class="pick"><legend>First server</legend>
+          <label><input type="radio" name="first" value="0" checked> You</label><label><input type="radio" name="first" value="1"> Opponent</label></fieldset>
+        <p class="toss"><span class="num" data-num-v="toss"></span></p>
+        <p data-v="toss-say"></p>
+      </div>
+    </div>
+
+    <div class="pair flip-order">
+      <figure>
+        <figcaption>Real edges are small too: 11 club players, one day, everyone played everyone</figcaption>
+        <div id="c-real"></div>
+      </figure>
+      <div class="aside">
+        <h3>The unbeaten player won an estimated 56% of points</h3>
+        <p>Researchers filmed 55 matches between Belgian club players and estimated each player's chance on serve and on return. One player won all ten matches with an estimated 58.1% on serve and 54.2% on return.</p>
+        <p>In this model that gives <strong data-v="real-game"></strong> of games. In real life the player won 30 of 40, or 75%.</p>
+        <p class="small">Source: <a href="#src-ley">Ley, Dominicy and Bruneel (2017)</a>. These are estimates from one day of play, so each dot is uncertain.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="luck">
+  <div class="field"><span class="no" data-num="2"></span><div><h2>Luck still gets a say</h2>
+    <p>The better player usually wins. Usually is not always.</p></div><i class="roller" aria-hidden="true"></i></div>
+  <div class="body">
+    <div class="pair wide-left">
+      <figure>
+        <figcaption>1,000 matches, played now in your browser</figcaption>
+        <p class="legend" aria-hidden="true"><i class="k you"></i>You won <i class="k them"></i>You lost</p>
+        <canvas id="dots" role="img" aria-label="One thousand dots, one for each match"></canvas>
+        <div class="controls"><button class="go" type="button" id="b-thousand">Play 1,000 matches</button></div>
+      </figure>
+      <div class="aside">
+        <dl class="versus">
+          <div><dt>Played at random</dt><dd data-v="sim-share">not yet</dd></div>
+          <div><dt>Calculated exactly</dt><dd data-v="exact-share"></dd></div>
+        </dl>
+        <p data-v="sim-say">Two separate routes to the same number. Press the button more than once. The random result moves around, and the exact one stays still.</p>
+        <p data-v="twist-say"></p>
+      </div>
+    </div>
+
+    <div class="pair flip-order">
+      <figure>
+        <figcaption>Chance of a losing streak somewhere in 100 points, at <span data-v="luck-p">52%</span></figcaption>
+        <div id="c-streak"></div>
+        <p class="small">This chart covers 50% to 60%.</p>
+      </figure>
+      <div class="aside">
+        <h3>Six losses in a row is ordinary</h3>
+        <p data-v="streak-say"></p>
+        <p>A streak feels like a message. On its own it says very little.</p>
+        <details class="why"><summary>How this is worked out</summary>
+          <p>Go through the 100 points one at a time and keep track of the current run of losses. Add up the chance that the run ever reaches the chosen length. Points are treated as independent.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="hidden">
+  <div class="field"><span class="no" data-num="3"></span><div><h2>Skill hides for a long time</h2>
+    <p>One of these six records belongs to a player with a real edge. The other five are coin flips. Can you find it?</p></div><i class="roller" aria-hidden="true"></i></div>
+  <div class="body">
+    <div class="panel sliders">
+      <fieldset class="pick"><legend>Results you can see</legend>
+        <label><input type="radio" name="spotn" value="0"> 20</label><label><input type="radio" name="spotn" value="1" checked> 100</label><label><input type="radio" name="spotn" value="2"> 500</label><label><input type="radio" name="spotn" value="3"> 2,000</label></fieldset>
+      <fieldset class="pick"><legend>The real edge</legend>
+        <label><input type="radio" name="spotp" value="52" checked> 52%</label><label><input type="radio" name="spotp" value="55"> 55%</label><label><input type="radio" name="spotp" value="60"> 60%</label></fieldset>
+    </div>
+    <div class="records" id="records" role="group" aria-label="Six records. Choose the one you think is skilled."></div>
+    <p class="big" id="spot-say" role="status" aria-live="polite">Each line goes up for a win and down for a loss. Pick one.</p>
+    <div class="controls"><button type="button" id="b-again">Deal six new records</button></div>
+
+    <div class="pair">
+      <figure>
+        <figcaption>Chance that a <span data-v="spotp">52%</span> player's record passes the skill test</figcaption>
+        <div id="c-power"></div>
+      </figure>
+      <div class="aside">
+        <p class="toss"><span class="num" data-num-v="prove"></span></p>
+        <h3 data-v="prove-head"></h3>
+        <p data-v="prove-say"></p>
+        <details class="why"><summary>How this is worked out</summary>
+          <p>Assume no skill, so every point is 50/50. Set a pass mark that luck alone reaches at most 5% of the time. Then find how many points a truly skilled player needs in order to pass at least 80% of the time. The 5% and 80% are common conventions, not laws of nature.</p>
+          <p>So a pass does not prove skill. If many players with no skill take the test, up to 5 in every 100 pass by luck.</p>
+          <p>The search uses exact chances. It is cross-checked against the <a href="#src-nist">NIST sample size formula</a>, which gives a slightly lower figure because it is an approximation.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="crossing" aria-labelledby="cross-title">
+  <div class="mesh" aria-hidden="true"></div>
+  <div class="cross-words">
+    <h2 id="cross-title">Now cross the net</h2>
+    <p>Leave the table and think of 500 investment decisions. Each has a small edge. Counting how many are right works just like counting points.</p>
+    <p>What happens to the capital does not. A point adds one to the score, whatever came before. A gain or a loss multiplies the capital you have at that moment, and you choose how much of it to risk. That choice can waste the whole edge.</p>
+    <p class="small">Every number from here on is invented. This is an educational model, not investment advice.</p>
+  </div>
+</section>
+
+<section class="chapter other" id="size">
+  <div class="field"><span class="no" data-num="4"></span><div><h2>Size decides whether the edge survives</h2>
+    <p>Same edge, same 500 decisions. Only the amount at risk each time is different.</p></div><i class="roller" aria-hidden="true"></i></div>
+  <div class="body">
+    <div class="panel sliders">
+      <label class="slide" for="s-rate"><span>Decisions that turn out right <b data-v="q">52%</b></span><input type="range" min="50" max="55" value="52" id="s-rate"></label>
+      <label class="slide" for="s-size"><span>Share of capital at risk each time <b data-v="f">2%</b></span><input type="range" min="1" max="25" value="2" id="s-size"></label>
+      <p class="hint">A right decision gains the amount at risk. A wrong one loses it.</p>
+    </div>
+    <p class="big" data-v="size-say"></p>
+    <dl class="tiles">
+      <div><dt>Middle result after 500 decisions</dt><dd data-v="median"></dd></div>
+      <div><dt>Finish with less than the start</dt><dd data-v="below"></dd></div>
+      <div><dt>Fall to half at some time on the way</dt><dd data-v="half"></dd></div>
+      <div><dt>Average result</dt><dd data-v="average"></dd></div>
+    </dl>
+    <div class="two-col">
+      <div><h3>What "middle result" means</h3>
+        <p>Line up every run from worst to best. The middle result, or median, is the one in the center. About half of all runs finish above it and about half below.</p>
+        <p data-v="average-say"></p></div>
+      <div><h3>Why size hurts</h3>
+        <p>Capital multiplies. Gain 10% and then lose 10%, and 1 becomes 1.10 × 0.90 = 0.99. The order makes no difference. A gain and a loss of the same size never quite cancel.</p>
+        <p data-v="pair-say"></p></div>
+    </div>
+    <figure>
+      <figcaption>Middle result after 500 decisions, for each size</figcaption>
+      <p class="legend" aria-hidden="true"><i class="k r2"></i>Middle result <i class="k you dotk"></i>Your size</p>
+      <div id="c-hump"></div>
+    </figure>
+    <figure>
+      <figcaption>Capital along the way, starting from 1</figcaption>
+      <p class="legend" aria-hidden="true"><i class="k you"></i>Middle result <i class="k washk"></i>Eight runs in ten</p>
+      <div id="c-fan"></div>
+      <p class="small">The chart stops at 0.01 and at 100.</p>
+    </figure>
+    <details class="why"><summary>How these numbers are worked out</summary>
+      <p>After 500 decisions, capital depends only on how many were right. So every percentile comes straight from the exact spread of the number of right decisions. The chance of ever falling to half follows capital step by step and removes any path that touches half.</p>
+      <p>The size with the fastest long-run growth is <em>share right − share wrong</em>: at <span data-v="q">52%</span>, that is <strong data-v="best"></strong> (<a href="#src-kelly">Kelly, 1956</a>). At about twice that size, long-run growth is roughly zero (<a href="#src-mtz">MacLean, Thorp and Ziemba, 2010</a>). It assumes the edge is known exactly. In real life it never is, which is one reason this is not a recommendation.</p>
+    </details>
+
+    <div class="pair">
+      <figure>
+        <figcaption>Risk one slice of capital, over and over</figcaption>
+        <label class="slide" for="s-slices"><span>Capital is cut into <b data-v="slices">10</b> equal slices</span><input type="range" min="0" max="9" value="1" id="s-slices"></label>
+        <div class="slices" id="slices" aria-hidden="true"></div>
+      </figure>
+      <div class="aside">
+        <p class="toss"><span class="num" data-num-v="ruin"></span></p>
+        <h3>chance of eventually losing every slice</h3>
+        <p data-v="ruin-say"></p>
+        <details class="why"><summary>How this is worked out</summary>
+          <p><em>(share wrong ÷ share right)</em>, multiplied by itself once for each slice. It covers risking one slice at a time for ever. Source: <a href="#src-ruin">Grinstead and Snell, page 489</a>.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter other" id="costs">
+  <div class="field"><span class="no" data-num="5"></span><div><h2>Costs play every point against you</h2>
+    <p data-v="cost-lede">Out of 1,000 decisions at 52%, 480 wins cancel 480 losses. The whole profit is the 40 that are left.</p></div><i class="roller" aria-hidden="true"></i></div>
+  <div class="body">
+    <div class="panel sliders">
+      <label class="slide" for="s-cost"><span>Cost of each decision, as a share of the amount at risk <b data-v="c">1%</b></span><input type="range" min="0" max="12" value="2" id="s-cost"></label>
+    </div>
+    <div class="pair">
+      <figure>
+        <figcaption data-v="balls-cap"></figcaption>
+        <div class="balls" id="balls" role="img"></div>
+        <p class="big" data-v="cost-say"></p>
+      </figure>
+      <div class="aside">
+        <div class="scroll" tabindex="0"><table class="ledger"><caption>An average run of 1,000 decisions, $100.00 at risk each time</caption><tbody id="ledger"></tbody></table></div>
+        <p class="tie" data-v="ledger-tie"></p>
+      </div>
+    </div>
+    <details class="why"><summary>How these numbers are worked out</summary>
+      <p>With equal wins and losses, the average result per $100 at risk is <em>share right − share wrong − cost</em>. A cost is therefore worth half its size in win rate: paying 2% on every decision turns a 52% player into a 51% player. The ledger uses exact decimal arithmetic, rounded half up to the cent.</p></details>
+  </div>
+</section>
+
+<section class="chapter other" id="breaks">
+  <div class="field"><span class="no" data-num="6"></span><div><h2>Where the comparison breaks</h2>
+    <p>Table tennis is a clean experiment. Investing is not. These differences matter more than the similarities.</p></div><i class="roller" aria-hidden="true"></i></div>
+  <div class="body">
+    <h3 class="lead">1. Decisions are not independent</h3>
+    <div class="pair">
+      <figure>
+        <label class="slide" for="s-group"><span>Decisions that win or lose together <b data-v="grp">1</b></span><input type="range" min="0" max="6" value="0" id="s-group"></label>
+        <canvas id="blocks" role="img" aria-label="500 decisions, shown in the groups that move together"></canvas>
+        <p class="legend" aria-hidden="true"><i class="k you"></i>Right <i class="k them"></i>Wrong</p>
+        <div class="controls"><button type="button" id="b-run">Run 500 decisions</button></div>
+      </figure>
+      <div class="aside">
+        <p data-v="group-say"></p>
+        <dl class="tiles two">
+          <div><dt>Really separate decisions</dt><dd data-v="separate"></dd></div>
+          <div><dt>At risk at one time</dt><dd data-v="together"></dd></div>
+          <div><dt>Finish with less than the start</dt><dd data-v="g-below"></dd></div>
+          <div><dt>Fall to half at some time</dt><dd data-v="g-half"></dd></div>
+        </dl>
+        <p class="small">Each decision risks 1% of capital and is right <span data-v="q">52%</span> of the time. Real links between investments are messier than neat groups.</p>
+      </div>
+    </div>
+
+    <h3 class="lead">2. Wins and losses are not the same size</h3>
+    <div class="pair flip-order">
+      <figure>
+        <figcaption>Average result for each $100 at risk</figcaption>
+        <div class="scroll" tabindex="0"><table class="heat" id="heat"></table></div>
+        <p class="small">Shaded cells make money on average. Choose a cell to read it.</p>
+      </figure>
+      <div class="aside">
+        <p data-v="heat-say" role="status" aria-live="polite">Being right 60% of the time loses money if a win gains only half of what a loss costs. Being right 40% of the time makes money if a win gains twice as much.</p>
+        <p>A point in table tennis is always worth one. An investment result can be worth almost anything, so the share of decisions that are right is not enough to judge a record.</p>
+      </div>
+    </div>
+
+    <h3 class="lead">3. The rest of the list</h3>
+    <ul class="plain">
+      <li><strong>No skill is not simply 50%.</strong> A rising market makes careless decisions look right, and a falling one makes careful decisions look wrong. So a record only means something next to a benchmark: what a plain alternative with similar risk returned over the same time.</li>
+      <li><strong>You never see the true chance.</strong> On this page you set the edge. In real life it has to be estimated, and chapter 3 shows how long that takes.</li>
+      <li><strong>The edge moves.</strong> Markets and competitors adapt. A chance measured last year may be gone. Real players tire and adapt too, so even the table tennis half is a simplification.</li>
+      <li><strong>Losses can be larger than planned.</strong> Prices can jump past the point where you meant to stop. The model assumes they never do.</li>
+      <li><strong>Real life has more moving parts.</strong> Taxes, borrowing, and money added or taken out are all left out.</li>
+    </ul>
+    <p class="big">What survives the crossing is modest: a small edge needs many truly separate tries, a size you can live through, and low costs.</p>
+  </div>
+</section>
+
+<section class="chapter" id="player">
+  <div class="field"><span class="no" data-num="7"></span><div><h2>The player behind it</h2>
+    <p>Nilesh K competed in table tennis at national level and captained a university team for three years.</p></div><i class="roller" aria-hidden="true"></i></div>
+  <div class="body">
+    <p class="big">One question runs through this page: is a record skill, or is it luck?</p>
+    <div class="two-col">
+      <p>Table tennis is a good place to ask it. Every point has a winner, the score is public, and the rules are published. A small edge can be set, played out and counted.</p>
+      <p>Investment decisions are a much harder place to ask it. The true chance is hidden, results arrive slowly, and many decisions win or lose together. Starting at the table shows what a small edge can do before the difficulties begin.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="proof">
+  <div class="field"><span class="no" data-num="8"></span><div><h2>Check the work</h2>
+    <p>Every chance here is calculated exactly. A separate simulation repeated 92 results to test the method.</p></div><i class="roller" aria-hidden="true"></i></div>
+  <div class="body">
+    <dl class="tiles">
+      <div><dt>Results checked by simulation</dt><dd data-v="s-checks"></dd></div>
+      <div><dt>Within the margin set in advance</dt><dd data-v="s-agree"></dd></div>
+      <div><dt>Margin, in percentage points</dt><dd data-v="s-margin"></dd></div>
+      <div><dt>Largest gap found</dt><dd data-v="s-gap"></dd></div>
+    </dl>
+    <figure>
+      <figcaption>Gap between the simulation and the exact result, in percentage points</figcaption>
+      <div id="c-gaps"></div>
+    </figure>
+    <div class="two-col">
+      <div><h3>Five separate checks</h3>
+        <ul class="plain">
+          <li><strong>Simulation.</strong> A program that shares no code with the exact engine plays one point at a time and counts.</li>
+          <li><strong>Step-by-step working.</strong> Six examples are worked step by step without the engine.</li>
+          <li><strong>A published table.</strong> 18 game chances agree with the table printed by Dominicy, Ley and Swan to within 0.0001. The paper cuts its figures off after four decimals, so an exact 0.943153 appears there as 0.9431.</li>
+          <li><strong>A second exact method.</strong> The engine works backwards from the end of a game. A different method, which counts the first 20 points, gives the same fractions exactly.</li>
+          <li><strong>This browser.</strong> <a href="check.html">Run the check yourself</a>. It plays 20,000 matches and tests the match table for all 676 pairs of chances.</li>
+        </ul></div>
+      <div><h3>What is not covered</h3>
+        <ul class="plain">
+          <li>Doubles, and the expedite system for very long games (ITTF Law 2.15). The engine refuses both.</li>
+          <li>Tiredness, nerves, tactics and momentum. Every point has the same chance, whatever happened before.</li>
+          <li>Knockouts where opponents get stronger each round. The engine can do it. The page does not show it.</li>
+          <li>Any real investment, market or fund.</li>
+        </ul></div>
+    </div>
+    <h3>Sources</h3>
+    <ol class="sources" id="sources"></ol>
+    <h3>How AI helped</h3>
+    <p class="narrow">A project by Nilesh K, who set the goal. Claude, an AI system by Anthropic, wrote the code, the text and the tests. Nilesh has <strong>not yet reviewed</strong> the work. This note will change when that review is done.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>An educational model by Nilesh K. Nothing here is investment, legal or tax advice, and nothing here encourages betting. All investment numbers are invented.</p>
+</footer>
+<noscript><p class="noscript">This story needs JavaScript to run.</p></noscript>
+</body>
+</html>

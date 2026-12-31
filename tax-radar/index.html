@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tax Radar: what is changing in US federal tax rules</title>
+<meta name="description" content="Pick who you are and see which US federal tax rules changed recently, what takes effect next and how long the public can still comment on proposed rules. Every line links to the official document.">
+<meta property="og:title" content="Tax Radar: what is changing in US federal tax rules">
+<meta property="og:description" content="Pick who you are and see which US federal tax rules changed recently, what takes effect next and how long the public can still comment on proposed rules. Every line links to the official document.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://nilesh48.github.io/tax-radar/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Tax Radar start page: who you are, and a radar of new US federal tax rules and coming dates.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23122033'/%3E%3Ccircle cx='12' cy='12' r='6' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M12 12 20 5' stroke='%23f47230' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/radar.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the radar</a>
+<nav class="home-link wrap" aria-label="Portfolio"><a href="../">Nilesh K's projects</a></nav>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M12 12 19 5" stroke="var(--comments)" stroke-width="2.6"/></svg>Tax Radar</a>
+  <nav aria-label="Pages"><a href="index.html" aria-current="page">Radar</a><a href="trends.html">Trends</a><a href="method.html">How it works</a></nav>
+  <p class="freshness" id="freshness">Loading…</p>
+</div></header>
+
+<main class="wrap" id="main">
+  <div class="notice" id="notice" role="status" hidden></div>
+
+  <section class="who">
+    <h1>What is changing in US federal tax rules for you?</h1>
+    <p class="lede">Pick who you are. The radar shows what the Treasury and the IRS published recently, what takes effect next and how long the public can still comment on proposed rules. Every line links to the official document.</p>
+    <div class="chips" id="chips" role="group" aria-label="Who are you?"></div>
+    <div class="pick"><label for="pick">Who are you?</label><select id="pick"></select></div>
+  </section>
+
+  <div class="stage">
+    <section class="scope" id="scope" aria-label="Radar">
+      <div class="dial"><div class="keys" id="keys"></div><div id="disc"></div></div>
+      <div class="tip" id="tip" hidden></div>
+      <p class="small soft" id="reading"></p>
+      <div class="rewind">
+        <button class="btn" type="button" id="replay">Replay the last year</button>
+        <label class="visually-hidden" for="scrub">Show the radar as it stood on an earlier day</label>
+        <input type="range" id="scrub" min="0" max="1" value="1" step="1">
+        <p class="asof" id="asof"></p>
+      </div>
+    </section>
+
+    <section class="next" aria-label="Next dates">
+      <div id="next"></div>
+      <div class="coming">
+        <div class="block-head"><h2 id="soon-title">Coming up</h2><a id="calendar" download>Add to your calendar</a></div>
+        <ul class="soon" id="soon"></ul>
+        <div id="loose"></div>
+        <div id="latest"></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="changes" aria-labelledby="changes-title">
+    <div class="block-head"><h2 id="changes-title">What changed</h2></div>
+    <p class="soft" id="trust" hidden></p>
+    <form class="filters" id="filters">
+      <label>Published in the <select id="period">
+        <option value="30">last 30 days</option><option value="90">last 90 days</option>
+        <option value="180">last 6 months</option><option value="365">last 12 months</option>
+        <option value="all">whole history, from January 2025</option></select></label>
+      <label>Topic <select id="topic"></select></label>
+      <label class="grow">Search titles, numbers and summaries <input type="search" id="words" autocomplete="off"></label>
+      <label class="check"><input type="checkbox" id="routine"> <span>Include regular updates such as monthly interest rates</span></label>
+    </form>
+    <p class="visually-hidden" id="said" role="status"></p>
+    <ul class="rows" id="rows"></ul>
+    <div class="more" id="more"></div>
+    <details class="others" id="others" hidden><summary></summary><ul class="rows"></ul></details>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p>Tax Radar is an educational project. It is not tax, legal or investment advice, and it is not an official source. Always read the official document before acting on a rule or a date.</p>
+  <p>A project by Nilesh K, who set the goal. Claude, an AI system by Anthropic, wrote the code, the text and the tests. Nilesh has not reviewed the sorting rules, the tags or the dates yet. <a href="method.html">See how it works and how accurate it is.</a></p>
+</div></footer>
+<dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+<noscript><p class="wrap notice">This page needs JavaScript to draw the radar. The dates are also in <a href="data/calendar/all.ics">this calendar file</a>.</p></noscript>
+</body>
+</html>

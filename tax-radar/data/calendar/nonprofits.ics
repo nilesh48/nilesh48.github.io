@@ -1,0 +1,38 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Tax Radar//Educational tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tax Radar: Nonprofits and governments
+BEGIN:VEVENT
+UID:comments-2026-26568-2027-03-01@tax-radar.invalid
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Comments close: Form 990 Fiscal Sponsorship Reporting
+DESCRIPTION:CC-00352613-26: Form 990 Fiscal Sponsorship Reporting\nThe doc
+ ument says: Written or electronic comments must be received by March 1\, 
+ 2027.\nCheck the official document before relying on this date. Education
+ al tool\, not tax advice.\nhttps://www.federalregister.gov/documents/2026
+ /12/30/2026-26568/form-990-fiscal-sponsorship-reporting
+URL:https://www.federalregister.gov/documents/2026/12/30/2026-26568/form-9
+ 90-fiscal-sponsorship-reporting
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:hearing-2026-26568-2027-03-18@tax-radar.invalid
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Public hearing: Form 990 Fiscal Sponsorship Reporting
+DESCRIPTION:CC-00352613-26: Form 990 Fiscal Sponsorship Reporting\nThe doc
+ ument says: A telephonic public hearing on these proposed regulations has
+  been scheduled for Thursday\, March 18\, 2027\, at 10 a.m. Eastern Time 
+ (ET).\nCheck the official document before relying on this date. Education
+ al tool\, not tax advice.\nhttps://www.federalregister.gov/documents/2026
+ /12/30/2026-26568/form-990-fiscal-sponsorship-reporting
+URL:https://www.federalregister.gov/documents/2026/12/30/2026-26568/form-9
+ 90-fiscal-sponsorship-reporting
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

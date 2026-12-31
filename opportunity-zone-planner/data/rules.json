@@ -1,0 +1,347 @@
+{
+ "rules": [
+  {
+   "id": "R-DEFER",
+   "title": "Gain is left out of income when it is invested in time",
+   "text": "A capital gain invested in a qualified opportunity fund within the 180-day window is left out of income for the year of the sale, if the taxpayer elects this.",
+   "cite": "IRC §1400Z-2(a)(1)(A)",
+   "url": "https://www.law.cornell.edu/uscode/text/26/1400Z-2",
+   "kind": "law"
+  },
+  {
+   "id": "R-START",
+   "title": "The new rules cover money invested after December 31, 2026",
+   "text": "The 2025 amendments apply to amounts invested in qualified opportunity funds after December 31, 2026. The date of the investment decides, not the date of the sale.",
+   "cite": "Pub. L. 119-21 §70421(c)(5)(A); Notice 2026-40 §4.02(2)",
+   "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm",
+   "kind": "law"
+  },
+  {
+   "id": "R-FIVE",
+   "title": "The postponed gain is taxed after five years at the latest",
+   "text": "The gain comes back into income in the year that includes the earlier of the date the investment is sold or the date five years after the investment was made.",
+   "cite": "IRC §1400Z-2(b)(1) as amended by Pub. L. 119-21 §70421(c)(2)",
+   "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm",
+   "kind": "law"
+  },
+  {
+   "id": "R-LESSER",
+   "title": "Only the lower of the gain and the fund's value is taxed",
+   "text": "The amount included is the lesser of the postponed gain or the investment's fair market value on that date, less the investor's tax basis.",
+   "cite": "IRC §1400Z-2(b)(2)(A) as amended; Treas. Reg. §1.1400Z2(b)-1(e)",
+   "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm",
+   "kind": "law"
+  },
+  {
+   "id": "R-STEP10",
+   "title": "10% of the gain is forgiven at five years",
+   "text": "If the investment has been held at least five years, tax basis rises by 10% of the postponed gain. The increase counts before the five-year inclusion.",
+   "cite": "IRC §1400Z-2(b)(2)(B)(iii) as amended",
+   "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm",
+   "kind": "law"
+  },
+  {
+   "id": "R-STEP30",
+   "title": "30% is forgiven for a qualified rural opportunity fund",
+   "text": "The five-year basis increase is 30% for a fund that holds at least 90% of its assets in zone property in zones made up entirely of rural area.",
+   "cite": "IRC §1400Z-2(b)(2)(B)(iii)(I) and (b)(2)(C) as amended",
+   "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm",
+   "kind": "law"
+  },
+  {
+   "id": "R-BASIS",
+   "title": "Tax basis starts at zero",
+   "text": "Basis in the fund investment starts at zero and rises by the step-up and by the postponed gain once it is taxed. After that, the fund's yearly fees lower it: see R-FEEBASIS.",
+   "cite": "IRC §1400Z-2(b)(2)(B)(i) and (ii) as amended",
+   "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm",
+   "kind": "law"
+  },
+  {
+   "id": "R-TEN",
+   "title": "Growth is not taxed after ten years",
+   "text": "If the investment is held at least ten years and the investor elects it, basis equals fair market value on the sale date, so the growth is not taxed.",
+   "cite": "IRC §1400Z-2(c)(A) as amended",
+   "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm",
+   "kind": "law"
+  },
+  {
+   "id": "R-THIRTY",
+   "title": "The tax-free growth stops at year 30",
+   "text": "If the investment is not sold before the date 30 years after it was made, basis is fixed at fair market value on that date. Later growth is taxable. The law does not mention later fees, so the model does not lower that value for them.",
+   "cite": "IRC §1400Z-2(c)(B) as amended",
+   "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm",
+   "kind": "law"
+  },
+  {
+   "id": "R-180",
+   "title": "180 days, counting the sale date as day one",
+   "text": "The window is the 180-day period beginning on the day the gain would be recognized.",
+   "cite": "IRC §1400Z-2(a)(1)(A); Treas. Reg. §1.1400Z2(a)-1(b)(7)(i)",
+   "url": "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/section-1.1400Z2(a)-1",
+   "kind": "reg"
+  },
+  {
+   "id": "R-180-K1",
+   "title": "Gain passed through on a K-1 has three possible start dates",
+   "text": "A partner's window normally begins on the last day of the partnership's tax year. The partner may instead use the partnership's own 180-day period, or start on the due date of the partnership's return without extensions. S corporations have matching rules.",
+   "cite": "Treas. Reg. §1.1400Z2(a)-1(c)(8)(iii) and (c)(9)",
+   "url": "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/section-1.1400Z2(a)-1",
+   "kind": "reg"
+  },
+  {
+   "id": "R-ELIGIBLE",
+   "title": "Only capital gain qualifies, and not from a related buyer",
+   "text": "Eligible gain is capital gain or qualified section 1231 gain that is not from a sale to a related person. Ordinary income and depreciation recapture taxed as ordinary income do not qualify.",
+   "cite": "IRC §1400Z-2(a)(1), (e)(2); Treas. Reg. §1.1400Z2(a)-1(b)(11)",
+   "url": "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/section-1.1400Z2(a)-1",
+   "kind": "reg"
+  },
+  {
+   "id": "R-CHARACTER",
+   "title": "The gain keeps its type but uses the later year's rates",
+   "text": "When the postponed gain is taxed, it has the same character it would have had without deferral, and it is taxed at the rates in force in the year of inclusion.",
+   "cite": "Treas. Reg. §1.1400Z2(a)-1(c)(1)",
+   "url": "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/section-1.1400Z2(a)-1",
+   "kind": "reg"
+  },
+  {
+   "id": "R-OLD",
+   "title": "Old-program gain is taxed on December 31, 2026",
+   "text": "Gain invested on or before December 31, 2026 and still in the fund comes back into income on December 31, 2026. The amount taxed on that date cannot be postponed again. The ten-year election remains available.",
+   "cite": "Notice 2026-40 §4.01",
+   "url": "https://www.irs.gov/irb/2026-28_irb",
+   "kind": "notice"
+  },
+  {
+   "id": "R-AGAIN",
+   "title": "Nobody has said if the year-five gain can be postponed again",
+   "text": "Notice 2026-40 bars a second postponement for old-program gain taxed on December 31, 2026, because the first election is still in effect. The same reason would seem to apply to gain taxed on the new five-year date, but the notice does not mention it. The model assumes that gain cannot be postponed again.",
+   "cite": "Notice 2026-40 §4.01(2) and §4.02(2); IRC §1400Z-2(a)(2)",
+   "url": "https://www.irs.gov/irb/2026-28_irb",
+   "kind": "notice"
+  },
+  {
+   "id": "R-OLDSTEP",
+   "title": "What the old program forgave",
+   "text": "Before the 2025 changes, basis rose by 10% of the postponed gain after five years and by 5% more after seven. Both had to be reached before the gain was taxed on December 31, 2026.",
+   "cite": "IRC §1400Z-2(b)(1) and (b)(2)(B)(iii), (iv) before amendment",
+   "url": "https://www.law.cornell.edu/uscode/text/26/1400Z-2",
+   "kind": "law"
+  },
+  {
+   "id": "R-REINVEST",
+   "title": "A later taxable event can start a new 180-day window",
+   "text": "Gain from an inclusion event, such as selling the fund interest early, may itself be postponed by a new qualifying investment. The 180 days start on the date of that event. This holds for investments under the old program and the new one.",
+   "cite": "Treas. Reg. §1.1400Z2(a)-1(b)(11)(iv); Notice 2026-40 §4.03",
+   "url": "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/section-1.1400Z2(a)-1",
+   "kind": "reg"
+  },
+  {
+   "id": "R-FORMS",
+   "title": "Form 8949 to elect, Form 8997 every year",
+   "text": "The election is made on Form 8949 with the return for the year the gain would have been taxed. Form 8997 is filed each year the investment is held. Not filing it creates a presumption that the postponed gain has become taxable. An investor who filed without electing can still elect on an amended return.",
+   "cite": "Treas. Reg. §1.1400Z2(a)-1(d)(1) and (2); IRS Forms 8949 and 8997; IRS questions, Q16",
+   "url": "https://www.irs.gov/forms-pubs/about-form-8997",
+   "kind": "reg"
+  },
+  {
+   "id": "R-RATES",
+   "title": "Federal rates",
+   "text": "Top rates: 20% for long-term gain, 25% for unrecaptured section 1250 gain, 28% for collectibles, 37% for short-term gain and ordinary income. The visitor can change them.",
+   "cite": "IRC §1(h), §1(j) as amended by Pub. L. 119-21 §70101",
+   "url": "https://www.law.cornell.edu/uscode/text/26/1",
+   "kind": "law"
+  },
+  {
+   "id": "R-NIIT",
+   "title": "Net investment income tax of 3.8%",
+   "text": "Applies to net gain and investment income when modified adjusted gross income is above $250,000 (joint), $125,000 (married filing separately) or $200,000 (others). Gain counts only when it counts for income tax, so postponed gain is postponed here too.",
+   "cite": "IRC §1411(a)(1), (b), (c)(1)(A)(iii)",
+   "url": "https://www.law.cornell.edu/uscode/text/26/1411",
+   "kind": "law"
+  },
+  {
+   "id": "R-LONG",
+   "title": "Long-term means held for more than one year",
+   "text": "A shorter holding period would make the exit gain short-term, so the model starts at two years.",
+   "cite": "IRC §1222(3)",
+   "url": "https://www.law.cornell.edu/uscode/text/26/1222",
+   "kind": "law"
+  },
+  {
+   "id": "R-LOSS",
+   "title": "Capital losses are limited",
+   "text": "Losses offset capital gains plus $3,000 a year of other income. The model gives no value to a loss and flags it instead.",
+   "cite": "IRC §1211(b)",
+   "url": "https://www.law.cornell.edu/uscode/text/26/1211",
+   "kind": "law"
+  },
+  {
+   "id": "R-FEES",
+   "title": "Investment fees are not deducted",
+   "text": "Miscellaneous itemized deductions, which include an individual's investment advisory fees, are not allowed. The model deducts no fee, even though a fund that runs a business might deduct some. The ordinary investment's fee only lowers its value, as in a mutual fund or ETF.",
+   "cite": "IRC §67(h), made permanent by Pub. L. 119-21 §70110",
+   "url": "https://www.law.cornell.edu/uscode/text/26/67",
+   "kind": "law"
+  },
+  {
+   "id": "R-FEEBASIS",
+   "title": "The fund's yearly fees lower the investor's tax basis",
+   "text": "When a partnership has costs it cannot deduct in computing its taxable income, each partner's basis falls by their share, but not below zero. While basis is above zero, these fees lower it together with the fund's value, so they do not shrink the gain taxed at a sale. Federal basis is zero until the postponed gain is taxed, so only fees charged after year five lower it. From year ten the election sets basis to market value instead.",
+   "cite": "IRC §705(a)(2)(B) and §703(a)(2)(E)",
+   "url": "https://www.law.cornell.edu/uscode/text/26/705",
+   "kind": "law"
+  },
+  {
+   "id": "R-QBI",
+   "title": "Some fund income gets a 20% deduction",
+   "text": "Individuals may deduct 20% of qualified REIT dividends and of qualified business income, within limits. At a 37% rate, that leaves 29.6%. Whether a fund's income qualifies depends on the fund, so the starting numbers leave it out.",
+   "cite": "IRC §199A(a), (b)(1)(B), (b)(2), extended by Pub. L. 119-21 §70105",
+   "url": "https://www.law.cornell.edu/uscode/text/26/199A",
+   "kind": "law"
+  },
+  {
+   "id": "R-90",
+   "title": "The fund must hold 90% zone property",
+   "text": "The test is the average of two percentages: the last day of the first six-month period of the fund's year and the last day of the year.",
+   "cite": "IRC §1400Z-2(d)(1); Treas. Reg. §1.1400Z2(d)-1",
+   "url": "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/section-1.1400Z2(d)-1",
+   "kind": "law"
+  },
+  {
+   "id": "R-PENALTY",
+   "title": "A fund that fails the 90% test pays a monthly penalty",
+   "text": "For each month: the shortfall below 90% of assets, multiplied by the underpayment interest rate. There is a reasonable-cause exception.",
+   "cite": "IRC §1400Z-2(f); Treas. Reg. §1.1400Z2(f)-1",
+   "url": "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/section-1.1400Z2(f)-1",
+   "kind": "law"
+  },
+  {
+   "id": "R-IMPROVE",
+   "title": "Used buildings must be substantially improved",
+   "text": "Within a 30-month period the fund must add more than 100% of the building's adjusted basis. Land is not counted.",
+   "cite": "IRC §1400Z-2(d)(2)(D)(ii); Treas. Reg. §1.1400Z2(d)-2(b)(4)",
+   "url": "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/section-1.1400Z2(d)-2",
+   "kind": "law"
+  },
+  {
+   "id": "R-IMPROVE50",
+   "title": "In wholly rural zones the improvement test is 50%",
+   "text": "The addition must exceed 50% of adjusted basis when the zone is made up entirely of rural area. In force since July 4, 2025.",
+   "cite": "IRC §1400Z-2(d)(2)(D)(ii) as amended by Pub. L. 119-21 §70421(c)(4)(C); Notice 2025-50",
+   "url": "https://www.irs.gov/irb/2025-43_IRB",
+   "kind": "law"
+  },
+  {
+   "id": "R-ZONES",
+   "title": "The official list of zones from January 1, 2027",
+   "text": "6,576 census tracts, of which 2,594 are made up entirely of rural area. Designations run from January 1, 2027 to December 31, 2036.",
+   "cite": "Notice 2026-67, 2026-49 I.R.B.",
+   "url": "https://www.irs.gov/irb/2026-49_irb",
+   "kind": "notice"
+  },
+  {
+   "id": "R-ZONEBUY",
+   "title": "Which list of zones counts for a property",
+   "text": "Property bought after December 31, 2026 counts only in a zone designated after July 4, 2025, however early the investors came in. Two cases keep a 2018 zone alive: a written working-capital plan already under way by the end of 2026, and replacing existing property in the ordinary course of business.",
+   "cite": "Pub. L. 119-21 §70421(c)(5)(B); Notice 2026-40 §5.01",
+   "url": "https://www.irs.gov/irb/2026-28_irb",
+   "kind": "notice"
+  },
+  {
+   "id": "R-REGGAP",
+   "title": "The regulations still contain the old dates",
+   "text": "The final regulations still describe eligible gain as gain recognized before January 1, 2027. Notice 2026-40 says new rules will be proposed and lets later gains qualify under the amended statute. As of December 30, 2026, those proposed rules had not been issued. The September 2026 proposal covers only reporting, certification and decertification.",
+   "cite": "Treas. Reg. §1.1400Z2(a)-1(b)(11)(i)(B); Notice 2026-40 §4.02",
+   "url": "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/section-1.1400Z2(a)-1",
+   "kind": "notice"
+  },
+  {
+   "id": "R-2047",
+   "title": "Sales after 2047 await guidance",
+   "text": "The final regulations protect the ten-year election only for sales up to December 31, 2047. The amended statute allows sales up to 30 years after the investment. The IRS asked for comments on the 30-year rule and has not answered the question.",
+   "cite": "Treas. Reg. §1.1400Z2(c)-1(c); Notice 2026-55 §3.01(4)",
+   "url": "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/section-1.1400Z2(c)-1",
+   "kind": "reg"
+  },
+  {
+   "id": "M-YEARS",
+   "title": "Whole years, measured from the investment date",
+   "text": "Growth, income and fees are applied once a year. A sale happens on an anniversary of the investment.",
+   "cite": "Modeling choice",
+   "url": "",
+   "kind": "choice"
+  },
+  {
+   "id": "M-TAXDATE",
+   "title": "Tax is counted on the day the gain is taxed",
+   "text": "Both choices count tax when the gain arises, not on the later filing date. The timeline shows the filing dates.",
+   "cite": "Modeling choice",
+   "url": "",
+   "kind": "choice"
+  },
+  {
+   "id": "M-SAMECASH",
+   "title": "Both choices use the same cash",
+   "text": "Tax on the postponed gain is paid with outside cash if the fund is kept. To be fair, the ordinary choice invests the same outside cash on the same date. Results are shown after subtracting it.",
+   "cite": "Modeling choice",
+   "url": "",
+   "kind": "choice"
+  },
+  {
+   "id": "M-INCOME",
+   "title": "Income is paid out and taxed every year",
+   "text": "Fund income is paid out, taxed at the rate entered and reinvested in the ordinary investment. It stays taxable after year ten. Income raises tax basis and its payout lowers it by the same amount. Depreciation and debt are not modeled.",
+   "cite": "Modeling choice",
+   "url": "",
+   "kind": "choice"
+  },
+  {
+   "id": "M-UPFRONT",
+   "title": "The upfront fee is paid inside the fund",
+   "text": "The whole gain is invested and postponed. The fee lowers the starting value. It is treated as a cost of selling interests in the fund, so it is not deducted and does not lower basis. That is a simplification. A fee paid outside the fund would not count as invested money.",
+   "cite": "Modeling choice; IRC §709(a), Treas. Reg. §1.709-2(b)",
+   "url": "https://www.law.cornell.edu/uscode/text/26/709",
+   "kind": "choice"
+  },
+  {
+   "id": "M-PARTNER",
+   "title": "The fund is assumed to be a partnership",
+   "text": "Its yearly fees lower tax basis, as R-FEEBASIS explains. Fees charged through year five, while federal basis is zero, are not carried over to lower basis later. A fund set up as a corporation or REIT works differently. Its fees do not lower the shareholder's basis, so federal tax on a sale after six to nine years, and state tax on the growth, would be lower than shown.",
+   "cite": "Modeling choice",
+   "url": "",
+   "kind": "choice"
+  },
+  {
+   "id": "M-STATE",
+   "title": "State tax is what the visitor enters",
+   "text": "The visitor says whether their state follows the federal rules. The model does not say which states do. A state that does not follow is modeled as taxing the gain now and the gain on the fund at the sale. Its basis starts at the full amount invested and falls by the fund's yearly fees from year one, but not below zero.",
+   "cite": "Modeling choice",
+   "url": "",
+   "kind": "choice"
+  },
+  {
+   "id": "M-DATES",
+   "title": "February 29 becomes February 28",
+   "text": "Used for anniversaries that fall in a year without February 29.",
+   "cite": "Modeling choice",
+   "url": "",
+   "kind": "choice"
+  },
+  {
+   "id": "R-DUE",
+   "title": "Filing dates",
+   "text": "Individual returns are due April 15 after the tax year. Calendar-year partnership and S corporation returns are due March 15. Weekend and holiday extensions are not shown.",
+   "cite": "IRC §6072(a), (b)",
+   "url": "https://www.law.cornell.edu/uscode/text/26/6072",
+   "kind": "law"
+  }
+ ],
+ "fund": {
+  "average": "90.5%",
+  "passes": true,
+  "penalty": "$5,000",
+  "improve_standard": "$1,000,000",
+  "improve_rural": "$500,000"
+ }
+}

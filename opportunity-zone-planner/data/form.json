@@ -1,0 +1,70 @@
+{
+ "defaults": {
+  "gain": "500000",
+  "gain_type": "long_term",
+  "route": "direct",
+  "sale_date": "2026-10-15",
+  "investment_date": "2027-02-01",
+  "fund_type": "standard",
+  "years": "10",
+  "zone_growth": "6",
+  "zone_income": "2",
+  "zone_fee": "1.5",
+  "zone_upfront_fee": "2",
+  "alt_growth": "6",
+  "alt_income": "2",
+  "alt_fee": "0.1",
+  "fed_gain_now": "20",
+  "fed_gain_later": "20",
+  "fed_exit": "20",
+  "fed_zone_income": "37",
+  "fed_alt_income": "20",
+  "niit_gain_now": true,
+  "niit_gain_later": true,
+  "niit_investments": true,
+  "state_rate": "5",
+  "state_follows": false
+ },
+ "gain_types": {
+  "long_term": "Long-term capital gain",
+  "short_term": "Short-term capital gain",
+  "section_1231": "Business property gain (section 1231)",
+  "unrecaptured_1250": "Real estate gain from past depreciation (unrecaptured section 1250)",
+  "collectibles": "Collectibles gain"
+ },
+ "refused_gain_types": {
+  "ordinary": "Ordinary income or depreciation recapture",
+  "related_party": "Sale to a related person",
+  "section_1256": "Futures, other section 1256 contracts, or straddles",
+  "installment": "Installment sale",
+  "fund_dividend": "Capital gain dividend from a mutual fund or REIT"
+ },
+ "routes": {
+  "direct": "I sold the asset myself",
+  "k1_year_end": "Reported to me on a K-1, window starts at the entity's year-end",
+  "k1_entity_sale_date": "Reported to me on a K-1, window starts on the entity's sale date",
+  "k1_return_due_date": "Reported to me on a K-1, window starts on the entity's return due date"
+ },
+ "fund_types": {
+  "standard": "Standard fund (10% forgiven)",
+  "rural": "Qualified rural fund (30% forgiven)"
+ },
+ "top_rates": {
+  "long_term": "20",
+  "short_term": "37",
+  "section_1231": "20",
+  "unrecaptured_1250": "25",
+  "collectibles": "28"
+ },
+ "engine_files": [
+  "__init__.py",
+  "analysis.py",
+  "dates.py",
+  "engine.py",
+  "fund_tests.py",
+  "inputs.py",
+  "money.py",
+  "report.py",
+  "rules.py"
+ ]
+}

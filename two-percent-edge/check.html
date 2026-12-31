@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check the browser's arithmetic: The 2% Edge</title>
+<meta name="description" content="Python calculates every chance on The 2% Edge. This page tests the small amount of arithmetic the browser does itself.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Check the browser's arithmetic: The 2% Edge">
+<meta property="og:description" content="Python calculates every chance on The 2% Edge. This page tests the small amount of arithmetic the browser does itself.">
+<meta property="og:image" content="https://nilesh48.github.io/two-percent-edge/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The page after a match: a blue table with 52 painted on one half and 48 on the other, beside the title The 2% Edge">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<script type="module" src="js/check.js"></script>
+</head>
+<body>
+<nav class="home-link" aria-label="Portfolio"><a href="../">Nilesh K's projects</a></nav>
+<header class="bar"><a class="home" href="index.html">The 2% Edge</a></header>
+<main class="body">
+  <h1 style="font-size:clamp(2.4rem,6vw,4rem)">Check the browser's arithmetic</h1>
+  <p>Python calculates every chance on the site. The browser does two small jobs itself: it draws random points, and it blends two table values to show your live chance of winning a match. This page tests both.</p>
+  <p class="big" id="verdict" role="status">Running the checks.</p>
+  <div class="scroll plain" tabindex="0" style="max-height:none"><table><thead><tr><th scope="col">Check</th><th scope="col">Expected</th><th scope="col">Found</th><th scope="col">Result</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="small">Random checks pass when the result is within four and a half standard errors, a margin that a correct program fails about once in 150,000 tries. The average number of points must be within 2.</p>
+</main>
+</body>
+</html>

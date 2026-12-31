@@ -1,0 +1,252 @@
+:root {
+  color-scheme: light dark;
+  --ground: #ffffff;
+  --ink: #14181c;
+  --soft: #555e67;
+  --line: #d3d8dc;
+  --focus: #1c5fd4;
+  --blue: #257de0;
+  --orange: #f47230;
+  --p1: #257de0; --p2: #f47230; --p3: #00b894; --p4: #f2a600; --p5: #ee7fac;
+  --ribbon: 0.4;
+  --edge: max(20px, 4vw);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #121619;
+    --ink: #f0f2f4;
+    --soft: #a9b2ba;
+    --line: #333b42;
+    --focus: #8ab4ff;
+    --blue: #338ced;
+    --orange: #e76624;
+    --p1: #338ced; --p2: #e76624; --p3: #00a888; --p4: #d28e05; --p5: #e24d8b;
+    --ribbon: 0.45;
+  }
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 1.0625rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+p, h1, h2, ul { margin: 0; padding: 0; }
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 3px; }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 2px; }
+#projects:focus { outline: none; }
+
+.skip { position: absolute; left: 18px; top: -80px; z-index: 2; padding: 10px 14px; background: var(--ink); color: var(--ground); }
+.skip:focus { top: 10px; }
+
+strong { font-weight: 700; }
+
+/* Top of the page */
+
+header { display: flex; justify-content: space-between; align-items: baseline; padding: 20px var(--edge) 0; font-size: 1.125rem; font-weight: 700; }
+header a { padding: 4px 0; font-size: 1rem; }
+
+.intro {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px) clamp(28px, 5vw, 80px);
+  padding: clamp(18px, 1.6vw, 28px) var(--edge) clamp(18px, 1.6vw, 26px);
+}
+
+h1 { grid-column: 1 / -1; font-size: clamp(3.6rem, 10.6vw, 12.5rem); font-weight: 800; line-height: 0.9; letter-spacing: -0.045em; margin-left: -0.05em; }
+
+.intro p { max-width: 36em; color: var(--soft); text-wrap: pretty; }
+.intro .lead { color: var(--ink); font-size: 1.3125rem; line-height: 1.35; }
+
+/* Every project: one link that covers the whole piece */
+
+article { position: relative; }
+article svg { display: block; width: 100%; height: auto; }
+svg text { fill: currentColor; font-size: 18px; }
+svg .head { font-weight: 650; }
+svg .small { font-size: 16px; }
+svg .big { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; }
+
+article h2 { font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.75rem); font-weight: 780; line-height: 1.05; letter-spacing: -0.03em; }
+article h2 a { text-decoration: none; }
+article h2 a::before { content: ""; position: absolute; inset: 0; }
+article h2 a::after { content: "\00a0\2192"; font-weight: 500; }
+article:hover h2 a { text-decoration: underline; text-decoration-thickness: 3px; }
+article h2 a:focus-visible { outline: none; }
+article h2 a:focus-visible::before { outline: 3px solid var(--focus); outline-offset: -3px; }
+.edge h2 a:focus-visible::before, .dealt h2 a:focus-visible::before { outline-color: #ffffff; }
+
+.question { font-size: 1.25rem; line-height: 1.35; font-weight: 600; text-wrap: pretty; }
+.plain { text-wrap: pretty; }
+.source { font-size: 0.9375rem; color: var(--soft); }
+
+/* 1. Fund Tax Engine */
+
+.flow .one { fill: var(--ink); }
+.flow .dollar { fill: var(--ground); font-size: 62px; font-weight: 800; letter-spacing: -0.04em; }
+.flow .price { fill: var(--ground); font-size: 15px; font-weight: 650; }
+.flow .b { fill: var(--c); }
+.flow .r { fill: var(--c); opacity: var(--ribbon); }
+.p1 { --c: var(--p1); } .p2 { --c: var(--p2); } .p3 { --c: var(--p3); } .p4 { --c: var(--p4); } .p5 { --c: var(--p5); }
+.flow .p text { fill: #0b0b0b; font-weight: 600; }
+.flow .p .num { font-weight: 800; }
+.flow .p5 .r { opacity: 0.72; }
+.tall, .names { display: none; }
+
+.fund .words, .edge .words {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 14px clamp(28px, 5vw, 80px);
+  padding: clamp(22px, 3vw, 44px) var(--edge) clamp(40px, 5vw, 72px);
+}
+.words > div, .dealt .words { display: grid; gap: 12px; align-content: start; max-width: 40em; }
+
+/* The notice */
+
+.drafts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 8px clamp(28px, 5vw, 80px);
+  margin: 0 var(--edge);
+  padding: 24px 0 clamp(36px, 4vw, 56px);
+  border-top: 3px solid var(--ink);
+}
+.drafts h2 { font-size: 1.25rem; line-height: 1.35; font-weight: 700; }
+.drafts p { max-width: 40em; }
+
+/* 2. Deal Table */
+
+.dealt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 32px clamp(28px, 5vw, 80px);
+  align-items: center;
+  padding: clamp(40px, 6vw, 88px) var(--edge);
+  background: #f47230;
+  color: #14100d;
+}
+.dealt .source { color: inherit; }
+.deal .no { fill: #ffffff; }
+.deal .yes { fill: #14100d; }
+.deal .big { font-size: 58px; }
+.deal .verdict { font-size: 24px; font-weight: 700; }
+.deal .on { fill: #ffffff; }
+.deal .off { fill: #14100d; }
+.deal .need { stroke: #14100d; stroke-width: 3; stroke-dasharray: 3 7; stroke-linecap: round; fill: none; }
+.deal .need.in { stroke: #f47230; }
+
+/* 3 to 7. Five smaller pieces */
+
+.five {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(44px, 5vw, 76px) clamp(28px, 4vw, 60px);
+  padding: clamp(48px, 6vw, 92px) var(--edge);
+}
+.five article { grid-column: span 2; display: grid; gap: 10px; align-content: start; }
+.five article:nth-child(-n + 2) { grid-column: span 3; }
+.five h2 { font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem); }
+.five svg { margin-bottom: 14px; }
+.five .question { font-size: 1.125rem; }
+
+.dots { fill: none; stroke-linecap: round; stroke-width: 11.5; }
+.dots.a { stroke: var(--blue); } .dots.b { stroke: var(--orange); } .dots.z { stroke: var(--soft); }
+.companies .after { font-size: 18px; font-weight: 650; letter-spacing: 0; }
+
+.holdings path { fill: none; stroke-width: 2.5; stroke-linecap: round; }
+.holdings .cool { stroke: var(--blue); } .holdings circle.cool { fill: var(--blue); }
+.holdings .hot { stroke: var(--orange); } .holdings path.hot { stroke-width: 7; } .holdings circle.hot { fill: var(--orange); r: 8px; }
+.holdings path.cool { opacity: 0.55; }
+
+.errors .hit { fill: var(--blue); }
+.errors .tick { fill: none; stroke: #ffffff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.errors .miss { fill: none; stroke: var(--orange); stroke-width: 4; }
+
+.radar .ring { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.radar .past { fill: none; stroke: var(--blue); stroke-width: 7; stroke-linecap: round; }
+.radar .next { fill: var(--orange); }
+.radar .today { fill: var(--ink); }
+
+.years .down { fill: var(--orange); } .years .up { fill: var(--blue); }
+.years .axis { stroke: var(--ink); stroke-width: 1.5; }
+
+/* 8. The 2% Edge */
+
+.edge { background: #155a98; color: #ffffff; }
+.edge .source { color: #d5e4f2; }
+.edge .words { padding-top: clamp(20px, 2.4vw, 34px); }
+.table .line { fill: none; stroke: #ffffff; stroke-width: 9; }
+.table .middle { stroke: #ffffff; stroke-width: 2.5; opacity: 0.7; }
+.table .net { stroke: #ffffff; stroke-width: 7; stroke-dasharray: 2 9; stroke-linecap: round; }
+.table text { font-size: 440px; font-weight: 800; letter-spacing: -0.06em; fill: #ffffff; }
+.table .theirs { opacity: 0.34; }
+.table .trail { fill: #f47230; opacity: 0.75; }
+.table .ball { fill: #f47230; }
+
+/* The list of tools */
+
+.tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 18px clamp(28px, 5vw, 80px);
+  padding: clamp(40px, 5vw, 76px) var(--edge) clamp(24px, 3vw, 40px);
+}
+.tools h2 { font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.75rem); font-weight: 780; line-height: 1.05; letter-spacing: -0.03em; }
+.tools ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 44px); }
+.tools li { padding: 14px 0; border-top: 1px solid var(--line); }
+.tools a { display: block; font-size: 1.125rem; font-weight: 650; line-height: 1.3; text-wrap: balance; }
+.tools span { font-size: 0.9375rem; color: var(--soft); }
+
+/* The end */
+
+.earlier { padding: 28px var(--edge) 0; }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 14px var(--edge) 44px; color: var(--soft); }
+footer a { font-weight: 600; }
+
+/* Tablets */
+
+@media (max-width: 1000px) {
+  .five article, .five article:nth-child(-n + 2) { grid-column: span 3; }
+  .five article:nth-child(5) { grid-column: span 6; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 60px); }
+  .five article:nth-child(5) svg { grid-row: 1 / span 4; margin: 0; }
+  .wide text { font-size: 22px; }
+  .dealt { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Phones */
+
+@media (max-width: 760px) {
+  .intro, .fund .words, .edge .words, .drafts, .tools { grid-template-columns: minmax(0, 1fr); }
+  .tools ul { grid-template-columns: minmax(0, 1fr); }
+  .wide { display: none !important; }
+  .tall { display: block; }
+  .flow .dollar { font-size: 48px; }
+  .flow .p .num { font-size: 13px; font-weight: 700; }
+  .flow.tall .p .num:last-child { fill: var(--ink); }
+  .flow.tall .head { font-size: 15px; }
+  .names { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 14px var(--edge) 0; list-style: none; font-size: 0.9375rem; }
+  .names li::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 7px; background: var(--c); }
+  .five { grid-template-columns: minmax(0, 1fr); }
+  .five article, .five article:nth-child(n) { grid-column: auto; grid-template-columns: minmax(0, 1fr); }
+  .five article:nth-child(5) svg { grid-row: auto; margin-bottom: 14px; }
+  .deal .head { font-size: 25px; }
+}
+
+/* Only for tools/preview-card.html, the picture shown with a shared link */
+
+.card { color-scheme: light; height: 630px; overflow: hidden; }
+.card header { font-size: 1.75rem; padding-top: 30px; }
+.card .intro { padding: 14px var(--edge) 26px; }
+.card .flow { display: block; width: 100%; height: auto; }
+.card .flow text { font-size: 21px; }
+.card .flow .dollar { font-size: 62px; }

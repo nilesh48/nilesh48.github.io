@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opportunity Zone Planner: invest the gain or pay the tax now</title>
+<meta name="description" content="Educational model of the Opportunity Zone rules that start January 1, 2027. Compares a fund investment with paying the tax now, after tax, year by year.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Opportunity Zone Planner: invest the gain or pay the tax now">
+<meta property="og:description" content="An opportunity fund or an ordinary investment? Compares the two after tax, year by year, under the federal rules that start January 1, 2027. An educational model.">
+<meta property="og:image" content="https://nilesh48.github.io/opportunity-zone-planner/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The planner with its starting numbers. The two choices are close to even after 10 years, and a chart shows who is ahead by year of sale.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#answer">Skip to the result</a>
+<nav class="home-link wrap" aria-label="Portfolio"><a href="../">Nilesh K's projects</a></nav>
+
+<header class="top wrap">
+  <h1>Opportunity Zone Planner</h1>
+  <p class="lede">You sold something at a gain. You can put the gain into an opportunity fund and
+    postpone the tax, or pay the tax now and invest the rest. This page compares the two after
+    tax, under the federal rules for money invested from January 1, 2027.</p>
+  <p>In plain words: you made a big profit. This compares paying the tax now with investing in a
+    lower-income area and paying later.</p>
+  <p class="small">Educational model. Not tax, legal or investment advice. All starting numbers
+    are invented.</p>
+</header>
+
+<main>
+<div class="wrap board">
+
+  <section id="answer" class="answer" aria-labelledby="verdict" tabindex="-1">
+    <div id="stale" class="stale" hidden></div>
+    <div aria-live="polite" aria-atomic="true">
+      <h2 id="verdict" class="verdict">Loading the starting example</h2>
+      <p id="verdict-detail" class="verdict-detail"></p>
+    </div>
+    <ul id="problems" class="problems" hidden></ul>
+
+    <div id="answer-body">
+      <div class="tiles">
+        <div class="tile">
+          <p class="tile-name"><span class="key key-zone"></span>Opportunity fund</p>
+          <p class="tile-value" id="zone-keep"></p>
+          <p class="small" id="zone-return"></p>
+        </div>
+        <div class="tile">
+          <p class="tile-name"><span class="key key-ord"></span>Pay the tax now</p>
+          <p class="tile-value" id="ord-keep"></p>
+          <p class="small" id="ord-return"></p>
+        </div>
+      </div>
+      <p class="small" id="tile-note"></p>
+      <p class="risk" id="risk"></p>
+
+      <figure class="chart" aria-labelledby="gap-title">
+        <figcaption>
+          <h3 id="gap-title">Who is ahead, by year of sale</h3>
+          <p class="legend">
+            <span><span class="swatch swatch-zone"></span>Fund ahead</span>
+            <span><span class="swatch swatch-ord"></span>Paying now ahead</span>
+            <span><span class="swatch swatch-even"></span>About even</span>
+          </p>
+        </figcaption>
+        <div id="gap-chart" class="plot"></div>
+      </figure>
+      <p id="when"></p>
+      <p class="small" id="verdict-note"></p>
+    </div>
+  </section>
+
+  <form id="form" class="form" autocomplete="off" novalidate aria-labelledby="form-title">
+    <h2 id="form-title" class="form-title">Your numbers</h2>
+    <p class="status" id="status" role="status">Loading the calculator.</p>
+    <div class="cases" role="group" aria-label="Try a case">
+      <button type="button" data-case="start">Starting numbers</button>
+      <button type="button" data-case="lowfee">Low-fee fund</button>
+      <button type="button" data-case="early">Sold after 4 years</button>
+      <button type="button" data-case="loss">Fund loses value</button>
+      <button type="button" data-case="rural">Rural fund</button>
+    </div>
+
+    <fieldset>
+      <legend>The gain</legend>
+      <div class="field"><label for="gain">Capital gain</label>
+        <span class="unit pre"><input id="gain" name="gain" inputmode="decimal"><i>$</i></span></div>
+      <div class="field wide"><label for="gain_type">Type of gain</label>
+        <select id="gain_type" name="gain_type"></select></div>
+      <div class="field wide"><label for="route">How you received it</label>
+        <select id="route" name="route"></select></div>
+      <div class="field"><label for="sale_date">Date of the sale</label>
+        <input id="sale_date" name="sale_date" type="date"></div>
+      <div class="field"><label for="investment_date">Date you invest</label>
+        <input id="investment_date" name="investment_date" type="date"></div>
+      <p class="hint" id="window"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Years until you sell</legend>
+      <div class="slider">
+        <input id="years" name="years" type="range" min="2" max="40" step="1" aria-label="Years until you sell">
+        <output id="years-out" for="years"></output>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Opportunity fund</legend>
+      <div class="field wide"><label for="fund_type">Type of fund</label>
+        <select id="fund_type" name="fund_type"></select></div>
+      <div class="field"><label for="zone_growth">Growth a year, before fees</label>
+        <span class="unit"><input id="zone_growth" name="zone_growth" inputmode="text"><i>%</i></span></div>
+      <div class="field"><label for="zone_income">Income paid out a year</label>
+        <span class="unit"><input id="zone_income" name="zone_income" inputmode="decimal"><i>%</i></span></div>
+      <div class="field"><label for="zone_fee">Fee a year</label>
+        <span class="unit"><input id="zone_fee" name="zone_fee" inputmode="decimal"><i>%</i></span></div>
+      <div class="field"><label for="zone_upfront_fee">Upfront fee</label>
+        <span class="unit"><input id="zone_upfront_fee" name="zone_upfront_fee" inputmode="decimal"><i>%</i></span></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Ordinary investment</legend>
+      <div class="field"><label for="alt_growth">Growth a year, before fees</label>
+        <span class="unit"><input id="alt_growth" name="alt_growth" inputmode="text"><i>%</i></span></div>
+      <div class="field"><label for="alt_income">Income a year</label>
+        <span class="unit"><input id="alt_income" name="alt_income" inputmode="decimal"><i>%</i></span></div>
+      <div class="field"><label for="alt_fee">Fee a year</label>
+        <span class="unit"><input id="alt_fee" name="alt_fee" inputmode="decimal"><i>%</i></span></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>State tax</legend>
+      <div class="field"><label for="state_rate">State rate</label>
+        <span class="unit"><input id="state_rate" name="state_rate" inputmode="decimal"><i>%</i></span></div>
+      <div class="field wide"><label for="state_follows">Your state's treatment</label>
+        <select id="state_follows" name="state_follows">
+          <option value="false">Taxes the gain now and the growth later</option>
+          <option value="true">Follows the federal zone rules</option>
+        </select></div>
+      <p class="hint">This page does not know which states follow the federal rules. Check yours.</p>
+    </fieldset>
+
+    <details class="more" id="rates">
+      <summary>Federal rates</summary>
+      <fieldset>
+        <legend class="sr">Federal rates</legend>
+        <div class="field"><label for="fed_gain_now">On the gain, if taxed now</label>
+          <span class="unit"><input id="fed_gain_now" name="fed_gain_now" inputmode="decimal"><i>%</i></span></div>
+        <div class="field"><label for="fed_gain_later">On the gain, when taxed later</label>
+          <span class="unit"><input id="fed_gain_later" name="fed_gain_later" inputmode="decimal"><i>%</i></span></div>
+        <div class="field"><label for="fed_exit">On growth, at the final sale</label>
+          <span class="unit"><input id="fed_exit" name="fed_exit" inputmode="decimal"><i>%</i></span></div>
+        <div class="field"><label for="fed_zone_income">On fund income</label>
+          <span class="unit"><input id="fed_zone_income" name="fed_zone_income" inputmode="decimal"><i>%</i></span></div>
+        <div class="field"><label for="fed_alt_income">On ordinary investment income</label>
+          <span class="unit"><input id="fed_alt_income" name="fed_alt_income" inputmode="decimal"><i>%</i></span></div>
+        <p class="hint">Add the 3.8% net investment income tax to:</p>
+        <label class="check"><input type="checkbox" name="niit_gain_now" id="niit_gain_now"> the gain, if taxed now</label>
+        <label class="check"><input type="checkbox" name="niit_gain_later" id="niit_gain_later"> the gain, when taxed later</label>
+        <label class="check"><input type="checkbox" name="niit_investments" id="niit_investments"> investment income and growth</label>
+      </fieldset>
+    </details>
+    <p class="hint">What you type stays in your browser.</p>
+  </form>
+</div>
+
+<div id="details-body">
+
+<section class="wrap block" aria-labelledby="h-split">
+  <h2 id="h-split">What makes the difference</h2>
+  <p class="prose" id="split-text"></p>
+  <div id="split-chart" class="bars"></div>
+</section>
+
+<section class="wrap block" aria-labelledby="h-years">
+  <h2 id="h-years">What each choice leaves, by year of sale</h2>
+  <p class="prose">After all tax, less any other money put in. The lines jump or bend at five years,
+    when part of the gain is forgiven and the rest is taxed, and at ten years, when the fund's
+    growth stops being taxed.</p>
+  <figure class="chart" aria-labelledby="h-years">
+    <figcaption>
+      <p class="legend">
+        <span><span class="key key-zone"></span>Opportunity fund</span>
+        <span><span class="key key-ord"></span>Pay the tax now</span>
+      </p>
+    </figcaption>
+    <div id="value-chart" class="plot"></div>
+  </figure>
+  <details class="more">
+    <summary>Show both charts as a table</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label="Results by year of sale">
+      <table id="year-table" class="num"></table></div>
+  </details>
+</section>
+
+<section class="wrap block" aria-labelledby="h-lose">
+  <h2 id="h-lose">When the fund loses</h2>
+  <p class="prose">Each line changes one input and keeps the rest of your numbers.</p>
+  <table id="change-table" class="cards"></table>
+  <h3>Growth and time together</h3>
+  <p class="prose">Each cell is the fund's lead over paying the tax now. A minus sign means paying
+    now leaves more.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Lead by fund growth and years held">
+    <table id="grid-table" class="grid num"></table></div>
+</section>
+
+<section class="wrap block" aria-labelledby="h-cash">
+  <h2 id="h-cash">Cash needed for the postponed tax</h2>
+  <p class="prose" id="cash-text"></p>
+  <div id="cash-bar"></div>
+</section>
+
+<section class="wrap block" aria-labelledby="h-dates">
+  <h2 id="h-dates">Tax dates</h2>
+  <table id="timeline" class="cards"></table>
+  <h3>Points to check in this case</h3>
+  <ul id="flags" class="flags"></ul>
+</section>
+
+<section class="wrap block" aria-labelledby="h-math">
+  <h2 id="h-math">Check the arithmetic</h2>
+  <p class="prose">Every amount below comes from the lines above it. The codes link to the rule and
+    its source. Each tax and each year-end balance is rounded to the cent, half up.</p>
+  <div class="two">
+    <div><h3><span class="key key-zone"></span>Opportunity fund</h3><ol id="steps-zone" class="schedule"></ol></div>
+    <div><h3><span class="key key-ord"></span>Pay the tax now</h3><ol id="steps-ord" class="schedule"></ol></div>
+  </div>
+  <h3>Do the totals tie?</h3>
+  <table id="checks" class="cards"></table>
+  <details class="more">
+    <summary>Year-end balances</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label="Year-end balances">
+      <table id="balances" class="num"></table></div>
+  </details>
+</section>
+</div>
+
+<section class="wrap block" aria-labelledby="h-old">
+  <h2 id="h-old">The old program and the new one</h2>
+  <p class="prose">The date of the investment decides which rules apply. The date of the sale does
+    not. A gain from 2026 can use the new rules if its 180-day window is still open in 2027. For
+    zones, the date the fund or its business buys the property decides.</p>
+  <table class="cards compare">
+    <thead><tr><th scope="col">Rule</th><th scope="col">Old: invested by December 31, 2026</th><th scope="col">New: invested from January 1, 2027</th><th scope="col">Source</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">When the postponed gain is taxed</th><td data-h="Old program">December 31, 2026 for everyone, or on an earlier sale</td><td data-h="New program">Five years after the investment, or on an earlier sale</td><td data-h="Source"><a class="rule" href="#R-OLD">R-OLD</a> <a class="rule" href="#R-FIVE">R-FIVE</a></td></tr>
+      <tr><th scope="row">Part of the gain forgiven</th><td data-h="Old program">10% after five years and 5% more after seven, if reached by the end of 2026</td><td data-h="New program">10% after five years, or 30% in a qualified rural fund</td><td data-h="Source"><a class="rule" href="#R-OLDSTEP">R-OLDSTEP</a> <a class="rule" href="#R-STEP10">R-STEP10</a> <a class="rule" href="#R-STEP30">R-STEP30</a></td></tr>
+      <tr><th scope="row">Growth in the fund</th><td data-h="Old program">Not taxed after ten years, for sales up to the end of 2047</td><td data-h="New program">Not taxed after ten years. Growth after year 30 is taxed</td><td data-h="Source"><a class="rule" href="#R-TEN">R-TEN</a> <a class="rule" href="#R-THIRTY">R-THIRTY</a> <a class="rule" href="#R-2047">R-2047</a></td></tr>
+      <tr><th scope="row">Postponing the same gain again</th><td data-h="Old program">Possible after an early sale or other taxable event, within 180 days. Not possible for gain taxed on December 31, 2026</td><td data-h="New program">Possible after an early sale or other taxable event, within 180 days. Not settled for gain taxed on the five-year date</td><td data-h="Source"><a class="rule" href="#R-REINVEST">R-REINVEST</a> <a class="rule" href="#R-OLD">R-OLD</a> <a class="rule" href="#R-AGAIN">R-AGAIN</a></td></tr>
+      <tr><th scope="row">Zones</th><td data-h="Old program">Tracts chosen in 2018, for property bought by December 31, 2026. Later purchases count only in two narrow cases. Most designations end December 31, 2028</td><td data-h="New program">6,576 new tracts, for property bought after January 1, 2027. Designated through 2036</td><td data-h="Source"><a class="rule" href="#R-ZONES">R-ZONES</a> <a class="rule" href="#R-ZONEBUY">R-ZONEBUY</a></td></tr>
+      <tr><th scope="row">Improving a used building</th><td data-h="Old program">Spend more than 100% of its adjusted basis. In wholly rural zones, more than 50% since July 4, 2025</td><td data-h="New program">The same two thresholds</td><td data-h="Source"><a class="rule" href="#R-IMPROVE">R-IMPROVE</a> <a class="rule" href="#R-IMPROVE50">R-IMPROVE50</a></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="wrap block" aria-labelledby="h-fund">
+  <h2 id="h-fund">What the fund itself must do</h2>
+  <p class="prose">An investor's tax result depends on the fund passing its own tests. This page
+    assumes it does.</p>
+  <ul class="prose" id="fund-list"></ul>
+</section>
+
+<section class="wrap block" aria-labelledby="h-zone">
+  <h2 id="h-zone">Is a census tract on the new list?</h2>
+  <p class="prose">The list comes from the IRS: Notice 2026-67, with 6,576 tracts. A tract on the
+    list does not make a fund or a project qualify. To find the tract for an address, use the
+    <a href="https://geocoding.geo.census.gov/geocoder/geographies/address?form">Census Bureau
+    geocoder</a> with the vintage Current_Current. The 2020 vintage gives former county codes for
+    Connecticut, which are not the ones on the list.</p>
+  <div class="lookup">
+    <div class="field"><label for="tract">11-digit tract number</label>
+      <input id="tract" inputmode="numeric" maxlength="14" aria-describedby="tract-result"></div>
+    <p id="tract-result" class="tract-result" role="status"></p>
+    <div class="field"><label for="z-state">Or browse a state</label><select id="z-state"><option value="">Choose</option></select></div>
+    <div class="field"><label for="z-county">County</label><select id="z-county" disabled><option value="">Choose a state first</option></select></div>
+  </div>
+  <div id="z-list" class="tracts" aria-live="polite"></div>
+</section>
+
+<section class="wrap block" aria-labelledby="h-rules">
+  <h2 id="h-rules">Rules and sources</h2>
+  <p class="prose">Each code used on this page. Law, regulations and IRS notices are separate from
+    the choices made for this model. Sources were read on December 30, 2026.</p>
+  <div id="rules"></div>
+</section>
+
+<section class="wrap block" aria-labelledby="h-limits">
+  <h2 id="h-limits">Limits</h2>
+  <ul class="prose">
+    <li>The fund has no debt, and depreciation is ignored. Both can change a real estate fund's result a lot, usually by lowering tax on yearly income.</li>
+    <li>Risk is not counted. A fund stake may be riskier than an ordinary investment and is usually hard to sell early, so equal growth is not an equal bargain.</li>
+    <li>Growth and income are the same every year. Real results are uneven.</li>
+    <li>The fund is assumed to be a partnership, so its yearly fees lower the investor's tax basis. A fund set up as a corporation or REIT works differently: its fees do not lower the shareholder's basis, so federal tax on a sale after six to nine years, and state tax on the growth, would be lower than shown. <a class="rule" href="#M-PARTNER">M-PARTNER</a></li>
+    <li>No fee is deducted, even though a fund that runs a business might deduct some. <a class="rule" href="#R-FEES">R-FEES</a></li>
+    <li>Fund managers often take a share of profits. Only the two fees shown are modeled.</li>
+    <li>Capital losses are given no value, although they may reduce other tax.</li>
+    <li>Gifts, divorce, death, distributions of borrowed money and trusts are not modeled.</li>
+    <li>Rates stay as entered. Congress or a state can change them.</li>
+  </ul>
+</section>
+
+<section class="wrap block" aria-labelledby="h-about">
+  <h2 id="h-about">About this project</h2>
+  <p class="prose">A project by Nilesh K, who set the goal. Claude, an AI system by Anthropic,
+    wrote the code, the tests and the text, and looked up the sources. Nilesh decided one question: the
+    fund is treated as a partnership, so its fees lower the investor's tax basis. Everything else is
+    <strong>not yet reviewed</strong> by Nilesh.</p>
+</section>
+</main>
+
+<a id="mini" class="mini" href="#answer" hidden></a>
+<noscript><p class="wrap">This page needs JavaScript to run the calculation.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

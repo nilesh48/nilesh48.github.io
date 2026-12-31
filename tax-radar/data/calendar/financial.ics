@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Tax Radar//Educational tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tax Radar: Banks\, brokers and insurers
+BEGIN:VEVENT
+UID:comments-2026-25927-2027-01-19@tax-radar.invalid
+DTSTAMP:20261218T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:Comments close: Trump Accounts
+DESCRIPTION:CC-00226466-26: Trump Accounts\nThe document says: The comment
+  period for CC-00226466-26\, published at 91 FR 61812 (September 30\, 202
+ 6)\, is reopened\, and additional written or electronic comments and requ
+ ests for a public hearing must be received by January 19\, 2027.\nCheck t
+ he official document before relying on this date. Educational tool\, not 
+ tax advice.\nhttps://www.federalregister.gov/documents/2026/12/18/2026-25
+ 927/trump-accounts
+URL:https://www.federalregister.gov/documents/2026/12/18/2026-25927/trump-
+ accounts
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

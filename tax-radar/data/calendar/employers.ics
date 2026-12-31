@@ -1,0 +1,53 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Tax Radar//Educational tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tax Radar: Employers and benefit plans
+BEGIN:VEVENT
+UID:effective-2026-23530-2027-01-19@tax-radar.invalid
+DTSTAMP:20261118T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:Takes effect: Automatic Enrollment Requirements Under Section 414A
+DESCRIPTION:T.D. 10061: Automatic Enrollment Requirements Under Section 41
+ 4A\nThe document says: Effective date: These regulations are effective on
+  January 19\, 2027.\nCheck the official document before relying on this d
+ ate. Educational tool\, not tax advice.\nhttps://www.federalregister.gov/
+ documents/2026/11/18/2026-23530/automatic-enrollment-requirements-under-s
+ ection-414a
+URL:https://www.federalregister.gov/documents/2026/11/18/2026-23530/automa
+ tic-enrollment-requirements-under-section-414a
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:comments-REV-PROC-2026-34-2027-01-20@tax-radar.invalid
+DTSTAMP:20261109T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Comments close: Rev. Proc. 2026-34: This revenue procedure revises
+  and updates Revenue Procedure 2021-30\, the most recent…
+DESCRIPTION:Rev. Proc. 2026-34: This revenue procedure revises and updates
+  Revenue Procedure 2021-30\, the most recent…\nThe document says: Comme
+ nts should be submitted in writing on or before January 20\, 2027.\nCheck
+  the official document before relying on this date. Educational tool\, no
+ t tax advice.\nhttps://www.irs.gov/irb/2026-46_irb#REV-PROC-2026-34
+URL:https://www.irs.gov/irb/2026-46_irb#REV-PROC-2026-34
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:comments-NOT-2026-72-2027-02-12@tax-radar.invalid
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270213
+SUMMARY:Comments close: Deduction Disallowance for Meals that are De Minim
+ is Fringes or Provided for the Convenience of the Employer
+DESCRIPTION:Notice 2026-72: Deduction Disallowance for Meals that are De M
+ inimis Fringes or Provided for the Convenience of the Employer\nThe docum
+ ent says: Written comments should be submitted by February 12\, 2027.\nCh
+ eck the official document before relying on this date. Educational tool\,
+  not tax advice.\nhttps://www.irs.gov/irb/2026-51_irb#NOT-2026-72
+URL:https://www.irs.gov/irb/2026-51_irb#NOT-2026-72
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

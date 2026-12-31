@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-1 Review Benchmark: can a reviewer catch the mistake?</title>
+<meta name="description" content="100 invented partnership K-1 packages with planted errors, used to measure how many errors a reviewer catches and how often it raises a false alarm.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="K-1 Review Benchmark: can a reviewer catch the mistake?">
+<meta property="og:description" content="100 invented partnership K-1 packages with planted errors, used to measure how many errors a reviewer catches and how often it raises a false alarm.">
+<meta property="og:image" content="https://nilesh48.github.io/ai-tax-reviewer/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The top of the K-1 Review Benchmark page, with the scores of the fixed-rules checker.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#try">Skip to the package</a>
+<nav class="home-link wrap" aria-label="Portfolio"><a href="../">Nilesh K's projects</a></nav>
+<header class="top">
+  <div class="wrap bar">
+    <p class="brand">K-1 Review Benchmark</p>
+    <nav aria-label="Page sections">
+      <a href="#try">Try it</a><a href="#scores">Scores</a><a href="#method">Method</a><a href="#limits">Limits</a><a href="#sources">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="wrap intro" aria-labelledby="title">
+  <h1 id="title">How many partnership K&#8209;1 errors does a reviewer catch, and how often does it raise a false alarm?</h1>
+  <p class="lead">In plain words: mistakes were hidden in made-up tax forms to see how many an automatic checker finds, and how many false alarms it raises.</p>
+  <p>This benchmark uses 100 invented K-1 packages. Some have planted errors. Some are clean but unusual, to see whether a reviewer flags things that are correct. The answers are kept apart from the reviewer.</p>
+  <div id="headline" class="tiles"></div>
+  <p class="notice">Educational model with invented data. Not tax, legal or investment advice. The tax rules here are <strong>not yet reviewed</strong> by Nilesh K.</p>
+</section>
+
+<section id="try" class="band" aria-labelledby="try-title">
+  <div class="wrap">
+    <h2 id="try-title">Find the error yourself</h2>
+    <p>Read the package, choose what is wrong and who it affects, then compare your answer with the fixed-rules checker. A package can have no error, one or two. These 14 packages are for practice and are not part of the scores.</p>
+    <div class="picker">
+      <button type="button" id="prev">Previous</button>
+      <label class="grow">Package <select id="pick"></select></label>
+      <button type="button" id="next">Next</button>
+      <a class="jump" href="#answer">Go to your answer</a>
+    </div>
+    <div class="desk">
+      <div id="package" class="paper"></div>
+      <aside class="answer" aria-label="Your answer">
+        <form id="answer">
+          <h3>Your answer</h3>
+          <label>What is wrong?<select id="type"></select></label>
+          <label>Whose K-1 is wrong? If two are, choose either.<select id="who"></select></label>
+          <div class="row">
+            <button type="submit" class="primary">Check my answer</button>
+            <button type="button" id="clean">Nothing is wrong</button>
+          </div>
+        </form>
+        <div id="reply" aria-live="polite"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="scores" class="wrap" aria-labelledby="scores-title">
+  <h2 id="scores-title">Scores on the 100 test packages</h2>
+  <div id="scorecard"></div>
+</section>
+
+<section id="method" class="wrap prose" aria-labelledby="method-title">
+  <h2 id="method-title">How it works</h2>
+  <h3>The packages</h3>
+  <p>A program invents a limited partnership: an operating business, a buyout fund, a stock fund, a rental property owner or a bond fund. It works out the whole return and every K-1 for tax year 2025. Then it plants errors from a list of 32 kinds in 12 types. Some change one figure. Others change how the return was prepared, so every figure that follows from the mistake changes too and the totals still tie.</p>
+  <p>Clean packages are drawn the same way, but the error is not planted. Many hold things that look wrong and are not: a special allocation, a sale exactly one year after purchase, a negative capital account with 0% of capital in item J, or a $1 rounding difference.</p>
+  <p>Each package says what is outside the review. Of Schedule K-3, only Part X is checked. The other parts, including Part IV, are prepared separately, and each pass-through partner has told the partnership that it has no foreign owners. The letter code in box 19 is not shown or tested.</p>
+  <h3>Keeping the answers away from the reviewer</h3>
+  <p>Answers sit in a separate folder. The tests copy only the reviewer's code and the packages to an empty folder, run the reviewers there, and check that they give the same findings. Other tests check that no reviewer code loads the answer code, that packages hold only the documented fields, and that no sentence appears only in clean or only in wrong packages.</p>
+  <h3>The fixed-rules checker</h3>
+  <p>This is the score to beat. It compares numbers, percentages, dates, codes and checkboxes, as a spreadsheet or tax software check would. It does not read sentences. The rules were written by a separate Claude session that saw the format document, IRS instructions and 60 other packages without their answers. It did not see the code that plants the errors. The rules were then frozen.</p>
+  <p>Those 60 packages contain almost every kind of error in the test, 31 of the 32, though not marked as errors. So the test shows how the rules do on kinds of error like those they were written around. It does not show how they do on new kinds.</p>
+  <p>Packages and rules were corrected once. A separate AI review found that many "clean" packages lacked things the 2025 instructions ask for: a notice about foreign owners, Schedule K-3, Part IV, and 0% of capital for a partner whose capital account is not above zero. We corrected the packages, which gave a new test set with the same mix of errors. Another Claude session then changed the rules only as far as the new format needed, again without answers or scores. We froze them before scoring. The first version also caught 75 of 84 errors, because the mix is the same.</p>
+  <h3>The AI reviewer</h3>
+  <p>It sends Claude the same format document the rules author had, plus one package, and nothing else.</p>
+  <ol>
+    <li>Claude must answer in a fixed structure: type of error, partners, lines, a short message and evidence.</li>
+    <li>Python checks that each quoted value really is at that exact place in the package. Pointing at a whole section is not enough. A finding with evidence that is not there cannot be approved.</li>
+    <li>Every request, finding, failure and cost goes into a log. Changing an old line breaks the chain of hashes, and the program refuses the log.</li>
+    <li>A named person approves or rejects each item with a reason. "No errors found" needs a decision too. Nothing is final while anything is undecided.</li>
+    <li>Spending stops before it can pass the limit you set.</li>
+  </ol>
+  <h3>Scoring</h3>
+  <p>A finding catches an error if it names the right type in the right place. It may name one partner and one line too many, but not more, so naming everyone or everything does not count. Neither does naming nobody. A finding that names a direct result of the error also counts, because it leads a person to the mistake. A second finding about the same error is a repeat. Everything else is a false alarm.</p>
+  <p>If the AI gives no usable answer for a package after three tries, the errors in it count as missed. The AI is scored on its own findings, before a person approves or rejects them.</p>
+  <h3>What is new, and what is not</h3>
+  <p>We searched on December 30, 2026. Others came first on parts of this:</p>
+  <ul>
+    <li><a href="https://github.com/andrewreiter-bit/1040_generator">1040_generator</a> on GitHub already makes invented Form 1065 packets with every partner's K-1, several kinds of planted error and an answer key. It is the closest earlier work.</li>
+    <li><a href="https://github.com/lauraego/bilingual-us-tax-rlvr-benchmark">bilingual-us-tax-rlvr-benchmark</a> includes a task on partnership allocations.</li>
+    <li><a href="https://fultonring.com/blog/how-accurate-ai-is-at-reading-k-1s/">Fulton Ring</a> tested how well AI reads figures off K-1s, which is a different question from whether the K-1 is right.</li>
+    <li><a href="https://arxiv.org/abs/2605.29586">FinVerBench</a> plants errors in the financial statements of 43 large U.S. companies and measures both the errors caught and the false alarms on clean statements. It does not cover tax returns, as far as its summary shows.</li>
+    <li><a href="https://arxiv.org/abs/2608.12342">FinED-Bench</a> tests error detection in financial documents, and <a href="https://arxiv.org/abs/2507.16126">TaxCalcBench</a> tests the preparation of individual returns.</li>
+  </ul>
+  <p>We did not find published scores for how well a reviewer finds errors in partnership K-1 packages that also count false alarms on clean ones. That is what this adds. A search can miss things.</p>
+</section>
+
+<section id="limits" class="wrap prose" aria-labelledby="limits-title">
+  <h2 id="limits-title">Limits</h2>
+  <ul>
+    <li><strong>Invented packages are tidier than real ones.</strong> Real packages come as PDFs with missing pages and mixed formats. A score here does not say how a reviewer would do on them.</li>
+    <li><strong>The authors chose the errors.</strong> A different mix would give different scores, most of all the split between errors that figures settle and errors that only words settle.</li>
+    <li><strong>Some lucky guesses go unpunished.</strong> Eight of the fixed rules' catches are good guesses, such as treating any plain nonrecourse debt on a rental property as mislabeled. No clean package here shows a case where that guess is wrong.</li>
+    <li><strong>The reviewers know what to look for.</strong> Both get the list of 12 error types. Errors that no one has described would be harder.</li>
+    <li><strong>The 60 packages behind the rules show almost every kind of error in the test.</strong> A reviewer built on them has met 31 of the 32 kinds.</li>
+    <li><strong>The split between figures and words is partly our own label.</strong> We changed three labels after seeing the first run of the rules, so their full score on errors that figures settle is partly true by definition.</li>
+    <li><strong>Readers cannot check the scores themselves.</strong> The test packages, their answers and the code that makes them are not public. Only the 14 practice packages and their answers are on this page.</li>
+    <li><strong>One kind of partnership.</strong> Domestic limited partnerships, one level, tax year 2025, no transfers of interests and no change in percentages during the year.</li>
+    <li><strong>Left out:</strong> sections 163(j), 199A and 1061, section 704(c) layers, self-employment tax, foreign tax credits, state tax, tiered withholding, the box 19 letter code, deemed distributions from a fall in debt (box 19, code D), and all of Schedules K-2 and K-3 except Part X.</li>
+    <li><strong>Severity is a judgment</strong> made by the authors, not a rule from a source.</li>
+  </ul>
+</section>
+
+<section id="sources" class="wrap" aria-labelledby="sources-title">
+  <h2 id="sources-title">Error types and sources</h2>
+  <p id="sources-note"></p>
+  <div id="types"></div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <p>A project by Nilesh K, who set the goal. Claude, an AI system by Anthropic, wrote the code, the tax rules, the tests and this page. The tax judgments are <strong>not yet reviewed</strong> by Nilesh, and this page will say so until they are.</p>
+  <p>Educational model with invented data. No real partnership, person or return. Not tax, legal or investment advice.</p>
+</footer>
+<noscript><p class="wrap">This page needs JavaScript to show the packages and scores.</p></noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

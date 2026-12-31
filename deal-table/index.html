@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal Table: the same price can be a deal or no deal</title>
+<meta name="description" content="An acquisition negotiation simulator. Move the price or change the tax structure and see what the buyer earns and what the owners keep.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deal Table: the same price can be a deal or no deal">
+<meta property="og:description" content="Sit between a buyer and the owners of a private company. Move the price or change the tax structure, and see both sides' results after tax.">
+<meta property="og:image" content="https://nilesh48.github.io/deal-table/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The negotiation board: at one price, buying the shares fails and the two other structures work.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>
+  try { const t = localStorage.getItem("deal-table-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#board">Skip to the negotiation</a>
+<nav class="home-link" aria-label="Portfolio"><a href="../">Nilesh K's projects</a></nav>
+<header class="top">
+  <p class="brand"><img src="icon.svg" alt="" width="24" height="24">Deal Table</p>
+  <nav aria-label="Sections">
+    <a href="#reasons">Reasoning</a>
+    <a href="#compare">Compare</a>
+    <a href="#excel">Excel model</a>
+    <a href="#law">Law and limits</a>
+  </nav>
+  <button type="button" id="theme" class="quiet" aria-pressed="false">Dark mode</button>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>One price. Three ways to structure the deal.</h1>
+    <p>In plain words: a family is selling its company. The same price can work or fail, depending on how the sale is taxed.</p>
+  </section>
+
+  <section id="board" class="board" aria-label="The negotiation">
+    <div class="company">
+      <div role="radiogroup" aria-label="Which company is for sale" id="cases" class="segments"></div>
+      <p id="story" class="story"></p>
+    </div>
+
+    <div class="sides">
+      <article class="side seller" aria-labelledby="seller-title">
+        <h2 id="seller-title"><i class="key"></i>The owners keep</h2>
+        <p class="figure" id="seller-figure">–</p>
+        <p class="need" id="seller-need"></p>
+        <p class="says" id="seller-says"></p>
+      </article>
+      <div class="middle">
+        <label for="price-typed">Price, $ millions</label>
+        <div class="stepper">
+          <button type="button" id="price-down" aria-label="Lower the price by half a million dollars">−</button>
+          <input id="price-typed" type="text" inputmode="decimal" autocomplete="off">
+          <button type="button" id="price-up" aria-label="Raise the price by half a million dollars">+</button>
+        </div>
+        <p class="verdict" id="verdict" role="status" aria-live="polite"></p>
+      </div>
+      <article class="side buyer" aria-labelledby="buyer-title">
+        <h2 id="buyer-title"><i class="key"></i>The buyer earns</h2>
+        <p class="figure" id="buyer-figure">–</p>
+        <p class="need" id="buyer-need"></p>
+        <p class="says" id="buyer-says"></p>
+      </article>
+    </div>
+
+    <div class="rail" id="rail">
+      <div class="rail-head">
+        <p class="legend" aria-hidden="true"><span><i class="key seller-key"></i>Owners accept</span><span><i class="key buyer-key"></i>Buyer accepts</span><span><i class="key deal-key"></i>Both accept</span></p>
+        <div class="track" id="track">
+          <input type="range" id="price" aria-label="Headline price" step="100000">
+          <div class="ticks" id="ticks" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div id="lanes" role="radiogroup" aria-label="How the deal is structured"></div>
+    </div>
+
+    <div class="moves" id="moves"></div>
+    <p class="problem" id="problem" role="alert" hidden></p>
+
+    <details class="adjust" id="adjust">
+      <summary>Change the company or the assumptions <span id="engine-state" class="state"></span></summary>
+      <p class="hint">Money is in millions of dollars. Every change is recalculated by the same Python code the tests run.</p>
+      <form id="form" autocomplete="off"></form>
+      <button type="button" id="reset" class="quiet">Reset this company</button>
+    </details>
+  </section>
+
+  <section id="reasons">
+    <h2>Where each number comes from</h2>
+    <p class="lede" id="reasons-lede"></p>
+    <div class="charts">
+      <figure id="split-figure">
+        <figcaption>Where the price goes</figcaption>
+        <div id="split"></div>
+      </figure>
+      <figure id="saving-figure">
+        <figcaption>Buyer's tax saved each year</figcaption>
+        <div id="saving"></div>
+      </figure>
+    </div>
+    <div class="steps">
+      <div><h3><i class="key seller-key"></i>The owners, step by step</h3><div id="seller-steps"></div></div>
+      <div><h3><i class="key buyer-key"></i>The buyer, step by step</h3><div id="buyer-steps"></div></div>
+    </div>
+    <div id="allocation"></div>
+    <details class="wide"><summary>Buyer's 15 years, line by line</summary><div class="scroll" id="years" tabindex="0" role="region" aria-label="Buyer's 15 years"></div></details>
+    <details class="wide" id="checks-box"><summary id="checks-title">Do the totals tie?</summary><div id="checks"></div></details>
+  </section>
+
+  <section id="compare">
+    <h2>The three structures side by side</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Structure comparison"><table id="compare-table"></table></div>
+    <h3 id="extra-title">Is it worth paying more to change the structure?</h3>
+    <div id="extra"></div>
+  </section>
+
+  <section id="excel" class="download">
+    <div>
+      <h2>The same deal in Excel</h2>
+      <p>The workbook holds the full model as live formulas: inputs, price split, both sides' results, a 15-year schedule and checks. Pick one of the three companies or type in your own.</p>
+      <p>The automated tests recalculate the workbook for six deals and compare it with the Python code. They must agree to within a dollar or two.</p>
+    </div>
+    <a class="button" href="deal-table-model.xlsx" download>Download the Excel model</a>
+  </section>
+
+  <section id="law">
+    <h2>Law and limits</h2>
+    <p class="lede">Rules are for a closing in January 2027. Sources were read on December 30, 2026.</p>
+    <details class="wide"><summary>Every rule used, with its source</summary><div id="rules"></div></details>
+    <h3>Not covered</h3>
+    <ul class="limits">
+      <li>State, local and foreign tax.</li>
+      <li>Closings outside January 2027.</li>
+      <li>Partnerships and LLCs as buyer or target.</li>
+      <li>A company sold by another corporation.</li>
+      <li>Partial purchases and rollover equity.</li>
+      <li>Earnouts, seller notes and installment sales.</li>
+      <li>Deal fees. Fees above the buyer's cushion, with no tax benefit, would undo a deal.</li>
+      <li>Price adjustments after closing, and debt paid down before the sale.</li>
+      <li>Land, buildings and purchased intangibles.</li>
+      <li>Companies with a built-in loss.</li>
+      <li>S corporations that switched from C status within five years.</li>
+      <li>The qualified small business stock exclusion.</li>
+      <li>A regular section 338(g) or section 336(e) election.</li>
+      <li>Reorganizing the S corporation before the sale.</li>
+      <li>The buyer's own tax when it sells, and any new loss limit then.</li>
+    </ul>
+    <h3>About this project</h3>
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text, the tests and the workbook, and looked up the law. <strong>Nilesh has not yet reviewed the tax judgments.</strong></p>
+    <p>Quarrystone Pump Company and all its figures are invented. This is an educational model, not tax, legal or investment advice.</p>
+  </section>
+</main>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<noscript><p class="noscript">This page needs JavaScript to run the model. The Excel model works without it.</p></noscript>
+<script src="app.js" defer></script>
+</body>
+</html>

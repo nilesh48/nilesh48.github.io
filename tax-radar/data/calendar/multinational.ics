@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Tax Radar//Educational tracker//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tax Radar: Multinational companies
+BEGIN:VEVENT
+UID:comments-2026-26556-2027-03-01@tax-radar.invalid
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Comments close: Source of Gross Income From Sales of Certain Inven
+ tory Property for Purposes of the Foreign Tax Credit Limitation
+DESCRIPTION:REG-117156-25: Source of Gross Income From Sales of Certain In
+ ventory Property for Purposes of the Foreign Tax Credit Limitation\nThe d
+ ocument says: Written or electronic comments and requests for a public he
+ aring must be received by March 1\, 2027.\nCheck the official document be
+ fore relying on this date. Educational tool\, not tax advice.\nhttps://ww
+ w.federalregister.gov/documents/2026/12/30/2026-26556/source-of-gross-inc
+ ome-from-sales-of-certain-inventory-property-for-purposes-of-the-foreign-
+ tax
+URL:https://www.federalregister.gov/documents/2026/12/30/2026-26556/source
+ -of-gross-income-from-sales-of-certain-inventory-property-for-purposes-of
+ -the-foreign-tax
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:effective-2026-26389-2027-03-01@tax-radar.invalid
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Takes effect: Application of Section 250(b)(3)(A)(i)(VII) to Sales
+  or Other Dispositions of Property
+DESCRIPTION:T.D. 10065: Application of Section 250(b)(3)(A)(i)(VII) to Sal
+ es or Other Dispositions of Property\nThe document says: Effective date: 
+ These regulations are effective March 1\, 2027.\nCheck the official docum
+ ent before relying on this date. Educational tool\, not tax advice.\nhttp
+ s://www.federalregister.gov/documents/2026/12/29/2026-26389/application-o
+ f-section-250b3aivii-to-sales-or-other-dispositions-of-property
+URL:https://www.federalregister.gov/documents/2026/12/29/2026-26389/applic
+ ation-of-section-250b3aivii-to-sales-or-other-dispositions-of-property
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

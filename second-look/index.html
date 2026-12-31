@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Second Look: a 2021 portfolio model, checked again</title>
+<meta name="description" content="A 2021 spreadsheet picked 15 of 55 companies. Its arithmetic was right, yet two corrections move 36% of the money. An interactive review of how far to trust a calculated portfolio.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nilesh48.github.io/second-look/">
+<meta property="og:title" content="Second Look: a 2021 portfolio model, checked again">
+<meta property="og:description" content="A 2021 spreadsheet picked 15 of 55 companies. Its arithmetic was right, yet two corrections move 36% of the money.">
+<meta property="og:image" content="https://nilesh48.github.io/second-look/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The corrected portfolio beside the 2021 one. The largest holding falls from 20.2% to zero.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="data/results.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#money">Skip to the portfolio</a>
+<nav class="home-link" aria-label="Portfolio"><a href="../">Nilesh K's projects</a></nav>
+<main>
+
+<section class="top">
+  <p class="name">Second Look</p>
+  <h1>The arithmetic was right. The answer was still fragile.</h1>
+  <p class="lead">In plain words: a 2021 spreadsheet said which shares to buy. This page checks how far its answer can be trusted.</p>
+  <p class="more">The February 2021 spreadsheet, from Nilesh K's earlier work, picked 15 of 55 Indian companies and said how much of ₹100,000 to put in each. The averages, the risks and the split of the money all check out. But two corrections move <strong>36% of the money</strong>, and the largest holding drops from <strong>20.2% to nothing</strong>.</p>
+  <p class="soft">A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests of this 2026 review. It is <strong>not yet reviewed</strong> by Nilesh. Company names are left out, because this is about the method and not about what to buy.</p>
+</section>
+
+<section id="money" tabindex="-1">
+  <h2>Where the money goes</h2>
+  <form id="choices">
+    <label class="tick"><input type="checkbox" id="drop" checked> <span>Leave out the part-year 2021</span></label>
+    <label class="tick"><input type="checkbox" id="same" checked> <span>Compare each company with the market over the same years</span></label>
+    <label class="pick">Shortest history allowed
+      <select id="least"><option value="2">2 years</option><option value="3">3 years</option><option value="5" selected>5 years</option><option value="10">10 years</option></select>
+    </label>
+    <button type="button" id="reset">Show the 2021 model</button>
+  </form>
+  <p id="verdict" class="verdict" role="status"></p>
+  <p class="key"><span><i class="k-bar"></i>Share of the money now</span> <span><i class="k-mark"></i>Share in the 2021 model</span></p>
+  <div class="scroll"><table role="table" class="bars" id="weights">
+    <caption class="hidden">Share of the money in each company, in the 2021 model and with the choices above</caption>
+    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Company</th><th role="columnheader" scope="col"><span class="hidden">Chart</span></th><th role="columnheader" scope="col">2021</th><th role="columnheader" scope="col">Now</th></tr></thead>
+    <tbody role="rowgroup"></tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>What the review found</h2>
+  <ol class="findings">
+    <li><h3>The sums are right</h3><p>For all 55 companies, the average return, the link to the market and the risk recalculate to the same figures. So do the cut-off and all 15 shares of the money. A second method, with no ranking and no cut-off, finds the same portfolio once Company 8 is set aside. The ranking cannot handle Company 8, because it moved against the market. Given all 55 companies, the second method would make it the largest holding, at 17.9%.</p></li>
+    <li><h3>One "year" lasted 50 days at most</h3><p>The purchase is dated February 19, 2021, yet 2021 counts as a full year beside ten real ones. Leaving it out moves 33% of the money.</p></li>
+    <li><h3>The largest holding rested on four returns</h3><p>Company 11 got 20.2%. Its four years were measured against the market's swings over eleven, so its link to the market (beta) looked like 0.11. Over the same years it was 1.44, and the company is not bought at all. Four returns are too few to trust either figure.</p></li>
+    <li><h3>The top-ranked company had two returns</h3><p>Company 20's very high average came from one full year and one part-year. Two numbers cannot show how risky a company is.</p></li>
+    <li><h3>It expected the past to repeat</h3><p>Weighted by their shares of the money, the chosen companies' yearly returns averaged 43.6%, against 9.8% for the market index. The method treats such an average as a forecast. Another formula in the same workbook expected 8.48%.</p></li>
+    <li><h3>The list held only survivors</h3><p>All 55 companies were still listed in 2021. Companies that had already left the exchange could not appear, which makes past returns look better than they were.</p></li>
+    <li><h3>The shopping list overspent</h3><p>The list spent ₹105,032 of a ₹100,000 budget. Four companies got one share more than ordinary rounding gives. Without those, it would have spent ₹91,503. One chosen company was not bought, because its slot would have paid for less than half a share.</p></li>
+  </ol>
+</section>
+
+<section id="luck">
+  <h2>The same ten years, in a different mix</h2>
+  <p class="text">Suppose the ten full years had come up in another mix, some twice and some not at all. If one year does not depend on the last, that could just as well have happened. The corrected model was rerun on 10,000 such mixes. On average, only <strong>48% of the money</strong> stayed in the same companies.</p>
+  <p class="row"><button type="button" id="again">Draw another history</button> <span id="drawn" class="soft" role="status"></span></p>
+  <p class="key"><span><i class="k-band"></i>Nine draws in ten</span> <span><i class="k-mark"></i>Corrected model</span> <span><i class="k-dot"></i>This draw</span></p>
+  <div class="scroll"><table role="table" class="bars" id="ranges">
+    <caption class="hidden">How far each company's share of the money moves over 10,000 redrawn histories</caption>
+    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Company</th><th role="columnheader" scope="col"><span class="hidden">Chart</span></th><th role="columnheader" scope="col">Nine in ten</th><th role="columnheader" scope="col">This draw</th></tr></thead>
+    <tbody role="rowgroup"></tbody>
+  </table></div>
+  <p class="text soft">Company 45 is the largest holding after the corrections, with 23.9%. In nine draws out of ten it gets between 0% and 57%.</p>
+</section>
+
+<section id="history">
+  <h2>How much history would be enough?</h2>
+  <p class="text">In an invented market the truth is known, so the method can be marked. With ten years of history, its portfolio was truly better than splitting the money equally in <strong>18%</strong> of 1,000 markets where companies differ a medium amount, and in 67% where they differ a lot.</p>
+  <figure>
+    <figcaption>Markets where the method beats an equal split, by years of history</figcaption>
+    <div id="lines"></div>
+  </figure>
+  <details><summary>Show the numbers</summary><div class="scroll"><table class="plain" id="numbers"></table></div></details>
+  <p class="text soft">"Better" means a higher true return above the risk-free rate for each unit of true risk. Companies differ by a small, medium or large amount when the yearly return that the market does not explain typically varies by 1, 2 or 4 percentage points between them. Nobody knows which case is real, and that is the difficulty. Each company's own risk is set between 20% and 45% a year. The index earns 6 points more than the risk-free rate, with a yearly swing of 18 points.</p>
+  <p class="text">Published research points the same way. DeMiguel, Garlappi and Uppal estimated that, with 50 assets, some common methods need about 6,000 months of data, or 500 years, to beat an equal split. Those are other methods, tested on US figures.</p>
+</section>
+
+<section>
+  <h2>Four questions for any "best portfolio"</h2>
+  <ul class="questions">
+    <li><strong>How many numbers is each figure built on?</strong> Ask for the count beside every average.</li>
+    <li><strong>Is everything measured over the same period?</strong> Mixed periods can make risk look small.</li>
+    <li><strong>Does the answer survive a small change?</strong> If one input moves a third of the money, the answer is not firm.</li>
+    <li><strong>Does it beat something simple?</strong> An equal split is free and hard to beat.</li>
+  </ul>
+</section>
+
+<section class="method">
+  <h2>Method, checks and limits</h2>
+  <details><summary>How the method works</summary>
+    <p>For each company, take the average yearly return, how strongly it moves with the market (beta), and the risk that is its own. Rank companies by extra return for each unit of beta. Add companies from the top until the next one no longer clears a cut-off. Put more money where the lead over the cut-off is large and the company's own risk is small.</p>
+    <p>The risk-free rate is 6%, as in the workbook. The corrected version uses ordinary least squares over the years that a company and the index share.</p>
+  </details>
+  <details><summary>How it was checked</summary>
+    <ul>
+      <li>The engine is compared with the 2021 workbook for all 55 companies.</li>
+      <li>A second program, which shares no code with the first, finds the same portfolios for the workbook and for the corrected version, with Company 8 set aside, and for 200 random sets of companies.</li>
+      <li>Two small examples are worked step by step, without the program.</li>
+      <li>The numbers in this page's text are compared with the calculation by a test.</li>
+    </ul>
+  </details>
+  <details><summary>What it does not show</summary>
+    <ul>
+      <li>Who designed the spreadsheet. It names no course or template.</li>
+      <li>How the 2021 picks did. The workbook planned to sell after a year, and its "Sold" column is still empty. This page does not say, because one year proves little either way.</li>
+      <li>Dividends, costs and taxes. The returns are price changes only.</li>
+      <li>Yearly returns. They are left out, so that names and share prices cannot be worked out.</li>
+      <li>Where the 2021 prices came from. The workbook does not say, and its yearly prices were not checked against another source.</li>
+      <li>Links between years. The redrawn histories treat each year as separate from the last.</li>
+      <li>Real markets in the last chart. Every number in it is invented, and other settings would give other percentages.</li>
+    </ul>
+  </details>
+  <details><summary>Sources</summary>
+    <ul>
+      <li>E. J. Elton, M. J. Gruber and M. W. Padberg (1976), <a href="https://ideas.repec.org/a/bla/jfinan/v31y1976i5p1341-57.html">Simple Criteria for Optimal Portfolio Selection</a>, Journal of Finance 31(5), 1341-1357. The ranking method. Only the reference was checked, not the paper itself.</li>
+      <li>V. DeMiguel, L. Garlappi and R. Uppal (2009), <a href="https://ideas.repec.org/a/oup/rfinst/v22y2009i5p1915-1953.html">Optimal Versus Naive Diversification</a>, Review of Financial Studies 22(5), 1915-1953. The 6,000 months are in the abstract.</li>
+    </ul>
+  </details>
+</section>
+</main>
+
+<footer>
+  <p>An educational review. Not investment, legal or tax advice, and not a recommendation of any share.</p>
+</footer>
+</body>
+</html>

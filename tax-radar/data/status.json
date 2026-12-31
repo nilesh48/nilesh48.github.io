@@ -1,0 +1,19 @@
+{
+ "last_attempt": "2026-12-31T05:24:33Z",
+ "last_success": "2026-12-31T05:24:33Z",
+ "notices": [],
+ "ok": true,
+ "problems": [],
+ "sources": {
+  "federal_register": {
+   "error": "",
+   "last_success": "2026-12-31T05:24:33Z",
+   "name": "Federal Register"
+  },
+  "irb": {
+   "error": "",
+   "last_success": "2026-12-31T05:24:33Z",
+   "name": "Internal Revenue Bulletin"
+  }
+ }
+}

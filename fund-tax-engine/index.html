@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/pyodide/v0.27.7/full/ 'wasm-unsafe-eval'; connect-src 'self' https://cdn.jsdelivr.net/pyodide/v0.27.7/full/; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A working model of private equity fund taxation: who gets the cash, who is allocated the income, and what each partner's Schedule K-1 reports.">
+<title>Fund Tax Engine: from a fund's sale to every partner's K-1</title>
+<meta property="og:title" content="Fund Tax Engine: from a fund's sale to every partner's K-1">
+<meta property="og:description" content="A working model of private equity fund taxation: who gets the cash, who is allocated the income, and what each partner's Schedule K-1 reports. An educational model of a fictional fund.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://nilesh48.github.io/fund-tax-engine/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A chart that follows one dollar of a sale through the deal terms to each partner's cash and taxable gain.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23191919'/%3E%3Cpath d='M3 4h10v2H3zM3 8h6v2H3zM3 12h3v1H3z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="home-link wrap" aria-label="Portfolio"><a href="../">Nilesh K's projects</a></nav>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="name" href="#dollar">Fund Tax Engine</a>
+    <nav aria-label="Sections">
+      <a href="#inputs">Inputs</a><a href="#cash">Cash</a><a href="#k1">K-1s</a><a href="#ties">Tie-outs</a><a href="#limits">Limits</a><a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="wrap lead" id="dollar" aria-labelledby="h-dollar">
+  <h1 id="h-dollar">Follow one dollar from a fund's sale to every partner's K-1</h1>
+  <p class="intro">When a private equity fund sells a company, the deal terms decide who gets the cash. Tax rules decide who reports the income. The two answers differ, and a fund tax team has to get both right. A K-1 is the tax form that tells each partner what to report. This engine works out both for a fictional fund with five kinds of partner.</p>
+  <p class="old" data-old></p>
+  <figure class="figure">
+    <figcaption id="dollar-title"></figcaption>
+    <div id="dollar-chart" class="chart"></div>
+    <ul class="key" id="dollar-key" aria-label="Order of payment"></ul>
+    <div class="table-scroll"><table class="data" id="dollar-table"></table></div>
+    <p class="take" id="dollar-take"></p>
+  </figure>
+  <p class="hint">The fund pools its cash, so the picture shares this dollar the way all of the year's cash was shared. Select any underlined number, here or below, to see how it was worked out and, where a rule applies, the rule and its source.</p>
+</section>
+
+<section class="wrap" id="inputs" aria-labelledby="h-inputs">
+  <h2 id="h-inputs">Change the deal</h2>
+  <p>Start from a ready-made case or move the controls. Everything on the page updates, including the tie-outs.</p>
+  <div class="presets" id="presets" role="group" aria-label="Ready-made cases"></div>
+  <p class="preset-note" id="preset-note"></p>
+  <form class="controls" id="controls" autocomplete="off"></form>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <p class="old" data-old></p>
+  <div class="stats" id="stats"></div>
+</section>
+
+<section class="wrap" id="cash" aria-labelledby="h-cash">
+  <h2 id="h-cash">Who gets the cash</h2>
+  <p>The general partner's own 2% comes out first. The rest goes through four steps, in order. A step gets nothing until the one before it is full.</p>
+  <p class="old" data-old></p>
+  <div class="years" data-years role="group" aria-label="Tax year"></div>
+  <div class="table-scroll"><table class="data" id="waterfall"></table></div>
+  <h3>Five years, partner by partner</h3>
+  <p>Over the life of a fund, the net income on a partner's K-1s must equal cash received, plus capital still in the fund, less cash paid in.</p>
+  <div class="table-scroll"><table class="data" id="lifetime"></table></div>
+</section>
+
+<section class="wrap" id="k1" aria-labelledby="h-k1">
+  <h2 id="h-k1">What each K-1 reports</h2>
+  <p>Pick a partner and a year. The same income lands differently on each return, so each K-1 comes with its own statements.</p>
+  <p class="old" data-old></p>
+  <div class="tabs" id="partners" role="group" aria-label="Partner"></div>
+  <div class="years" data-years role="group" aria-label="Tax year"></div>
+  <p class="old" id="year-note" aria-live="polite"></p>
+  <div class="k1-layout">
+    <article class="form" id="form" aria-live="off"></article>
+    <div class="statements" id="statements"></div>
+  </div>
+</section>
+
+<section class="wrap" id="ties" aria-labelledby="h-ties">
+  <h2 id="h-ties">Does it tie out?</h2>
+  <p class="old" data-old></p>
+  <p id="tie-summary" class="tie-summary"></p>
+  <div class="years" data-years role="group" aria-label="Tax year"></div>
+  <div class="table-scroll"><table class="data" id="tie-table"></table></div>
+</section>
+
+<section class="wrap" id="limits" aria-labelledby="h-limits">
+  <h2 id="h-limits">What it will not do</h2>
+  <p>A wrong answer that looks right is the worst result in tax. When a fact is outside version 1, the engine stops and says why. Try one.</p>
+  <div class="refuse">
+    <div class="refuse-list" id="refuse-list" role="group" aria-label="Unsupported situations"></div>
+    <div class="refuse-answer" id="refuse-answer" role="status" aria-live="polite"></div>
+  </div>
+  <h3>Choices to know about</h3>
+  <ul class="plain">
+    <li><strong>Box 13, codes AE and ZZ.</strong> For 2026, the fees and expenses of a partner who is an individual go under code ZZ, with an explanation. The other partners stay in code AE. The reason: the <a href="https://www.irs.gov/pub/irs-dft/i1065--dft.pdf">draft 2026 Instructions for Form 1065</a> (December 14, 2026) say "For partners other than individuals, enter amounts that are clearly and directly allocable to portfolio income." They do not say where an individual's share goes. Years through 2025 stay in code AE.</li>
+    <li><strong>Box 19, code F.</strong> From 2025, all of the general partner's cash goes under code F, and a statement shows the carried interest and its own 2% separately. The reason: the 2025 instructions and the 2026 draft keep code A for "partners not providing services to the partnership," and the general partner manages the fund. The IRS text does not name carried interest.</li>
+    <li>The 2026 instructions are still a draft. Both choices should be rechecked when the final version is out.</li>
+    <li><strong>Years with large losses.</strong> When losses cancel much of a year's income, or some partners' targets rise while others fall, the fund's terms can give the carried interest an unusual share. The page shows a warning above the K-1. Agreements differ here: some allocate only the year's net result, and others <a href="https://www.thetaxadviser.com/issues/2026/oct/structuring-an-llc-under-a-target-capital-account-framework/">allow items of gross income to be allocated</a>.</li>
+  </ul>
+  <h3>Also not covered</h3>
+  <ul class="plain">
+    <li>State and local tax, Schedules K-2 and K-3, Form 1042-S and the full Form 1065.</li>
+    <li>Section 199A, section 163(j), corporate minimum tax and net investment income information that a complete K-1 package would include.</li>
+    <li>The profit and loss shares in item J of the K-1, short-term gains, section 1231 gains, real property interests under section 897, and lower-partnership book and tax differences.</li>
+    <li>Investment expenses for Form 4952 (box 20, code B). The model leaves the box empty.</li>
+    <li>Each partner's own tax return. The model stops at the K-1 and its statements.</li>
+  </ul>
+</section>
+
+<section class="wrap" id="about" aria-labelledby="h-about">
+  <h2 id="h-about">How it was checked</h2>
+  <ul class="plain">
+    <li>Claude worked two small funds step by step, on paper-style schedules, before running the engine on them. The engine matches both to the dollar.</li>
+    <li>A second Claude session, given only the fund terms and a short list of tax facts, wrote its own program for this base case without seeing the engine. That program is kept with the project. Every total agrees, and a few small items differ by $1 of rounding.</li>
+    <li>3,000 random funds were run through this engine and through a second model written by another Claude session. Each fund either matched on every income box to within $5 of rounding and passed every tie-out, or was refused with a reason.</li>
+    <li>The numbers above come from one tested Python engine. When you move a control, that same engine runs in your browser. Nothing you enter leaves your device.</li>
+  </ul>
+  <h3>Recent law that matters here</h3>
+  <ul class="plain">
+    <li>Individuals still cannot deduct investment management fees. Public Law 119-21 made that permanent and moved it to <a href="https://www.law.cornell.edu/uscode/text/26/67">section 67(h)</a>.</li>
+    <li>The <a href="https://www.law.cornell.edu/uscode/text/26/1061">three-year rule for carried interest</a> did not change. Bills to replace it were introduced in 2025 and 2026. None was found to be enacted when this was checked.</li>
+    <li>Since July 4, 2025, the rule on disguised payments for services in <a href="https://www.law.cornell.edu/uscode/text/26/707">section 707(a)(2)</a> no longer waits for regulations. It matters for management fee waivers, which this model does not include.</li>
+    <li>Forms 8804 and 8805 were revised in December 2026. The <a href="https://www.irs.gov/instructions/i8804">withholding rates</a> stay at 21% and 37%.</li>
+    <li>Since the 2025 form, cash distributed to a partner for services has <a href="https://www.irs.gov/pub/irs-prior/i1065--2025.pdf">its own code, F, in box 19</a>. The model uses it for all of the general partner's cash.</li>
+    <li>In 2023 the Tax Court held in <a href="https://www.foley.com/wp-content/uploads/2023/11/161-tc-no-11-YA-Global.pdf">YA Global Investments</a> that a fund was in a US business because its manager acted as its agent. All of that fund's taxable income was treated as connected with that business, so it owed withholding tax for its foreign partners. This model assumes its manager only manages investments. No later appeal decision was found.</li>
+    <li>Two appeals courts ruled in 2026 that a partner with a significant role in running the business is not a "limited partner" for self-employment tax: the <a href="https://www.ca5.uscourts.gov/opinions/pub/24/24-60240-CV1.pdf">Fifth Circuit in August</a>, which replaced its own January opinion in Sirius Solutions and sent the case back, and the <a href="https://ww3.ca2.uscourts.gov/decisions/OPN/25-2079_opn.pdf">Second Circuit in September</a>, in a case about an investment firm. A First Circuit case was reported as undecided in November; its later status was not confirmed.</li>
+    <li>For tax years beginning after 2025, the <a href="https://www.law.cornell.edu/uscode/text/26/4968">tax on some private colleges' investment income</a> rises to as much as 8%. The endowment here could be such a partner. The model does not compute that tax.</li>
+  </ul>
+  <h3>Rules and sources</h3>
+  <p>Sources were opened on <span id="checked"></span>.</p>
+  <div id="rules" class="rules"></div>
+  <h3>Who made this</h3>
+  <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests and looked up the sources. Nilesh decided two of the box codes: box 19, code F, for all of the general partner's cash, and box 13, code ZZ, for the fees and expenses of partners who are individuals. <strong>Everything else is not yet reviewed by Nilesh.</strong></p>
+  <p>The fund, its partners and its investments are invented. This is an educational model. It is not tax, legal or investment advice, and it is not an IRS product.</p>
+</section>
+</main>
+
+<dialog id="trace" class="trace" aria-labelledby="trace-title">
+  <div class="trace-bar">
+    <button type="button" id="trace-back" class="quiet">Back</button>
+    <button type="button" id="trace-close" class="quiet">Close</button>
+  </div>
+  <div id="trace-body" tabindex="-1"></div>
+</dialog>
+<noscript><p class="wrap">This page needs JavaScript to show the results.</p></noscript>
+<script src="app.js" defer></script>
+</body>
+</html>
