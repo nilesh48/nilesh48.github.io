@@ -25,7 +25,7 @@
   <div class="wrap top-in">
     <a class="name" href="#dollar">Fund Tax Engine</a>
     <nav aria-label="Sections">
-      <a href="#inputs">Inputs</a><a href="#cash">Cash</a><a href="#k1">K-1s</a><a href="#ties">Tie-outs</a><a href="#limits">Limits</a><a href="#about">About</a>
+      <a href="#inputs">Change the deal</a><a href="#k1">K-1s</a><a href="#cash">Cash</a><a href="#ties">Tie-outs</a><a href="#limits">Limits</a><a href="#about">Sources</a>
     </nav>
   </div>
 </header>
@@ -33,43 +33,36 @@
 <main id="main">
 <section class="wrap lead" id="dollar" aria-labelledby="h-dollar">
   <h1 id="h-dollar">Follow one dollar from a fund's sale to every partner's K-1</h1>
-  <p class="intro">When a private equity fund sells a company, the deal terms decide who gets the cash. Tax rules decide who reports the income. The two answers differ, and a fund tax team has to get both right. A K-1 is the tax form that tells each partner what to report. This engine works out both for a fictional fund with five kinds of partner.</p>
+  <p class="intro">In plain words: five partners own a company together and sell it. This shows who gets the cash, and who must report the profit on a tax form called a K-1.</p>
+  <p>The two answers differ, because the deal decides the cash and tax law decides the profit. The fund here is invented.</p>
   <p class="old" data-old></p>
   <figure class="figure">
     <figcaption id="dollar-title"></figcaption>
     <div id="dollar-chart" class="chart"></div>
     <ul class="key" id="dollar-key" aria-label="Order of payment"></ul>
-    <div class="table-scroll"><table class="data" id="dollar-table"></table></div>
     <p class="take" id="dollar-take"></p>
+    <details class="more"><summary>Show the amounts</summary>
+      <div class="table-scroll"><table class="data" id="dollar-table"></table></div>
+      <p>The fund pools its cash, so the picture shares this dollar the way all of the year's cash was shared.</p>
+    </details>
   </figure>
-  <p class="hint">The fund pools its cash, so the picture shares this dollar the way all of the year's cash was shared. Select any underlined number, here or below, to see how it was worked out and, where a rule applies, the rule and its source.</p>
+  <p class="hint">Select any underlined number to see how it was worked out, with the rule and its source.</p>
 </section>
 
 <section class="wrap" id="inputs" aria-labelledby="h-inputs">
   <h2 id="h-inputs">Change the deal</h2>
-  <p>Start from a ready-made case or move the controls. Everything on the page updates, including the tie-outs.</p>
+  <p>Pick a ready-made case. Everything on the page follows it.</p>
   <div class="presets" id="presets" role="group" aria-label="Ready-made cases"></div>
   <p class="preset-note" id="preset-note"></p>
-  <form class="controls" id="controls" autocomplete="off"></form>
+  <details class="more"><summary>Set your own numbers</summary><form class="controls" id="controls" autocomplete="off"></form></details>
   <div class="status" id="status" role="status" aria-live="polite"></div>
   <p class="old" data-old></p>
   <div class="stats" id="stats"></div>
 </section>
 
-<section class="wrap" id="cash" aria-labelledby="h-cash">
-  <h2 id="h-cash">Who gets the cash</h2>
-  <p>The general partner's own 2% comes out first. The rest goes through four steps, in order. A step gets nothing until the one before it is full.</p>
-  <p class="old" data-old></p>
-  <div class="years" data-years role="group" aria-label="Tax year"></div>
-  <div class="table-scroll"><table class="data" id="waterfall"></table></div>
-  <h3>Five years, partner by partner</h3>
-  <p>Over the life of a fund, the net income on a partner's K-1s must equal cash received, plus capital still in the fund, less cash paid in.</p>
-  <div class="table-scroll"><table class="data" id="lifetime"></table></div>
-</section>
-
 <section class="wrap" id="k1" aria-labelledby="h-k1">
   <h2 id="h-k1">What each K-1 reports</h2>
-  <p>Pick a partner and a year. The same income lands differently on each return, so each K-1 comes with its own statements.</p>
+  <p>Pick a partner and a year. The same income lands differently on each return.</p>
   <p class="old" data-old></p>
   <div class="tabs" id="partners" role="group" aria-label="Partner"></div>
   <div class="years" data-years role="group" aria-label="Tax year"></div>
@@ -80,16 +73,32 @@
   </div>
 </section>
 
-<section class="wrap" id="ties" aria-labelledby="h-ties">
-  <h2 id="h-ties">Does it tie out?</h2>
+<section class="wrap" id="deeper" aria-labelledby="h-deeper">
+  <div class="deeper-head"><div><h2 id="h-deeper">Go deeper</h2><p>The work behind the answer. Open the parts you want.</p></div><button type="button" id="open-all" class="quiet">Open every part</button></div>
+<details class="fold" id="cash">
+  <summary><h2 id="h-cash">Who gets the cash</h2><span>Four payment steps, in order, for each of five years</span></summary>
+  <div class="inside">
+  <p>The general partner's own 2% comes out first. The rest goes through four steps, in order. A step gets nothing until the one before it is full.</p>
+  <p class="old" data-old></p>
+  <div class="years" data-years role="group" aria-label="Tax year"></div>
+  <div class="table-scroll"><table class="data" id="waterfall"></table></div>
+  <h3>Five years, partner by partner</h3>
+  <p>Over the life of a fund, the net income on a partner's K-1s must equal cash received, plus capital still in the fund, less cash paid in.</p>
+  <div class="table-scroll"><table class="data" id="lifetime"></table></div>
+  </div>
+</details>
+<details class="fold" id="ties">
+  <summary><h2 id="h-ties">Does it tie out?</h2><span id="tie-tease">Every total is worked out two ways, and the two must agree</span></summary>
+  <div class="inside">
   <p class="old" data-old></p>
   <p id="tie-summary" class="tie-summary"></p>
   <div class="years" data-years role="group" aria-label="Tax year"></div>
   <div class="table-scroll"><table class="data" id="tie-table"></table></div>
-</section>
-
-<section class="wrap" id="limits" aria-labelledby="h-limits">
-  <h2 id="h-limits">What it will not do</h2>
+  </div>
+</details>
+<details class="fold" id="limits">
+  <summary><h2 id="h-limits">What it will not do</h2><span>When the facts are outside the model, it stops and says why</span></summary>
+  <div class="inside">
   <p>A wrong answer that looks right is the worst result in tax. When a fact is outside version 1, the engine stops and says why. Try one.</p>
   <div class="refuse">
     <div class="refuse-list" id="refuse-list" role="group" aria-label="Unsupported situations"></div>
@@ -110,10 +119,11 @@
     <li>Investment expenses for Form 4952 (box 20, code B). The model leaves the box empty.</li>
     <li>Each partner's own tax return. The model stops at the K-1 and its statements.</li>
   </ul>
-</section>
-
-<section class="wrap" id="about" aria-labelledby="h-about">
-  <h2 id="h-about">How it was checked</h2>
+  </div>
+</details>
+<details class="fold" id="about">
+  <summary><h2 id="h-about">Checks, law and sources</h2><span>How it was tested, recent law that matters here, and the source of every rule</span></summary>
+  <div class="inside">
   <ul class="plain">
     <li>Claude worked two small funds step by step, on paper-style schedules, before running the engine on them. The engine matches both to the dollar.</li>
     <li>A second Claude session, given only the fund terms and a short list of tax facts, wrote its own program for this base case without seeing the engine. That program is kept with the project. Every total agrees, and a few small items differ by $1 of rounding.</li>
@@ -134,9 +144,11 @@
   <h3>Rules and sources</h3>
   <p>Sources were opened on <span id="checked"></span>.</p>
   <div id="rules" class="rules"></div>
-  <h3>Who made this</h3>
-  <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests and looked up the sources. Nilesh decided two of the box codes: box 19, code F, for all of the general partner's cash, and box 13, code ZZ, for the fees and expenses of partners who are individuals. <strong>Everything else is not yet reviewed by Nilesh.</strong></p>
-  <p>The fund, its partners and its investments are invented. This is an educational model. It is not tax, legal or investment advice, and it is not an IRS product.</p>
+  </div>
+</details>
+  <p class="made">A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests and looked up the sources. Nilesh decided two of the box codes: box 19, code F, for all of the general partner's cash, and box 13, code ZZ, for the fees and expenses of partners who are individuals. <strong>Everything else is not yet reviewed by Nilesh.</strong></p>
+  <p class="made">The fund, its partners and its investments are invented. This is an educational model. It is not tax, legal or investment advice, and it is not an IRS product.</p>
+  <nav class="onward" aria-label="More projects"><a href="../deal-table/">Next project: Deal Table</a><a href="../">All projects</a></nav>
 </section>
 </main>
 
@@ -148,6 +160,7 @@
   <div id="trace-body" tabindex="-1"></div>
 </dialog>
 <noscript><p class="wrap">This page needs JavaScript to show the results.</p></noscript>
+<script src="folds.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>

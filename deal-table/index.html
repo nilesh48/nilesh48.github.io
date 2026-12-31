@@ -26,10 +26,11 @@
 <header class="top">
   <p class="brand"><img src="icon.svg" alt="" width="24" height="24">Deal Table</p>
   <nav aria-label="Sections">
-    <a href="#reasons">Reasoning</a>
+    <a href="#reasons">Why</a>
     <a href="#compare">Compare</a>
     <a href="#excel">Excel model</a>
-    <a href="#law">Law and limits</a>
+    <a href="#law">Law</a>
+    <a href="#limits">Limits</a>
   </nav>
   <button type="button" id="theme" class="quiet" aria-pressed="false">Dark mode</button>
 </header>
@@ -105,19 +106,10 @@
         <div id="saving"></div>
       </figure>
     </div>
-    <div class="steps">
-      <div><h3><i class="key seller-key"></i>The owners, step by step</h3><div id="seller-steps"></div></div>
-      <div><h3><i class="key buyer-key"></i>The buyer, step by step</h3><div id="buyer-steps"></div></div>
-    </div>
-    <div id="allocation"></div>
-    <details class="wide"><summary>Buyer's 15 years, line by line</summary><div class="scroll" id="years" tabindex="0" role="region" aria-label="Buyer's 15 years"></div></details>
-    <details class="wide" id="checks-box"><summary id="checks-title">Do the totals tie?</summary><div id="checks"></div></details>
   </section>
 
-  <section id="compare">
-    <h2>The three structures side by side</h2>
-    <div class="scroll" tabindex="0" role="region" aria-label="Structure comparison"><table id="compare-table"></table></div>
-    <h3 id="extra-title">Is it worth paying more to change the structure?</h3>
+  <section id="extra-part">
+    <h2 id="extra-title">Is it worth paying more to change the structure?</h2>
     <div id="extra"></div>
   </section>
 
@@ -130,11 +122,46 @@
     <a class="button" href="deal-table-model.xlsx" download>Download the Excel model</a>
   </section>
 
-  <section id="law">
-    <h2>Law and limits</h2>
+  <section id="deeper" aria-labelledby="h-deeper">
+<div class="deeper-head"><div><h2 id="h-deeper">Go deeper</h2><p>The work behind the answer. Open the parts you want.</p></div><button type="button" id="open-all" class="quiet">Open every part</button></div>
+<details class="fold" id="steps">
+  <summary><h2>Both sides, step by step</h2><span>How the price becomes what the owners keep and what the buyer earns</span></summary>
+  <div class="inside">
+    <div class="steps">
+      <div><h3><i class="key seller-key"></i>The owners, step by step</h3><div id="seller-steps"></div></div>
+      <div><h3><i class="key buyer-key"></i>The buyer, step by step</h3><div id="buyer-steps"></div></div>
+    </div>
+    <div id="allocation"></div>
+  </div>
+</details>
+<details class="fold" id="compare">
+  <summary><h2>The three structures side by side</h2><span>Tax, prices, contracts and past debts under each one</span></summary>
+  <div class="inside">
+    <div class="scroll" tabindex="0" role="region" aria-label="Structure comparison"><table id="compare-table"></table></div>
+  </div>
+</details>
+<details class="fold" id="years-part">
+  <summary><h2>The buyer's 15 years</h2><span>Every year, line by line</span></summary>
+  <div class="inside">
+    <div class="scroll" id="years" tabindex="0" role="region" aria-label="Buyer's 15 years"></div>
+  </div>
+</details>
+<details class="fold" id="checks-box">
+  <summary><h2 id="checks-title">Do the totals tie?</h2><span>Each total worked out two ways</span></summary>
+  <div class="inside">
+    <div id="checks"></div>
+  </div>
+</details>
+<details class="fold" id="law">
+  <summary><h2>The law behind it</h2><span>Every rule used, with its source</span></summary>
+  <div class="inside">
     <p class="lede">Rules are for a closing in January 2027. Sources were read on December 30, 2026.</p>
-    <details class="wide"><summary>Every rule used, with its source</summary><div id="rules"></div></details>
-    <h3>Not covered</h3>
+    <div id="rules"></div>
+  </div>
+</details>
+<details class="fold" id="limits">
+  <summary><h2>What this leaves out</h2><span>State tax, earnouts, partnerships and more</span></summary>
+  <div class="inside">
     <ul class="limits">
       <li>State, local and foreign tax.</li>
       <li>Closings outside January 2027.</li>
@@ -152,13 +179,16 @@
       <li>Reorganizing the S corporation before the sale.</li>
       <li>The buyer's own tax when it sells, and any new loss limit then.</li>
     </ul>
-    <h3>About this project</h3>
-    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text, the tests and the workbook, and looked up the law. <strong>Nilesh has not yet reviewed the tax judgments.</strong></p>
-    <p>Quarrystone Pump Company and all its figures are invented. This is an educational model, not tax, legal or investment advice.</p>
+  </div>
+</details>
+    <p class="made">A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text, the tests and the workbook, and looked up the law. <strong>Nilesh has not yet reviewed the tax judgments.</strong></p>
+    <p class="made">Quarrystone Pump Company and all its figures are invented. This is an educational model, not tax, legal or investment advice.</p>
+    <nav class="onward" aria-label="More projects"><a href="../who-gets-paid-first/">Next project: Who gets paid first?</a><a href="../">All projects</a></nav>
   </section>
 </main>
 <div id="tip" class="tip" role="tooltip" hidden></div>
 <noscript><p class="noscript">This page needs JavaScript to run the model. The Excel model works without it.</p></noscript>
+<script src="folds.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>

@@ -112,6 +112,29 @@ details { margin-top: 12px; max-width: 50em; }
 summary { cursor: pointer; font-weight: 600; padding: 5px 0; }
 details p, details ul { margin: 6px 0 10px; }
 details ul { padding-left: 1.2em; display: grid; gap: 6px; }
+/* Parts that open on request, and the way to the next project */
+.deeper-head { display: flex; flex-wrap: wrap; gap: .75rem 2rem; align-items: end; justify-content: space-between; margin-bottom: 1rem; }
+.deeper-head p { margin: .35rem 0 0; }
+.fold { margin: 0; border-top: 1px solid var(--line); }
+.fold:last-of-type { border-bottom: 1px solid var(--line); }
+.fold > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem 1.5rem; align-items: center; padding: .95rem 0; cursor: pointer; list-style: none; font-weight: 400; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary h2 { margin: 0; padding: 0; border: 0; font-size: 1.25rem; line-height: 1.25; }
+.fold > summary span { grid-column: 1; color: var(--soft); font-size: .95rem; }
+.fold > summary::after { content: "+"; grid-column: 2; grid-row: 1 / span 2; width: 1.5rem; text-align: center; font-size: 1.75rem; font-weight: 400; line-height: 1; }
+.fold[open] > summary::after { content: "\2212"; }
+.fold > summary:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.inside { padding: .25rem 0 2.5rem; }
+.inside > :first-child { margin-top: 0; }
+.onward { display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; align-items: baseline; }
+.onward a { display: inline-block; padding: .3rem 0; }
+.onward a:first-child { font-size: 1.15rem; font-weight: 700; }
+.fold { max-width: none; }
+.fold .findings, .fold .text:first-child { margin-top: 0; }
+.made { margin-top: 28px; max-width: 46em; color: var(--soft); font-size: 0.9375rem; }
+.onward { padding-bottom: 18px; color: var(--ink); }
+.onward + p { margin: 0; }
+
 footer { display: grid; gap: 6px; padding: 26px 0 48px; border-top: 1px solid var(--line); color: var(--soft); }
 
 @media (max-width: 640px) {

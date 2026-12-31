@@ -363,7 +363,7 @@
     $("reasons").classList.toggle("stale", stale);
     $("reasons-lede").textContent = stale
       ? "These numbers are for " + millions(full.price) + (failed ? ". The live calculator could not load, so they cannot follow the price." : ". They will follow the price once the live calculator has loaded.")
-      : info.name + " at " + dollars(full.price) + ". Open any line to see how it was worked out and the law behind it.";
+      : info.name + " at " + dollars(full.price) + ". Every step, and the law behind it, is under Go deeper.";
     renderSteps($("seller-steps"), result.seller.steps);
     renderSteps($("buyer-steps"), result.buyer.steps);
     renderSplit(full);

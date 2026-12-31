@@ -23,12 +23,10 @@
 
 <header class="top wrap">
   <h1>Opportunity Zone Planner</h1>
-  <p class="lede">You sold something at a gain. You can put the gain into an opportunity fund and
-    postpone the tax, or pay the tax now and invest the rest. This page compares the two after
-    tax, under the federal rules for money invested from January 1, 2027.</p>
-  <p>In plain words: you made a big profit. This compares paying the tax now with investing in a
-    lower-income area and paying later.</p>
-  <p class="small">Educational model. Not tax, legal or investment advice. All starting numbers
+  <p class="lede">In plain words: you made a big profit. Pay the tax now, or put the money into a
+    lower-income area and pay the tax later? This shows which leaves you with more.</p>
+  <p class="small">Uses the federal rules for money invested from January 1, 2027. Educational model.
+    Not tax, legal or investment advice. All starting numbers
     are invented.</p>
 </header>
 
@@ -90,6 +88,7 @@
       <legend>The gain</legend>
       <div class="field"><label for="gain">Capital gain</label>
         <span class="unit pre"><input id="gain" name="gain" inputmode="decimal"><i>$</i></span></div>
+      <details class="more"><summary>Type of gain and dates</summary><div class="group">
       <div class="field wide"><label for="gain_type">Type of gain</label>
         <select id="gain_type" name="gain_type"></select></div>
       <div class="field wide"><label for="route">How you received it</label>
@@ -99,6 +98,7 @@
       <div class="field"><label for="investment_date">Date you invest</label>
         <input id="investment_date" name="investment_date" type="date"></div>
       <p class="hint" id="window"></p>
+      </div></details>
     </fieldset>
 
     <fieldset>
@@ -111,16 +111,18 @@
 
     <fieldset>
       <legend>Opportunity fund</legend>
-      <div class="field wide"><label for="fund_type">Type of fund</label>
-        <select id="fund_type" name="fund_type"></select></div>
       <div class="field"><label for="zone_growth">Growth a year, before fees</label>
         <span class="unit"><input id="zone_growth" name="zone_growth" inputmode="text"><i>%</i></span></div>
       <div class="field"><label for="zone_income">Income paid out a year</label>
         <span class="unit"><input id="zone_income" name="zone_income" inputmode="decimal"><i>%</i></span></div>
       <div class="field"><label for="zone_fee">Fee a year</label>
         <span class="unit"><input id="zone_fee" name="zone_fee" inputmode="decimal"><i>%</i></span></div>
+      <details class="more"><summary>Type of fund and upfront fee</summary><div class="group">
+      <div class="field wide"><label for="fund_type">Type of fund</label>
+        <select id="fund_type" name="fund_type"></select></div>
       <div class="field"><label for="zone_upfront_fee">Upfront fee</label>
         <span class="unit"><input id="zone_upfront_fee" name="zone_upfront_fee" inputmode="decimal"><i>%</i></span></div>
+      </div></details>
     </fieldset>
 
     <fieldset>
@@ -133,8 +135,10 @@
         <span class="unit"><input id="alt_fee" name="alt_fee" inputmode="decimal"><i>%</i></span></div>
     </fieldset>
 
+    <details class="more">
+      <summary>State tax</summary>
     <fieldset>
-      <legend>State tax</legend>
+      <legend class="sr">State tax</legend>
       <div class="field"><label for="state_rate">State rate</label>
         <span class="unit"><input id="state_rate" name="state_rate" inputmode="decimal"><i>%</i></span></div>
       <div class="field wide"><label for="state_follows">Your state's treatment</label>
@@ -144,6 +148,7 @@
         </select></div>
       <p class="hint">This page does not know which states follow the federal rules. Check yours.</p>
     </fieldset>
+    </details>
 
     <details class="more" id="rates">
       <summary>Federal rates</summary>
@@ -177,8 +182,19 @@
   <div id="split-chart" class="bars"></div>
 </section>
 
-<section class="wrap block" aria-labelledby="h-years">
-  <h2 id="h-years">What each choice leaves, by year of sale</h2>
+<section class="wrap block" aria-labelledby="h-cash">
+  <h2 id="h-cash">Cash needed for the postponed tax</h2>
+  <p class="prose" id="cash-text"></p>
+  <div id="cash-bar"></div>
+</section>
+
+</div>
+
+<section class="wrap block" id="deeper" aria-labelledby="h-deeper">
+  <div class="deeper-head"><div><h2 id="h-deeper">Go deeper</h2><p>The work behind the answer. Open the parts you want.</p></div><button type="button" id="open-all">Open every part</button></div>
+<details class="fold live" id="by-year">
+  <summary><h2 id="h-years">Year by year</h2><span>What each choice leaves, for each year you might sell</span></summary>
+  <div class="inside">
   <p class="prose">After all tax, less any other money put in. The lines jump or bend at five years,
     when part of the gain is forgiven and the rest is taxed, and at ten years, when the fund's
     growth stops being taxed.</p>
@@ -196,10 +212,11 @@
     <div class="scroll" tabindex="0" role="region" aria-label="Results by year of sale">
       <table id="year-table" class="num"></table></div>
   </details>
-</section>
-
-<section class="wrap block" aria-labelledby="h-lose">
-  <h2 id="h-lose">When the fund loses</h2>
+  </div>
+</details>
+<details class="fold live" id="when-it-loses">
+  <summary><h2 id="h-lose">When the fund loses</h2><span>One change at a time, to see which ones put paying now ahead</span></summary>
+  <div class="inside">
   <p class="prose">Each line changes one input and keeps the rest of your numbers.</p>
   <table id="change-table" class="cards"></table>
   <h3>Growth and time together</h3>
@@ -207,23 +224,19 @@
     now leaves more.</p>
   <div class="scroll" tabindex="0" role="region" aria-label="Lead by fund growth and years held">
     <table id="grid-table" class="grid num"></table></div>
-</section>
-
-<section class="wrap block" aria-labelledby="h-cash">
-  <h2 id="h-cash">Cash needed for the postponed tax</h2>
-  <p class="prose" id="cash-text"></p>
-  <div id="cash-bar"></div>
-</section>
-
-<section class="wrap block" aria-labelledby="h-dates">
-  <h2 id="h-dates">Tax dates</h2>
+  </div>
+</details>
+<details class="fold live" id="dates">
+  <summary><h2 id="h-dates">Tax dates</h2><span>What is due and when, and the points to check in this case</span></summary>
+  <div class="inside">
   <table id="timeline" class="cards"></table>
   <h3>Points to check in this case</h3>
   <ul id="flags" class="flags"></ul>
-</section>
-
-<section class="wrap block" aria-labelledby="h-math">
-  <h2 id="h-math">Check the arithmetic</h2>
+  </div>
+</details>
+<details class="fold live" id="arithmetic">
+  <summary><h2 id="h-math">Check the arithmetic</h2><span>Every amount, line by line, and the totals that must agree</span></summary>
+  <div class="inside">
   <p class="prose">Every amount below comes from the lines above it. The codes link to the rule and
     its source. Each tax and each year-end balance is rounded to the cent, half up.</p>
   <div class="two">
@@ -237,11 +250,11 @@
     <div class="scroll" tabindex="0" role="region" aria-label="Year-end balances">
       <table id="balances" class="num"></table></div>
   </details>
-</section>
-</div>
-
-<section class="wrap block" aria-labelledby="h-old">
-  <h2 id="h-old">The old program and the new one</h2>
+  </div>
+</details>
+<details class="fold" id="old-and-new">
+  <summary><h2 id="h-old">The old program and the new one</h2><span>What changed for money invested from January 1, 2027</span></summary>
+  <div class="inside">
   <p class="prose">The date of the investment decides which rules apply. The date of the sale does
     not. A gain from 2026 can use the new rules if its 180-day window is still open in 2027. For
     zones, the date the fund or its business buys the property decides.</p>
@@ -256,17 +269,19 @@
       <tr><th scope="row">Improving a used building</th><td data-h="Old program">Spend more than 100% of its adjusted basis. In wholly rural zones, more than 50% since July 4, 2025</td><td data-h="New program">The same two thresholds</td><td data-h="Source"><a class="rule" href="#R-IMPROVE">R-IMPROVE</a> <a class="rule" href="#R-IMPROVE50">R-IMPROVE50</a></td></tr>
     </tbody>
   </table>
-</section>
-
-<section class="wrap block" aria-labelledby="h-fund">
-  <h2 id="h-fund">What the fund itself must do</h2>
+  </div>
+</details>
+<details class="fold" id="fund-tests">
+  <summary><h2 id="h-fund">What the fund itself must do</h2><span>The tests a fund has to pass before any of this works</span></summary>
+  <div class="inside">
   <p class="prose">An investor's tax result depends on the fund passing its own tests. This page
     assumes it does.</p>
   <ul class="prose" id="fund-list"></ul>
-</section>
-
-<section class="wrap block" aria-labelledby="h-zone">
-  <h2 id="h-zone">Is a census tract on the new list?</h2>
+  </div>
+</details>
+<details class="fold" id="zone-list">
+  <summary><h2 id="h-zone">Look up a census tract</h2><span>See if a place is on the new list of 6,576 zones</span></summary>
+  <div class="inside">
   <p class="prose">The list comes from the IRS: Notice 2026-67, with 6,576 tracts. A tract on the
     list does not make a fund or a project qualify. To find the tract for an address, use the
     <a href="https://geocoding.geo.census.gov/geocoder/geographies/address?form">Census Bureau
@@ -280,17 +295,11 @@
     <div class="field"><label for="z-county">County</label><select id="z-county" disabled><option value="">Choose a state first</option></select></div>
   </div>
   <div id="z-list" class="tracts" aria-live="polite"></div>
-</section>
-
-<section class="wrap block" aria-labelledby="h-rules">
-  <h2 id="h-rules">Rules and sources</h2>
-  <p class="prose">Each code used on this page. Law, regulations and IRS notices are separate from
-    the choices made for this model. Sources were read on December 30, 2026.</p>
-  <div id="rules"></div>
-</section>
-
-<section class="wrap block" aria-labelledby="h-limits">
-  <h2 id="h-limits">Limits</h2>
+  </div>
+</details>
+<details class="fold" id="limits">
+  <summary><h2 id="h-limits">Limits</h2><span>Debt, risk, uneven growth and what else is left out</span></summary>
+  <div class="inside">
   <ul class="prose">
     <li>The fund has no debt, and depreciation is ignored. Both can change a real estate fund's result a lot, usually by lowering tax on yearly income.</li>
     <li>Risk is not counted. A fund stake may be riskier than an ordinary investment and is usually hard to sell early, so equal growth is not an equal bargain.</li>
@@ -302,19 +311,27 @@
     <li>Gifts, divorce, death, distributions of borrowed money and trusts are not modeled.</li>
     <li>Rates stay as entered. Congress or a state can change them.</li>
   </ul>
-</section>
-
-<section class="wrap block" aria-labelledby="h-about">
-  <h2 id="h-about">About this project</h2>
-  <p class="prose">A project by Nilesh K, who set the goal. Claude, an AI system by Anthropic,
+  </div>
+</details>
+<details class="fold" id="sources">
+  <summary><h2 id="h-rules">Rules and sources</h2><span>The law, regulation or IRS notice behind every code on this page</span></summary>
+  <div class="inside">
+  <p class="prose">Each code used on this page. Law, regulations and IRS notices are separate from
+    the choices made for this model. Sources were read on December 30, 2026.</p>
+  <div id="rules"></div>
+  </div>
+</details>
+  <p class="prose small made">A project by Nilesh K, who set the goal. Claude, an AI system by Anthropic,
     wrote the code, the tests and the text, and looked up the sources. Nilesh decided one question: the
     fund is treated as a partnership, so its fees lower the investor's tax basis. Everything else is
     <strong>not yet reviewed</strong> by Nilesh.</p>
+  <nav class="onward" aria-label="More projects"><a href="../two-percent-edge/">Next project: The 2% Edge</a><a href="../">All projects</a></nav>
 </section>
 </main>
 
 <a id="mini" class="mini" href="#answer" hidden></a>
 <noscript><p class="wrap">This page needs JavaScript to run the calculation.</p></noscript>
+<script src="folds.js" defer></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -17,6 +17,22 @@ export const partsFor = (home) => (home === "us" ? PARTS : HOME_PARTS);
 export const HOME_TAG = { other: "home country is not the US", unclear: "home country unclear" };
 export const REST = { key: "rest", label: "Not split out in this data (calculated)", cls: "k-rest" };
 
+// ---- Parts that open on request ----
+const FOLD_KEY = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").split("-").slice(0, 5).join("-");
+/** A folded part: its title, one line on what is inside, and the content. */
+export function fold(title, teaser, content, id = FOLD_KEY(title)) {
+  return el("details", { class: "fold", id }, el("summary", {}, el("h2", {}, title), el("span", {}, teaser)), el("div", { class: "inside" }, content));
+}
+export function deeper(title, text, folds) {
+  return el("section", { "aria-labelledby": "h-deeper" },
+    el("div", { class: "deeper-head" }, el("div", {}, el("h2", { id: "h-deeper" }, title), el("p", { class: "quiet" }, text)),
+      el("button", { type: "button", id: "open-all", class: "btn ghost" }, "Open every part")), folds);
+}
+/** The shared script looks for the parts when it starts, so it starts after they are drawn.
+ *  It opens the part that the address points to; the page is then moved there. */
+export const wakeFolds = () => document.head.append(el("script", { src: "js/folds.js",
+  onload: () => { if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" }); } }));
+
 /** Results of the add-up check in which each part's share of the total is known. */
 export const CHARTABLE = ["ties", "two_parts_tie", "partial"];
 
@@ -124,7 +140,9 @@ export function frame(current) {
     el("p", {}, "An educational model built from public SEC data. It is not investment, legal or tax advice, and it does not judge any company's tax position. ",
       "Figures are as the companies tagged them; check the source filing before relying on one."),
     el("p", {}, "A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Nilesh has not yet reviewed the tax judgments. ",
-      el("a", { href: "method.html" }, "How the numbers are made"))));
+      el("a", { href: "method.html" }, "How the numbers are made")),
+    el("nav", { class: "onward", "aria-label": "More projects" },
+      el("a", { href: "../second-look/" }, "Next project: Second Look"), el("a", { href: "../" }, "All projects"))));
 }
 
 export function fail(where, error) {

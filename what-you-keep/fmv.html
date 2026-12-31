@@ -19,6 +19,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="more.css">
+  <script src="folds.js" defer></script>
   <script src="format.js" defer></script>
   <script src="finance.js" defer></script>
   <script src="page-tools.js" defer></script>
@@ -149,8 +150,11 @@
       <div class="paths" id="paths"><article class="path"><h3>Give it away</h3><p class="taxed"><b>$25,000</b> <span>gain, taxed to the new owner, if sold later for $70,000</span></p><svg width="100%" height="10" aria-hidden="true"><rect width="100.0%" height="10" rx="2" class="got"></rect></svg><dl><div><dt>Income tax now</dt><dd><b>None</b><span>A gift is not a sale. The untaxed gain goes with it.</span></dd></div><div><dt>Next owner's basis</dt><dd><b>$45,000</b><span>Your basis goes with it, and so does the time you held it.</span></dd></div><div><dt>Gift tax</dt><dd><b>Uses $41,800</b><span>That is the part over the $20,000 yearly exclusion for one person. Report the gift on Form 709. This part comes off your lifetime amount of $15,480,000, and no tax is due until that is used up.</span></dd></div><div><dt>Remember</dt><dd><b>Your records</b><span>The new owner needs what you paid, when you bought, and the value on the day of the gift.</span></dd></div></dl></article><article class="path"><h3>Leave it at death</h3><p class="taxed"><b>$8,200</b> <span>gain, taxed to your heirs, if sold later for $70,000</span></p><svg width="100%" height="10" aria-hidden="true"><rect width="32.8%" height="10" rx="2" class="got"></rect></svg><dl><div><dt>Income tax now</dt><dd><b>None</b><span>Nobody pays income tax on the $16,800 gain up to that day.</span></dd></div><div><dt>Next owner's basis</dt><dd><b>$61,800</b><span>The value on the day of death.</span></dd></div><div><dt>Estate tax</dt><dd><b>Counts in your estate</b><span>Your estate and your earlier large gifts are added up. Up to $15,480,000, there is no US estate tax.</span></dd></div><div><dt>Remember</dt><dd><b>Always long-term</b><span>It does not matter how long you or your heirs held it.</span></dd></div></dl></article><article class="path"><h3>Donate it to a public charity</h3><p class="taxed"><b>$0</b> <span>no gain is taxed, and you may deduct the gift</span></p><svg width="100%" height="10" aria-hidden="true"><rect width="0.6%" height="10" rx="2" class="paid"></rect></svg><dl><div><dt>Income tax now</dt><dd><b>$61,800 deduction</b><span>The full value, because you held it for more than a year.</span></dd></div><div><dt>Next owner's basis</dt><dd><b>Does not matter</b><span>The charity owns it now.</span></dd></div><div><dt>Gift tax</dt><dd><b>None</b><span>Gifts to charity normally owe none.</span></dd></div><div><dt>Remember</dt><dd><b>Limits</b><span>You must itemize, and you need the charity's written receipt. One year's deduction stops at 30% of your adjusted gross income (AGI), and the rest waits for up to 5 years. The first 0.5% of AGI does not count.</span></dd></div></dl></article><article class="path"><h3>Sell it</h3><p class="taxed"><b>$16,800</b> <span>gain, taxed to you, now</span></p><svg width="100%" height="10" aria-hidden="true"><rect width="67.2%" height="10" rx="2" class="got"></rect></svg><dl><div><dt>Income tax now</dt><dd><b>On the gain</b><span>It is a long-term gain, with its own lower rates.</span></dd></div><div><dt>Next owner's basis</dt><dd><b>$61,800</b><span>What the buyer pays you.</span></dd></div><div><dt>Gift tax</dt><dd><b>None</b><span>A sale at full value is not a gift.</span></dd></div><div><dt>Remember</dt><dd><b>Your tax bill</b><span><a href="tax.html">Tax this year</a> works out the tax on a sale.</span></dd></div></dl></article></div>
     </section>
 
-    <section>
-      <h2>When there is no quoted price</h2>
+    <section id="deeper" aria-labelledby="h-deeper">
+      <div class="deeper-head"><div><h2 id="h-deeper">Go deeper</h2><p>The work behind the answer. Open the parts you want.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="no-price">
+        <summary><h2>When there is no quoted price</h2><span>Private companies and funds: the willing buyer and the willing seller</span></summary>
+        <div class="inside">
       <div class="two">
         <p>Part of a private company or a private fund has no daily price. The general rule is then the price that a willing buyer and a willing seller would agree on, when neither is forced and both know the facts.</p>
         <div>
@@ -158,10 +162,11 @@
           <p class="next">For a rough number, use <a href="value.html">Present value</a>: bring the expected payouts back to today. That helps you understand an appraisal. It does not replace one.</p>
         </div>
       </div>
-    </section>
-
-    <section>
-      <h2>What this leaves out</h2>
+        </div>
+      </details>
+      <details class="fold" id="limits">
+        <summary><h2>What this leaves out</h2><span>Gifts, estates, donations and sales: the rules a page this size cannot hold</span></summary>
+        <div class="inside">
       <div class="two">
         <div class="groups">
           <h3>Gifts</h3>
@@ -195,10 +200,11 @@
           </ul>
         </div>
       </div>
-    </section>
-
-    <section>
-      <h2>Sources</h2>
+        </div>
+      </details>
+      <details class="fold" id="sources">
+        <summary><h2>Sources</h2><span>The regulations, the Code and the IRS publications</span></summary>
+        <div class="inside">
       <p class="small">All read on December 31, 2026.</p>
       <ul class="sources">
         <li>Listed shares, ETFs and BDCs: Treas. Reg. <a href="https://www.ecfr.gov/current/title-26/section-25.2512-2">§25.2512-2</a> (gifts) and <a href="https://www.ecfr.gov/current/title-26/section-20.2031-2">§20.2031-2</a> (estates). The tests repeat the regulation's own examples.</li>
@@ -212,11 +218,14 @@
         <li>Sales: 26 U.S.C. <a href="https://uscode.house.gov/us/usc/t26/s1222/">1222</a>, <a href="https://uscode.house.gov/us/usc/t26/s1211/">1211</a> and <a href="https://uscode.house.gov/us/usc/t26/s267/">267</a>, IRS <a href="https://www.irs.gov/publications/p550">Publication 550</a> on losses and buying back, and <a href="https://www.irs.gov/pub/irs-drop/rr-08-05.pdf">Revenue Ruling 2008-5</a> on an IRA that buys the shares.</li>
         <li>How long the IRS can question a value: 26 U.S.C. <a href="https://uscode.house.gov/us/usc/t26/s6501/">6501</a> and Treas. Reg. <a href="https://www.ecfr.gov/current/title-26/section-301.6501(c)-1">§301.6501(c)-1(f)</a>.</li>
       </ul>
+        </div>
+      </details>
     </section>
   </main>
 
   <footer class="wrap">
     <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../tax-disclosure-explorer/">Next project: Tax Disclosure Explorer</a><a href="../">All projects</a></nav>
   </footer>
 </body>
 </html>

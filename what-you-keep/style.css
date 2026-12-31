@@ -157,6 +157,27 @@ td .small, th .small { display: block; font-weight: 400; font-size: 0.875rem; li
 
 .left-out { display: grid; gap: 8px; margin-top: 14px; padding-left: 1.1em; max-width: 72ch; }
 .sources { display: grid; gap: 6px; margin-top: 14px; padding-left: 1.1em; max-width: 78ch; font-size: 0.9375rem; }
+/* Parts that open on request, and the way to the next project */
+.deeper-head { display: flex; flex-wrap: wrap; gap: .75rem 2rem; align-items: end; justify-content: space-between; margin-bottom: 1rem; }
+.deeper-head p { margin: .35rem 0 0; }
+.fold { margin: 0; border-top: 1px solid var(--line); }
+.fold:last-of-type { border-bottom: 1px solid var(--line); }
+.fold > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem 1.5rem; align-items: center; padding: .95rem 0; cursor: pointer; list-style: none; font-weight: 400; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary h2 { margin: 0; padding: 0; border: 0; font-size: 1.25rem; line-height: 1.25; }
+.fold > summary span { grid-column: 1; color: var(--soft); font-size: .95rem; }
+.fold > summary::after { content: "+"; grid-column: 2; grid-row: 1 / span 2; width: 1.5rem; text-align: center; font-size: 1.75rem; font-weight: 400; line-height: 1; }
+.fold[open] > summary::after { content: "\2212"; }
+.fold > summary:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.inside { padding: .25rem 0 2.5rem; }
+.inside > :first-child { margin-top: 0; }
+.onward { display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; align-items: baseline; }
+.onward a { display: inline-block; padding: .3rem 0; }
+.onward a:first-child { font-size: 1.15rem; font-weight: 700; }
+.fold > summary h2 + span { margin: 0; }
+.fold .halves, .fold .two { margin-top: 0; }
+footer .onward { max-width: none; margin-top: 22px; padding-top: 14px; border-top: 3px solid var(--ink); color: var(--ink); }
+
 footer { margin-top: clamp(48px, 6vw, 80px); padding-block: 22px 40px; border-top: 1px solid var(--line); font-size: 0.9375rem; color: var(--soft); }
 footer p { max-width: 68ch; }
 
@@ -164,7 +185,8 @@ footer p { max-width: 68ch; }
 .copy button.plain { margin: -8px 10px -8px 0; padding: 10px 0; }
 
 @media print {
-  .tabs, .home-link, .skip, .next-money, .copy, button { display: none !important; }
+  .tabs, .home-link, .skip, .next-money, .copy, .onward, button { display: none !important; }
+  .fold > summary::after, .deeper-head { display: none; }
   body { font-size: 11pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   /* A grid that breaks across pages keeps its old height, and the next part prints over it. */
   .desk, .asks, .fields { display: block; }

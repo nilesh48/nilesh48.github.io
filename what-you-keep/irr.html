@@ -19,6 +19,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="more.css">
+  <script src="folds.js" defer></script>
   <script src="format.js" defer></script>
   <script src="finance.js" defer></script>
   <script src="page-tools.js" defer></script>
@@ -129,18 +130,6 @@
       </div>
     </section>
 
-    <section>
-      <h2>Check it yourself</h2>
-      <p class="prose" id="check-text">At 8.4296% a year, all the money in is worth $20,000.00 on day one, and all the money out is worth $20,000.00. They are the same, so this is the yearly return.</p>
-      <div class="choice few" id="check-choices" role="radiogroup" aria-label="Which rate to check" hidden></div>
-      <div id="check-table"><div class="scroll"><table class="lines" data-copy="check-text">
-        <caption class="sr">Every payment brought back to day one</caption>
-        <thead><tr><th scope="col">Date</th><th scope="col" class="n years">Years</th><th scope="col" class="n">Amount</th><th scope="col" class="n">Divide by</th><th scope="col" class="n">Worth on <br>day one</th></tr></thead>
-        <tbody id="check-rows"><tr><th scope="row">Jan 16, 2024</th><td class="n years">0.000</td><td class="n">−$20,000.00</td><td class="n">1.000000</td><td class="n">−$20,000.00</td></tr><tr><th scope="row">Mar 28, 2024</th><td class="n years">0.197</td><td class="n">$500.00</td><td class="n">1.016093</td><td class="n">$492.08</td></tr><tr><th scope="row">Jun 28, 2024</th><td class="n years">0.449</td><td class="n">$500.00</td><td class="n">1.037033</td><td class="n">$482.14</td></tr><tr><th scope="row">Sep 30, 2024</th><td class="n years">0.707</td><td class="n">$500.00</td><td class="n">1.058874</td><td class="n">$472.20</td></tr><tr><th scope="row">Dec 31, 2024</th><td class="n years">0.959</td><td class="n">$500.00</td><td class="n">1.080695</td><td class="n">$462.67</td></tr><tr><th scope="row">Mar 31, 2025</th><td class="n years">1.205</td><td class="n">$500.00</td><td class="n">1.102478</td><td class="n">$453.52</td></tr><tr><th scope="row">Jun 30, 2025</th><td class="n years">1.455</td><td class="n">$500.00</td><td class="n">1.124949</td><td class="n">$444.46</td></tr><tr><th scope="row">Sep 30, 2025</th><td class="n years">1.707</td><td class="n">$500.00</td><td class="n">1.148132</td><td class="n">$435.49</td></tr><tr><th scope="row">Dec 31, 2025</th><td class="n years">1.959</td><td class="n">$500.00</td><td class="n">1.171794</td><td class="n">$426.70</td></tr><tr><th scope="row">Jan 15, 2026</th><td class="n years">2.000</td><td class="n">$19,200.00</td><td class="n">1.175697</td><td class="n">$16,330.73</td></tr><tr class="sum"><th scope="row" class="over">All money out, on day one</th><td class="years"></td><td></td><td></td><td class="n">$20,000.00</td></tr><tr><th scope="row" class="over">All money in, on day one</th><td class="years"></td><td></td><td></td><td class="n">−$20,000.00</td></tr><tr class="sum"><th scope="row" class="over">Difference (net present value)</th><td class="years"></td><td></td><td></td><td class="n">$0.00</td></tr></tbody>
-      </table></div>
-      <p class="small prose under">Divide by means (1 + the yearly return) to the power of the years. Years are days divided by 365. Money in has a minus sign. Each line is rounded to the cent, so a column can miss its total by a cent or two.</p></div>
-    </section>
-
     <section class="two" aria-labelledby="race-name">
       <div>
         <h2 id="race-name">Why IRR and multiple can disagree</h2>
@@ -168,18 +157,35 @@
       </table>
     </section>
 
-    <section class="two" aria-label="Method and limits">
-      <div>
-        <h2>How it is worked out</h2>
+    <section id="deeper" aria-labelledby="h-deeper">
+      <div class="deeper-head"><div><h2 id="h-deeper">Go deeper</h2><p>The work behind the answer. Open the parts you want.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="check">
+        <summary><h2>Check it yourself</h2><span>Every payment brought back to day one, line by line</span></summary>
+        <div class="inside">
+      <p class="prose" id="check-text">At 8.4296% a year, all the money in is worth $20,000.00 on day one, and all the money out is worth $20,000.00. They are the same, so this is the yearly return.</p>
+      <div class="choice few" id="check-choices" role="radiogroup" aria-label="Which rate to check" hidden></div>
+      <div id="check-table"><div class="scroll"><table class="lines" data-copy="check-text">
+        <caption class="sr">Every payment brought back to day one</caption>
+        <thead><tr><th scope="col">Date</th><th scope="col" class="n years">Years</th><th scope="col" class="n">Amount</th><th scope="col" class="n">Divide by</th><th scope="col" class="n">Worth on <br>day one</th></tr></thead>
+        <tbody id="check-rows"><tr><th scope="row">Jan 16, 2024</th><td class="n years">0.000</td><td class="n">−$20,000.00</td><td class="n">1.000000</td><td class="n">−$20,000.00</td></tr><tr><th scope="row">Mar 28, 2024</th><td class="n years">0.197</td><td class="n">$500.00</td><td class="n">1.016093</td><td class="n">$492.08</td></tr><tr><th scope="row">Jun 28, 2024</th><td class="n years">0.449</td><td class="n">$500.00</td><td class="n">1.037033</td><td class="n">$482.14</td></tr><tr><th scope="row">Sep 30, 2024</th><td class="n years">0.707</td><td class="n">$500.00</td><td class="n">1.058874</td><td class="n">$472.20</td></tr><tr><th scope="row">Dec 31, 2024</th><td class="n years">0.959</td><td class="n">$500.00</td><td class="n">1.080695</td><td class="n">$462.67</td></tr><tr><th scope="row">Mar 31, 2025</th><td class="n years">1.205</td><td class="n">$500.00</td><td class="n">1.102478</td><td class="n">$453.52</td></tr><tr><th scope="row">Jun 30, 2025</th><td class="n years">1.455</td><td class="n">$500.00</td><td class="n">1.124949</td><td class="n">$444.46</td></tr><tr><th scope="row">Sep 30, 2025</th><td class="n years">1.707</td><td class="n">$500.00</td><td class="n">1.148132</td><td class="n">$435.49</td></tr><tr><th scope="row">Dec 31, 2025</th><td class="n years">1.959</td><td class="n">$500.00</td><td class="n">1.171794</td><td class="n">$426.70</td></tr><tr><th scope="row">Jan 15, 2026</th><td class="n years">2.000</td><td class="n">$19,200.00</td><td class="n">1.175697</td><td class="n">$16,330.73</td></tr><tr class="sum"><th scope="row" class="over">All money out, on day one</th><td class="years"></td><td></td><td></td><td class="n">$20,000.00</td></tr><tr><th scope="row" class="over">All money in, on day one</th><td class="years"></td><td></td><td></td><td class="n">−$20,000.00</td></tr><tr class="sum"><th scope="row" class="over">Difference (net present value)</th><td class="years"></td><td></td><td></td><td class="n">$0.00</td></tr></tbody>
+      </table></div>
+      <p class="small prose under">Divide by means (1 + the yearly return) to the power of the years. Years are days divided by 365. Money in has a minus sign. Each line is rounded to the cent, so a column can miss its total by a cent or two.</p></div>
+        </div>
+      </details>
+      <details class="fold" id="method">
+        <summary><h2>How it is worked out</h2><span>IRR, multiple, DPI, RVPI and net present value</span></summary>
+        <div class="inside">
         <ul class="left-out">
           <li><b>Yearly return (IRR, internal rate of return).</b> The yearly rate at which money in and money out are worth the same on day one. This page looks at every rate from −99.99% to 1,000,000% and shows each one that fits.</li>
           <li><b>Multiple.</b> Money out, plus the value still owned, divided by money in. Funds split it in two: DPI is what was paid out, and RVPI is what is left. Together they are TVPI.</li>
           <li><b>Net present value (NPV).</b> Money out less money in, with both brought back to day one at the rate you choose.</li>
           <li>Read them together. The multiple does not see time. The IRR does not see size: 30% on $100 and 30% on $1,000,000 look the same.</li>
         </ul>
-      </div>
-      <div>
-        <h2>What this leaves out</h2>
+        </div>
+      </details>
+      <details class="fold" id="limits">
+        <summary><h2>What this leaves out</h2><span>Tax, fees, fund borrowing, risk and inflation</span></summary>
+        <div class="inside">
         <ul class="left-out">
           <li>Tax. <a href="./">Return after tax</a> shows what is left after it.</li>
           <li>Fees that are not in the amounts you type. A fund's return before fees (gross) is higher than what its investors get (net).</li>
@@ -187,21 +193,24 @@
           <li>Risk. Two investments with the same IRR can be very different to own.</li>
           <li>Inflation. <a href="value.html">Present value</a> shows amounts in today's money.</li>
         </ul>
-      </div>
-    </section>
-
-    <section>
-      <h2>Sources</h2>
+        </div>
+      </details>
+      <details class="fold" id="sources">
+        <summary><h2>Sources</h2><span>Where the definitions come from</span></summary>
+        <div class="inside">
       <p class="small">All read on December 31, 2026.</p>
       <ul class="sources">
         <li>Net present value, IRR, and why some payments have more than one: US Office of Management and Budget, <a href="https://www.whitehouse.gov/wp-content/uploads/2025/12/a094.pdf">Circular A-94</a>, Appendix A.</li>
         <li>Exact dates and years of 365 days: Microsoft Support, <a href="https://support.microsoft.com/en-us/excel/functions/xirr-function">XIRR</a> and <a href="https://support.microsoft.com/en-us/excel/functions/xnpv-function">XNPV</a>. The tests repeat the published examples of all three.</li>
       </ul>
+        </div>
+      </details>
     </section>
   </main>
 
   <footer class="wrap">
     <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../tax-disclosure-explorer/">Next project: Tax Disclosure Explorer</a><a href="../">All projects</a></nav>
   </footer>
 </body>
 </html>

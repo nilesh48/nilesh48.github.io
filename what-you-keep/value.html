@@ -19,6 +19,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="more.css">
+  <script src="folds.js" defer></script>
   <script src="format.js" defer></script>
   <script src="finance.js" defer></script>
   <script src="page-tools.js" defer></script>
@@ -127,20 +128,6 @@
       </div>
     </section>
 
-    <section class="two" id="two-ways" aria-labelledby="ways-name">
-      <div>
-        <h2 id="ways-name">One yearly rate, two meanings</h2>
-        <p><b>Stated:</b> divide the yearly rate by 12 and add that much each month. The growth then grows too, so a full year adds more than the stated rate.</p>
-        <p class="next"><b>Effective:</b> the yearly rate is what a full year adds. Each month adds a little less than one twelfth of it.</p>
-        <p class="next">An IRR is an effective rate. <span id="ways-text">The table takes 9% a year, counted every month.</span> Before you compare two rates, ask which kind each one is.</p>
-      </div>
-      <table class="ways">
-        <caption class="sr">The same yearly rate read in two ways</caption>
-        <thead><tr><td></td><th scope="col" class="n">If it is stated</th><th scope="col" class="n">If it is effective</th></tr></thead>
-        <tbody id="way-rows"><tr><th scope="row">Rate for one month</th><td class="n">0.75%<span class="small">9% ÷ 12</span></td><td class="n">0.7207%<span class="small">1.09<sup><span class="sr"> to the power of </span>1 ÷ 12</sup> − 1</span></td></tr><tr><th scope="row">$100 after one year</th><td class="n">$109.38</td><td class="n">$109.00</td></tr><tr><th scope="row">The same rate, said the other way</th><td class="n">9.38% effective</td><td class="n">8.65% stated</td></tr><tr><th scope="row">Where you see it</th><td class="n">APR (loans)</td><td class="n">APY (savings)</td></tr></tbody>
-      </table>
-    </section>
-
     <section class="two" aria-labelledby="fund-name">
       <div>
         <h2 id="fund-name">How funds use this: fair value</h2>
@@ -156,8 +143,28 @@
       </table>
     </section>
 
-    <section>
-      <h2>What this leaves out</h2>
+    <section id="deeper" aria-labelledby="h-deeper">
+      <div class="deeper-head"><div><h2 id="h-deeper">Go deeper</h2><p>The work behind the answer. Open the parts you want.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="rates">
+        <summary><h2>One yearly rate, two meanings</h2><span>Stated or effective, and why the difference costs money</span></summary>
+        <div class="inside">
+          <div class="two" id="two-ways">
+      <div>
+        <p><b>Stated:</b> divide the yearly rate by 12 and add that much each month. The growth then grows too, so a full year adds more than the stated rate.</p>
+        <p class="next"><b>Effective:</b> the yearly rate is what a full year adds. Each month adds a little less than one twelfth of it.</p>
+        <p class="next">An IRR is an effective rate. <span id="ways-text">The table takes 9% a year, counted every month.</span> Before you compare two rates, ask which kind each one is.</p>
+      </div>
+      <table class="ways">
+        <caption class="sr">The same yearly rate read in two ways</caption>
+        <thead><tr><td></td><th scope="col" class="n">If it is stated</th><th scope="col" class="n">If it is effective</th></tr></thead>
+        <tbody id="way-rows"><tr><th scope="row">Rate for one month</th><td class="n">0.75%<span class="small">9% ÷ 12</span></td><td class="n">0.7207%<span class="small">1.09<sup><span class="sr"> to the power of </span>1 ÷ 12</sup> − 1</span></td></tr><tr><th scope="row">$100 after one year</th><td class="n">$109.38</td><td class="n">$109.00</td></tr><tr><th scope="row">The same rate, said the other way</th><td class="n">9.38% effective</td><td class="n">8.65% stated</td></tr><tr><th scope="row">Where you see it</th><td class="n">APR (loans)</td><td class="n">APY (savings)</td></tr></tbody>
+      </table>
+          </div>
+        </div>
+      </details>
+      <details class="fold" id="limits">
+        <summary><h2>What this leaves out</h2><span>Risk, uneven dates, tax and fees</span></summary>
+        <div class="inside">
       <ul class="left-out">
         <li>The right rate. A riskier payment needs a higher rate, and choosing it is a judgment. This page only shows what a rate does.</li>
         <li>Payments that change, or that come on uneven dates. The <a href="irr.html">IRR</a> page takes any dates and amounts.</li>
@@ -165,10 +172,11 @@
         <li>Tax and fees. <a href="./">Return after tax</a> shows what tax does to a return.</li>
         <li>Rates and prices that change from year to year.</li>
       </ul>
-    </section>
-
-    <section>
-      <h2>Sources</h2>
+        </div>
+      </details>
+      <details class="fold" id="sources">
+        <summary><h2>Sources</h2><span>The rules on fair value and on stating a rate</span></summary>
+        <div class="inside">
       <p class="small">All read on December 31, 2026.</p>
       <ul class="sources">
         <li>Present value, and real and nominal rates: US Office of Management and Budget, <a href="https://www.whitehouse.gov/wp-content/uploads/2025/12/a094.pdf">Circular A-94</a>, Appendix A. The tests repeat its example in Appendix B.</li>
@@ -176,11 +184,14 @@
         <li>Effective rate: <a href="https://www.ecfr.gov/current/title-12/part-1030">12 CFR part 1030, Appendix A</a>, on the annual percentage yield (APY) of savings accounts.</li>
         <li>Fair value set in good faith by a fund's board, or by the adviser it names: <a href="https://www.ecfr.gov/current/title-17/section-270.2a-5">17 CFR 270.2a-5</a>.</li>
       </ul>
+        </div>
+      </details>
     </section>
   </main>
 
   <footer class="wrap">
     <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../tax-disclosure-explorer/">Next project: Tax Disclosure Explorer</a><a href="../">All projects</a></nav>
   </footer>
 </body>
 </html>

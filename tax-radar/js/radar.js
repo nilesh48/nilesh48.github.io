@@ -5,14 +5,14 @@ import { $, DAY, addDays, count, daysBetween, easternDate, el, howFar, load, mar
 
 const REACH = 180;                       // days shown on the radar in each direction
 const RINGS = [[7, "1 week"], [30, "1 month"], [90, "3 months"], [180, "6 months"]];
-const PAGE = 15;                         // changes shown before "Show more"
+const PAGE = 5;                          // changes and dates shown before "Show more"
 const COMING = { comments: "Comments close", effective: "Takes effect", hearing: "Public hearing" };
 const PAST = { comments: "Comments closed", effective: "Took effect", hearing: "Hearing was" };
 const GOLDEN = 0.6180339887;             // spreads neighbouring marks around the circle
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 let data, items, topicNames, groupNames, blips = [], playing = null, first = true;
-const view = { group: "", asOf: null, period: "", topic: "", words: "", routine: false, shown: PAGE };
+const view = { group: "", asOf: null, period: "", topic: "", words: "", routine: false, shown: PAGE, allDates: false };
 
 // ---------- time ----------
 const today = () => view.asOf || easternDate(Date.now());
@@ -85,6 +85,7 @@ function firstDay() { return addDays(data.start, REACH); }
 function choose(id) {
   view.group = id;
   view.shown = PAGE;
+  view.allDates = false;
   view.period = "";
   saveAddress();
   showAll();
@@ -167,10 +168,12 @@ function showSoon() {
         el("p", { class: "what" }, markIcon(event.type), `${COMING[event.type]} · ${item.name}`),
         el("button", { type: "button", class: "title-btn", onclick: () => open(item.id) }, headline(item))));
   };
-  $("#soon").replaceChildren(...(mine.length ? mine.map(line) : [el("li", { style: "display:block" }, "No coming date was matched to this group.")]));
-  // The rules match some documents to no group. Those can still concern the reader, so their dates are never left out.
+  $("#soon").replaceChildren(...(mine.length ? (view.allDates ? mine : mine.slice(0, PAGE)).map(line) : [el("li", { style: "display:block" }, "No coming date was matched to this group.")]));
+  $("#soon-more").replaceChildren(...(mine.length > PAGE ? [el("button", { type: "button", class: "btn", onclick: () => { view.allDates = !view.allDates; showSoon(); $("#soon-more button").focus(); } },
+    view.allDates ? "Show fewer dates" : `Show all ${mine.length} dates`)] : []));
+  // The rules match some documents to no group. Those can still concern the reader, so a line here always says that they exist.
   const loose = view.group ? coming.filter((event) => !items[event.item].groups.length) : [];
-  $("#loose").replaceChildren(...(loose.length ? [el("h3", {}, `${loose.length === 1 ? "This date was" : "These dates were"} matched to no group and may concern you`), el("ul", { class: "soon" }, loose.map(line))] : []));
+  $("#loose").replaceChildren(...(loose.length ? [el("details", { class: "others" }, el("summary", {}, `${count(loose.length, "more date")} matched to no group, which may concern you`), el("ul", { class: "soon" }, loose.map(line)))] : []));
   // With few dates to show there is room for the newest documents as well.
   const newest = mine.length <= 3 ? published(today(), 365).slice(0, 3) : [];
   $("#latest").replaceChildren(...(newest.length ? [el("h3", {}, "Latest published"), el("ul", { class: "soon" }, newest.map((item) => el("li", {},
@@ -421,7 +424,7 @@ function showChanges() {
       filtered && el("button", { type: "button", class: "btn link", onclick: () => { view.topic = view.words = ""; $("#topic").value = ""; $("#words").value = ""; showChanges(); } }, "clear the filters"), "."));
   } else {
     more.append(el("p", { class: "small soft" }, `Showing ${Math.min(view.shown, found.length)} of ${count(found.length, "document")} published in the ${span}.`));
-    if (found.length > view.shown) more.append(el("button", { type: "button", class: "btn", onclick: () => { view.shown += 30; showChanges(); } }, "Show more"));
+    if (found.length > view.shown) more.append(el("button", { type: "button", class: "btn", onclick: () => { view.shown += 15; showChanges(); } }, "Show more"));
   }
 
   const others = $("#others");

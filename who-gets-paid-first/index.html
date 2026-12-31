@@ -16,6 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script src="folds.js" defer></script>
   <script src="engine.js" defer></script>
   <script src="words.js" defer></script>
   <script src="app.js" defer></script>
@@ -121,7 +122,7 @@
 
     <section aria-labelledby="tax-title">
       <h2 id="tax-title">How much of its interest can the company deduct?</h2>
-      <p class="prose">Interest lowers a company's taxable income, but only up to a yearly limit. <span class="whole">Section 163(j)</span> of the tax code sets that limit at 30% of adjusted taxable income. A 2025 law, <span class="whole">Public Law 119-21,</span> made the limit larger for many companies: for tax years beginning after <span class="whole">December 31, 2024,</span> depreciation and amortization no longer reduce that income first. Interest over the limit carries forward to later years, but a change of owners can limit its use.</p>
+      <p class="prose">Interest lowers a company's taxable income, but only up to a yearly limit. <span class="whole">Section 163(j)</span> of the tax code sets that limit at 30% of adjusted taxable income.</p>
 
       <div class="tax">
         <fieldset>
@@ -184,6 +185,15 @@
         </div>
       </div>
 
+    </section>
+
+
+    <section id="deeper" aria-labelledby="h-deeper">
+<div class="deeper-head"><div><h2 id="h-deeper">Go deeper</h2><p>The work behind the answer. Open the parts you want.</p></div><button type="button" id="open-all">Open every part</button></div>
+<details class="fold" id="lines">
+  <summary><h2>The interest limit, line by line</h2><span>Eight lines, under today's rule and the one before it</span></summary>
+  <div class="inside">
+      <p class="prose">A 2025 law, <span class="whole">Public Law 119-21,</span> made the limit larger for many companies: for tax years beginning after <span class="whole">December 31, 2024,</span> depreciation and amortization no longer reduce that income first. Interest over the limit carries forward to later years, but a change of owners can limit its use.</p>
       <table>
         <caption>The calculation, line by line</caption>
         <thead>
@@ -200,10 +210,11 @@
           <tr><th scope="row"><b>8</b>Extra federal tax this year because of the limit, at 21%</th><td id="line-8-now">$1,239,000</td><td id="line-8-before">$1,806,000</td></tr>
         </tbody>
       </table>
-    </section>
-
-    <section aria-labelledby="limits-title">
-      <h2 id="limits-title">What this leaves out</h2>
+  </div>
+</details>
+<details class="fold" id="limits">
+  <summary><h2 id="limits-title">What this leaves out</h2><span>Costs, new loans, past-due interest and other things that change the order</span></summary>
+  <div class="inside">
       <p class="prose">Real cases are messier. This page shows the basic order and the basic limit, and nothing more.</p>
       <div class="pair">
         <div>
@@ -229,10 +240,11 @@
           </ul>
         </div>
       </div>
-    </section>
-
-    <section aria-labelledby="sources-title">
-      <h2 id="sources-title">Sources</h2>
+  </div>
+</details>
+<details class="fold" id="sources">
+  <summary><h2 id="sources-title">Sources</h2><span>The Bankruptcy Code, the tax code and the IRS, for every rule here</span></summary>
+  <div class="inside">
       <p class="prose">Read on December 31, 2026.</p>
       <div class="pair sources">
         <div>
@@ -263,6 +275,8 @@
           </ul>
         </div>
       </div>
+  </div>
+</details>
     </section>
     <!-- Screen readers hear each new result here, once, after a short pause. -->
     <p class="sr" id="said" role="status"></p>
@@ -270,6 +284,7 @@
 
   <footer class="wrap">
     <p class="small prose">A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../what-you-keep/">Next project: What do you keep?</a><a href="../">All projects</a></nav>
   </footer>
 </body>
 </html>

@@ -42,6 +42,7 @@ section { padding-block: 2.6rem; }
 .band { background: var(--band); }
 .band > .wrap > p { max-width: 46em; }
 .prose > p, .prose li { max-width: 46em; }
+.prose > h3:first-child { margin-top: 0; }
 .prose li { margin-bottom: .45rem; }
 .notice { font-size: .92rem; color: var(--ink-2); max-width: 52em; margin: 1.1rem 0 0; }
 .note { font-size: .9rem; color: var(--ink-2); }
@@ -70,6 +71,13 @@ label select { display: block; width: 100%; margin-top: .2rem; color: var(--ink)
 .paper p, .paper ul { margin: .35rem 0; max-width: 60em; }
 .paper ul { padding-left: 1.15rem; }
 .paper li { margin-bottom: .25rem; }
+.part { margin: 0; border-top: 1px solid var(--line); }
+.part > summary { padding: .55rem 0; }
+.part > summary h4 { display: inline; margin: 0; padding: 0; border: 0; }
+.part[open] { padding-bottom: 1rem; }
+button.plain { background: none; border-color: transparent; padding-inline: 0; text-decoration: underline; text-underline-offset: .2em; }
+.hint { margin: .5rem 0 0; }
+.hint:empty { display: none; }
 .answer { position: sticky; top: 4rem; background: var(--surface); border: 1px solid var(--line-strong); padding: 1rem 1.15rem 1.15rem; max-height: calc(100vh - 5rem); overflow: auto; }
 .answer h3 { margin: 0 0 .5rem; }
 .answer label { margin-bottom: .7rem; }
@@ -110,6 +118,24 @@ li.hit, p.hit { font-weight: 400; padding: .2rem .4rem; }
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 0 2.5rem; }
 details { margin: .7rem 0; }
 summary { cursor: pointer; padding: .35rem 0; font-weight: 600; }
+/* Parts that open on request, and the way to the next project */
+.deeper-head { display: flex; flex-wrap: wrap; gap: .75rem 2rem; align-items: end; justify-content: space-between; margin-bottom: 1rem; }
+.deeper-head p { margin: .35rem 0 0; }
+.fold { margin: 0; border-top: 1px solid var(--line); }
+.fold:last-of-type { border-bottom: 1px solid var(--line); }
+.fold > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem 1.5rem; align-items: center; padding: .95rem 0; cursor: pointer; list-style: none; font-weight: 400; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary h2 { margin: 0; padding: 0; border: 0; font-size: 1.25rem; line-height: 1.25; }
+.fold > summary span { grid-column: 1; color: var(--ink-2); font-size: .95rem; }
+.fold > summary::after { content: "+"; grid-column: 2; grid-row: 1 / span 2; width: 1.5rem; text-align: center; font-size: 1.75rem; font-weight: 400; line-height: 1; }
+.fold[open] > summary::after { content: "\2212"; }
+.fold > summary:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.inside { padding: .25rem 0 2.5rem; }
+.inside > :first-child { margin-top: 0; }
+.onward { display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; align-items: baseline; }
+.onward a { display: inline-block; padding: .3rem 0; }
+.onward a:first-child { font-size: 1.15rem; font-weight: 700; }
+.onward { margin-top: 1.5rem; padding-top: .9rem; border-top: 3px solid var(--ink); }
 .type { border-top: 1px solid var(--line); padding: .2rem 0; margin: 0; }
 .type p { margin: .3rem 0; max-width: 52em; }
 .type ul { margin: .3rem 0 .8rem; padding-left: 1.15rem; max-width: 60em; }

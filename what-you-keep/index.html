@@ -18,6 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script src="folds.js" defer></script>
   <script src="format.js" defer></script>
   <script src="finance.js" defer></script>
   <script src="rates.js" defer></script>
@@ -166,27 +167,28 @@
       </div>
     </section>
 
-    <section>
-      <h2>The tax in the year you sell</h2>
+    <section id="deeper" aria-labelledby="h-deeper">
+      <div class="deeper-head"><div><h2 id="h-deeper">Go deeper</h2><p>The work behind the answer. Open the parts you want.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="worksheet">
+        <summary><h2>The tax, line by line</h2><span>The year you sell, from the income to the rate and the rule</span></summary>
+        <div class="inside">
       <p class="prose" id="paper-says"></p>
       <div class="scroll"><table class="paper" id="paper" data-copy></table></div>
-    </section>
-
-    <section>
-      <h2>How each part of the payout is taxed</h2>
-      <div class="scroll"><table class="paper" id="rules"></table></div>
-    </section>
-
-    <section>
       <details id="years-box">
         <summary>Year by year</summary>
         <div class="scroll"><table class="paper" id="by-year" data-copy></table></div>
       </details>
-    </section>
-
-    <section class="halves" aria-label="Method and limits">
-      <div>
-      <h2>How it is worked out</h2>
+        </div>
+      </details>
+      <details class="fold" id="payouts">
+        <summary><h2>How each part of the payout is taxed</h2><span>Ordinary, qualified, return of capital and more</span></summary>
+        <div class="inside">
+      <div class="scroll"><table class="paper" id="rules"></table></div>
+        </div>
+      </details>
+      <details class="fold" id="method">
+        <summary><h2>How it is worked out</h2><span>Two tax returns, with the investment and without it</span></summary>
+        <div class="inside">
       <ul class="left-out">
         <li>Each year's payout is taxed in that year, by what it is made of. After tax, it buys more of the investment, or you take the cash.</li>
         <li>At the end, everything is sold one day after the last year. The gain is the sale price less what you paid. What you paid includes payouts that bought more.</li>
@@ -194,9 +196,11 @@
         <li data-who="abroad" hidden>The US takes its tax out of some payouts. Your home country taxes the payouts and the gain by its own rules. It gives credit for the US tax, up to its own tax on the same payouts.</li>
         <li>The return after tax is an <a href="irr.html">internal rate of return</a>. It is the one yearly rate that turns what you pay in into what you get back.</li>
       </ul>
-      </div>
-      <div>
-      <h2>What this leaves out</h2>
+        </div>
+      </details>
+      <details class="fold" id="limits">
+        <summary><h2>What this leaves out</h2><span>Retirement accounts, credits, exchange rates and more</span></summary>
+        <div class="inside">
       <ul class="left-out">
         <li>Real returns move up and down. The starting numbers are invented. They are not forecasts.</li>
         <li>Tax rules change. This uses one year's rules, and the same other income, for every year.</li>
@@ -213,11 +217,11 @@
         <li data-who="GB" hidden>Scotland's own rates, the relief for new residents in their first four years, and the higher tax on interest planned from April 2027: 24%, 44% and 49%.</li>
         <li data-who="IN" hidden>People who are "not ordinarily resident". India has easier rules for their income from abroad.</li>
       </ul>
-      </div>
-    </section>
-
-    <section>
-      <h2>Sources</h2>
+        </div>
+      </details>
+      <details class="fold" id="sources">
+        <summary><h2>Sources</h2><span>The IRS, the states, the treaties, India, the UK and Singapore</span></summary>
+        <div class="inside">
       <p class="small">All read on December 31, 2026.</p>
       <ul class="sources">
         <li>Federal rates and limits: IRS, <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">Revenue Procedure 2025-32</a> (2026) and <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf">Revenue Procedure 2026-35</a> (2027).</li>
@@ -233,11 +237,14 @@
         <li>Singapore: <a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/gains-from-sale-of-property-shares-and-financial-instruments">what is taxable</a>. United Arab Emirates: <a href="https://u.ae/en/information-and-services/finance-and-investment/taxation">taxation</a>.</li>
         <li>Foreign mutual funds (PFICs): 26 U.S.C. 1291. BDC and REIT payouts: 26 U.S.C. 852, 857 and 199A.</li>
       </ul>
+        </div>
+      </details>
     </section>
   </main>
 
   <footer class="wrap">
     <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../tax-disclosure-explorer/">Next project: Tax Disclosure Explorer</a><a href="../">All projects</a></nav>
   </footer>
 </body>
 </html>

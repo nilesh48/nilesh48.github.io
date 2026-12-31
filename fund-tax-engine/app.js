@@ -401,7 +401,8 @@ function drawForm() {
       h("div", {}, h("div", { class: "part" }, "Part III  Partner's share of the year's items"), h("div", { class: "boxes" }, h("div", {}, LEFT.map(boxOf)), h("div", {}, RIGHT.map(boxOf))))),
     h("div", { class: "form-foot" }, "Boxes and codes follow the 2026 form for every year shown, with two exceptions: box 19 uses code F only from 2025, and box 13 uses code ZZ for individuals only from 2026. The real 2022 form used code W where this page shows AE, and code AH where it shows AM. On a small screen, empty boxes are hidden."));
   const statements = k.statements.filter((x) => x.rows.length && x.rows.every((r) => r[2]));
-  $("statements").replaceChildren(...statements.map((x) => h("section", { class: "statement" }, h("h3", {}, x.title),
+  const open = new Set([...$("statements").children].filter((x) => x.open).map((x) => x.dataset.title));  // a statement the reader opened stays open
+  $("statements").replaceChildren(...statements.map((x) => h("details", { class: "statement", "data-title": x.title, open: open.has(x.title) }, h("summary", {}, h("h3", {}, x.title)),
     h("table", {}, h("tbody", {}, x.rows.map(([line, text, id]) => row(h("td", { class: "ln" }, line), td(text), td(num(id)))))),
     x.note ? h("p", {}, x.note) : null,
     h("div", { class: "rule-links" }, x.rules.map((r) => h("button", { type: "button", onclick: () => openRule(r) }, state.site.rules[r].sources[0].cite))))));
@@ -409,6 +410,7 @@ function drawForm() {
 function drawTies() {
   const { ok, all } = state.data.tie_count, n = state.year;
   $("tie-summary").replaceChildren(h("span", { class: ok === all ? "ok" : "no" }, ok === all ? "✓ " : "✗ "), `${ok} of ${all} checks pass across all ${state.data.years.length} years.`);
+  $("tie-tease").textContent = `${ok} of ${all} checks pass. Every total is worked out two ways`;
   $("tie-table").replaceChildren(
     h("thead", {}, row(th(`Check for ${n}`), th("One side"), th("Other side"), th("Result"))),
     h("tbody", {}, state.data.ties[n].map((t) => h("tr", { class: cell(t.a).v === cell(t.b).v ? null : "near" }, h("td", { class: "words" }, h("strong", { style: "color:var(--ink)" }, t.title), h("br"), t.why), td(num(t.a)), td(num(t.b)),

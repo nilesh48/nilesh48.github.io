@@ -18,6 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script src="folds.js" defer></script>
   <script src="format.js" defer></script>
   <script src="finance.js" defer></script>
   <script src="rates.js" defer></script>
@@ -155,19 +156,24 @@
       <div class="scroll"><table class="paper" id="next" data-copy></table></div>
     </section>
 
-    <section>
-      <h2>The tax return, line by line</h2>
+    <section id="deeper" aria-labelledby="h-deeper">
+      <div class="deeper-head"><div><h2 id="h-deeper">Go deeper</h2><p>The work behind the answer. Open the parts you want.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="worksheet">
+        <summary><h2>The tax return, line by line</h2><span>With this income, without it, and the difference</span></summary>
+        <div class="inside">
       <p class="prose" id="paper-says"></p>
       <div class="scroll"><table class="paper" id="paper" data-copy></table></div>
-    </section>
-
-    <section class="halves" aria-label="Method and limits">
-      <div data-who="us">
-      <h2>Why the rate goes up in steps</h2>
+        </div>
+      </details>
+      <details class="fold" id="why" data-who="us">
+        <summary><h2>Why the rate goes up in steps</h2><span>The limits that matter for these numbers</span></summary>
+        <div class="inside">
       <ul class="left-out" id="steps"></ul>
-      </div>
-      <div>
-      <h2>What this leaves out</h2>
+        </div>
+      </details>
+      <details class="fold" id="limits">
+        <summary><h2>What this leaves out</h2><span>Credits, business income, stock options and more</span></summary>
+        <div class="inside">
       <ul class="left-out">
         <li data-who="us">Tax credits, business income, wages with their own payroll taxes, and stock options.</li>
         <li data-who="us">Most state credits and special deductions, and local taxes outside New York City.</li>
@@ -185,11 +191,11 @@
         <li data-who="GB" hidden>Scotland's own rates, the relief for new residents in their first four years, and the higher tax on interest planned from April 2027: 24%, 44% and 49%.</li>
         <li data-who="IN" hidden>People who are "not ordinarily resident". India has easier rules for their income from abroad.</li>
       </ul>
-      </div>
-    </section>
-
-    <section>
-      <h2>Sources</h2>
+        </div>
+      </details>
+      <details class="fold" id="sources">
+        <summary><h2>Sources</h2><span>The IRS, the states, the treaties, India, the UK and Singapore</span></summary>
+        <div class="inside">
       <p class="small">All read on December 31, 2026.</p>
       <ul class="sources">
         <li>Federal rates and limits: IRS, <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">Revenue Procedure 2025-32</a> (2026) and <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf">Revenue Procedure 2026-35</a> (2027).</li>
@@ -205,11 +211,14 @@
         <li>Singapore: <a href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/what-is-taxable-what-is-not/gains-from-sale-of-property-shares-and-financial-instruments">what is taxable</a>. United Arab Emirates: <a href="https://u.ae/en/information-and-services/finance-and-investment/taxation">taxation</a>.</li>
         <li>Net investment income tax: 26 U.S.C. 1411. Alternative minimum tax: 26 U.S.C. 55 and 56. Capital losses: 26 U.S.C. 1211 and 1212.</li>
       </ul>
+        </div>
+      </details>
     </section>
   </main>
 
   <footer class="wrap">
     <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../tax-disclosure-explorer/">Next project: Tax Disclosure Explorer</a><a href="../">All projects</a></nav>
   </footer>
 </body>
 </html>

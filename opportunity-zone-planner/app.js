@@ -116,6 +116,7 @@ function show(d) {
   $("window").textContent = d.window ? d.window.text : "";
   for (const control of form.elements) control.removeAttribute?.("aria-invalid");
   $("answer-body").hidden = $("details-body").hidden = !d.ok;
+  for (const part of document.querySelectorAll(".live")) part.hidden = !d.ok;
   $("problems").hidden = d.ok;
   $("problems").replaceChildren();
   if (!d.ok) return showProblems(d.problems);
@@ -167,7 +168,9 @@ function showProblems(problems) {
     : "Fix this point to see a result.";
   $("mini").textContent = "Not calculated: see why";
   $("problems").replaceChildren(...problems.map((p) => {
-    if (p.field) $(p.field)?.setAttribute("aria-invalid", "true");
+    const field = p.field && $(p.field), folded = field?.closest("details");
+    field?.setAttribute("aria-invalid", "true");
+    if (folded) folded.open = true;  // never leave the box to fix out of sight
     return el("li", {}, p.message + " ", p.rule ? ruleLink(p.rule) : "");
   }));
 }
@@ -328,7 +331,7 @@ show(last);
 // On small screens a bar at the bottom repeats the verdict while it is out of view.
 new IntersectionObserver(([entry]) => { $("mini").hidden = entry.isIntersecting; })
   .observe($("verdict"));
-if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+if (location.hash.length > 1) dispatchEvent(new Event("hashchange"));  // folds.js opens the part and goes there
 
 const worker = new Worker("worker.js");
 worker.onmessage = ({ data }) => {

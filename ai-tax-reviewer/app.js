@@ -13,6 +13,10 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 /* ---------------------------------------------------------------- package */
 let now = 0, showTies = false, revealed = false;
+const openParts = new Set(["Partners", "Schedules K-1, side by side"]);  // the rest open on request
+
+/** One schedule of the package. It opens by itself when the answer is marked inside it. */
+const part = (name, body) => `<details class="part" data-part="${name}"${openParts.has(name) || /class="[^"]*\bhit"/.test(body) ? " open" : ""}><summary><h4>${name}</h4></summary>${body}</details>`;
 
 function render() {
   const card = D.demo[now], p = card.package;
@@ -61,29 +65,32 @@ function render() {
     <h3>${esc(p.partnership.name)}</h3>
     <p>${esc(p.partnership.activity)}</p>
     <p class="note">${p.partnership.legal_form}. EIN ${p.partnership.ein}. Tax year ${p.tax_year}. Invented data.</p>
-    <h4>Partners</h4>
-    <div class="scroll" tabindex="0" role="region" aria-label="Partners"><table><thead><tr><th scope="col">Partner</th><th scope="col">Type</th><th scope="col">Residence</th><th scope="col">Role</th><th scope="col" class="n">Agreement %</th><th scope="col" class="n">Capital, end of last year</th></tr></thead><tbody>
-    ${p.partners.map((x) => `<tr><th scope="row">${x.id}: ${esc(x.name)}</th><td>${x.type}</td><td>${x.residence}</td><td>${x.role}</td><td class="n">${p.agreement.schedule_A_percentages[x.id]}%</td><td class="n">${money(x.prior_year_ending_capital)}</td></tr>`).join("")}</tbody></table></div>
-    <h4>Partnership agreement</h4>${list(p.agreement.clauses)}
-    <h4>Income and expense detail</h4>
-    <div class="scroll" tabindex="0" role="region" aria-label="Income and expense detail"><table><thead><tr><th scope="col">Item</th><th scope="col">Bought</th><th scope="col">Sold</th><th scope="col" class="n">Amount</th><th scope="col">Reported on line</th></tr></thead><tbody>
-    ${p.income_and_expense_detail.map((d, i) => `<tr><th scope="row">${d.ref}: ${esc(d.description)}</th><td>${d.acquired || ""}</td><td>${d.sold || ""}</td><td class="n">${money(d.amount)}</td>${cell(`income_and_expense_detail[${i}].reported_on_lines`, d.reported_on_lines.map((x) => (D.lines.find((l) => l.id === x) || { code: x }).code).join(" and "), "")}</tr>`).join("")}</tbody></table></div>
-    <h4>Schedules K-1, side by side</h4>
-    <button type="button" id="ties" class="tie-toggle" aria-pressed="${showTies}">${showTies ? "Hide" : "Show"} the tie-outs</button>
-    <div class="scroll" tabindex="0" role="region" aria-label="Schedules K-1, side by side">${k1Table}</div>
-    ${statements.length ? `<h4>Statements attached to the K-1s</h4><ul>${statements.join("")}</ul>` : ""}
-    <h4>Schedules K-2 and K-3</h4><p>${esc(p.schedules_K2_K3.note)}</p>${list(p.schedules_K2_K3.partner_notices.map((n) => n.notice))}
-    <h4>Distributions paid</h4>
-    <div class="scroll" tabindex="0" role="region" aria-label="Distributions paid"><table><thead><tr><th scope="col">Partner</th><th scope="col" class="n">Cash</th><th scope="col" class="n">Section 1446 tax paid for partner</th><th scope="col" class="n">Property at adjusted basis</th></tr></thead><tbody>
+    <button type="button" id="spread" class="tie-toggle"></button>
+    ${part("Partners", `<div class="scroll" tabindex="0" role="region" aria-label="Partners"><table><thead><tr><th scope="col">Partner</th><th scope="col">Type</th><th scope="col">Residence</th><th scope="col">Role</th><th scope="col" class="n">Agreement %</th><th scope="col" class="n">Capital, end of last year</th></tr></thead><tbody>
+    ${p.partners.map((x) => `<tr><th scope="row">${x.id}: ${esc(x.name)}</th><td>${x.type}</td><td>${x.residence}</td><td>${x.role}</td><td class="n">${p.agreement.schedule_A_percentages[x.id]}%</td><td class="n">${money(x.prior_year_ending_capital)}</td></tr>`).join("")}</tbody></table></div>`)}
+    ${part("Partnership agreement", `${list(p.agreement.clauses)}`)}
+    ${part("Income and expense detail", `<div class="scroll" tabindex="0" role="region" aria-label="Income and expense detail"><table><thead><tr><th scope="col">Item</th><th scope="col">Bought</th><th scope="col">Sold</th><th scope="col" class="n">Amount</th><th scope="col">Reported on line</th></tr></thead><tbody>
+    ${p.income_and_expense_detail.map((d, i) => `<tr><th scope="row">${d.ref}: ${esc(d.description)}</th><td>${d.acquired || ""}</td><td>${d.sold || ""}</td><td class="n">${money(d.amount)}</td>${cell(`income_and_expense_detail[${i}].reported_on_lines`, d.reported_on_lines.map((x) => (D.lines.find((l) => l.id === x) || { code: x }).code).join(" and "), "")}</tr>`).join("")}</tbody></table></div>`)}
+    ${part("Schedules K-1, side by side", `<button type="button" id="ties" class="tie-toggle" aria-pressed="${showTies}">${showTies ? "Hide" : "Show"} the tie-outs</button>
+    <div class="scroll" tabindex="0" role="region" aria-label="Schedules K-1, side by side">${k1Table}</div>`)}
+    ${statements.length ? part("Statements attached to the K-1s", `<ul>${statements.join("")}</ul>`) : ""}
+    ${part("Schedules K-2 and K-3", `<p>${esc(p.schedules_K2_K3.note)}</p>${list(p.schedules_K2_K3.partner_notices.map((n) => n.notice))}`)}
+    ${part("Distributions paid", `<div class="scroll" tabindex="0" role="region" aria-label="Distributions paid"><table><thead><tr><th scope="col">Partner</th><th scope="col" class="n">Cash</th><th scope="col" class="n">Section 1446 tax paid for partner</th><th scope="col" class="n">Property at adjusted basis</th></tr></thead><tbody>
     ${p.distribution_ledger.map((r, i) => `<tr><th scope="row">${r.partner}</th>${["cash", "section_1446_tax_paid_for_partner", "property_at_adjusted_basis"].map((k) => cell(`distribution_ledger[${i}].${k}`, amount(r[k]))).join("")}</tr>`).join("")}</tbody></table></div>
-    ${showTies ? `<p class="note">Cash and tax paid: ${money(card.tie_outs.ledger_cash.k1_total)}. Schedule K, line 19a: ${money(card.tie_outs.ledger_cash.partnership)}. ${card.tie_outs.ledger_cash.ok ? "They tie." : `Off ${money(card.tie_outs.ledger_cash.difference)}.`}</p>` : ""}
-    <h4>Tax withheld for foreign partners, section 1446</h4>
-    ${p.section_1446_withholding.length ? `<div class="scroll" tabindex="0" role="region" aria-label="Withholding"><table><thead><tr><th scope="col">Partner</th><th scope="col" class="n">Effectively connected taxable income</th><th scope="col" class="n">Rate</th><th scope="col" class="n">Tax paid</th></tr></thead><tbody>${p.section_1446_withholding.map((r, i) => `<tr><th scope="row">${r.partner}</th>${cell(`section_1446_withholding[${i}].effectively_connected_taxable_income`, amount(r.effectively_connected_taxable_income))}${cell(`section_1446_withholding[${i}].rate`, r.rate)}${cell(`section_1446_withholding[${i}].tax_paid`, amount(r.tax_paid))}</tr>`).join("")}</tbody></table></div>` : `<p${marks.has("section_1446_withholding") ? ' class="hit"' : ""}>None reported.</p>`}
-    <div class="two"><div><h4>Schedule M-2, partners' capital</h4>${pairs(m2, M2, "schedule_M2")}</div>
-    <div><h4>Partnership debt at year end</h4>${pairs(debt, K1, "liabilities_at_year_end")}${debt.descriptions.length ? list(debt.descriptions) : ""}</div></div>
-    <h4>Footnotes</h4>${list(p.footnotes)}
-    <details><summary>What this package leaves out</summary><p>${esc(p.scope_note)}</p></details>`;
+    ${showTies ? `<p class="note">Cash and tax paid: ${money(card.tie_outs.ledger_cash.k1_total)}. Schedule K, line 19a: ${money(card.tie_outs.ledger_cash.partnership)}. ${card.tie_outs.ledger_cash.ok ? "They tie." : `Off ${money(card.tie_outs.ledger_cash.difference)}.`}</p>` : ""}`)}
+    ${part("Tax withheld for foreign partners, section 1446", `${p.section_1446_withholding.length ? `<div class="scroll" tabindex="0" role="region" aria-label="Withholding"><table><thead><tr><th scope="col">Partner</th><th scope="col" class="n">Effectively connected taxable income</th><th scope="col" class="n">Rate</th><th scope="col" class="n">Tax paid</th></tr></thead><tbody>${p.section_1446_withholding.map((r, i) => `<tr><th scope="row">${r.partner}</th>${cell(`section_1446_withholding[${i}].effectively_connected_taxable_income`, amount(r.effectively_connected_taxable_income))}${cell(`section_1446_withholding[${i}].rate`, r.rate)}${cell(`section_1446_withholding[${i}].tax_paid`, amount(r.tax_paid))}</tr>`).join("")}</tbody></table></div>` : `<p${marks.has("section_1446_withholding") ? ' class="hit"' : ""}>None reported.</p>`}`)}
+    ${part("Schedule M-2, partners' capital", `${pairs(m2, M2, "schedule_M2")}`)}
+    ${part("Partnership debt at year end", `${pairs(debt, K1, "liabilities_at_year_end")}${debt.descriptions.length ? list(debt.descriptions) : ""}`)}
+    ${part("Footnotes", `${list(p.footnotes)}`)}
+    ${part("What this package leaves out", `<p>${esc(p.scope_note)}</p>`)}`;
   $("ties").onclick = () => { showTies = !showTies; render(); $("ties").focus(); };
+  const parts = [...$("package").querySelectorAll(".part")], whole = () => parts.every((x) => x.open);
+  const label = () => { $("spread").textContent = whole() ? "Close all schedules" : "Open all schedules"; };
+  $("spread").onclick = () => { const to = !whole(); for (const x of parts) { x.open = to; keep(x); } label(); };
+  const keep = (x) => openParts[x.open ? "add" : "delete"](x.dataset.part);
+  // Only what the reader opens or closes carries over to the next package, not what an answer opened.
+  for (const x of parts) { x.firstElementChild.onclick = () => setTimeout(() => keep(x)); x.ontoggle = label; }
+  label();
 }
 
 function open(i) {
@@ -92,9 +99,21 @@ function open(i) {
   $("pick").value = now;
   $("who").innerHTML = '<option value="">Choose</option><option value="whole">The whole partnership</option>' + D.demo[now].package.partners.map((x) => `<option value="${x.id}">${x.id}: ${esc(x.name)}</option>`).join("");
   $("type").value = "";
-  $("reply").innerHTML = "";
+  $("reply").innerHTML = $("hint-text").textContent = "";
   render();
 }
+
+/** Where to look, without saying what is wrong. */
+function place(path) {
+  const box = /\.boxes\.(\w+)$/.exec(path), code = /\.box_20\.(\w+)$/.exec(path), item = /\.item_(\w+?)\b/.exec(path);
+  return box ? `box ${D.lines.find((l) => l.id === box[1]).code}` : code ? `box 20, code ${code[1]}` : /\.statements$/.test(path) ? "the attached statements"
+    : /part_X/.test(path) ? "the Schedule K-3 line" : item ? `item ${item[1]}` : path.startsWith("income") ? "the income and expense detail" : "";
+}
+$("hint").onclick = () => {
+  const spots = [...new Set(D.demo[now].errors.flatMap((e) => e.marks).map(place).filter(Boolean))].slice(0, 4);
+  const said = spots.length > 1 ? spots.slice(0, -1).join(", ") + " and " + spots.at(-1) : spots[0];
+  $("hint-text").textContent = spots.length ? `Look closely at ${said}.` : "Show the tie-outs and read the footnotes. Not every package has an error.";
+};
 
 function reveal(answer) {
   const { clean, errors, baseline, oddities } = D.demo[now];
@@ -182,7 +201,7 @@ $("scorecard").innerHTML = `
     ${line("Cost per package", (s) => s.cost_usd, (c) => (c.total ? "$" + c.per_package.toFixed(3) : "$0, runs on a laptop"))}
     </tbody></table></div>
   <p class="note">How it ties out: ${B.caught.count} caught + ${B.errors - B.caught.count} missed = ${B.errors} errors. ${B.caught.count} caught + ${B.repeats} repeats + ${B.false_alarms.total} false alarms = ${B.findings_raised} findings raised.</p>
-  <h2 style="margin-top:2.2rem">What the fixed rules catch, and what they miss</h2>
+  <h3>What the fixed rules catch, and what they miss</h3>
   <p>We ran the same rules on ${F.sets} new sets, ${count(F.packages)} packages in all, drawn the same way as the test set. The result was the same each time: ${all.count} kinds caught in every case and ${never.length} never caught. These are the ones they never catch, because the rules do not read sentences:</p>
   ${list(never.map((k) => k.label + "."))}
   <p>The new sets also give a steadier false-alarm figure. Of ${count(flagged.of)} clean packages, ${count(flagged.count)} were wrongly flagged: ${oneInTen(flagged.share)}, with a 95% range of ${oneInTen(flagged.low)} to ${oneInTen(flagged.high)}. The ${B.clean_with_false_alarm.of} clean packages in the test set are too few to measure this well.</p>

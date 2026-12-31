@@ -24,16 +24,15 @@
   <div class="wrap bar">
     <p class="brand">K-1 Review Benchmark</p>
     <nav aria-label="Page sections">
-      <a href="#try">Try it</a><a href="#scores">Scores</a><a href="#method">Method</a><a href="#limits">Limits</a><a href="#sources">Sources</a>
+      <a href="#try">Try it</a><a href="#scores">Scores</a><a href="#method">How it works</a><a href="#limits">Limits</a><a href="#sources">Sources</a>
     </nav>
   </div>
 </header>
 
 <main>
 <section class="wrap intro" aria-labelledby="title">
-  <h1 id="title">How many partnership K&#8209;1 errors does a reviewer catch, and how often does it raise a false alarm?</h1>
-  <p class="lead">In plain words: mistakes were hidden in made-up tax forms to see how many an automatic checker finds, and how many false alarms it raises.</p>
-  <p>This benchmark uses 100 invented K-1 packages. Some have planted errors. Some are clean but unusual, to see whether a reviewer flags things that are correct. The answers are kept apart from the reviewer.</p>
+  <h1 id="title">How many tax form mistakes does an automatic checker catch?</h1>
+  <p class="lead">In plain words: mistakes were hidden in made-up partnership tax forms, called K&#8209;1s. This shows how many a checker finds, and how often it raises a false alarm. You can play too.</p>
   <div id="headline" class="tiles"></div>
   <p class="notice">Educational model with invented data. Not tax, legal or investment advice. The tax rules here are <strong>not yet reviewed</strong> by Nilesh K.</p>
 </section>
@@ -41,7 +40,7 @@
 <section id="try" class="band" aria-labelledby="try-title">
   <div class="wrap">
     <h2 id="try-title">Find the error yourself</h2>
-    <p>Read the package, choose what is wrong and who it affects, then compare your answer with the fixed-rules checker. A package can have no error, one or two. These 14 packages are for practice and are not part of the scores.</p>
+    <p>Read the forms and say what is wrong and whose form it is on. Then see how the checker did. A package can have no error, one or two.</p>
     <div class="picker">
       <button type="button" id="prev">Previous</button>
       <label class="grow">Package <select id="pick"></select></label>
@@ -58,21 +57,28 @@
           <div class="row">
             <button type="submit" class="primary">Check my answer</button>
             <button type="button" id="clean">Nothing is wrong</button>
+            <button type="button" id="hint" class="plain">Where should I look?</button>
           </div>
         </form>
+        <p id="hint-text" class="hint" role="status"></p>
         <div id="reply" aria-live="polite"></div>
       </aside>
     </div>
   </div>
 </section>
 
-<section id="scores" class="wrap" aria-labelledby="scores-title">
-  <h2 id="scores-title">Scores on the 100 test packages</h2>
+<section class="wrap" id="deeper" aria-labelledby="h-deeper">
+  <div class="deeper-head"><div><h2 id="h-deeper">Go deeper</h2><p>The work behind the answer. Open the parts you want.</p></div><button type="button" id="open-all">Open every part</button></div>
+<details class="fold" id="scores">
+  <summary><h2 id="scores-title">Scores</h2><span>What the fixed rules catch on 100 test packages, and what they always miss</span></summary>
+  <div class="inside">
+  <p>The 14 packages above are for practice. They are not part of these scores.</p>
   <div id="scorecard"></div>
-</section>
-
-<section id="method" class="wrap prose" aria-labelledby="method-title">
-  <h2 id="method-title">How it works</h2>
+  </div>
+</details>
+<details class="fold" id="method">
+  <summary><h2 id="method-title">How it works</h2><span>How the packages are made, how the answers stay hidden and how findings are scored</span></summary>
+  <div class="inside prose">
   <h3>The packages</h3>
   <p>A program invents a limited partnership: an operating business, a buyout fund, a stock fund, a rental property owner or a bond fund. It works out the whole return and every K-1 for tax year 2025. Then it plants errors from a list of 32 kinds in 12 types. Some change one figure. Others change how the return was prepared, so every figure that follows from the mistake changes too and the totals still tie.</p>
   <p>Clean packages are drawn the same way, but the error is not planted. Many hold things that look wrong and are not: a special allocation, a sale exactly one year after purchase, a negative capital account with 0% of capital in item J, or a $1 rounding difference.</p>
@@ -105,10 +111,11 @@
     <li><a href="https://arxiv.org/abs/2608.12342">FinED-Bench</a> tests error detection in financial documents, and <a href="https://arxiv.org/abs/2507.16126">TaxCalcBench</a> tests the preparation of individual returns.</li>
   </ul>
   <p>We did not find published scores for how well a reviewer finds errors in partnership K-1 packages that also count false alarms on clean ones. That is what this adds. A search can miss things.</p>
-</section>
-
-<section id="limits" class="wrap prose" aria-labelledby="limits-title">
-  <h2 id="limits-title">Limits</h2>
+  </div>
+</details>
+<details class="fold" id="limits">
+  <summary><h2 id="limits-title">Limits</h2><span>What these scores can and cannot tell you</span></summary>
+  <div class="inside prose">
   <ul>
     <li><strong>Invented packages are tidier than real ones.</strong> Real packages come as PDFs with missing pages and mixed formats. A score here does not say how a reviewer would do on them.</li>
     <li><strong>The authors chose the errors.</strong> A different mix would give different scores, most of all the split between errors that figures settle and errors that only words settle.</li>
@@ -121,20 +128,25 @@
     <li><strong>Left out:</strong> sections 163(j), 199A and 1061, section 704(c) layers, self-employment tax, foreign tax credits, state tax, tiered withholding, the box 19 letter code, deemed distributions from a fall in debt (box 19, code D), and all of Schedules K-2 and K-3 except Part X.</li>
     <li><strong>Severity is a judgment</strong> made by the authors, not a rule from a source.</li>
   </ul>
-</section>
-
-<section id="sources" class="wrap" aria-labelledby="sources-title">
-  <h2 id="sources-title">Error types and sources</h2>
+  </div>
+</details>
+<details class="fold" id="sources">
+  <summary><h2 id="sources-title">Error types and sources</h2><span>Twelve types of error, why each one matters, and the rule behind it</span></summary>
+  <div class="inside">
   <p id="sources-note"></p>
   <div id="types"></div>
+  </div>
+</details>
 </section>
 </main>
 
 <footer class="wrap foot">
   <p>A project by Nilesh K, who set the goal. Claude, an AI system by Anthropic, wrote the code, the tax rules, the tests and this page. The tax judgments are <strong>not yet reviewed</strong> by Nilesh, and this page will say so until they are.</p>
   <p>Educational model with invented data. No real partnership, person or return. Not tax, legal or investment advice.</p>
+  <nav class="onward" aria-label="More projects"><a href="../tax-radar/">Next project: Tax Radar</a><a href="../">All projects</a></nav>
 </footer>
 <noscript><p class="wrap">This page needs JavaScript to show the packages and scores.</p></noscript>
+<script src="folds.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>

@@ -25,7 +25,7 @@
 
 <header>
   <p>Nilesh K</p>
-  <nav aria-label="On this page"><a href="#tools">Use them yourself</a></nav>
+  <nav aria-label="On this page"><a href="#made">How these were made</a></nav>
 </header>
 
 <main>
@@ -34,6 +34,44 @@
     <p class="lead">Nilesh K is a US tax professional. These eleven projects answer tax and finance questions with numbers you can check.</p>
     <p>More than four years in US tax, first for private equity funds and now for a public company. MBA. Passed Level I of the CFA Program.</p>
   </section>
+
+  <nav class="list" id="tools" aria-label="All projects">
+    <div>
+      <h2>Tax</h2>
+      <ul>
+        <li><a href="fund-tax-engine/">Fund Tax Engine</a> <span>Split a fund's sale between its partners</span></li>
+        <li><a href="tax-disclosure-explorer/">Tax Disclosure Explorer</a> <span>Look up what a company paid in income tax</span></li>
+        <li><a href="ai-tax-reviewer/">K-1 Review Benchmark</a> <span>Find the mistake in a set of tax forms</span></li>
+        <li><a href="tax-radar/">Tax Radar</a> <span>See which new tax rules may be about you</span></li>
+        <li><a href="opportunity-zone-planner/">Opportunity Zone Planner</a> <span>See if a zone fund beats paying the tax now</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Deals and investing</h2>
+      <ul>
+        <li><a href="deal-table/">Deal Table</a> <span>Find a price that works for both sides</span></li>
+        <li><a href="who-gets-paid-first/">Who gets paid first?</a> <span>Sell a company and see who is repaid</span></li>
+        <li><a href="second-look/">Second Look</a> <span>Correct an old portfolio and watch it change</span></li>
+        <li><a href="two-percent-edge/">The 2% Edge</a> <span>Work out what a small edge is worth</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Calculators</h2>
+      <ul>
+        <li><a href="what-you-keep/">Return after tax</a> <span>What an investment leaves you</span></li>
+        <li><a href="what-you-keep/tax.html">Tax this year</a> <span>Tax on a year of investment income</span></li>
+        <li><a href="what-you-keep/irr.html">IRR</a> <span>Yearly return on money in and out</span></li>
+        <li><a href="what-you-keep/value.html">Present value</a> <span>What future money is worth today</span></li>
+        <li><a href="what-you-keep/fmv.html">Fair market value</a> <span>What shares are worth for tax</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Game</h2>
+      <ul>
+        <li><a href="dollar-run/">Dollar Run</a> <span>Roll one dollar through five maps</span></li>
+      </ul>
+    </div>
+  </nav>
 
   <div id="projects" tabindex="-1">
 
@@ -68,13 +106,13 @@
       <div>
         <p class="question">When a private equity fund sells a company, who gets the cash, and who reports the taxable gain?</p>
         <p class="plain"><b>For a five-year-old:</b> Five friends buy a lemonade stand and sell it for more. This shows who gets which coins, and who must tell the tax office about the profit.</p>
-        <p>The two answers differ. Out of each $1.00 from the example sale, the general partner, who runs the fund, gets <strong>10.6¢</strong> in cash but reports <strong>13.5¢</strong> of gain.</p>
+        <p>Out of each $1.00 from the example sale, the general partner, who runs the fund, gets <strong>10.6¢</strong> in cash but reports <strong>13.5¢</strong> of gain.</p>
         <p class="source">Topics: partnership tax, carried interest, Schedule K-1. Uses an invented fund.</p>
       </div>
     </div>
   </article>
 
-  <section class="drafts" aria-label="How these were made">
+  <section class="drafts" id="made" aria-label="How these were made">
     <h2>How these were made</h2>
     <p>Nilesh set the goal and decided three open tax questions. Claude, an AI system, wrote the code, the text and the tests. The data is invented, public, or from a 2021 spreadsheet in Nilesh's earlier work. <strong>Nilesh has not yet reviewed the finished projects.</strong></p>
   </section>
@@ -84,7 +122,7 @@
       <h2><a href="deal-table/">Deal Table</a></h2>
       <p class="question">Can the same price be a deal or no deal, depending only on how the purchase is taxed?</p>
       <p class="plain"><b>For a five-year-old:</b> You can sell a whole toy shop, or only the toys inside it. Tax treats the two differently, so the same price can be a yes or a no.</p>
-      <p>Yes. At $101.0 million, buying the shares earns the buyer <strong>17.3%</strong> a year, short of the 20% it needs. Taxed as a purchase of the assets, the same price earns <strong>20.7%</strong> before deal fees, and both sides accept.</p>
+      <p>Yes. At $101.0 million, buying the shares earns the buyer <strong>17.3%</strong> a year, and it needs 20%. Taxed as a purchase of the assets, the same price earns <strong>20.7%</strong> before deal fees.</p>
       <p class="source">Topics: M&amp;A tax, section 338(h)(10), deal modeling. Uses an invented company.</p>
     </div>
 <svg class="deal" viewBox="0 0 640 350" role="img" aria-label="At the same price the buyer earns 17.3% a year by buying the shares, short of the 20% it needs, and 20.7% when taxed as a purchase of the assets.">
@@ -133,7 +171,7 @@
       <h2><a href="who-gets-paid-first/">Who gets paid first?</a></h2>
       <p class="question">When a company is sold for less than it owes, who gets their money back?</p>
       <p class="plain"><b>For a five-year-old:</b> Five friends gave you coins to build a treehouse. It sells for fewer coins. The friends stand in a line, and the one at the front is paid first.</p>
-      <p>Lenders and owners put in $200 million, and the company is worth $130 million. The first two lenders are repaid in full, the third gets back <strong>50 cents on the dollar</strong>, and the owners get nothing. Of $13.4 million in yearly interest, the company can deduct <strong>$7.5 million</strong>.</p>
+      <p>The company is worth $130 million. The first two lenders are repaid in full, the third gets back <strong>50 cents on the dollar</strong>, and the owners get nothing.</p>
       <p class="source">Topics: capital structure, order of payment, section&nbsp;163(j). Uses an invented company.</p>
     </div>
   </article>
@@ -146,7 +184,7 @@
       <div>
         <p class="question">Five people buy the same fund. How much of its growth does each one keep after tax?</p>
         <p class="plain"><b>For a five-year-old:</b> Five children grow the same apple tree on five different streets. Each street takes some of the apples, and some streets take more than others.</p>
-        <p>The fund returns <strong>8.0%</strong> a year. After tax, the investor in Singapore keeps <strong>7.6%</strong>, the one in the United Kingdom <strong>6.3%</strong> and the one in New York City <strong>6.0%</strong>. Five calculators cover tax, returns and value.</p>
+        <p>The fund returns <strong>8.0%</strong> a year. After tax, the investor in Singapore keeps <strong>7.6%</strong> and the one in New York City <strong>6.0%</strong>. Five calculators show why.</p>
         <p class="source">Topics: federal, state and foreign tax on investments, BDCs, PFICs, IRR, fair market value. Uses invented investments and official tax rates.</p>
       </div>
     </div>
@@ -196,7 +234,7 @@
     <h2><a href="second-look/">Second Look</a></h2>
     <p class="question">Can you trust a spreadsheet that says exactly how much to put in each stock?</p>
     <p class="plain"><b>For a five-year-old:</b> An old recipe said exactly how to split your pocket money between companies. The sums were right. Fix two ingredients, and the answer changes a lot.</p>
-    <p>One 2021 model had its arithmetic right. Still, two corrections move <strong>36%</strong> of the money, and the largest holding drops from <strong>20.2%</strong> to nothing.</p>
+    <p>The arithmetic was right. Still, two corrections move <strong>36%</strong> of the money, and the largest holding drops from <strong>20.2%</strong> to nothing.</p>
     <p class="source">Topics: portfolio theory, model review. Uses a 2021 spreadsheet from Nilesh's earlier work, without company names.</p>
   </article>
 
@@ -268,7 +306,7 @@
     <h2><a href="ai-tax-reviewer/">K-1 Review Benchmark</a></h2>
     <p class="question">How many mistakes in partnership tax forms does an automatic reviewer catch?</p>
     <p class="plain"><b>For a five-year-old:</b> Mistakes are hidden in pretend tax forms, and a computer looks for them. It is spot-the-difference for tax people, and you can play too.</p>
-    <p>A checker built from fixed rules catches <strong>28 of 32</strong> kinds of error every time and never catches the other 4. It wrongly flags <strong>6.5%</strong> of correct sets of forms. The AI reviewer is built but has not been run.</p>
+    <p>A checker built from fixed rules catches <strong>28 of 32</strong> kinds of error and never the other 4. It wrongly flags <strong>6.5%</strong> of correct sets of forms. The AI reviewer has not been run yet.</p>
     <p class="source">Topics: Schedule K-1 review, quality control, AI testing. Uses invented tax forms.</p>
   </article>
 
@@ -298,7 +336,7 @@
     <h2><a href="tax-radar/">Tax Radar</a></h2>
     <p class="question">Which new US federal tax rules may affect you, and what date comes next?</p>
     <p class="plain"><b>For a five-year-old:</b> Grown-ups keep changing the rules of the tax game. This checks for new rules every day, and shows which ones may be about you.</p>
-    <p>It is set to check two official sources every day. On December 30, 2026 it held <strong>465</strong> official documents and counted down to <strong>13 dates</strong> still ahead.</p>
+    <p>On December 30, 2026 it held <strong>465</strong> official documents and counted down to <strong>13 dates</strong> still ahead.</p>
     <p class="source">Topics: tax research, Treasury and IRS guidance, automation. Uses public official documents.</p>
   </article>
 
@@ -326,7 +364,7 @@
     <h2><a href="opportunity-zone-planner/">Opportunity Zone Planner</a></h2>
     <p class="question">After a large gain, which leaves more: an Opportunity Zone fund, or paying the tax now?</p>
     <p class="plain"><b>For a five-year-old:</b> You sold something and made a lot of money. Pay the tax now, or put the money into a neighborhood that needs it and pay later? This counts which leaves you with more.</p>
-    <p>With the starting numbers, neither by much. On a $500,000 gain the fund is <strong>$3,454</strong> ahead after ten years, before counting risk. A fund fee of 1.6% a year instead of 1.5% puts paying now ahead.</p>
+    <p>Neither by much. On a $500,000 gain the fund is <strong>$3,454</strong> ahead after ten years, before counting risk.</p>
     <p class="source">Topics: Opportunity Zones, capital gains, after-tax returns. Uses an invented example and the official IRS zone list.</p>
   </article>
   </div>
@@ -352,7 +390,7 @@
       <div>
         <p class="question">Can you roll one dollar through five maps and still have it at the end?</p>
         <p class="plain"><b>For a five-year-old:</b> You roll a coin through five playgrounds. Red boxes knock cents out of it, and every door asks a question. Try to get home with all 100.</p>
-        <p>A game for the browser, with a rule of its own on every map. In Tax you hold for more than a year, or pay to leave early. In Accountancy nothing opens until both sides balance. All <strong>83 questions</strong> come with a short answer and a source.</p>
+        <p>A game for the browser, with a rule of its own on every map. All <strong>83 questions</strong> come with a short answer and a source.</p>
         <p class="source">Topics: tax, deals, venture capital, private credit, technology, accounting, economics.</p>
       </div>
     </div>
@@ -366,27 +404,6 @@
   </article>
 
   </div>
-
-  <section class="tools" id="tools" tabindex="-1">
-    <h2>Use them yourself</h2>
-    <ul>
-      <li><a href="fund-tax-engine/#inputs">Split a fund's sale between its partners</a> <span>Fund Tax Engine</span></li>
-      <li><a href="deal-table/#board">Find a price that works for both sides</a> <span>Deal Table</span></li>
-      <li><a href="who-gets-paid-first/">Sell a company and see who is paid first</a> <span>Who gets paid first?</span></li>
-      <li><a href="what-you-keep/">See what an investment leaves you after tax</a> <span>What do you keep?</span></li>
-      <li><a href="what-you-keep/tax.html">Work out the tax on a year of investment income</a> <span>What do you keep?</span></li>
-      <li><a href="what-you-keep/irr.html">Find the yearly return on money in and money out</a> <span>What do you keep?</span></li>
-      <li><a href="what-you-keep/value.html">See what future money is worth today</a> <span>What do you keep?</span></li>
-      <li><a href="what-you-keep/fmv.html">See what shares are worth for tax</a> <span>What do you keep?</span></li>
-      <li><a href="opportunity-zone-planner/">See if a zone fund beats paying the tax now</a> <span>Opportunity Zone Planner</span></li>
-      <li><a href="tax-disclosure-explorer/companies.html">Look up what a company paid in income tax</a> <span>Tax Disclosure Explorer</span></li>
-      <li><a href="tax-radar/">See which new tax rules may be about you</a> <span>Tax Radar</span></li>
-      <li><a href="ai-tax-reviewer/#try">Find the mistake in a set of tax forms</a> <span>K-1 Review Benchmark</span></li>
-      <li><a href="second-look/#money">Correct an old portfolio and watch it change</a> <span>Second Look</span></li>
-      <li><a href="two-percent-edge/">Work out what a small edge is worth</a> <span>The 2% Edge</span></li>
-      <li><a href="dollar-run/">Roll one dollar through five maps and try to keep it</a> <span>Dollar Run</span></li>
-    </ul>
-  </section>
 
   <p class="earlier">Earlier college work: <a href="https://docs.google.com/presentation/d/1sGhuMcnvs4fsjo0SVRjmAkJb2FUqUCWQ/edit?usp=sharing">The Chinese Miracle</a> (2020), corrected in 2026 with Claude's help.</p>
 </main>

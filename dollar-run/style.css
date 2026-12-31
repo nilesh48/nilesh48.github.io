@@ -79,6 +79,9 @@ nav.home-link { padding-top: 14px; font-size: 0.875rem; }
 .home-link a:hover { color: var(--ink); text-decoration: underline; }
 footer { padding-block: 1.5rem 2.5rem; }
 footer p { margin: 0 0 0.6rem; }
+.onward { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; justify-content: space-between; align-items: baseline; margin-top: 1.2rem; padding-top: 0.7rem; border-top: 3px solid var(--ink); }
+.onward a { display: inline-block; padding: 0.3rem 0; }
+.onward a:first-child { font-size: 1.15rem; font-weight: 700; }
 
 /* ------------------------------------------------------- start screen */
 

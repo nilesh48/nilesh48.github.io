@@ -16,6 +16,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23122033'/%3E%3Ccircle cx='12' cy='12' r='6' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M12 12 20 5' stroke='%23f47230' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/site.css">
 <script type="module" src="js/method.js"></script>
+<script src="js/folds.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -30,25 +31,30 @@
   <div class="notice" id="notice" role="status" hidden></div>
   <h1>How it works, and how far to trust it</h1>
 
-  <section class="prose">
-    <h2>Where the facts come from</h2>
+  <section id="deeper" aria-labelledby="h-deeper">
+<div class="deeper-head"><div><h2 id="h-deeper">Nine short parts</h2><p class="soft">Open the ones you want.</p></div><button type="button" class="btn" id="open-all">Open every part</button></div>
+<details class="fold" id="sources">
+  <summary><h2>Where the facts come from</h2><span>The Federal Register and the Internal Revenue Bulletin</span></summary>
+  <div class="inside prose">
     <p>Two official publications, both free to read by machine:</p>
     <ul>
       <li><a href="https://www.federalregister.gov/developers/documentation/api/v1">The Federal Register</a>: every rule and proposed rule filed by the Internal Revenue Service since January 1, 2025.</li>
       <li><a href="https://www.irs.gov/irb">The Internal Revenue Bulletin</a>: the revenue rulings, revenue procedures, notices, announcements and similar items in every weekly issue dated since then.</li>
     </ul>
     <p>The summaries are the opening sentences of the official abstract, word for word. The site adds no interpretation of its own.</p>
-  </section>
-
-  <section>
-    <h2>Do the numbers add up?</h2>
+  </div>
+</details>
+<details class="fold" id="count">
+  <summary><h2>Do the numbers add up?</h2><span>Every document in the sources, counted against the radar</span></summary>
+  <div class="inside">
     <p>The site is only replaced when this count agrees and every link points to an official address.</p>
     <div class="scroll"><table id="tie" class="narrow"></table></div>
     <p class="small soft" id="reprints"></p>
-  </section>
-
-  <section class="prose" id="dates">
-    <h2>How dates are read</h2>
+  </div>
+</details>
+<details class="fold" id="dates">
+  <summary><h2>How dates are read</h2><span>Which date wins when two disagree, and which dates get no countdown</span></summary>
+  <div class="inside prose">
     <ul>
       <li>For Federal Register documents, the date printed in the DATES paragraph of the document wins over the website's own data field. The two disagree at times. One proposed rule (2026-04798) has a data field that closes comments on March 11, 2026, before it was published. The printed text says May 11, 2026.</li>
       <li>When a later document extends, reopens or corrects a date, the old date is marked as replaced and the new one is shown.</li>
@@ -56,10 +62,11 @@
       <li>Much guidance says something else, such as “effective for taxable years beginning after December 31, 2026” or “for requests received after January 29, 2027”. The site quotes such words but does not turn them into a countdown, because the date depends on the reader's own facts.</li>
       <li>An effective date is not the same as the tax years a rule covers. The site shows the first and sends you to the document for the second.</li>
     </ul>
-  </section>
-
-  <section id="accuracy">
-    <h2>How accurate is the sorting?</h2>
+  </div>
+</details>
+<details class="fold" id="accuracy">
+  <summary><h2>How accurate is the sorting?</h2><span>Tested on documents from a year that is not on this site</span></summary>
+  <div class="inside">
     <div class="prose" id="score-lead"></div>
     <div class="scorebig" id="scorebig"></div>
     <p class="prose" id="fund-check" style="margin-top:1.2rem"></p>
@@ -70,26 +77,30 @@
     <h3 style="margin-top:1.6rem">All three tests</h3>
     <div class="scroll"><table id="history"></table></div>
     <div class="prose" id="score-notes" style="margin-top:1rem"></div>
-  </section>
-
-  <section>
-    <h2>The sorting rules, in full</h2>
+  </div>
+</details>
+<details class="fold" id="all-rules">
+  <summary><h2>The sorting rules, in full</h2><span>Every phrase and every Code section that puts a tag on a document</span></summary>
+  <div class="inside">
     <p>No AI runs on this site. A tag is given when the official title or abstract contains one of the phrases below, or cites one of the Code sections. The reason is shown on every document. A star stands for any word ending.</p>
     <div id="rules"></div>
-  </section>
-
-  <section class="prose">
-    <h2>“Needs a professional reader”</h2>
+  </div>
+</details>
+<details class="fold" id="reader">
+  <summary><h2>“Needs a professional reader”</h2><span>When a summary cannot settle something important</span></summary>
+  <div class="inside prose">
     <p>This mark appears when an abstract cannot settle something important. The reasons are: the document announces rules that are still to come, or mentions reliance, an election, transition relief, applicability dates or a reportable transaction; official dates disagree, do not exist or had to be read from the text; a final rule may finish only part of a proposal; the official source gives no abstract; the document is long; or the rules found no topic. A document without the mark still needs to be read before anyone acts on it.</p>
-  </section>
-
-  <section class="prose" id="later">
-    <h2>“What changed later”</h2>
+  </div>
+</details>
+<details class="fold" id="later">
+  <summary><h2>“What changed later”</h2><span>Older documents that a newer one changed</span></summary>
+  <div class="inside prose">
     <p>A few documents say that a later one changes how they apply, for example that a penalty was waived. An AI checked each of these notes against the official texts and quotes them. The list is short. It is not a current status for every rule: a document without such a note may still have been changed, replaced or withdrawn.</p>
-  </section>
-
-  <section class="prose">
-    <h2>What is not covered</h2>
+  </div>
+</details>
+<details class="fold" id="limits">
+  <summary><h2>What is not covered</h2><span>Laws, courts, treaties, state taxes and filing deadlines</span></summary>
+  <div class="inside prose">
     <ul>
       <li>Deadlines that taxpayers must meet, such as filing, payment, election and plan amendment dates. The radar follows three kinds of dates only: when a rule takes effect, when comments close and when a public hearing is held.</li>
       <li>New laws, bills in Congress, court decisions, tax treaties, state taxes and tariffs.</li>
@@ -98,18 +109,22 @@
       <li>Federal Register notices, which are mostly about paperwork and meetings.</li>
       <li>Rules from other agencies that affect taxes, unless the IRS is a joint author.</li>
     </ul>
-  </section>
-
-  <section class="prose">
-    <h2>When an update fails</h2>
+  </div>
+</details>
+<details class="fold" id="updates">
+  <summary><h2>When an update fails</h2><span>The last good data stays, and a notice says so</span></summary>
+  <div class="inside prose">
     <p>The site is set to read both sources once a day. Each source is read separately. If one does not answer or sends something that cannot be read, or the new data does not pass the checks, the last good data stays and a notice at the top of every page says that it is out of date. Every bulletin that is read again is compared with its last copy: one missing entry is kept and marked, more than one stops the update. The same notice appears when the last complete update is more than two days old.</p>
     <div id="changes"></div>
+  </div>
+</details>
   </section>
 </main>
 
 <footer><div class="wrap">
   <p>Tax Radar is an educational project. It is not tax, legal or investment advice, and it is not an official source. Always read the official document before acting on a rule or a date.</p>
   <p>A project by Nilesh K, who set the goal. Claude, an AI system by Anthropic, wrote the code, the text and the tests. Nilesh has not reviewed the sorting rules, the tags or the dates yet. <a href="method.html">See how it works and how accurate it is.</a></p>
+  <nav class="onward" aria-label="More projects"><a href="../opportunity-zone-planner/">Next project: Opportunity Zone Planner</a><a href="../">All projects</a></nav>
 </div></footer>
 </body>
 </html>

@@ -17,6 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23145a96'/%3E%3Cpath d='M16 0v32' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='21' cy='13' r='6' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<script src="js/folds.js" defer></script>
 <script type="module" src="js/app.js"></script>
 </head>
 <body>
@@ -26,7 +27,7 @@
 <header class="bar">
   <a class="home" href="#top">The 2% Edge</a>
   <nav aria-label="Chapters">
-    <a href="#climb" aria-label="Chapter 1, the climb">1</a><a href="#luck" aria-label="Chapter 2, luck">2</a><a href="#hidden" aria-label="Chapter 3, hidden skill">3</a><span class="netmark" aria-hidden="true"></span><a href="#size" aria-label="Chapter 4, size">4</a><a href="#costs" aria-label="Chapter 5, costs">5</a><a href="#breaks" aria-label="Chapter 6, where the comparison breaks">6</a><a href="#player" aria-label="Chapter 7, the player">7</a><a href="#proof" aria-label="Chapter 8, the proof">8</a>
+    <a href="#climb" aria-label="Chapter 1, the climb"><span class="long">Climb</span><span class="short">1</span></a><a href="#luck" aria-label="Chapter 2, luck"><span class="long">Luck</span><span class="short">2</span></a><a href="#hidden" aria-label="Chapter 3, hidden skill"><span class="long">Skill</span><span class="short">3</span></a><span class="netmark" aria-hidden="true"></span><a href="#size" aria-label="Chapter 4, size"><span class="long">Size</span><span class="short">4</span></a><a href="#costs" aria-label="Chapter 5, costs"><span class="long">Costs</span><span class="short">5</span></a><a href="#breaks" aria-label="Chapter 6, where the comparison breaks"><span class="long">Limits</span><span class="short">6</span></a><a href="#player" aria-label="Chapter 7, the player"><span class="long">Player</span><span class="short">7</span></a><a href="#proof" aria-label="Chapter 8, the proof"><span class="long">Proof</span><span class="short">8</span></a>
   </nav>
   <button class="theme" type="button" data-theme-button><span class="long">Dark mode</span><svg class="short" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
 </header>
@@ -36,7 +37,7 @@
 <section class="hero" aria-labelledby="title">
   <div class="hero-words">
     <h1 id="title">The <span class="big2">2%</span> Edge</h1>
-    <p class="lede">Win <strong>52</strong> points out of every 100 and you look almost equal to your opponent. Play a match and see. Then watch what that small edge turns into over a tournament, and over 500 decisions.</p>
+    <p class="lede">In plain words: win <strong>52</strong> points out of every 100 and you look almost equal to your opponent. Keep playing, and that tiny edge adds up. Play a match and see.</p>
     <p class="by">By Nilesh K, who competed in table tennis at national level and captained a university team for three years.<span class="wideonly"> Every chance on this page is calculated exactly. A separate simulation repeated 92 results to test the method.</span></p>
   </div>
 
@@ -101,6 +102,10 @@
       <p>Rules: <a href="#src-ittf">ITTF Laws 2.11.1, 2.12.1, 2.13.3 and 2.13.6</a>. Method: <a href="#src-dominicy">Dominicy, Ley and Swan (2013)</a>.</p>
     </details>
 
+    <div class="folds">
+      <details class="fold">
+        <summary><h3>How each game ends</h3><span>Every possible score, and whether it matters who serves first</span></summary>
+        <div class="inside">
     <div class="pair">
       <figure>
         <figcaption>How each game ends</figcaption>
@@ -117,7 +122,11 @@
         <p data-v="toss-say"></p>
       </div>
     </div>
-
+        </div>
+      </details>
+      <details class="fold">
+        <summary><h3>Real players: small edges here too</h3><span>55 filmed matches between club players</span></summary>
+        <div class="inside">
     <div class="pair flip-order">
       <figure>
         <figcaption>Real edges are small too: 11 club players, one day, everyone played everyone</figcaption>
@@ -129,6 +138,9 @@
         <p>In this model that gives <strong data-v="real-game"></strong> of games. In real life the player won 30 of 40, or 75%.</p>
         <p class="small">Source: <a href="#src-ley">Ley, Dominicy and Bruneel (2017)</a>. These are estimates from one day of play, so each dot is uncertain.</p>
       </div>
+    </div>
+        </div>
+      </details>
     </div>
   </div>
 </section>
@@ -154,6 +166,10 @@
       </div>
     </div>
 
+    <div class="folds">
+      <details class="fold">
+        <summary><h3>Losing streaks</h3><span>Why losing six in a row says very little</span></summary>
+        <div class="inside">
     <div class="pair flip-order">
       <figure>
         <figcaption>Chance of a losing streak somewhere in 100 points, at <span data-v="luck-p">52%</span></figcaption>
@@ -167,6 +183,9 @@
         <details class="why"><summary>How this is worked out</summary>
           <p>Go through the 100 points one at a time and keep track of the current run of losses. Add up the chance that the run ever reaches the chosen length. Points are treated as independent.</p></details>
       </div>
+    </div>
+        </div>
+      </details>
     </div>
   </div>
 </section>
@@ -229,6 +248,16 @@
       <div><dt>Fall to half at some time on the way</dt><dd data-v="half"></dd></div>
       <div><dt>Average result</dt><dd data-v="average"></dd></div>
     </dl>
+    <figure>
+      <figcaption>Middle result after 500 decisions, for each size</figcaption>
+      <p class="legend" aria-hidden="true"><i class="k r2"></i>Middle result <i class="k you dotk"></i>Your size</p>
+      <div id="c-hump"></div>
+    </figure>
+
+    <div class="folds">
+      <details class="fold">
+        <summary><h3>Why a bigger size hurts</h3><span>What "middle result" means, and why a gain and an equal loss never cancel</span></summary>
+        <div class="inside">
     <div class="two-col">
       <div><h3>What "middle result" means</h3>
         <p>Line up every run from worst to best. The middle result, or median, is the one in the center. About half of all runs finish above it and about half below.</p>
@@ -237,22 +266,22 @@
         <p>Capital multiplies. Gain 10% and then lose 10%, and 1 becomes 1.10 × 0.90 = 0.99. The order makes no difference. A gain and a loss of the same size never quite cancel.</p>
         <p data-v="pair-say"></p></div>
     </div>
-    <figure>
-      <figcaption>Middle result after 500 decisions, for each size</figcaption>
-      <p class="legend" aria-hidden="true"><i class="k r2"></i>Middle result <i class="k you dotk"></i>Your size</p>
-      <div id="c-hump"></div>
-    </figure>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><h3>The road there</h3><span>How far capital can rise and fall along the way</span></summary>
+        <div class="inside">
     <figure>
       <figcaption>Capital along the way, starting from 1</figcaption>
       <p class="legend" aria-hidden="true"><i class="k you"></i>Middle result <i class="k washk"></i>Eight runs in ten</p>
       <div id="c-fan"></div>
       <p class="small">The chart stops at 0.01 and at 100.</p>
     </figure>
-    <details class="why"><summary>How these numbers are worked out</summary>
-      <p>After 500 decisions, capital depends only on how many were right. So every percentile comes straight from the exact spread of the number of right decisions. The chance of ever falling to half follows capital step by step and removes any path that touches half.</p>
-      <p>The size with the fastest long-run growth is <em>share right − share wrong</em>: at <span data-v="q">52%</span>, that is <strong data-v="best"></strong> (<a href="#src-kelly">Kelly, 1956</a>). At about twice that size, long-run growth is roughly zero (<a href="#src-mtz">MacLean, Thorp and Ziemba, 2010</a>). It assumes the edge is known exactly. In real life it never is, which is one reason this is not a recommendation.</p>
-    </details>
-
+        </div>
+      </details>
+      <details class="fold">
+        <summary><h3>Losing it all</h3><span>Risk one slice at a time, and see how often every slice is lost</span></summary>
+        <div class="inside">
     <div class="pair">
       <figure>
         <figcaption>Risk one slice of capital, over and over</figcaption>
@@ -266,6 +295,17 @@
         <details class="why"><summary>How this is worked out</summary>
           <p><em>(share wrong ÷ share right)</em>, multiplied by itself once for each slice. It covers risking one slice at a time for ever. Source: <a href="#src-ruin">Grinstead and Snell, page 489</a>.</p></details>
       </div>
+    </div>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><h3>How these numbers are worked out</h3><span>The method, and the size with the fastest long-run growth</span></summary>
+        <div class="inside">
+      <p>After 500 decisions, capital depends only on how many were right. So every percentile comes straight from the exact spread of the number of right decisions. The chance of ever falling to half follows capital step by step and removes any path that touches half.</p>
+      <p>The size with the fastest long-run growth is <em>share right − share wrong</em>: at <span data-v="q">52%</span>, that is <strong data-v="best"></strong> (<a href="#src-kelly">Kelly, 1956</a>). At about twice that size, long-run growth is roughly zero (<a href="#src-mtz">MacLean, Thorp and Ziemba, 2010</a>). It assumes the edge is known exactly. In real life it never is, which is one reason this is not a recommendation.</p>
+    
+        </div>
+      </details>
     </div>
   </div>
 </section>
@@ -297,7 +337,11 @@
   <div class="field"><span class="no" data-num="6"></span><div><h2>Where the comparison breaks</h2>
     <p>Table tennis is a clean experiment. Investing is not. These differences matter more than the similarities.</p></div><i class="roller" aria-hidden="true"></i></div>
   <div class="body">
-    <h3 class="lead">1. Decisions are not independent</h3>
+    <p class="big">What survives the crossing is modest: a small edge needs many truly separate tries, a size you can live through, and low costs.</p>
+    <div class="folds">
+      <details class="fold">
+        <summary><h3>Decisions are not independent</h3><span>500 decisions that move in groups are far fewer real tries</span></summary>
+        <div class="inside">
     <div class="pair">
       <figure>
         <label class="slide" for="s-group"><span>Decisions that win or lose together <b data-v="grp">1</b></span><input type="range" min="0" max="6" value="0" id="s-group"></label>
@@ -316,8 +360,11 @@
         <p class="small">Each decision risks 1% of capital and is right <span data-v="q">52%</span> of the time. Real links between investments are messier than neat groups.</p>
       </div>
     </div>
-
-    <h3 class="lead">2. Wins and losses are not the same size</h3>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><h3>Wins and losses are not the same size</h3><span>Being right 40% of the time can make money, and 60% can lose it</span></summary>
+        <div class="inside">
     <div class="pair flip-order">
       <figure>
         <figcaption>Average result for each $100 at risk</figcaption>
@@ -329,8 +376,11 @@
         <p>A point in table tennis is always worth one. An investment result can be worth almost anything, so the share of decisions that are right is not enough to judge a record.</p>
       </div>
     </div>
-
-    <h3 class="lead">3. The rest of the list</h3>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><h3>The rest of the list</h3><span>Five more differences that matter</span></summary>
+        <div class="inside">
     <ul class="plain">
       <li><strong>No skill is not simply 50%.</strong> A rising market makes careless decisions look right, and a falling one makes careful decisions look wrong. So a record only means something next to a benchmark: what a plain alternative with similar risk returned over the same time.</li>
       <li><strong>You never see the true chance.</strong> On this page you set the edge. In real life it has to be estimated, and chapter 3 shows how long that takes.</li>
@@ -338,7 +388,9 @@
       <li><strong>Losses can be larger than planned.</strong> Prices can jump past the point where you meant to stop. The model assumes they never do.</li>
       <li><strong>Real life has more moving parts.</strong> Taxes, borrowing, and money added or taken out are all left out.</li>
     </ul>
-    <p class="big">What survives the crossing is modest: a small edge needs many truly separate tries, a size you can live through, and low costs.</p>
+        </div>
+      </details>
+    </div>
   </div>
 </section>
 
@@ -364,36 +416,53 @@
       <div><dt>Margin, in percentage points</dt><dd data-v="s-margin"></dd></div>
       <div><dt>Largest gap found</dt><dd data-v="s-gap"></dd></div>
     </dl>
-    <figure>
-      <figcaption>Gap between the simulation and the exact result, in percentage points</figcaption>
-      <div id="c-gaps"></div>
-    </figure>
-    <div class="two-col">
-      <div><h3>Five separate checks</h3>
+    <div class="folds">
+      <details class="fold">
+        <summary><h3>Five separate checks</h3><span>Two exact methods, a simulation, a published table and your own browser</span></summary>
+        <div class="inside">
         <ul class="plain">
           <li><strong>Simulation.</strong> A program that shares no code with the exact engine plays one point at a time and counts.</li>
           <li><strong>Step-by-step working.</strong> Six examples are worked step by step without the engine.</li>
           <li><strong>A published table.</strong> 18 game chances agree with the table printed by Dominicy, Ley and Swan to within 0.0001. The paper cuts its figures off after four decimals, so an exact 0.943153 appears there as 0.9431.</li>
           <li><strong>A second exact method.</strong> The engine works backwards from the end of a game. A different method, which counts the first 20 points, gives the same fractions exactly.</li>
           <li><strong>This browser.</strong> <a href="check.html">Run the check yourself</a>. It plays 20,000 matches and tests the match table for all 676 pairs of chances.</li>
-        </ul></div>
-      <div><h3>What is not covered</h3>
+        </ul>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><h3>How close the simulation came</h3><span>All 92 results, beside the exact answers</span></summary>
+        <div class="inside">
+    <figure>
+      <figcaption>Gap between the simulation and the exact result, in percentage points</figcaption>
+      <div id="c-gaps"></div>
+    </figure>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><h3>What is not covered</h3><span>Doubles, nerves, tactics and any real investment</span></summary>
+        <div class="inside">
         <ul class="plain">
           <li>Doubles, and the expedite system for very long games (ITTF Law 2.15). The engine refuses both.</li>
           <li>Tiredness, nerves, tactics and momentum. Every point has the same chance, whatever happened before.</li>
           <li>Knockouts where opponents get stronger each round. The engine can do it. The page does not show it.</li>
           <li>Any real investment, market or fund.</li>
-        </ul></div>
-    </div>
-    <h3>Sources</h3>
+        </ul>
+        </div>
+      </details>
+      <details class="fold">
+        <summary><h3>Sources</h3><span>The rules of table tennis and the papers behind the method</span></summary>
+        <div class="inside">
     <ol class="sources" id="sources"></ol>
-    <h3>How AI helped</h3>
-    <p class="narrow">A project by Nilesh K, who set the goal. Claude, an AI system by Anthropic, wrote the code, the text and the tests. Nilesh has <strong>not yet reviewed</strong> the work. This note will change when that review is done.</p>
+        </div>
+      </details>
+    </div>
+    <p class="narrow small">A project by Nilesh K, who set the goal. Claude, an AI system by Anthropic, wrote the code, the text and the tests. Nilesh has <strong>not yet reviewed</strong> the work. This note will change when that review is done.</p>
   </div>
 </section>
 </main>
 
 <footer>
+  <nav class="onward" aria-label="More projects"><a href="../dollar-run/">Next project: Dollar Run</a><a href="../">All projects</a></nav>
   <p>An educational model by Nilesh K. Nothing here is investment, legal or tax advice, and nothing here encourages betting. All investment numbers are invented.</p>
 </footer>
 <noscript><p class="noscript">This story needs JavaScript to run.</p></noscript>
