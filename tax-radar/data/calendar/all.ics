@@ -5,6 +5,23 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Tax Radar: all upcoming dates
 BEGIN:VEVENT
+UID:effective-2026-26615-2026-12-31@tax-radar.invalid
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Takes effect: Limitation on Deduction for Business Interest Expens
+ e
+DESCRIPTION:T.D. 10067: Limitation on Deduction for Business Interest Expe
+ nse\nThe document says: Effective date: These regulations are effective o
+ n December 31\, 2026.\nCheck the official document before relying on this
+  date. Educational tool\, not tax advice.\nhttps://www.federalregister.go
+ v/documents/2026/12/31/2026-26615/limitation-on-deduction-for-business-in
+ terest-expense
+URL:https://www.federalregister.gov/documents/2026/12/31/2026-26615/limita
+ tion-on-deduction-for-business-interest-expense
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:comments-2026-25927-2027-01-19@tax-radar.invalid
 DTSTAMP:20261218T000000Z
 DTSTART;VALUE=DATE:20270119
@@ -151,6 +168,23 @@ DESCRIPTION:CC-00352613-26: Form 990 Fiscal Sponsorship Reporting\nThe doc
  /12/30/2026-26568/form-990-fiscal-sponsorship-reporting
 URL:https://www.federalregister.gov/documents/2026/12/30/2026-26568/form-9
  90-fiscal-sponsorship-reporting
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:comments-2026-26614-2027-03-01@tax-radar.invalid
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:Comments close: Limitation on Deduction for Business Interest Expe
+ nse
+DESCRIPTION:REG-114598-25: Limitation on Deduction for Business Interest E
+ xpense\nThe document says: Written or electronic comments and requests fo
+ r a public hearing must be received by March 1\, 2027.\nCheck the officia
+ l document before relying on this date. Educational tool\, not tax advice
+ .\nhttps://www.federalregister.gov/documents/2026/12/31/2026-26614/limita
+ tion-on-deduction-for-business-interest-expense
+URL:https://www.federalregister.gov/documents/2026/12/31/2026-26614/limita
+ tion-on-deduction-for-business-interest-expense
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
