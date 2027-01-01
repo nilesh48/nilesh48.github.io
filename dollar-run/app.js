@@ -277,7 +277,7 @@ const App = (() => {
     show("play");
     $("play").className = `play ${map.accent}`;
     $("play-title").textContent = map === STORY ? map.name : `The ${map.name} map`;
-    document.title = `${map.name}: Dollar Run`;
+    document.title = `${map.name}: The coin run`;
     $("steps").replaceChildren(...map.forks.map(() => make("li")));
     showCents();
     enterRoom(0);
@@ -1022,7 +1022,7 @@ const App = (() => {
       )
     );
     game = null;
-    document.title = "Dollar Run: your result";
+    document.title = "The coin run: your result";
     show("end");
     title.focus({ preventScroll: true });
   }
@@ -1063,7 +1063,7 @@ const App = (() => {
     const title = make("h2", { id: "text-title", tabIndex: -1 }, "Play as text");
     $("text").className = "wrap";
     $("text").replaceChildren(title, make("p", {}, "The same questions without the map. You start with 100 cents, and a wrong answer costs 10. Choose a subject."), list, button("Back to the maps", "plain", home));
-    document.title = "Play as text: Dollar Run";
+    document.title = "Play as text: The coin run";
     game = null;
     show("text");
     title.focus({ preventScroll: true });
@@ -1075,7 +1075,7 @@ const App = (() => {
     const run = Engine.newRun(subject, QUESTIONS, seed, saved.seen[id] || []);
     remember(run);
     game = null;
-    document.title = `${subject.name} as text: Dollar Run`;
+    document.title = `${subject.name} as text: The coin run`;
     $("text").className = "wrap";
 
     function question(k) {

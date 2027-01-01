@@ -15,7 +15,7 @@ The website of Nilesh K, a US tax professional: <https://nilesh48.github.io/>
 | [Tax Radar](https://nilesh48.github.io/tax-radar/) | New US federal tax rules, and which date comes next |
 | [Opportunity Zone Planner](https://nilesh48.github.io/opportunity-zone-planner/) | After a large gain: an Opportunity Zone fund, or pay the tax now |
 | [The 2% Edge](https://nilesh48.github.io/two-percent-edge/) | What a small edge is worth, in table tennis and in investment decisions |
-| [Dollar Run](https://nilesh48.github.io/dollar-run/) | A game: one dollar rolls through the story of a coffee shop, and through tax, finance, tech, accountancy and economics |
+| [Dollar Run](https://nilesh48.github.io/dollar-run/) | Three games: a 3D town with tax questions, a globe of world events, and a dollar that rolls through a business |
 
 Nilesh set the goal and decided three open tax questions. Claude, an AI system, wrote the code, the text and the tests.
 Nilesh has not yet reviewed the finished projects.

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Shockwaves: seven events that shook the world economy, by Nilesh K</title>
+  <meta name="description" content="A 3D globe with real figures. See how a closed strait, a lost harvest or a higher interest rate moves through the world, who gains, who pays, and why.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shockwaves: seven events that shook the world economy">
+  <meta property="og:description" content="A 3D globe with real figures. See who gains, who pays, and why.">
+  <meta property="og:url" content="https://nilesh48.github.io/dollar-run/world.html">
+  <meta property="og:image" content="https://nilesh48.github.io/dollar-run/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="stage.css">
+  <link rel="stylesheet" href="world.css">
+  <link rel="stylesheet" href="projects.css">
+  <script src="world-data.js" defer></script>
+  <script src="news.js" defer></script>
+  <script src="gl.js" defer></script>
+  <script src="globe.js" defer></script>
+  <script src="people.js" defer></script>
+  <script src="animals.js" defer></script>
+  <script src="cast.js" defer></script>
+  <script src="sound.js" defer></script>
+  <script src="paper.js" defer></script>
+  <script src="world.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#stories">Skip the globe and read the events</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Dollar Run</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover><ol>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> Split a fund's sale between its partners</a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> Find a price that works for both sides</a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> Sell a company and see who is repaid</a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> Five calculators for investments and tax</a></li>
+<li><a href="../research-desk/"><b>Research Desk</b> Seven big money questions, answered</a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> Look up what a company paid in income tax</a></li>
+<li><a href="../second-look/"><b>Second Look</b> Correct an old portfolio and watch it change</a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> Find the mistake in a set of tax forms</a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> See which new tax rules may be about you</a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> See if a zone fund beats paying the tax now</a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> Work out what a small edge is worth</a></li>
+<li><a href="../dollar-run/" aria-current="true"><b>Dollar Run</b> Three games: a tax town, a globe and a coin</a></li>
+</ol></div></nav>
+
+  <main id="main" tabindex="-1">
+    <section class="stage world" id="stage" aria-labelledby="title">
+      <canvas id="stage-view" tabindex="0" role="application" aria-label="A globe. Turn it with the arrow keys. The list below the globe finds any country."></canvas>
+      <div id="tags" aria-hidden="true"></div>
+
+      <div class="start-panel" id="start-panel">
+        <h1 id="title">Shockwaves</h1>
+        <p class="lead">A strait closes, a harvest fails, a bank raises its rate. Seven real events, and the people who felt them. See who gains, who pays, and why.</p>
+        <p class="loading" id="loading"><span>Drawing the world</span><span class="track"><span id="bar"></span></span></p>
+        <button type="button" class="main second" id="start" hidden>Start with the news of 2026</button>
+        <button type="button" class="plain-link" id="start-lab">Or change a price yourself</button>
+        <noscript><p>This game needs JavaScript, which is turned off in your browser.</p></noscript>
+      </div>
+      <p id="no-3d" class="no-3d" hidden>Your browser cannot draw the globe in 3D. You can read all seven events below.</p>
+
+      <ol class="years" id="years" aria-label="The seven events" hidden></ol>
+      <div class="tools" id="tools">
+        <button type="button" role="switch" aria-checked="false" data-switch="sound">Sound</button>
+        <button type="button" role="switch" aria-checked="false" data-switch="voices">Voices</button>
+        <button type="button" role="switch" aria-checked="false" data-switch="calm">Calm</button>
+        <button type="button" id="pause" aria-pressed="false">Pause</button>
+      </div>
+      <div class="key" id="key" hidden></div>
+      <p id="toast" class="toast" role="status"></p>
+      <div class="column" id="panel" aria-live="polite" hidden></div>
+      <aside class="facts" id="facts" aria-label="A country" hidden></aside>
+    </section>
+
+    <section class="wrap below" aria-labelledby="stories">
+      <h2 id="stories" tabindex="-1">The seven events, to read</h2>
+      <p class="prose">Everything the globe tells, with the theory, its limits and the sources.</p>
+      <div id="all-stories"></div>
+
+      <h2>Look up a country</h2>
+      <p class="find"><label for="find">Its real figures, on the globe</label><select id="find"><option value="">Choose a country</option></select></p>
+      <details><summary><b>The map as a list</b> <span id="as-table-title">Start an event to see its map here</span></summary><div class="scroll"><table class="as-table" id="as-table"></table></div></details>
+
+      <h2>How the map is computed</h2>
+      <p class="prose">Take oil. The World Bank knows how much fuel each country sells and buys in a year. The difference, times the change in price, is the first effect. The map shows it as a share of the country's GDP, so that small and large countries can be compared.</p>
+      <p class="prose">That is a first guess and not a forecast. In real life people drive less, sellers find other buyers, currencies move and governments step in. Two of the maps are measured, not computed: growth in 2020, and who digs up rare earths.</p>
+      <p class="prose">When the strait is closed, the countries behind it are dark. That is a simplification too: Saudi Arabia and the Emirates can still send part of their oil through pipelines.</p>
+      <p class="prose">The figures come from the World Bank and are the newest it has, mostly for 2024 and 2025. Each event of the past uses the figures of its own time. Places where most goods only pass through, such as Singapore, are left out where that would mislead. The borders are simplified and come from Natural Earth. They do not take a side in any dispute.</p>
+      <h2>How to use the globe</h2>
+      <p class="prose by-key">Drag it, or click on it and use the arrow keys. Click a country to see its figures. The keys 1, 2 and 3 pick an answer.</p>
+      <p class="prose by-touch">Drag to turn it. Tap a country to see its figures.</p>
+      <p class="prose">Voices reads the people's words aloud with the voices of your own device. Calm stops the ships and the slow turns.</p>
+    </section>
+  </main>
+
+  <p id="say" class="unseen" role="status"></p>
+
+  <footer class="wrap">
+    <p class="small prose">A learning game. Not investment, tax or legal advice. The events and figures are real, and each event links to its sources. The seven people are made up. Your answers stay on this device.</p>
+    <p class="small prose">A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../fund-tax-engine/">Next project: Fund Tax Engine</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>

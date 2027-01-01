@@ -1,0 +1,30 @@
+/* The first page of the project: three doors, one for each game. */
+
+.front-top.wrap { max-width: none; padding-inline: max(20px, 2.4vw); }
+.front-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.6rem 3rem; padding-block: clamp(1.4rem, 4vh, 2.6rem) clamp(1.1rem, 3vh, 1.9rem); }
+.front-top h1 { font-size: clamp(3.4rem, 9.4vw, 8.4rem); }
+.front-top .lead { flex: 1 1 20rem; max-width: 30rem; margin: 0; }
+.doors { display: grid; grid-template-columns: 5fr 5fr 3.4fr; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.doors li { position: relative; display: grid; grid-template-rows: clamp(16rem, 46vh, 30rem) 1fr; background: #14181c; color: #ffffff; }
+.doors li:nth-child(1) { background: #155a98; }
+.doors li:nth-child(2) { background: #0f1a24; }
+.doors li:nth-child(3) { background: #f2a600; color: #14181c; }
+.doors img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.doors li:nth-child(3) img { object-position: 70% 50%; }
+.doors div { padding: 1.2rem clamp(1rem, 2vw, 1.9rem) 1.6rem; }
+.doors li:first-child div { padding-left: max(20px, 2.4vw); }
+.doors h2 { margin: 0 0 0.5rem; font-size: clamp(2rem, 3.6vw, 3.5rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.05em; }
+.doors li:nth-child(3) h2 { font-size: clamp(2rem, 2.7vw, 2.7rem); }
+.doors h2 a { color: inherit; text-decoration: none; }
+.doors h2 a::after { content: ""; position: absolute; inset: 0; }
+.doors h2 a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
+.doors h2 a:focus-visible { outline: 0; }
+.doors li:has(a:focus-visible) { outline: 4px solid var(--focus); outline-offset: 2px; z-index: 1; }
+.doors p { margin: 0; max-width: 34rem; font-size: 1.0625rem; line-height: 1.42; }
+.doors .about { margin-top: 0.6rem; font-weight: 700; }
+@media (max-width: 900px) {
+  .doors { grid-template-columns: 1fr; }
+  .doors li { grid-template-rows: auto auto; }
+  .doors img { height: auto; aspect-ratio: 16 / 10; }
+  .doors div, .doors li:first-child div { padding: 1rem 20px 1.4rem; }
+}

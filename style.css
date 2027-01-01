@@ -251,11 +251,14 @@ article h2 a:focus-visible::before { outline: 3px solid var(--focus); outline-of
 /* 12. Dollar Run. One door to each game. */
 
 .game .words { padding: clamp(48px, 6vw, 92px) var(--edge) clamp(28px, 3.4vw, 48px); }
-.worlds { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.worlds li { display: grid; grid-template-rows: auto minmax(0, 1fr); }
-.worlds img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.worlds b { padding: 0 0 8px clamp(12px, 1.4vw, 22px); font-size: 1.125rem; font-weight: 700; }
-.worlds li:first-child b { padding-left: var(--edge); }
+.worlds { list-style: none; display: grid; grid-template-columns: 5.4fr 5fr 3.2fr; gap: 4px; }
+.worlds a { display: block; color: inherit; text-decoration: none; }
+.worlds img { display: block; width: 100%; height: clamp(220px, 26vw, 460px); object-fit: cover; object-position: 50% 60%; }
+.worlds li:nth-child(3) img { object-position: 70% 50%; }
+.worlds b { display: block; padding: 16px clamp(12px, 1.4vw, 22px) 0; font-size: clamp(1.5rem, 2.3vw, 2.125rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.04em; }
+.worlds span { display: block; padding: 6px clamp(12px, 1.4vw, 22px) 0; }
+.worlds li:first-child b, .worlds li:first-child span { padding-left: var(--edge); }
+.worlds a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.14em; }
 
 /* The end */
 
@@ -288,12 +291,9 @@ footer a { font-weight: 600; }
   .coins li { grid-column: span 2; }
   .coins li:nth-child(4) { grid-column: 2 / span 2; }
   .coins b { font-size: 1rem; line-height: 1.25; }
-  .worlds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .worlds img { aspect-ratio: 1; object-position: 50% 100%; }
-  .worlds li:nth-child(5) { grid-column: span 2; }
-  .worlds li:nth-child(5) img { aspect-ratio: 2; }
-  .worlds li:nth-child(n + 3) b { padding-top: 14px; }
-  .worlds li:nth-child(odd) b { padding-left: var(--edge); }
+  .worlds { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .worlds img { height: auto; aspect-ratio: 16 / 10; }
+  .worlds b, .worlds span { padding-left: var(--edge); padding-right: var(--edge); }
   .wide { display: none !important; }
   .tall { display: block; }
   .flow .dollar { font-size: 48px; }

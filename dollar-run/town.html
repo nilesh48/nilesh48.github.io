@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Maple Street: walk through a town and answer its tax questions, by Nilesh K</title>
+  <meta name="description" content="A 3D story game. You are the new tax adviser in a small town. Walk around, meet twelve people, hear their stories and answer their questions.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Maple Street: a walk through a tax town">
+  <meta property="og:description" content="You are the new tax adviser in a small 3D town. Meet twelve people, hear their stories and answer their questions.">
+  <meta property="og:url" content="https://nilesh48.github.io/dollar-run/town.html">
+  <meta property="og:image" content="https://nilesh48.github.io/dollar-run/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="stage.css">
+  <link rel="stylesheet" href="projects.css">
+  <script src="questions.js" defer></script>
+  <script src="tales.js" defer></script>
+  <script src="gl.js" defer></script>
+  <script src="people.js" defer></script>
+  <script src="animals.js" defer></script>
+  <script src="cast.js" defer></script>
+  <script src="town.js" defer></script>
+  <script src="sound.js" defer></script>
+  <script src="pages.js" defer></script>
+  <script src="walk.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#stories">Skip the game and read the stories</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Dollar Run</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover><ol>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> Split a fund's sale between its partners</a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> Find a price that works for both sides</a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> Sell a company and see who is repaid</a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> Five calculators for investments and tax</a></li>
+<li><a href="../research-desk/"><b>Research Desk</b> Seven big money questions, answered</a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> Look up what a company paid in income tax</a></li>
+<li><a href="../second-look/"><b>Second Look</b> Correct an old portfolio and watch it change</a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> Find the mistake in a set of tax forms</a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> See which new tax rules may be about you</a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> See if a zone fund beats paying the tax now</a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> Work out what a small edge is worth</a></li>
+<li><a href="../dollar-run/" aria-current="true"><b>Dollar Run</b> Three games: a tax town, a globe and a coin</a></li>
+</ol></div></nav>
+
+  <main id="main" tabindex="-1">
+    <section class="stage" id="stage" aria-labelledby="title">
+      <canvas id="stage-view" tabindex="0" role="application" aria-label="The town. Walk with the arrow keys. Press E to talk. The People menu takes you to anybody."></canvas>
+      <div id="tags" aria-hidden="true"></div>
+      <div id="wipe" aria-hidden="true"></div>
+
+      <div class="start-panel" id="start-panel">
+        <h1 id="title">Maple Street</h1>
+        <p class="lead">It is tax season, and you are the new tax adviser in town. Walk around, meet twelve people, hear their stories and answer their questions.</p>
+        <p class="loading" id="loading"><span>The town is waking up</span><span class="track"><span id="bar"></span></span></p>
+        <button type="button" class="main" id="carry" hidden>Carry on where you stopped</button>
+        <noscript><p>This game needs JavaScript, which is turned off in your browser.</p></noscript>
+      </div>
+      <div id="who" class="who-row" role="group" aria-label="Who do you want to be?" hidden></div>
+      <p id="no-3d" class="no-3d" hidden>Your browser cannot draw this town in 3D. You can read all twelve stories below.</p>
+
+      <div class="hud" id="hud" hidden>
+        <p id="goal"></p>
+        <p class="meta"><span id="part"></span><span><b id="kept">$0</b> kept in town</span></p>
+      </div>
+      <div class="tools">
+        <button type="button" popovertarget="people">People</button>
+        <button type="button" role="switch" aria-checked="false" data-switch="sound">Sound</button>
+        <button type="button" role="switch" aria-checked="false" data-switch="voices">Voices</button>
+        <button type="button" role="switch" aria-checked="false" data-switch="calm">Calm</button>
+        <button type="button" id="pause" aria-pressed="false">Pause</button>
+      </div>
+      <div class="people" id="people" popover aria-label="People"><h2>Who lives here</h2><div id="people-list"></div><button type="button" class="main" popovertarget="people" popovertargetaction="hide">Close</button></div>
+
+      <button type="button" id="prompt" class="prompt" hidden></button>
+      <div class="stick" id="stick" aria-hidden="true"><span id="knob"></span></div>
+      <p id="toast" class="toast" role="status"></p>
+      <div class="panel" id="panel" aria-live="polite" hidden></div>
+      <div class="card" id="card" hidden></div>
+    </section>
+
+    <section class="wrap below" aria-labelledby="stories">
+      <h2 id="stories" tabindex="-1">The twelve stories, to read</h2>
+      <p class="prose">Everything people say in the town, with the answer, the amount and the source.</p>
+      <div id="all-stories"></div>
+      <h2>How to play</h2>
+      <p class="prose by-key">Walk with the arrow keys or WASD, and hold Shift to run. Drag to look around. Press E to talk, or simply click on a person or a place to walk there.</p>
+      <p class="prose by-touch">Tap a person or a place to walk there, or use the round pad. Drag to look around.</p>
+      <p class="prose">Voices reads the stories aloud with the voices of your own device. Calm keeps the camera and the street still.</p>
+    </section>
+  </main>
+
+  <p id="say" class="unseen" role="status"></p>
+
+  <footer class="wrap">
+    <p class="small prose">A learning game. Not tax, legal or investment advice. The rules are those in force in the United States on December 31, 2026, and each story links to the source it was checked against. The town, its people and their amounts are made up. Your progress stays on this device.</p>
+    <p class="small prose">A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../fund-tax-engine/">Next project: Fund Tax Engine</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>
