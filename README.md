@@ -49,7 +49,7 @@ The website of Nilesh K, a US tax professional: <https://nilesh48.github.io/>
 |---|---|
 | [Dollar Run](https://nilesh48.github.io/dollar-run/) | Three games: a 3D town with tax questions, a globe of world events, and a dollar that rolls through a business |
 
-Nilesh set the goal and decided three open tax questions. Claude, an AI system, wrote the code, the text and the tests.
+Nilesh set the goal and decided three open tax questions.
 Nilesh has not yet reviewed the finished projects.
 These are educational models. They are not tax, legal or investment advice.
 
