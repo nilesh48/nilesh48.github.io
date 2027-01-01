@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Take away AI. Is there still a startup boom? Research Desk</title>
+  <meta name="description" content="AI companies raise more than ever. Everyone else raised about the same in 2024 and 2025, and at most a fifth more in 2026.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Take away AI. Is there still a startup boom? Research Desk">
+  <meta property="og:description" content="AI companies raise more than ever. Everyone else raised about the same in 2024 and 2025, and at most a fifth more in 2026.">
+  <meta property="og:url" content="https://nilesh48.github.io/research-desk/startups.html">
+  <meta property="og:image" content="https://nilesh48.github.io/research-desk/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Research Desk. Seven money questions, with the sums.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <script src="folds.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="models.js" defer></script>
+  <script src="format.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="notes.js" defer></script>
+</head>
+<body data-note="startups">
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Research Desk</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover><ol>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> Split a fund's sale between its partners</a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> Find a price that works for both sides</a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> Sell a company and see who is repaid</a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> Five calculators for investments and tax</a></li>
+<li><a href="../research-desk/" aria-current="true"><b>Research Desk</b> Seven big money questions, answered</a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> Look up what a company paid in income tax</a></li>
+<li><a href="../second-look/"><b>Second Look</b> Correct an old portfolio and watch it change</a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> Find the mistake in a set of tax forms</a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> See which new tax rules may be about you</a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> See if a zone fund beats paying the tax now</a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> Work out what a small edge is worth</a></li>
+<li><a href="../dollar-run/"><b>Dollar Run</b> A game: you are one dollar in a coffee shop</a></li>
+</ol></div></nav>
+
+  <main id="main" tabindex="-1">
+    <header class="cover"><div class="wrap">
+      <p class="which">Startup funding. Note 7 of 7, January 1, 2027</p>
+      <h1>Take away AI. Is there still a startup boom?</h1>
+      <p class="lead">In plain words: the news says startups raise more money than ever. This note takes out the AI companies and counts what is left.</p>
+    </div></header>
+    <div class="wrap">
+    <nav class="tabs" aria-label="Notes">
+      <a href="./">All seven</a>
+      <a href="hormuz.html">Oil</a>
+      <a href="gas.html">Gas</a>
+      <a href="fed.html">Interest rates</a>
+      <a href="gold.html">Gold</a>
+      <a href="stocks.html">Stocks</a>
+      <a href="buyout.html">Buyout</a>
+      <a href="startups.html" aria-current="page">Startups</a>
+    </nav>
+
+    <section class="reply" aria-labelledby="answer">
+      <div>
+        <h2 class="over" id="answer">The short answer</h2>
+        <p class="headline">Not much of one. Outside AI, startups raised about $214 billion in 2024 and $214 to $229 billion in 2025.</p>
+        <p class="more">2026 is on course for $255 billion at most. AI companies raised about $490 billion in nine months, more than twice their total for all of 2025.</p>
+      </div>
+      <figure>
+        <figcaption>Money raised by startups worldwide, billions of dollars</figcaption>
+        <div class="chart" id="chart"></div>
+      </figure>
+    </section>
+
+    <section aria-labelledby="try">
+      <h2 id="try">Try it: what must a winner sell for?</h2>
+      <div class="desk">
+        <div class="asks">
+          <div class="field"><div class="ask"><label for="price">Value of the startup when you invest</label><output for="price" id="price-says"></output></div><input type="range" id="price" min="0.1" max="20" step="0.1" value="1" data-kind="billions" aria-describedby="price-hint"><p class="hint" id="price-hint">A startup worth $1 billion or more is called a unicorn.</p></div>
+<div class="field"><div class="ask"><label for="target">Return you want each year</label><output for="target" id="target-says"></output></div><input type="range" id="target" min="5" max="40" step="1" value="20" data-kind="percent" aria-describedby="target-hint"><p class="hint" id="target-hint">Venture funds aim high because most bets fail.</p></div>
+<div class="field"><div class="ask"><label for="years">Years until it is sold</label><output for="years" id="years-says"></output></div><input type="range" id="years" min="2" max="12" step="1" value="6" data-kind="years"></div>
+<div class="field"><div class="ask"><label for="odds">Chance that it works</label><output for="odds" id="odds-says"></output></div><input type="range" id="odds" min="5" max="100" step="5" value="30" data-kind="percent" aria-describedby="odds-hint"><p class="hint" id="odds-hint">If it fails, you get nothing.</p></div>
+          <p class="hint">New investors join later, so your share shrinks by 20% on the way.</p>
+          <p><button type="button" id="reset">Back to the first numbers</button></p>
+        </div>
+        <div class="answer" id="result" role="status"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Three reasons</h2>
+      <ol class="reasons">
+        <li><h3>A few companies take most of the money</h3><p>In the first quarter of 2026, four companies raised $188 billion: OpenAI, Anthropic, xAI and Waymo. That is more than 80% of what every startup outside AI raised in all of 2025.</p></li>
+        <li><h3>The rest grows slowly</h3><p>In the third quarter of 2026, startups outside AI raised $57 billion. A year before it was $52 billion. That is growth of about 10%, not a boom.</p></li>
+        <li><h3>Money is slow to come back</h3><p>US venture funds have taken in $202 billion more since 2022 than they paid back. 992 US startups are worth $1 billion or more on paper. Only a sale or a stock market listing turns paper into money. SpaceX listed in 2026, but enough other US startups are waiting to fill more than two full years of listings.</p></li>
+      </ol>
+    </section>
+    </div>
+
+    <section class="doubt"><div class="wrap">
+      <div>
+        <h2>The best case against</h2>
+        <p>The line between AI and the rest is fading. A health or robot company that uses AI is often counted as AI. If good companies simply move to the AI side of the list, the rest looks weaker than it is. And money has started to come back: April to June 2026 was the best quarter for sales and listings since 2021.</p>
+      </div>
+      <div>
+        <h2>This view is wrong if</h2>
+        <p><strong>startups outside AI raise more than $160 billion worldwide in the first half of 2027.</strong> In the first half of 2026 it was at most about $135 billion, so that would be a real jump. This needs the AI total from Crunchbase. If it gives only a minimum, the test stays open.</p>
+        <p class="when">Check it on July 10, 2027</p>
+      </div>
+    </div></section>
+
+    <div class="wrap">
+    <p class="links">High <a href="fed.html">interest rates</a> make investors choosy. The AI spending that lifts these startups also lifts the record profits in <a href="stocks.html">stocks</a>. See who gets the money when one is sold: <a href="../who-gets-paid-first/">Who gets paid first?</a></p>
+
+    <section class="deeper" id="deeper">
+      <div class="deeper-head"><div><h2>Go deeper</h2><p>The sums, the numbers and where each one comes from.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="method">
+        <summary><h2>How the numbers are worked out</h2><span>Every step, with an example</span></summary>
+        <div class="inside">
+<p><strong>2024 and 2025.</strong> Crunchbase's total minus its AI total: 328 − 114 = 214, and 425 − 211 = 214 billion dollars. In July 2026 Crunchbase had found more deals and raised the total for 2025 to $440 billion. If none of the new ones were in AI, the rest is 440 − 211 = 229 billion. The chart uses the first count.</p>
+<p><strong>2026.</strong> The total for nine months is $679 billion, with later corrections. AI took $242 billion in the first quarter, more than 70% of $205 billion in the second, and $102 billion in the third. So AI took at least about $488 billion, and the rest is at most about $192 billion. For a full year at the same pace: $255 billion.</p>
+<p><strong>The tool.</strong> Price × (1 + return) for each year, ÷ 80% of your share left, ÷ the chance that it works. At the start: $1 billion × 1.2⁶ ÷ 0.8 ÷ 0.3 = $12 billion.</p>
+<p>Claude, the AI system that wrote this text, is made by Anthropic, one of the four companies named above.</p>
+        </div>
+      </details>
+      <details class="fold" id="numbers">
+        <summary><h2>The numbers in the chart</h2><span>As a table</span></summary>
+        <div class="inside">
+<div class="scroll"><table><caption>Billions of dollars. In 2026 the AI figure is a minimum</caption><thead><tr><th scope="col">Year</th><th scope="col" class="n">AI</th><th scope="col" class="n">Outside AI</th><th scope="col" class="n">Total</th></tr></thead><tbody><tr><th scope="row">2024</th><td class="n">$114</td><td class="n">$214</td><td class="n">$328</td></tr><tr><th scope="row">2025</th><td class="n">$211</td><td class="n">$214</td><td class="n">$425</td></tr><tr><th scope="row">2026, nine months</th><td class="n">$488</td><td class="n">$192</td><td class="n">$679</td></tr></tbody></table></div>
+        </div>
+      </details>
+      <details class="fold" id="left-out">
+        <summary><h2>What this note leaves out</h2><span>What could change the answer</span></summary>
+        <div class="inside">
+          <ul class="left-out">
+            <li>Startups that sell for something between nothing and the target. Real results are spread out.</li>
+            <li>Later corrections. Crunchbase adds deals for months after a quarter ends.</li>
+            <li>Loans to startups, and money that big companies spend on their own AI.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="fold" id="sources">
+        <summary><h2>Sources</h2><span>Each number, with a link</span></summary>
+        <div class="inside">
+          <p class="small">Read between December 31, 2026 and January 1, 2027.</p>
+          <ul class="sources">
+          <li>Raised by startups worldwide in 2024: $328 billion. <a href="https://news.crunchbase.com/venture/funding-data-third-largest-year-2025/">Crunchbase News, January 2026</a></li>
+          <li>Of which AI companies: $114 billion. <a href="https://news.crunchbase.com/venture/funding-data-third-largest-year-2025/">Crunchbase News, January 2026</a></li>
+          <li>Raised by startups worldwide in 2025: $425 billion. <a href="https://news.crunchbase.com/venture/funding-data-third-largest-year-2025/">Crunchbase News, January 2026</a></li>
+          <li>Of which AI companies: $211 billion. <a href="https://news.crunchbase.com/venture/funding-data-third-largest-year-2025/">Crunchbase News, January 2026</a></li>
+          <li>Raised worldwide from January to September 2026: $679 billion. <a href="https://news.crunchbase.com/venture/q3-2026-global-startup-funding-ai-billion-dollar-rounds-exits-data/">Crunchbase News, October 5, 2026</a></li>
+          <li>AI companies, first quarter of 2026: $242 billion. <a href="https://news.crunchbase.com/venture/record-breaking-funding-ai-global-q1-2026/">Crunchbase News, April 1, 2026</a></li>
+          <li>All startups, second quarter of 2026. AI took more than 70% of it: $205 billion. <a href="https://news.crunchbase.com/venture/global-startup-exits-ipo-ma-soar-ai-q2-h1-2026/">Crunchbase News, July 2026</a></li>
+          <li>AI companies, third quarter of 2026: $102 billion. <a href="https://news.crunchbase.com/venture/q3-2026-global-startup-funding-ai-billion-dollar-rounds-exits-data/">Crunchbase News, October 5, 2026</a></li>
+          <li>All startups, third quarter of 2026: $159 billion. <a href="https://news.crunchbase.com/venture/q3-2026-global-startup-funding-ai-billion-dollar-rounds-exits-data/">Crunchbase News, October 5, 2026</a></li>
+          <li>All startups, third quarter of 2025. AI took 50% of it: $104 billion. <a href="https://news.crunchbase.com/venture/q3-2026-global-startup-funding-ai-billion-dollar-rounds-exits-data/">Crunchbase News, October 5, 2026</a></li>
+          <li>Raised by OpenAI, Anthropic, xAI and Waymo in the first quarter of 2026: $188 billion. <a href="https://news.crunchbase.com/venture/record-breaking-funding-ai-global-q1-2026/">Crunchbase News, April 1, 2026</a></li>
+          <li>Valued at $1 billion or more, together worth $5.7 trillion: 992 US startups. <a href="https://nvca.org/wp-content/uploads/2026/10/Q3-2026-PitchBook-NVCA-Venture-Monitor.pdf">PitchBook-NVCA Venture Monitor, third quarter of 2026</a></li>
+          <li>Paid into US venture funds since 2022 beyond what they paid out: $202 billion. <a href="https://nvca.org/wp-content/uploads/2026/10/Q3-2026-PitchBook-NVCA-Venture-Monitor.pdf">PitchBook-NVCA Venture Monitor, third quarter of 2026</a></li>
+          <li>The total for 2025 as counted in July 2026: $440 billion. <a href="https://news.crunchbase.com/venture/global-startup-exits-ipo-ma-soar-ai-q2-h1-2026/">Crunchbase News, July 2026</a></li>
+          <li>The second quarter of 2026 was the strongest for sales and listings since 2021. SpaceX listed. <a href="https://news.crunchbase.com/venture/global-startup-exits-ipo-ma-soar-ai-q2-h1-2026/">Crunchbase News, July 2026</a></li>
+          <li>US startups that should have listed by now: more than two full years of listings. <a href="https://nvca.org/wp-content/uploads/2026/10/Q3-2026-PitchBook-NVCA-Venture-Monitor.pdf">PitchBook-NVCA Venture Monitor, third quarter of 2026</a></li>
+          </ul>
+        </div>
+      </details>
+    </section>
+    <nav class="next" aria-label="Next note"><a href="hormuz.html"><span>Next: Geopolitics</span> What is the oil price saying about the Strait of Hormuz?</a></nav>
+    <p class="small">This is a study project, not investment, tax or legal advice. Do not buy or sell anything because of it.</p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../tax-disclosure-explorer/">Next project: Tax Disclosure Explorer</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>

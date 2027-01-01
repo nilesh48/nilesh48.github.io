@@ -93,7 +93,7 @@ article h2 a::after { content: "\00a0\2192"; font-weight: 500; }
 article:hover h2 a { text-decoration: underline; text-decoration-thickness: 3px; }
 article h2 a:focus-visible { outline: none; }
 article h2 a:focus-visible::before { outline: 3px solid var(--focus); outline-offset: -3px; }
-.edge h2 a:focus-visible::before, .dealt h2 a:focus-visible::before, .kept h2 a:focus-visible::before { outline-color: #ffffff; }
+.edge h2 a:focus-visible::before, .dealt h2 a:focus-visible::before, .kept h2 a:focus-visible::before, .desk h2 a:focus-visible::before { outline-color: #ffffff; }
 
 .question { font-size: 1.25rem; line-height: 1.35; font-weight: 600; text-wrap: pretty; }
 .plain { text-wrap: pretty; }
@@ -177,7 +177,30 @@ article h2 a:focus-visible::before { outline: 3px solid var(--focus); outline-of
 .coins .tax { fill: none; stroke: #ffffff; stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; opacity: 0.75; }
 .coins .rim { fill: none; stroke: #0b5c4b; stroke-width: 2.5; opacity: 0.35; }
 
-/* 5 to 9. Five smaller pieces */
+/* 5. Research Desk: blue is what happened, orange what a model says */
+
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 36px clamp(28px, 5vw, 80px);
+  align-items: center;
+  padding: clamp(40px, 6vw, 88px) var(--edge);
+  background: #14181c;
+  color: #ffffff;
+}
+.desk .words { display: grid; gap: 12px; align-content: start; max-width: 40em; }
+.desk .source { color: #b9c2ca; }
+.board { list-style: none; border-top: 1px solid #4a545d; }
+.board li { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.95fr); gap: 0 clamp(16px, 2.4vw, 36px); align-items: center; padding: 11px 0; border-bottom: 1px solid #39424a; }
+.board span { font-size: 0.9375rem; line-height: 1.3; color: #c4ccd3; }
+.board b { display: block; font-size: 1.1875rem; font-weight: 700; color: #ffffff; }
+.board strong { font-size: clamp(1.75rem, 2.7vw, 2.75rem); font-weight: 800; line-height: 1; letter-spacing: -0.04em; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.board svg { height: 52px; overflow: visible; }
+.board path { fill: none; stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.board path.fact { stroke: #4a9cf5; } .board path.model { stroke: #f47230; }
+.board rect.fact { fill: #4a9cf5; } .board rect.other { fill: #6d7881; }
+
+/* 6 to 10. Five smaller pieces */
 
 .five {
   display: grid;
@@ -212,7 +235,7 @@ article h2 a:focus-visible::before { outline: 3px solid var(--focus); outline-of
 .years .down { fill: var(--orange); } .years .up { fill: var(--blue); }
 .years .axis { stroke: var(--ink); stroke-width: 1.5; }
 
-/* 10. The 2% Edge */
+/* 11. The 2% Edge */
 
 .edge { background: #155a98; color: #ffffff; }
 .edge .source { color: #d5e4f2; }
@@ -225,7 +248,7 @@ article h2 a:focus-visible::before { outline: 3px solid var(--focus); outline-of
 .table .trail { fill: #f47230; opacity: 0.75; }
 .table .ball { fill: #f47230; }
 
-/* 11. Dollar Run. Each band is drawn by the game's own code, in the game's own colors. */
+/* 12. Dollar Run. One door to each game. */
 
 .game .words { padding: clamp(48px, 6vw, 92px) var(--edge) clamp(28px, 3.4vw, 48px); }
 .worlds { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -248,7 +271,7 @@ footer a { font-weight: 600; }
   .five article:nth-child(5) { grid-column: span 6; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 60px); }
   .five article:nth-child(5) svg { grid-row: 1 / span 4; margin: 0; }
   .wide text { font-size: 22px; }
-  .dealt, .layers { grid-template-columns: minmax(0, 1fr); }
+  .dealt, .layers, .desk { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Phones */
@@ -258,6 +281,9 @@ footer a { font-weight: 600; }
   .list li > a { display: block; padding: 4px 0; margin: -4px 0; }
   .drafts { display: block; }
   .intro, .fund .words, .edge .words, .kept .words, .game .words { grid-template-columns: minmax(0, 1fr); }
+  .board li { grid-template-columns: minmax(0, 1fr) 4.5rem auto; gap: 0 14px; }
+  .board strong { font-size: 1.625rem; }
+  .board svg { height: 40px; }
   .coins { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .coins li { grid-column: span 2; }
   .coins li:nth-child(4) { grid-column: 2 / span 2; }

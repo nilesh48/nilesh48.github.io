@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>What is the oil price saying about the Strait of Hormuz? Research Desk</title>
+  <meta name="description" content="At $88, oil has $17 to fall if calm returns and $33 to rise if the crisis does. Buyers seem to think the bigger move is less likely.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="What is the oil price saying about the Strait of Hormuz? Research Desk">
+  <meta property="og:description" content="At $88, oil has $17 to fall if calm returns and $33 to rise if the crisis does. Buyers seem to think the bigger move is less likely.">
+  <meta property="og:url" content="https://nilesh48.github.io/research-desk/hormuz.html">
+  <meta property="og:image" content="https://nilesh48.github.io/research-desk/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Research Desk. Seven money questions, with the sums.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <script src="folds.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="models.js" defer></script>
+  <script src="format.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="notes.js" defer></script>
+</head>
+<body data-note="hormuz">
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Research Desk</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover><ol>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> Split a fund's sale between its partners</a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> Find a price that works for both sides</a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> Sell a company and see who is repaid</a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> Five calculators for investments and tax</a></li>
+<li><a href="../research-desk/" aria-current="true"><b>Research Desk</b> Seven big money questions, answered</a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> Look up what a company paid in income tax</a></li>
+<li><a href="../second-look/"><b>Second Look</b> Correct an old portfolio and watch it change</a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> Find the mistake in a set of tax forms</a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> See which new tax rules may be about you</a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> See if a zone fund beats paying the tax now</a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> Work out what a small edge is worth</a></li>
+<li><a href="../dollar-run/"><b>Dollar Run</b> A game: you are one dollar in a coffee shop</a></li>
+</ol></div></nav>
+
+  <main id="main" tabindex="-1">
+    <header class="cover"><div class="wrap">
+      <p class="which">Geopolitics. Note 1 of 7, January 1, 2027</p>
+      <h1>What is the oil price saying about the Strait of Hormuz?</h1>
+      <p class="lead">In plain words: one fifth of the world's oil used to sail through one narrow strait. This note reads the oil price to see how much danger buyers still expect there.</p>
+    </div></header>
+    <div class="wrap">
+    <nav class="tabs" aria-label="Notes">
+      <a href="./">All seven</a>
+      <a href="hormuz.html" aria-current="page">Oil</a>
+      <a href="gas.html">Gas</a>
+      <a href="fed.html">Interest rates</a>
+      <a href="gold.html">Gold</a>
+      <a href="stocks.html">Stocks</a>
+      <a href="buyout.html">Buyout</a>
+      <a href="startups.html">Startups</a>
+    </nav>
+
+    <section class="reply" aria-labelledby="answer">
+      <div>
+        <h2 class="over" id="answer">The short answer</h2>
+        <p class="headline">At $88 a barrel, the price is about a third of the way from calm to crisis.</p>
+        <p class="more">If the strait opens, oil could fall about $17. If the crisis returns in full, it could rise about $33. The possible rise is bigger, but buyers seem to think it is less likely.</p>
+      </div>
+      <figure>
+        <figcaption>Oil price in 2026, dollars a barrel</figcaption>
+        <div class="chart" id="chart"></div>
+      </figure>
+    </section>
+
+    <section aria-labelledby="try">
+      <h2 id="try">Try it: what do you expect by summer?</h2>
+      <div class="desk">
+        <div class="asks">
+          <div class="field"><div class="ask"><label for="open">The strait opens</label><output for="open" id="open-says"></output></div><input type="range" id="open" min="0" max="100" step="5" value="35" data-kind="percent" aria-describedby="open-hint"><p class="hint" id="open-hint">Oil goes to $71, the average in the two cheapest weeks since the war began.</p></div>
+<div class="field"><div class="ask"><label for="attack">The crisis returns in full</label><output for="attack" id="attack-says"></output></div><input type="range" id="attack" min="0" max="100" step="5" value="15" data-kind="percent" aria-describedby="attack-hint"><p class="hint" id="attack-hint">Oil goes to $121, the average in April and October, the two most expensive months.</p></div>
+          <p class="hint">The rest is the chance that nothing changes, with oil at $92, its December average.</p>
+          <p><button type="button" id="reset">Back to the first numbers</button></p>
+        </div>
+        <div class="answer" id="result" role="status"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Three reasons</h2>
+      <ol class="reasons">
+        <li><h3>2026 showed both prices</h3><p>Before the war, oil cost $71. In the two cheapest weeks after the June agreement, when a few ships were still hit, it cost $71, almost the same. In April and October, the two most expensive months, it averaged $121.</p></li>
+        <li><h3>Today's price sits between them</h3><p>$88 is 34% of the way up. Buyers are paying for a long, uneasy middle: not peace, and not the worst.</p></li>
+        <li><h3>Supply is better, but not safe</h3><p>In May, 10.9 million barrels a day of Middle East production was held back. In October it was 1.8 million, but in November it rose again to 3.2 million. Ships are still being attacked: at least eight oil tankers were hit in one day in December.</p></li>
+      </ol>
+    </section>
+    </div>
+
+    <section class="doubt"><div class="wrap">
+      <div>
+        <h2>The best case against</h2>
+        <p>Oil may fall even if the strait stays dangerous. The world used 2.3 million fewer barrels a day in 2026, and stores are filling again. The US energy agency expects an average of $85 in 2027 and $77 by the end of the year.</p>
+      </div>
+      <div>
+        <h2>This view is wrong if</h2>
+        <p><strong>from January to June 2027, oil's lowest day is further below $88 than its highest day is above it.</strong> Then the bigger risk was down, and this note looked the wrong way.</p>
+        <p class="when">Check it on July 1, 2027</p>
+      </div>
+    </div></section>
+
+    <div class="wrap">
+    <p class="links">Expensive oil lifts prices in the shops, and that is a problem for the central bank: see <a href="fed.html">interest rates</a>. The same blocked strait also cut off a fifth of the gas that travels by ship: see <a href="gas.html">gas</a>.</p>
+
+    <section class="deeper" id="deeper">
+      <div class="deeper-head"><div><h2>Go deeper</h2><p>The sums, the numbers and where each one comes from.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="method">
+        <summary><h2>How the numbers are worked out</h2><span>Every step, with an example</span></summary>
+        <div class="inside">
+<p><strong>Three prices.</strong> "Calm" is the average of the daily Brent price from June 24 to July 8, 2026. "Crisis" is the average of April and October. "As now" is the December average. These are prices, not descriptions of the strait: some ships were attacked in the calm weeks too, and attacks went on through the summer.</p>
+<p><strong>The reading.</strong> (today − calm) ÷ (crisis − calm) = ($88 − $71) ÷ ($121 − $71) = about 34%. It is a place on a line between two prices, not a measured chance.</p>
+<p><strong>The tool.</strong> Each price times its chance, added up. A barrel holds 42 gallons, so $10 on a barrel is about 24 cents on a gallon. Gasoline is 2.895% of the US price index, so the effect on yearly inflation is the change at the pump, divided by $2.89 (its price in December 2025), times that weight.</p>
+        </div>
+      </details>
+      <details class="fold" id="numbers">
+        <summary><h2>The numbers in the chart</h2><span>As a table</span></summary>
+        <div class="inside">
+<div class="scroll"><table><caption>Brent oil, dollars a barrel</caption><thead><tr><th scope="col">Month</th><th scope="col" class="n">Average</th><th scope="col" class="n">Lowest day</th><th scope="col" class="n">Highest day</th></tr></thead><tbody><tr><th scope="row">January 2026</th><td class="n">$66.60</td><td class="n">$61.08</td><td class="n">$72.25</td></tr><tr><th scope="row">February 2026</th><td class="n">$70.89</td><td class="n">$67.72</td><td class="n">$73.17</td></tr><tr><th scope="row">March 2026</th><td class="n">$103.13</td><td class="n">$77.24</td><td class="n">$126.69</td></tr><tr><th scope="row">April 2026</th><td class="n">$117.29</td><td class="n">$98.63</td><td class="n">$138.21</td></tr><tr><th scope="row">May 2026</th><td class="n">$107.14</td><td class="n">$92.88</td><td class="n">$118.26</td></tr><tr><th scope="row">June 2026</th><td class="n">$85.40</td><td class="n">$70.16</td><td class="n">$101.69</td></tr><tr><th scope="row">July 2026</th><td class="n">$83.76</td><td class="n">$68.53</td><td class="n">$105.32</td></tr><tr><th scope="row">August 2026</th><td class="n">$91.08</td><td class="n">$86.47</td><td class="n">$96.92</td></tr><tr><th scope="row">September 2026</th><td class="n">$114.16</td><td class="n">$96.02</td><td class="n">$130.80</td></tr><tr><th scope="row">October 2026</th><td class="n">$123.93</td><td class="n">$114.82</td><td class="n">$135.51</td></tr><tr><th scope="row">November 2026</th><td class="n">$95.66</td><td class="n">$90.16</td><td class="n">$107.39</td></tr><tr><th scope="row">December 2026</th><td class="n">$92.29</td><td class="n">$83.33</td><td class="n">$101.81</td></tr></tbody></table></div>
+        </div>
+      </details>
+      <details class="fold" id="left-out">
+        <summary><h2>What this note leaves out</h2><span>What could change the answer</span></summary>
+        <div class="inside">
+          <ul class="left-out">
+            <li>Prices for oil delivered in later months, which show what traders pay today for next year.</li>
+            <li>Weather, new wells, decisions by oil-producing countries, and taxes at the pump.</li>
+            <li>The effect of oil on plane tickets, food and other prices. The inflation figure counts gasoline only.</li>
+            <li>The war has cost many lives. This note is only about the oil price.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="fold" id="sources">
+        <summary><h2>Sources</h2><span>Each number, with a link</span></summary>
+        <div class="inside">
+          <p class="small">Read between December 31, 2026 and January 1, 2027.</p>
+          <ul class="sources">
+          <li>Dates of the war, the agreement of June 17, its end on July 8, the fighting from September 5, and attacks on ships. <a href="https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis">Wikipedia, 2026 Strait of Hormuz crisis</a></li>
+          <li>Oil through the strait in 2024: 20 million barrels a day. <a href="https://www.eia.gov/todayinenergy/detail.php?id=65504">US Energy Information Administration, June 16, 2025</a></li>
+          <li>Middle East oil production held back in October 2026: 1.8 million barrels a day. <a href="https://www.eia.gov/outlooks/steo/report/global_oil.php">EIA Short-Term Energy Outlook, December 8, 2026</a></li>
+          <li>The same in November 2026: 3.2 million barrels a day. <a href="https://www.eia.gov/outlooks/steo/report/global_oil.php">EIA Short-Term Energy Outlook, December 8, 2026</a></li>
+          <li>The same at its highest, in May 2026: 10.9 million barrels a day. <a href="https://www.eia.gov/outlooks/steo/report/global_oil.php">EIA Short-Term Energy Outlook, December 8, 2026</a></li>
+          <li>EIA forecast of the average Brent price in 2027: $85 a barrel. <a href="https://www.eia.gov/outlooks/steo/">EIA Short-Term Energy Outlook, December 8, 2026</a></li>
+          <li>Change in world oil demand in 2026: −2.3 million barrels a day. <a href="https://www.eia.gov/outlooks/steo/">EIA Short-Term Energy Outlook, December 8, 2026</a></li>
+          <li>Weight of gasoline, December 2025: 2.895 percent of the consumer price index. <a href="https://www.bls.gov/cpi/factsheets/motor-fuel.htm">US Bureau of Labor Statistics, motor fuel fact sheet</a></li>
+          <li>At least eight oil tankers were hit within 24 hours on December 16 and 17, 2026. <a href="https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis">Wikipedia, 2026 Strait of Hormuz crisis</a></li>
+          <li>Brent oil, daily. US Energy Information Administration. <a href="https://fred.stlouisfed.org/series/DCOILBRENTEU">FRED, series DCOILBRENTEU</a></li>
+          <li>Regular gasoline, weekly. US Energy Information Administration. <a href="https://fred.stlouisfed.org/series/GASREGW">FRED, series GASREGW</a></li>
+          </ul>
+        </div>
+      </details>
+    </section>
+    <nav class="next" aria-label="Next note"><a href="gas.html"><span>Next: Commodities</span> Why does Europe pay almost ten times more for natural gas?</a></nav>
+    <p class="small">This is a study project, not investment, tax or legal advice. Do not buy or sell anything because of it.</p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../tax-disclosure-explorer/">Next project: Tax Disclosure Explorer</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>

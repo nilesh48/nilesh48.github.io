@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Are US stocks cheap, or are profits too high? Research Desk</title>
+  <meta name="description" content="Stocks look cheap only if companies keep earning a record share of every sale.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Are US stocks cheap, or are profits too high? Research Desk">
+  <meta property="og:description" content="Stocks look cheap only if companies keep earning a record share of every sale.">
+  <meta property="og:url" content="https://nilesh48.github.io/research-desk/stocks.html">
+  <meta property="og:image" content="https://nilesh48.github.io/research-desk/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Research Desk. Seven money questions, with the sums.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <script src="folds.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="models.js" defer></script>
+  <script src="format.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="notes.js" defer></script>
+</head>
+<body data-note="stocks">
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Research Desk</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover><ol>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> Split a fund's sale between its partners</a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> Find a price that works for both sides</a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> Sell a company and see who is repaid</a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> Five calculators for investments and tax</a></li>
+<li><a href="../research-desk/" aria-current="true"><b>Research Desk</b> Seven big money questions, answered</a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> Look up what a company paid in income tax</a></li>
+<li><a href="../second-look/"><b>Second Look</b> Correct an old portfolio and watch it change</a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> Find the mistake in a set of tax forms</a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> See which new tax rules may be about you</a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> See if a zone fund beats paying the tax now</a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> Work out what a small edge is worth</a></li>
+<li><a href="../dollar-run/"><b>Dollar Run</b> A game: you are one dollar in a coffee shop</a></li>
+</ol></div></nav>
+
+  <main id="main" tabindex="-1">
+    <header class="cover"><div class="wrap">
+      <p class="which">Markets. Note 5 of 7, January 1, 2027</p>
+      <h1>Are US stocks cheap, or are profits too high?</h1>
+      <p class="lead">In plain words: people compare a stock's price with the profit behind it. If the profit is unusually high, the price looks cheaper than it is.</p>
+    </div></header>
+    <div class="wrap">
+    <nav class="tabs" aria-label="Notes">
+      <a href="./">All seven</a>
+      <a href="hormuz.html">Oil</a>
+      <a href="gas.html">Gas</a>
+      <a href="fed.html">Interest rates</a>
+      <a href="gold.html">Gold</a>
+      <a href="stocks.html" aria-current="page">Stocks</a>
+      <a href="buyout.html">Buyout</a>
+      <a href="startups.html">Startups</a>
+    </nav>
+
+    <section class="reply" aria-labelledby="answer">
+      <div>
+        <h2 class="over" id="answer">The short answer</h2>
+        <p class="headline">They look cheap only if record profits last. The S&amp;P&nbsp;500 costs about 17 times next year's expected profit.</p>
+        <p class="more">If companies kept their usual share of each sale, the same price would be 25 times profit. That is not cheap.</p>
+      </div>
+      <figure>
+        <figcaption>Company profits after tax, as a share of the US economy</figcaption>
+        <div class="chart" id="chart"></div>
+      </figure>
+    </section>
+
+    <section aria-labelledby="try">
+      <h2 id="try">Try it: what are 500 big companies worth?</h2>
+      <div class="desk">
+        <div class="asks">
+          <div class="field"><div class="ask"><label for="margin">Profit kept from each $100 of sales</label><output for="margin" id="margin-says"></output></div><input type="range" id="margin" min="8" max="18" step="0.1" value="16.4" data-kind="money2" aria-describedby="margin-hint"><p class="hint" id="margin-hint">$16.40 is expected for 2027. The ten-year average is $11.30.</p></div>
+<div class="field"><div class="ask"><label for="multiple">Price paid for $1 of profit</label><output for="multiple" id="multiple-says"></output></div><input type="range" id="multiple" min="10" max="28" step="0.1" value="17.3" data-kind="money2" aria-describedby="multiple-hint"><p class="hint" id="multiple-hint">17.3 now. The ten-year average is 19.1.</p></div>
+          <p class="hint">The result is a level for the S&amp;P&nbsp;500 index. It is a sum, not a forecast.</p>
+          <p><button type="button" id="reset">Back to the first numbers</button></p>
+        </div>
+        <div class="answer" id="result" role="status"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Three reasons</h2>
+      <ol class="reasons">
+        <li><h3>The price is not the strange part</h3><p>Buyers pay 17.3 times expected profit. The ten-year average is 19.1, and in January 2026 it was 22.2. In 2026 profits grew about 34%, while the index rose only 7%.</p></li>
+        <li><h3>The profit is the strange part</h3><p>Analysts expect big companies to keep 16.4 cents of each dollar of sales in 2027. The ten-year average is 11.3. Government figures agree: profits are 13.4% of the economy, the most since records began in 1947. The average is 7.5%.</p></li>
+        <li><h3>The growth leans on two companies</h3><p>Analysts expect profits to grow 16.4% in 2027. Without Nvidia and Micron, that is 9.5%. History gives little comfort: a year after growth of 20% or more, profits grew 16% or more in 18 of 57 cases. That is better than usual, but still less than one in three.</p></li>
+      </ol>
+    </section>
+    </div>
+
+    <section class="doubt"><div class="wrap">
+      <div>
+        <h2>The best case against</h2>
+        <p>Profit margins have been rising for decades. Software and chips keep more of each dollar than factories do, so the old average may never come back. If margins hold and buyers pay the usual 19.1 again, the index would be near 8,110, 11% higher.</p>
+      </div>
+      <div>
+        <h2>This view is wrong if</h2>
+        <p><strong>on June 30, 2027 analysts still expect big companies to keep 16 cents or more of each dollar of sales in 2027.</strong> Then the record margins survived half a year of high interest rates.</p>
+        <p class="when">Check it on June 30, 2027</p>
+      </div>
+    </div></section>
+
+    <div class="wrap">
+    <p class="links">Safe 10-year bonds now pay 5.1%, close to the 5.8% that stocks earn: see <a href="fed.html">interest rates</a>. Much of the profit growth comes from AI: see <a href="startups.html">startups</a>.</p>
+
+    <section class="deeper" id="deeper">
+      <div class="deeper-head"><div><h2>Go deeper</h2><p>The sums, the numbers and where each one comes from.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="method">
+        <summary><h2>How the numbers are worked out</h2><span>Every step, with an example</span></summary>
+        <div class="inside">
+<p><strong>Profit.</strong> On December 10, 2026 the index was at 7,046.57 and cost 16.6 times the next 12 months' expected profit. So the profit behind one index share was about $424.</p>
+<p><strong>Sales.</strong> With 16.4% kept as profit, sales are about $2,588 for each index share. This uses the 2027 margin for the next 12 months, which are nearly the same period.</p>
+<p><strong>The two prices.</strong> 7,331 ÷ $424 = 17.3. With 11.3% kept as profit, the same index level is 25 times profit.</p>
+<p><strong>The history.</strong> 57 quarters since 1947 had profit growth of 20% or more over a year. One year later growth was 16% or more in 18 of them, or 32%. For all quarters it is 25%. Profits had fallen in 9 of them. Many of these quarters follow each other, so they are not 57 separate tests. Profits grew 23% in the year to the latest quarter. These are all US companies, not only the 500.</p>
+        </div>
+      </details>
+      <details class="fold" id="numbers">
+        <summary><h2>The numbers in the chart</h2><span>As a table</span></summary>
+        <div class="inside">
+<div class="scroll"><table><caption>Every fifth year, then every year from 2016</caption><thead><tr><th scope="col">Third quarter of</th><th scope="col" class="n">Profits, share of the economy</th></tr></thead><tbody><tr><th scope="row">1950</th><td class="n">9.3%</td></tr><tr><th scope="row">1955</th><td class="n">6.9%</td></tr><tr><th scope="row">1960</th><td class="n">5.7%</td></tr><tr><th scope="row">1965</th><td class="n">7.1%</td></tr><tr><th scope="row">1970</th><td class="n">5.2%</td></tr><tr><th scope="row">1975</th><td class="n">6.8%</td></tr><tr><th scope="row">1980</th><td class="n">7.1%</td></tr><tr><th scope="row">1985</th><td class="n">4.7%</td></tr><tr><th scope="row">1990</th><td class="n">4.8%</td></tr><tr><th scope="row">1995</th><td class="n">6.6%</td></tr><tr><th scope="row">2000</th><td class="n">5.4%</td></tr><tr><th scope="row">2005</th><td class="n">10.2%</td></tr><tr><th scope="row">2010</th><td class="n">10.9%</td></tr><tr><th scope="row">2015</th><td class="n">10.0%</td></tr><tr><th scope="row">2016</th><td class="n">9.8%</td></tr><tr><th scope="row">2017</th><td class="n">10.5%</td></tr><tr><th scope="row">2018</th><td class="n">9.7%</td></tr><tr><th scope="row">2019</th><td class="n">9.6%</td></tr><tr><th scope="row">2020</th><td class="n">11.8%</td></tr><tr><th scope="row">2021</th><td class="n">12.4%</td></tr><tr><th scope="row">2022</th><td class="n">11.7%</td></tr><tr><th scope="row">2023</th><td class="n">11.5%</td></tr><tr><th scope="row">2024</th><td class="n">11.4%</td></tr><tr><th scope="row">2025</th><td class="n">11.5%</td></tr><tr><th scope="row">2026</th><td class="n">13.4%</td></tr></tbody></table></div>
+        </div>
+      </details>
+      <details class="fold" id="left-out">
+        <summary><h2>What this note leaves out</h2><span>What could change the answer</span></summary>
+        <div class="inside">
+          <ul class="left-out">
+            <li>Taxes, buybacks and debt, which also change profit per share.</li>
+            <li>Large one-time gains on investments in 2026, which made the year's profits look better.</li>
+            <li>What single companies are worth. An index hides big differences.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="fold" id="sources">
+        <summary><h2>Sources</h2><span>Each number, with a link</span></summary>
+        <div class="inside">
+          <p class="small">Read between December 31, 2026 and January 1, 2027.</p>
+          <ul class="sources">
+          <li>S&amp;P 500 at the close on December 30, 2026: 7,331.44 points. <a href="https://fred.stlouisfed.org/series/SP500">S&P Dow Jones Indices, through FRED</a></li>
+          <li>S&amp;P 500 at the close on December 31, 2025: 6,845.5 points. <a href="https://fred.stlouisfed.org/series/SP500">S&P Dow Jones Indices, through FRED</a></li>
+          <li>S&amp;P 500 at the close on December 10, 2026: 7,046.57 points. <a href="https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121126.pdf">FactSet Earnings Insight, December 11, 2026</a></li>
+          <li>Price for one dollar of the next 12 months' expected profit that day: 16.6 times. <a href="https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121126.pdf">FactSet Earnings Insight, December 11, 2026</a></li>
+          <li>Ten-year average of the same: 19.1 times. <a href="https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121126.pdf">FactSet Earnings Insight, December 11, 2026</a></li>
+          <li>The same in the middle of January 2026: 22.2 times. <a href="https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_011626.pdf">FactSet Earnings Insight, January 16, 2026</a></li>
+          <li>Profit margin analysts expect for 2027, the highest since records began in 2008: 16.4 cents of each dollar of sales. <a href="https://insight.factset.com/sp-500-cy-2027-earnings-preview-analysts-expect-earnings-growth-of-16.4">FactSet, December 18, 2026</a></li>
+          <li>Ten-year average profit margin: 11.3 cents of each dollar of sales. <a href="https://insight.factset.com/sp-500-cy-2027-earnings-preview-analysts-expect-earnings-growth-of-16.4">FactSet, December 18, 2026</a></li>
+          <li>Profit growth analysts expect in 2027: 16.4%. <a href="https://insight.factset.com/sp-500-cy-2027-earnings-preview-analysts-expect-earnings-growth-of-16.4">FactSet, December 18, 2026</a></li>
+          <li>The same without Nvidia and Micron: 9.5%. <a href="https://insight.factset.com/sp-500-cy-2027-earnings-preview-analysts-expect-earnings-growth-of-16.4">FactSet, December 18, 2026</a></li>
+          <li>Profit growth in 2026, estimated: 34.4%. <a href="https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121126.pdf">FactSet Earnings Insight, December 11, 2026</a></li>
+          <li>Company profits after tax, quarterly. US Bureau of Economic Analysis. <a href="https://fred.stlouisfed.org/series/CP">FRED, series CP</a></li>
+          <li>Gross domestic product, quarterly. US Bureau of Economic Analysis. <a href="https://fred.stlouisfed.org/series/GDP">FRED, series GDP</a></li>
+          <li>10-year Treasury yield, daily. Federal Reserve. <a href="https://fred.stlouisfed.org/series/DGS10">FRED, series DGS10</a></li>
+          </ul>
+        </div>
+      </details>
+    </section>
+    <nav class="next" aria-label="Next note"><a href="buyout.html"><span>Next: Private equity</span> Can the biggest buyout ever pay off?</a></nav>
+    <p class="small">This is a study project, not investment, tax or legal advice. Do not buy or sell anything because of it.</p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../tax-disclosure-explorer/">Next project: Tax Disclosure Explorer</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>

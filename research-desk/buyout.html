@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Can the biggest buyout ever pay off? Research Desk</title>
+  <meta name="description" content="A group paid $55 billion for Electronic Arts, the maker of The Sims. To earn 20% a year, its profit must grow about 15% every year.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Can the biggest buyout ever pay off? Research Desk">
+  <meta property="og:description" content="A group paid $55 billion for Electronic Arts, the maker of The Sims. To earn 20% a year, its profit must grow about 15% every year.">
+  <meta property="og:url" content="https://nilesh48.github.io/research-desk/buyout.html">
+  <meta property="og:image" content="https://nilesh48.github.io/research-desk/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Research Desk. Seven money questions, with the sums.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <script src="folds.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="models.js" defer></script>
+  <script src="format.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="notes.js" defer></script>
+</head>
+<body data-note="buyout">
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Research Desk</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover><ol>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> Split a fund's sale between its partners</a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> Find a price that works for both sides</a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> Sell a company and see who is repaid</a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> Five calculators for investments and tax</a></li>
+<li><a href="../research-desk/" aria-current="true"><b>Research Desk</b> Seven big money questions, answered</a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> Look up what a company paid in income tax</a></li>
+<li><a href="../second-look/"><b>Second Look</b> Correct an old portfolio and watch it change</a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> Find the mistake in a set of tax forms</a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> See which new tax rules may be about you</a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> See if a zone fund beats paying the tax now</a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> Work out what a small edge is worth</a></li>
+<li><a href="../dollar-run/"><b>Dollar Run</b> A game: you are one dollar in a coffee shop</a></li>
+</ol></div></nav>
+
+  <main id="main" tabindex="-1">
+    <header class="cover"><div class="wrap">
+      <p class="which">Private equity. Note 6 of 7, January 1, 2027</p>
+      <h1>Can the biggest buyout ever pay off?</h1>
+      <p class="lead">In plain words: investors bought Electronic Arts, the company behind The Sims and the soccer game once called FIFA, partly with $18 billion of loans. This note works out what has to go right for them.</p>
+    </div></header>
+    <div class="wrap">
+    <nav class="tabs" aria-label="Notes">
+      <a href="./">All seven</a>
+      <a href="hormuz.html">Oil</a>
+      <a href="gas.html">Gas</a>
+      <a href="fed.html">Interest rates</a>
+      <a href="gold.html">Gold</a>
+      <a href="stocks.html">Stocks</a>
+      <a href="buyout.html" aria-current="page">Buyout</a>
+      <a href="startups.html">Startups</a>
+    </nav>
+
+    <section class="reply" aria-labelledby="answer">
+      <div>
+        <h2 class="over" id="answer">The short answer</h2>
+        <p class="headline">Not easily. If profit grows 4% a year and all the extra profit shown to lenders becomes real, the owners earn about 7.8% a year.</p>
+        <p class="more">The company's own riskiest bonds pay 8.75%. Owners take more risk than lenders, so they should earn more, not less. A return of 20% needs profit to grow about 15% every year.</p>
+      </div>
+      <figure>
+        <figcaption>What the owners earn a year, for each rate of profit growth</figcaption>
+        <div class="chart" id="chart"></div>
+      </figure>
+    </section>
+
+    <section aria-labelledby="try">
+      <h2 id="try">Try it: be the buyer</h2>
+      <div class="desk">
+        <div class="asks">
+          <div class="field"><div class="ask"><label for="growth">Profit grows each year by</label><output for="growth" id="growth-says"></output></div><input type="range" id="growth" min="0" max="20" step="0.5" value="4" data-kind="percent1" aria-describedby="growth-hint"><p class="hint" id="growth-hint">A choice, not a forecast.</p></div>
+<div class="field"><div class="ask"><label for="savings">Extra yearly profit shown to lenders</label><output for="savings" id="savings-says"></output></div><input type="range" id="savings" min="0" max="1.5" step="0.1" value="0.7" data-kind="billions" aria-describedby="savings-hint"><p class="hint" id="savings-hint">About $0.4 billion of savings still to come, and $0.3 billion of other additions.</p></div>
+<div class="field"><div class="ask"><label for="multiple">Price at the sale, for $1 of profit</label><output for="multiple" id="multiple-says"></output></div><input type="range" id="multiple" min="10" max="25" step="0.1" value="16.2" data-kind="money2" aria-describedby="multiple-hint"><p class="hint" id="multiple-hint">16.2 is what the buyers paid, extras included.</p></div>
+<div class="field"><div class="ask"><label for="years">Years until the sale</label><output for="years" id="years-says"></output></div><input type="range" id="years" min="3" max="7" step="1" value="5" data-kind="years" aria-describedby="years-hint"><p class="hint" id="years-hint">Five is common.</p></div>
+<label class="check"><input type="checkbox" id="stock" checked> <span>Count pay in shares as a real cost</span></label>
+          <p class="hint">The loans, their interest rates, the tax limit and the equipment costs stay as they were at the start.</p>
+          <p><button type="button" id="reset">Back to the first numbers</button></p>
+        </div>
+        <div class="answer" id="result" role="status"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Three reasons</h2>
+      <ol class="reasons">
+        <li><h3>The price is higher than it looks</h3><p>Lenders were shown a profit of $3.4 billion, which makes $55 billion about 16 times profit. Without savings and other extras still to come it is 20 times. If you also count the pay that staff get in shares, it is 27 times.</p></li>
+        <li><h3>The loans take the biggest bite</h3><p>In the first year the company earns about $3.2 billion. Interest takes $1.3 billion, staff shares $0.7 billion, tax and equipment $0.6 billion. About $0.6 billion is left to repay $17.8 billion of loans.</p></li>
+        <li><h3>A tax limit makes it worse</h3><p>US law lets a company deduct interest only up to 30% of its profit before interest and wear. In the first year about $560 million of interest is over that limit. It adds about $140 million to the tax bill.</p></li>
+      </ol>
+    </section>
+    </div>
+
+    <section class="doubt"><div class="wrap">
+      <div>
+        <h2>The best case against</h2>
+        <p>The main owner may not need a quick profit. Saudi Arabia's Public Investment Fund holds about 93% and can wait for decades. It may also want a leading place in games for reasons that no return figure shows. And sales are growing: players spent 9% more in the last year.</p>
+      </div>
+      <div>
+        <h2>This view is wrong if</h2>
+        <p><strong>by the end of 2028 a stake is sold at a price that values the owners' shares at $50 billion or more.</strong> That would mean at least 15% a year so far, and about $66 billion for the whole company with its loans. If no stake is sold, this stays open.</p>
+        <p class="when">Check it on December 31, 2028</p>
+      </div>
+    </div></section>
+
+    <div class="wrap">
+    <p class="links">Every extra point of interest makes a deal like this harder: see <a href="fed.html">interest rates</a>. The same sums, for a deal you design yourself, are in the <a href="../deal-table/">Deal Table</a>.</p>
+
+    <section class="deeper" id="deeper">
+      <div class="deeper-head"><div><h2>Go deeper</h2><p>The sums, the numbers and where each one comes from.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="method">
+        <summary><h2>How the numbers are worked out</h2><span>Every step, with an example</span></summary>
+        <div class="inside">
+<p><strong>The start.</strong> $36 billion from the owners and $17.8 billion of loans. The average interest rate is 7.3%, from the seven loans below.</p>
+<div class="scroll"><table><caption>The loans</caption><thead><tr><th scope="col">Loan</th><th scope="col" class="n">$ billion</th><th scope="col" class="n">Interest a year</th></tr></thead><tbody><tr><th scope="row">Bank loan, three years</th><td class="n">2.17</td><td class="n">6.60%</td></tr><tr><th scope="row">Bank loan, five years</th><td class="n">1.08</td><td class="n">6.85%</td></tr><tr><th scope="row">Loan, seven years</th><td class="n">6.12</td><td class="n">7.60%</td></tr><tr><th scope="row">Loan in euros, seven years</th><td class="n">1.85</td><td class="n">6.37%</td></tr><tr><th scope="row">Secured bonds</th><td class="n">2.88</td><td class="n">7.25%</td></tr><tr><th scope="row">Secured bonds in euros</th><td class="n">1.16</td><td class="n">6.25%</td></tr><tr><th scope="row">Unsecured bonds</th><td class="n">2.50</td><td class="n">8.75%</td></tr></tbody></table></div>
+<p><strong>Each year.</strong> Profit before interest, tax and wear grows from $2.7 billion. The extra $0.7 billion is added, half of it in the first year. Then interest, pay in shares, tax at 24.8% and $0.23 billion of equipment come off. All that is left repays loans.</p>
+<p><strong>The sale.</strong> After five years the company is sold for 16.2 times profit: about $65 billion. After repaying $12 billion of loans, the owners have $52 billion, 1.5 times their money.</p>
+<p><strong>Other answers.</strong> If none of the extra profit comes and the next buyer still pays 16.2 times, the return is 1.1%. If that buyer pays 20.4 times, as this one did without the extras, it is 7.5%. With only the $0.4 billion of savings it is 5.1%. If pay in shares costs nothing, it is 9.1%. With growth of 12% it is 17%.</p>
+        </div>
+      </details>
+      <details class="fold" id="numbers">
+        <summary><h2>The numbers in the chart</h2><span>As a table</span></summary>
+        <div class="inside">
+<div class="scroll"><table><caption>The first example, year by year, in billions of dollars</caption><thead><tr><th scope="col">Year</th><th scope="col" class="n">Profit</th><th scope="col" class="n">Interest</th><th scope="col" class="n">Staff shares</th><th scope="col" class="n">Tax</th><th scope="col" class="n">Equipment</th><th scope="col" class="n">Left</th><th scope="col" class="n">Loans at the end</th></tr></thead><tbody><tr><th scope="row">1</th><td class="n">3.16</td><td class="n">1.30</td><td class="n">0.68</td><td class="n">0.35</td><td class="n">0.23</td><td class="n">0.60</td><td class="n">17.16</td></tr><tr><th scope="row">2</th><td class="n">3.62</td><td class="n">1.26</td><td class="n">0.71</td><td class="n">0.43</td><td class="n">0.23</td><td class="n">1.00</td><td class="n">16.16</td></tr><tr><th scope="row">3</th><td class="n">3.74</td><td class="n">1.18</td><td class="n">0.74</td><td class="n">0.44</td><td class="n">0.23</td><td class="n">1.15</td><td class="n">15.01</td></tr><tr><th scope="row">4</th><td class="n">3.86</td><td class="n">1.10</td><td class="n">0.77</td><td class="n">0.46</td><td class="n">0.23</td><td class="n">1.31</td><td class="n">13.71</td></tr><tr><th scope="row">5</th><td class="n">3.98</td><td class="n">1.00</td><td class="n">0.80</td><td class="n">0.47</td><td class="n">0.23</td><td class="n">1.48</td><td class="n">12.23</td></tr></tbody></table></div>
+        </div>
+      </details>
+      <details class="fold" id="left-out">
+        <summary><h2>What this note leaves out</h2><span>What could change the answer</span></summary>
+        <div class="inside">
+          <ul class="left-out">
+            <li>The real plan of the owners, which is not public. This uses only published figures.</li>
+            <li>Fees to banks and advisers, and cash the company held.</li>
+            <li>How pay in shares works now that the company is private. The tool counts it as a cost, and you can switch that off.</li>
+            <li>Refinancing the loans, currency changes and hedges. Interest rates are fixed at December's level.</li>
+            <li>Where the profit is earned. This applies the tax limit to all of it. US law counts US income and leaves out most profit of foreign subsidiaries, so the real limit is probably tighter.</li>
+            <li>Interest that could be deducted in a later year. The law lets it carry over, so with fast growth the tax bill here is a little too high.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="fold" id="sources">
+        <summary><h2>Sources</h2><span>Each number, with a link</span></summary>
+        <div class="inside">
+          <p class="small">Read between December 31, 2026 and January 1, 2027.</p>
+          <ul class="sources">
+          <li>Value of the whole company in the deal: $55 billion. <a href="https://www.ea.com/news/ea-announces-agreement-to-be-acquired">Electronic Arts, September 29, 2025</a></li>
+          <li>Money from the owners: $36 billion. <a href="https://www.ea.com/news/ea-announces-agreement-to-be-acquired">Electronic Arts, September 29, 2025</a></li>
+          <li>Adjusted profit before interest, tax and wear, 12 months to December 2025: $2.7 billion. <a href="https://octus.com/resources/articles/primary-preview-electronic-arts/">Octus, March 2026, from people close to the deal</a></li>
+          <li>The same as shown to lenders, with $0.7 billion added for savings not yet made and other adjustments: $3.4 billion. <a href="https://octus.com/resources/articles/electronic-arts-bonds-land-tight-of-price-talk-in-highly-anticipated-jpmorgan-led-syndication-lbo-debt-financing-gathers-45b-in-demand-from-investors/">Octus, March 2026</a></li>
+          <li>Pay given to staff in shares, year to March 2026: $0.656 billion. <a href="https://www.sec.gov/Archives/edgar/data/0000712515/000071251526000053/earningspressrelease2026_0.htm">Electronic Arts results, May 5, 2026</a></li>
+          <li>Depreciation and amortization, year to March 2026: $0.323 billion. <a href="https://www.sec.gov/Archives/edgar/data/0000712515/000071251526000053/earningspressrelease2026_0.htm">Electronic Arts results, May 5, 2026</a></li>
+          <li>Spending on equipment, year to March 2026: $0.23 billion. <a href="https://www.sec.gov/Archives/edgar/data/0000712515/000071251526000053/earningspressrelease2026_0.htm">Electronic Arts results, May 5, 2026</a></li>
+          <li>Effective tax rate, year to March 2026: 24.8%. <a href="https://www.sec.gov/Archives/edgar/data/0000712515/000162828026033617/ea-20260331.htm">Electronic Arts Form 10-K for the year to March 31, 2026</a></li>
+          <li>Three-year bank loan, 2.50 points over the overnight rate: $2.17 billion. <a href="https://www.ifre.com/loans/2400524/jumbo-ea-financing-set-to-level-up">IFR, March 2026</a></li>
+          <li>Five-year bank loan, 2.75 points over the overnight rate: $1.08 billion. <a href="https://www.ifre.com/loans/2400524/jumbo-ea-financing-set-to-level-up">IFR, March 2026</a></li>
+          <li>Seven-year loan, 3.50 points over the overnight rate: $6.125 billion. <a href="https://www.ifre.com/ifr-awards/2502629/north-america-leveraged-loan-eas-us6.125bn-buyout-term-loan">IFR Awards 2026</a></li>
+          <li>Seven-year loan in euros, 3.50 points over the three-month euro rate: €1.725 billion. <a href="https://www.stocktitan.net/sec-filings/EA/8-k-electronic-arts-inc-reports-material-event-e0a3b9a73495.html">Form 8-K, August 4, 2026</a></li>
+          <li>Three-month euro rate, December 2026 average: 2.872%. <a href="https://www.euribor.com.es/en/euribor-3-months/">euribor.com.es</a></li>
+          <li>Secured bonds due 2033, paying 7.25%: $2.875 billion. <a href="https://www.stocktitan.net/sec-filings/EA/8-k-electronic-arts-inc-reports-material-event-e0a3b9a73495.html">Form 8-K, August 4, 2026</a></li>
+          <li>Secured bonds in euros due 2033, paying 6.25%: €1.08 billion. <a href="https://www.stocktitan.net/sec-filings/EA/8-k-electronic-arts-inc-reports-material-event-e0a3b9a73495.html">Form 8-K, August 4, 2026</a></li>
+          <li>Unsecured bonds due 2034, paying 8.75%: $2.5 billion. <a href="https://www.stocktitan.net/sec-filings/EA/8-k-electronic-arts-inc-reports-material-event-e0a3b9a73495.html">Form 8-K, August 4, 2026</a></li>
+          <li>Spent by players in the year to March 2026 (net bookings), 9% more than $7.355 billion the year before: $8.026 billion. <a href="https://www.sec.gov/Archives/edgar/data/0000712515/000071251526000053/earningspressrelease2026_0.htm">Electronic Arts results, May 5, 2026</a></li>
+          <li>Share of profit before interest, depreciation and amortization that interest deductions may use, section 163(j): 30%. <a href="https://www.irs.gov/newsroom/questions-and-answers-about-the-limitation-on-the-deduction-for-business-interest-expense">US Internal Revenue Service</a></li>
+          <li>Share of the Public Investment Fund of Saudi Arabia: 93.4%. <a href="https://en.wikipedia.org/wiki/Leveraged_buyout_of_Electronic_Arts">Wikipedia, from a filing in Brazil</a></li>
+          <li>Return a buyout with a five-year plan is often built to reach: 20 percent a year. <a href="https://finance.yahoo.com/markets/stocks/articles/lps-lowering-return-expectations-dont-212040070.html">PitchBook News, May 9, 2026</a></li>
+          <li>Of which savings still to come. The other $0.3 billion is other adjustments: $0.4 billion. <a href="https://octus.com/resources/articles/electronic-arts-bonds-land-tight-of-price-talk-in-highly-anticipated-jpmorgan-led-syndication-lbo-debt-financing-gathers-45b-in-demand-from-investors/">Octus, March 2026</a></li>
+          <li>The deal closed on August 4, 2026. <a href="https://en.wikipedia.org/wiki/Leveraged_buyout_of_Electronic_Arts">Wikipedia, Leveraged buyout of Electronic Arts</a></li>
+          <li>Overnight dollar rate, daily. Federal Reserve Bank of New York. <a href="https://fred.stlouisfed.org/series/SOFR">FRED, series SOFR</a></li>
+          <li>Dollars for one euro, daily. Federal Reserve. <a href="https://fred.stlouisfed.org/series/DEXUSEU">FRED, series DEXUSEU</a></li>
+          </ul>
+        </div>
+      </details>
+    </section>
+    <nav class="next" aria-label="Next note"><a href="startups.html"><span>Next: Startup funding</span> Take away AI. Is there still a startup boom?</a></nav>
+    <p class="small">This is a study project, not investment, tax or legal advice. Do not buy or sell anything because of it.</p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../tax-disclosure-explorer/">Next project: Tax Disclosure Explorer</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>

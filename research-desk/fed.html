@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Is the Fed done raising interest rates? Research Desk</title>
+  <meta name="description" content="Prices are rising faster again and jobs are plentiful. Two more increases look more likely than none.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Is the Fed done raising interest rates? Research Desk">
+  <meta property="og:description" content="Prices are rising faster again and jobs are plentiful. Two more increases look more likely than none.">
+  <meta property="og:url" content="https://nilesh48.github.io/research-desk/fed.html">
+  <meta property="og:image" content="https://nilesh48.github.io/research-desk/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Research Desk. Seven money questions, with the sums.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <script src="folds.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="models.js" defer></script>
+  <script src="format.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="notes.js" defer></script>
+</head>
+<body data-note="fed">
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Research Desk</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover><ol>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> Split a fund's sale between its partners</a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> Find a price that works for both sides</a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> Sell a company and see who is repaid</a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> Five calculators for investments and tax</a></li>
+<li><a href="../research-desk/" aria-current="true"><b>Research Desk</b> Seven big money questions, answered</a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> Look up what a company paid in income tax</a></li>
+<li><a href="../second-look/"><b>Second Look</b> Correct an old portfolio and watch it change</a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> Find the mistake in a set of tax forms</a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> See which new tax rules may be about you</a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> See if a zone fund beats paying the tax now</a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> Work out what a small edge is worth</a></li>
+<li><a href="../dollar-run/"><b>Dollar Run</b> A game: you are one dollar in a coffee shop</a></li>
+</ol></div></nav>
+
+  <main id="main" tabindex="-1">
+    <header class="cover"><div class="wrap">
+      <p class="which">Economy. Note 3 of 7, January 1, 2027</p>
+      <h1>Is the Fed done raising interest rates?</h1>
+      <p class="lead">In plain words: when prices rise too fast, America's central bank, the Fed, makes borrowing more expensive. This note uses an old rule of thumb to ask if it has done enough.</p>
+    </div></header>
+    <div class="wrap">
+    <nav class="tabs" aria-label="Notes">
+      <a href="./">All seven</a>
+      <a href="hormuz.html">Oil</a>
+      <a href="gas.html">Gas</a>
+      <a href="fed.html" aria-current="page">Interest rates</a>
+      <a href="gold.html">Gold</a>
+      <a href="stocks.html">Stocks</a>
+      <a href="buyout.html">Buyout</a>
+      <a href="startups.html">Startups</a>
+    </nav>
+
+    <section class="reply" aria-labelledby="answer">
+      <div>
+        <h2 class="over" id="answer">The short answer</h2>
+        <p class="headline">Probably not. The rule says 5.7%. The Fed's rate is about 4.1%.</p>
+        <p class="more">Closing the whole gap would take about 6 more increases of a quarter point. The Fed rarely follows the rule that far, but two more would fit its own forecast.</p>
+      </div>
+      <figure>
+        <figcaption>The Fed's rate, and the rate the rule suggests</figcaption>
+        <div class="chart" id="chart"></div>
+      </figure>
+    </section>
+
+    <section aria-labelledby="try">
+      <h2 id="try">Try it: put in your own numbers</h2>
+      <div class="desk">
+        <div class="asks">
+          <div class="field"><div class="ask"><label for="inflation">Inflation without food and energy</label><output for="inflation" id="inflation-says"></output></div><input type="range" id="inflation" min="0" max="8" step="0.1" value="3.4" data-kind="percent1" aria-describedby="inflation-hint"><p class="hint" id="inflation-hint">3.4% in the year to November. The Fed wants 2%.</p></div>
+<div class="field"><div class="ask"><label for="unemployment">Unemployment</label><output for="unemployment" id="unemployment-says"></output></div><input type="range" id="unemployment" min="3" max="10" step="0.1" value="4.0" data-kind="percent1" aria-describedby="unemployment-hint"><p class="hint" id="unemployment-hint">4.0% in November. Fed officials see 4.2% as normal.</p></div>
+<div class="field"><div class="ask"><label for="neutral">Normal rate after inflation</label><output for="neutral" id="neutral-says"></output></div><input type="range" id="neutral" min="0" max="3" step="0.1" value="1.4" data-kind="percent1" aria-describedby="neutral-hint"><p class="hint" id="neutral-hint">1.4% is the Fed officials' own estimate. Nobody can measure it.</p></div>
+          <p class="hint">The rule: raise the rate when prices rise faster than 2% a year, and lower it when people lose jobs.</p>
+          <p><button type="button" id="reset">Back to the first numbers</button></p>
+        </div>
+        <div class="answer" id="result" role="status"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Three reasons</h2>
+      <ol class="reasons">
+        <li><h3>Prices are rising faster again</h3><p>Without food and energy, prices rose 3.4% in the year to November. In the last three months the pace was 3.7% a year. The goal is 2%. The Fed's staff names three causes: earlier tariffs, expensive energy, and the building of data centers.</p></li>
+        <li><h3>Jobs do not need help</h3><p>Unemployment is 4.0%, below the 4.2% that Fed officials see as normal. A central bank cuts rates to save jobs, and these jobs do not need saving.</p></li>
+        <li><h3>The Fed expects it too</h3><p>In December, 17 of 18 officials expected at least two more increases by the end of 2027. And history points the same way: in the last 5 runs with two increases, a third always came, within 92 days.</p></li>
+      </ol>
+    </section>
+    </div>
+
+    <section class="doubt"><div class="wrap">
+      <div>
+        <h2>The best case against</h2>
+        <p>The rule is a guide, not a law. In September 2022 it said 9.6%, and the Fed never went near that. Rate increases also work slowly, often over a year or more. If <a href="hormuz.html">oil</a> falls, inflation may fall by itself and the Fed can wait.</p>
+      </div>
+      <div>
+        <h2>This view is wrong if</h2>
+        <p><strong>the top of the Fed's range is still 4.25% or lower on June 30, 2027.</strong> Then the increases came later than this note says, or not at all.</p>
+        <p class="when">Check it on June 30, 2027</p>
+      </div>
+    </div></section>
+
+    <div class="wrap">
+    <p class="links">A higher rate reaches everything else on this desk: <a href="gold.html">gold</a> pays nothing, so it suffers, and <a href="buyout.html">buyouts</a> live on loans.</p>
+
+    <section class="deeper" id="deeper">
+      <div class="deeper-head"><div><h2>Go deeper</h2><p>The sums, the numbers and where each one comes from.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="method">
+        <summary><h2>How the numbers are worked out</h2><span>Every step, with an example</span></summary>
+        <div class="inside">
+<p><strong>The rule</strong> is the Taylor rule of 1993: normal rate after inflation + inflation + half of (inflation − 2) + (normal unemployment − unemployment). The Fed's page uses the gap in the economy's output. This note uses twice the gap in unemployment in its place, a common shortcut.</p>
+<p><strong>Today:</strong> 1.4 + 3.41 + 0.71 + 0.2 = about 5.7%. The "balanced" version counts jobs twice and says 5.9%.</p>
+<p><strong>End of 2027:</strong> with the Fed officials' own forecast, inflation of 2.7% and unemployment of 4.2%, the rule says 4.5%. Their own middle estimate is 4.6%.</p>
+<p><strong>The normal rate</strong> after inflation is their long-run rate, 3.4%, minus the 2% goal. The chart uses today's estimate for every year.</p>
+<p><strong>The history</strong> counts the runs of increases that began in 1994, 1999, 2004, 2015 and 2022. Five is a small number.</p>
+        </div>
+      </details>
+      <details class="fold" id="numbers">
+        <summary><h2>The numbers in the chart</h2><span>As a table</span></summary>
+        <div class="inside">
+<div class="scroll"><table><caption>Each June, then every month of the last year</caption><thead><tr><th scope="col">Month</th><th scope="col" class="n">Inflation</th><th scope="col" class="n">Unemployment</th><th scope="col" class="n">Fed's rate</th><th scope="col" class="n">The rule</th></tr></thead><tbody><tr><th scope="row">June 2021</th><td class="n">3.8%</td><td class="n">5.9%</td><td class="n">0.08%</td><td class="n">4.38%</td></tr><tr><th scope="row">June 2022</th><td class="n">5.3%</td><td class="n">3.6%</td><td class="n">1.21%</td><td class="n">8.95%</td></tr><tr><th scope="row">June 2023</th><td class="n">4.4%</td><td class="n">3.6%</td><td class="n">5.08%</td><td class="n">7.66%</td></tr><tr><th scope="row">June 2024</th><td class="n">2.8%</td><td class="n">4.1%</td><td class="n">5.33%</td><td class="n">4.67%</td></tr><tr><th scope="row">June 2025</th><td class="n">2.8%</td><td class="n">4.1%</td><td class="n">4.33%</td><td class="n">4.74%</td></tr><tr><th scope="row">November 2025</th><td class="n">2.7%</td><td class="n">4.5%</td><td class="n">3.88%</td><td class="n">4.18%</td></tr><tr><th scope="row">December 2025</th><td class="n">2.9%</td><td class="n">4.4%</td><td class="n">3.72%</td><td class="n">4.51%</td></tr><tr><th scope="row">January 2026</th><td class="n">2.9%</td><td class="n">4.3%</td><td class="n">3.64%</td><td class="n">4.71%</td></tr><tr><th scope="row">February 2026</th><td class="n">3.0%</td><td class="n">4.4%</td><td class="n">3.64%</td><td class="n">4.64%</td></tr><tr><th scope="row">March 2026</th><td class="n">3.1%</td><td class="n">4.3%</td><td class="n">3.64%</td><td class="n">4.96%</td></tr><tr><th scope="row">April 2026</th><td class="n">3.1%</td><td class="n">4.3%</td><td class="n">3.64%</td><td class="n">4.93%</td></tr><tr><th scope="row">May 2026</th><td class="n">3.2%</td><td class="n">4.3%</td><td class="n">3.63%</td><td class="n">5.04%</td></tr><tr><th scope="row">June 2026</th><td class="n">3.0%</td><td class="n">4.2%</td><td class="n">3.62%</td><td class="n">4.96%</td></tr><tr><th scope="row">July 2026</th><td class="n">3.0%</td><td class="n">4.1%</td><td class="n">3.63%</td><td class="n">5.00%</td></tr><tr><th scope="row">August 2026</th><td class="n">3.1%</td><td class="n">4.1%</td><td class="n">3.63%</td><td class="n">5.08%</td></tr><tr><th scope="row">September 2026</th><td class="n">3.2%</td><td class="n">4.2%</td><td class="n">3.75%</td><td class="n">5.17%</td></tr><tr><th scope="row">October 2026</th><td class="n">3.3%</td><td class="n">4.1%</td><td class="n">3.88%</td><td class="n">5.48%</td></tr><tr><th scope="row">November 2026</th><td class="n">3.4%</td><td class="n">4.0%</td><td class="n">3.88%</td><td class="n">5.72%</td></tr></tbody></table></div>
+        </div>
+      </details>
+      <details class="fold" id="left-out">
+        <summary><h2>What this note leaves out</h2><span>What could change the answer</span></summary>
+        <div class="inside">
+          <ul class="left-out">
+            <li>What the Fed knew at the time. The chart uses today's corrected figures for past months.</li>
+            <li>The Fed's other tool: the bonds it owns.</li>
+            <li>Politics, and changes in who sits on the committee.</li>
+            <li>Other rules. The Fed shows several, and they do not agree.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="fold" id="sources">
+        <summary><h2>Sources</h2><span>Each number, with a link</span></summary>
+        <div class="inside">
+          <p class="small">Read between December 31, 2026 and January 1, 2027.</p>
+          <ul class="sources">
+          <li>Lower end of the Fed's range since December 9, 2026: 4.0%. <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm">Federal Reserve statement, December 9, 2026</a></li>
+          <li>Upper end of the Fed's range since December 9, 2026: 4.25%. <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm">Federal Reserve statement, December 9, 2026</a></li>
+          <li>Interest rate Fed officials expect in the long run, middle estimate: 3.4%. <a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm">Federal Reserve projections, December 9, 2026</a></li>
+          <li>Unemployment they expect in the long run: 4.2%. <a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm">Federal Reserve projections, December 9, 2026</a></li>
+          <li>Core inflation they expect at the end of 2027: 2.7%. <a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm">Federal Reserve projections, December 9, 2026</a></li>
+          <li>Unemployment they expect at the end of 2027: 4.2%. <a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm">Federal Reserve projections, December 9, 2026</a></li>
+          <li>Their middle estimate of the interest rate at the end of 2027: 4.6%. <a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm">Federal Reserve projections, December 9, 2026</a></li>
+          <li>Expect at least two more quarter-point increases by the end of 2027: 17 of 18 officials. <a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm">Federal Reserve projections, December 9, 2026, figure 2</a></li>
+          <li>The rules of thumb and how the Fed uses them. <a href="https://www.federalreserve.gov/monetarypolicy/policy-rules-and-how-policymakers-use-them.htm">Federal Reserve, Policy Rules and How Policymakers Use Them</a></li>
+          <li>What the Fed staff says lifted prices: earlier tariffs, energy, and data centers. <a href="https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm">Federal Reserve, minutes of December 8 and 9, 2026</a></li>
+          <li>Core PCE prices, monthly. US Bureau of Economic Analysis. <a href="https://fred.stlouisfed.org/series/PCEPILFE">FRED, series PCEPILFE</a></li>
+          <li>Unemployment rate, monthly. US Bureau of Labor Statistics. <a href="https://fred.stlouisfed.org/series/UNRATE">FRED, series UNRATE</a></li>
+          <li>Federal funds rate, daily. Federal Reserve. <a href="https://fred.stlouisfed.org/series/DFF">FRED, series DFF</a></li>
+          <li>Fed target rate until 2008. Federal Reserve. <a href="https://fred.stlouisfed.org/series/DFEDTAR">FRED, series DFEDTAR</a></li>
+          <li>Upper limit of the Fed's range since 2008. Federal Reserve. <a href="https://fred.stlouisfed.org/series/DFEDTARU">FRED, series DFEDTARU</a></li>
+          </ul>
+        </div>
+      </details>
+    </section>
+    <nav class="next" aria-label="Next note"><a href="gold.html"><span>Next: Metals</span> Why did gold fall while central banks kept buying it?</a></nav>
+    <p class="small">This is a study project, not investment, tax or legal advice. Do not buy or sell anything because of it.</p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../tax-disclosure-explorer/">Next project: Tax Disclosure Explorer</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>

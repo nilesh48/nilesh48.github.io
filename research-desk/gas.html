@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Why does Europe pay almost ten times more for natural gas? Research Desk</title>
+  <meta name="description" content="The gas is cheap. The plants that load it onto ships are almost full, and one full ship is worth about $78 million more than it costs.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Why does Europe pay almost ten times more for natural gas? Research Desk">
+  <meta property="og:description" content="The gas is cheap. The plants that load it onto ships are almost full, and one full ship is worth about $78 million more than it costs.">
+  <meta property="og:url" content="https://nilesh48.github.io/research-desk/gas.html">
+  <meta property="og:image" content="https://nilesh48.github.io/research-desk/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Research Desk. Seven money questions, with the sums.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <script src="folds.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="models.js" defer></script>
+  <script src="format.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="notes.js" defer></script>
+</head>
+<body data-note="gas">
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Research Desk</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover><ol>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> Split a fund's sale between its partners</a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> Find a price that works for both sides</a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> Sell a company and see who is repaid</a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> Five calculators for investments and tax</a></li>
+<li><a href="../research-desk/" aria-current="true"><b>Research Desk</b> Seven big money questions, answered</a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> Look up what a company paid in income tax</a></li>
+<li><a href="../second-look/"><b>Second Look</b> Correct an old portfolio and watch it change</a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> Find the mistake in a set of tax forms</a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> See which new tax rules may be about you</a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> See if a zone fund beats paying the tax now</a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> Work out what a small edge is worth</a></li>
+<li><a href="../dollar-run/"><b>Dollar Run</b> A game: you are one dollar in a coffee shop</a></li>
+</ol></div></nav>
+
+  <main id="main" tabindex="-1">
+    <header class="cover"><div class="wrap">
+      <p class="which">Commodities. Note 2 of 7, January 1, 2027</p>
+      <h1>Why does Europe pay almost ten times more for natural gas?</h1>
+      <p class="lead">In plain words: America has plenty of gas, but only so many plants that can load it onto ships. This note counts what is left after the gas is cooled and shipped.</p>
+    </div></header>
+    <div class="wrap">
+    <nav class="tabs" aria-label="Notes">
+      <a href="./">All seven</a>
+      <a href="hormuz.html">Oil</a>
+      <a href="gas.html" aria-current="page">Gas</a>
+      <a href="fed.html">Interest rates</a>
+      <a href="gold.html">Gold</a>
+      <a href="stocks.html">Stocks</a>
+      <a href="buyout.html">Buyout</a>
+      <a href="startups.html">Startups</a>
+    </nav>
+
+    <section class="reply" aria-labelledby="answer">
+      <div>
+        <h2 class="over" id="answer">The short answer</h2>
+        <p class="headline">The plants are scarce, not the gas. US gas costs about $8.38 to bring to Europe and sells there for $28.37.</p>
+        <p class="more">That leaves about $78 million on one full ship. Prices are for one million British thermal units (MMBtu), the usual measure for gas.</p>
+      </div>
+      <figure>
+        <figcaption>What Europe pays, and what US gas costs to bring there</figcaption>
+        <div class="chart" id="chart"></div>
+      </figure>
+    </section>
+
+    <section aria-labelledby="try">
+      <h2 id="try">Try it: change the three prices</h2>
+      <div class="desk">
+        <div class="asks">
+          <div class="field"><div class="ask"><label for="us">Gas in the US</label><output for="us" id="us-says"></output></div><input type="range" id="us" min="1" max="10" step="0.01" value="2.94" data-kind="money2" aria-describedby="us-hint"><p class="hint" id="us-hint">It was $3.79 a year earlier.</p></div>
+<div class="field"><div class="ask"><label for="europe">Gas in Europe</label><output for="europe" id="europe-says"></output></div><input type="range" id="europe" min="5" max="50" step="0.01" value="28.37" data-kind="money2" aria-describedby="europe-hint"><p class="hint" id="europe-hint">It was $10.42 a year earlier.</p></div>
+<div class="field"><div class="ask"><label for="ship">Shipping and landing</label><output for="ship" id="ship-says"></output></div><input type="range" id="ship" min="1" max="8" step="0.1" value="2" data-kind="money2" aria-describedby="ship-hint"><p class="hint" id="ship-hint">$2 is a usual cost. It rises when ships are short.</p></div>
+          <p class="hint">Cooling the gas into a liquid costs $3, the usual fee in export contracts.</p>
+          <p><button type="button" id="reset">Back to the first numbers</button></p>
+        </div>
+        <div class="answer" id="result" role="status"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Three reasons</h2>
+      <ol class="reasons">
+        <li><h3>The gas is the cheap part</h3><p>In November it cost $2.94 in the US. An export contract adds 15% to that, then $3 for cooling and about $2 for the ship and landing. The total is $8.38.</p></li>
+        <li><h3>The export plants are almost full</h3><p>US plants ran near their maximum in the first half of 2026. A high price in Europe cannot pull out much more gas, so it does not lift the price in the US.</p></li>
+        <li><h3>A fifth of the world's shipped gas is cut off</h3><p>Qatar's exports have been disrupted since March 2026 because of the <a href="hormuz.html">Strait of Hormuz</a>. Europe began the winter with its stores 75% full, the lowest for that time of year since 2012.</p></li>
+      </ol>
+    </section>
+    </div>
+
+    <section class="doubt"><div class="wrap">
+      <div>
+        <h2>The best case against</h2>
+        <p>New plants are opening. US exports should rise from 17.7 to 19.2 billion cubic feet a day in 2027. If Qatar comes back in the same months, or the winter is mild, the gap can close fast. It has before: the price in Europe fell from $36 in December 2022 to $14 in April 2023.</p>
+      </div>
+      <div>
+        <h2>This view is wrong if</h2>
+        <p><strong>the gap between the two prices falls below $10 in any month before July 2027.</strong> Then gas found another way to Europe, or Europe needed less of it.</p>
+        <p class="when">Check it on July 5, 2027</p>
+      </div>
+    </div></section>
+
+    <div class="wrap">
+    <p class="links">Expensive energy is one reason prices are rising faster again: see <a href="fed.html">interest rates</a>.</p>
+
+    <section class="deeper" id="deeper">
+      <div class="deeper-head"><div><h2>Go deeper</h2><p>The sums, the numbers and where each one comes from.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="method">
+        <summary><h2>How the numbers are worked out</h2><span>Every step, with an example</span></summary>
+        <div class="inside">
+<p><strong>The cost.</strong> 1.15 × $2.94 = $3.38 for the gas, plus $3.00 for cooling, plus $2.00 for shipping and landing = $8.38.</p>
+<p><strong>What is left.</strong> $28.37 − $8.38 = about $20.</p>
+<p><strong>One ship.</strong> In one week of January 2026, 37 ships that could carry 139 billion cubic feet left US ports: about 3.76 billion each. At 1,037 British thermal units per cubic foot, that is about 3.9 million MMBtu.</p>
+<p><strong>Who gets the money</strong> depends on the contract. Often it is the trading company that rents the plant, not the plant's owner. Many cargoes were sold long ago at other prices.</p>
+<p><strong>The orange line</strong> uses the same fees for every year. Real shipping costs moved a lot.</p>
+        </div>
+      </details>
+      <details class="fold" id="numbers">
+        <summary><h2>The numbers in the chart</h2><span>As a table</span></summary>
+        <div class="inside">
+<div class="scroll"><table><caption>Dollars for one MMBtu</caption><thead><tr><th scope="col">Month</th><th scope="col" class="n">US price</th><th scope="col" class="n">Price in Europe</th><th scope="col" class="n">Cost to bring US gas there</th></tr></thead><tbody><tr><th scope="row">November 2025</th><td class="n">$3.79</td><td class="n">$10.42</td><td class="n">$9.36</td></tr><tr><th scope="row">December 2025</th><td class="n">$4.25</td><td class="n">$9.48</td><td class="n">$9.89</td></tr><tr><th scope="row">January 2026</th><td class="n">$7.58</td><td class="n">$11.76</td><td class="n">$13.72</td></tr><tr><th scope="row">February 2026</th><td class="n">$3.61</td><td class="n">$11.24</td><td class="n">$9.15</td></tr><tr><th scope="row">March 2026</th><td class="n">$3.06</td><td class="n">$17.91</td><td class="n">$8.52</td></tr><tr><th scope="row">April 2026</th><td class="n">$2.77</td><td class="n">$15.41</td><td class="n">$8.19</td></tr><tr><th scope="row">May 2026</th><td class="n">$2.93</td><td class="n">$16.17</td><td class="n">$8.37</td></tr><tr><th scope="row">June 2026</th><td class="n">$3.15</td><td class="n">$15.17</td><td class="n">$8.62</td></tr><tr><th scope="row">July 2026</th><td class="n">$2.89</td><td class="n">$18.06</td><td class="n">$8.32</td></tr><tr><th scope="row">August 2026</th><td class="n">$2.77</td><td class="n">$21.11</td><td class="n">$8.19</td></tr><tr><th scope="row">September 2026</th><td class="n">$2.95</td><td class="n">$25.42</td><td class="n">$8.39</td></tr><tr><th scope="row">October 2026</th><td class="n">$2.96</td><td class="n">$28.50</td><td class="n">$8.40</td></tr><tr><th scope="row">November 2026</th><td class="n">$2.94</td><td class="n">$28.37</td><td class="n">$8.38</td></tr></tbody></table></div>
+        </div>
+      </details>
+      <details class="fold" id="left-out">
+        <summary><h2>What this note leaves out</h2><span>What could change the answer</span></summary>
+        <div class="inside">
+          <ul class="left-out">
+            <li>Gas lost on the way, port fees, insurance, currency hedges and taxes.</li>
+            <li>Long contracts, which fix the price of most cargoes in advance.</li>
+            <li>Daily prices. The figures are monthly averages, the latest for November 2026.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="fold" id="sources">
+        <summary><h2>Sources</h2><span>Each number, with a link</span></summary>
+        <div class="inside">
+          <p class="small">Read between December 31, 2026 and January 1, 2027.</p>
+          <ul class="sources">
+          <li>What an export contract charges for the gas: 1.15 times the US price. <a href="https://www.oxfordenergy.org/wpcms/wp-content/uploads/2026/01/OIES-Quarterly-Gas-Review-Issue-31-2026-01-20.pdf">Oxford Institute for Energy Studies, Quarterly Gas Review 31, January 2026</a></li>
+          <li>Usual fee for turning gas into liquid: $3.0 per MMBtu. <a href="https://www.oxfordenergy.org/wpcms/wp-content/uploads/2026/01/OIES-Quarterly-Gas-Review-Issue-31-2026-01-20.pdf">Oxford Institute for Energy Studies, Quarterly Gas Review 31, January 2026</a></li>
+          <li>Shipping to Europe ($1.50) and landing there ($0.50): $2.0 per MMBtu. <a href="https://www.oxfordenergy.org/wpcms/wp-content/uploads/2026/01/OIES-Quarterly-Gas-Review-Issue-31-2026-01-20.pdf">Oxford Institute for Energy Studies, Quarterly Gas Review 31, January 2026</a></li>
+          <li>Gas tankers that left US ports from January 15 to 21, 2026: 37 ships. <a href="https://www.eia.gov/naturalgas/weekly/">EIA Natural Gas Weekly Update, January 22, 2026</a></li>
+          <li>What those ships could carry together: 139 billion cubic feet. <a href="https://www.eia.gov/naturalgas/weekly/">EIA Natural Gas Weekly Update, January 22, 2026</a></li>
+          <li>Heat in US natural gas: 1.037 MMBtu per thousand cubic feet. <a href="https://www.eia.gov/tools/faqs/faq.php?id=45&amp;t=8">EIA, frequently asked questions</a></li>
+          <li>Qatari exports disrupted since March 2026: more than this: 10 billion cubic feet a day. <a href="https://www.eia.gov/todayinenergy/detail.php?id=68645">US Energy Information Administration, December 2026</a></li>
+          <li>US exports of liquefied gas in 2026, projected: 17.7 billion cubic feet a day. <a href="https://www.eia.gov/outlooks/steo/">EIA Short-Term Energy Outlook, December 8, 2026</a></li>
+          <li>The same in 2027, forecast: 19.2 billion cubic feet a day. <a href="https://www.eia.gov/outlooks/steo/">EIA Short-Term Energy Outlook, December 8, 2026</a></li>
+          <li>US export plants ran near their maximum in the first half of 2026. <a href="https://www.eia.gov/todayinenergy/detail.php?id=68064">US Energy Information Administration, 2026</a></li>
+          <li>European gas stores on October 31, 2026, the lowest for that time of year since 2012: 75 percent full. <a href="https://www.eia.gov/todayinenergy/detail.php?id=68645">US Energy Information Administration, December 2026</a></li>
+          <li>Monthly prices of gas and gold. <a href="https://www.worldbank.org/en/research/commodity-markets">World Bank Commodity Price Data</a>, updated December 2, 2026 (CC BY 4.0)</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+    <nav class="next" aria-label="Next note"><a href="fed.html"><span>Next: Economy</span> Is the Fed done raising interest rates?</a></nav>
+    <p class="small">This is a study project, not investment, tax or legal advice. Do not buy or sell anything because of it.</p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../tax-disclosure-explorer/">Next project: Tax Disclosure Explorer</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>

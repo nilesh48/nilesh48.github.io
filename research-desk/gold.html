@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Why did gold fall while central banks kept buying it? Research Desk</title>
+  <meta name="description" content="Safe bonds paid more, and gold pays nothing. That explains about 30% to 43% of the fall, not all of it.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Why did gold fall while central banks kept buying it? Research Desk">
+  <meta property="og:description" content="Safe bonds paid more, and gold pays nothing. That explains about 30% to 43% of the fall, not all of it.">
+  <meta property="og:url" content="https://nilesh48.github.io/research-desk/gold.html">
+  <meta property="og:image" content="https://nilesh48.github.io/research-desk/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Research Desk. Seven money questions, with the sums.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <script src="folds.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="models.js" defer></script>
+  <script src="format.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="notes.js" defer></script>
+</head>
+<body data-note="gold">
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Research Desk</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover><ol>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> Split a fund's sale between its partners</a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> Find a price that works for both sides</a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> Sell a company and see who is repaid</a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> Five calculators for investments and tax</a></li>
+<li><a href="../research-desk/" aria-current="true"><b>Research Desk</b> Seven big money questions, answered</a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> Look up what a company paid in income tax</a></li>
+<li><a href="../second-look/"><b>Second Look</b> Correct an old portfolio and watch it change</a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> Find the mistake in a set of tax forms</a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> See which new tax rules may be about you</a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> See if a zone fund beats paying the tax now</a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> Work out what a small edge is worth</a></li>
+<li><a href="../dollar-run/"><b>Dollar Run</b> A game: you are one dollar in a coffee shop</a></li>
+</ol></div></nav>
+
+  <main id="main" tabindex="-1">
+    <header class="cover"><div class="wrap">
+      <p class="which">Metals. Note 4 of 7, January 1, 2027</p>
+      <h1>Why did gold fall while central banks kept buying it?</h1>
+      <p class="lead">In plain words: gold pays you nothing. When safe bonds pay more, gold looks worse. This note measures how much of the fall that explains.</p>
+    </div></header>
+    <div class="wrap">
+    <nav class="tabs" aria-label="Notes">
+      <a href="./">All seven</a>
+      <a href="hormuz.html">Oil</a>
+      <a href="gas.html">Gas</a>
+      <a href="fed.html">Interest rates</a>
+      <a href="gold.html" aria-current="page">Gold</a>
+      <a href="stocks.html">Stocks</a>
+      <a href="buyout.html">Buyout</a>
+      <a href="startups.html">Startups</a>
+    </nav>
+
+    <section class="reply" aria-labelledby="answer">
+      <div>
+        <h2 class="over" id="answer">The short answer</h2>
+        <p class="headline">Partly because safe bonds paid more. After inflation, a 10-year US bond paid 1.8% in February and 2.8% in November.</p>
+        <p class="more">That explains about 30% to 43% of gold's fall. The rest may be a price that had risen too fast.</p>
+      </div>
+      <figure>
+        <figcaption>Gold, and the price that the old pattern suggests, dollars an ounce</figcaption>
+        <div class="chart" id="chart"></div>
+      </figure>
+    </section>
+
+    <section aria-labelledby="try">
+      <h2 id="try">Try it: build a gold price</h2>
+      <div class="desk">
+        <div class="asks">
+          <div class="field"><div class="ask"><label for="real">What safe bonds pay after inflation</label><output for="real" id="real-says"></output></div><input type="range" id="real" min="0" max="5" step="0.1" value="2.9" data-kind="percent1" aria-describedby="real-hint"><p class="hint" id="real-hint">2.9% in December 2026.</p></div>
+<div class="field"><div class="ask"><label for="extra">How far gold sits above the old pattern</label><output for="extra" id="extra-says"></output></div><input type="range" id="extra" min="1" max="8" step="0.1" value="5.4" data-kind="times" aria-describedby="extra-hint"><p class="hint" id="extra-hint">5.4 times in November 2026. It was 0.9 at the end of 2021.</p></div>
+          <p class="hint">The first slider is the interest rate story. The second is everything else: central banks, fear, fashion.</p>
+          <p><button type="button" id="reset">Back to the first numbers</button></p>
+        </div>
+        <div class="answer" id="result" role="status"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Three reasons</h2>
+      <ol class="reasons">
+        <li><h3>Gold competes with safe bonds</h3><p>From 2007 to 2021, each extra point of yield after inflation went with a gold price about 23% lower. That one line explains 85% of the ups and downs in those years.</p></li>
+        <li><h3>Then something new held the price up</h3><p>In 2022 the old pattern broke. Central banks bought 1,082 tonnes of gold that year, after 450 tonnes in 2021. Today gold costs 5.4 times what the pattern suggests.</p></li>
+        <li><h3>In 2026 it did not stop the fall</h3><p>Central banks bought only 58 tonnes from January to March, then about 617 in the next six months. That is 17% of all demand in those nine months. Gold funds also held 225 tonnes more at the end of November than when the year began. The price fell anyway.</p></li>
+      </ol>
+    </section>
+    </div>
+
+    <section class="doubt"><div class="wrap">
+      <div>
+        <h2>The best case against</h2>
+        <p>The link is loose. Since 2022, changes in the yield explain only 18% of the monthly ups and downs of gold. Funds bought gold from July to October, while yields rose. Gold had also risen 73% in the year before, and prices that rise that fast can fall without a new reason.</p>
+      </div>
+      <div>
+        <h2>This view is wrong if</h2>
+        <p><strong>in June 2027 gold and the yield on safe bonds are both higher than in November 2026, or both lower.</strong> Then something else moved gold more than interest rates did.</p>
+        <p class="when">Check it on July 5, 2027</p>
+      </div>
+    </div></section>
+
+    <div class="wrap">
+    <p class="links">Bond yields rose because the Fed is fighting inflation: see <a href="fed.html">interest rates</a>.</p>
+
+    <section class="deeper" id="deeper">
+      <div class="deeper-head"><div><h2>Go deeper</h2><p>The sums, the numbers and where each one comes from.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="method">
+        <summary><h2>How the numbers are worked out</h2><span>Every step, with an example</span></summary>
+        <div class="inside">
+<p><strong>The pattern.</strong> A straight line through the logarithm of the monthly gold price and the monthly average yield of 10-year inflation-protected US bonds, January 2007 to December 2021, 180 months. It explains 85% of the movement. For 2.8% it gives $705; gold cost $3,821.</p>
+<p><strong>The share of the fall.</strong> The rise in the yield times the slope of a line, divided by the fall in the logarithm of the price. Three lines give three answers.</p>
+<p><strong>43%:</strong> a line through the changes from one month to the next, 2007 to 2021. A point of yield goes with a price 12% lower.</p>
+<p><strong>30%:</strong> the same, from January 2022 to November 2026. A point goes with 8%.</p>
+<p><strong>91%:</strong> the old pattern itself, through levels and not changes. This note does not use that figure. The pattern stopped working in 2022, and two things that drift together for years can look more connected than they are.</p>
+        </div>
+      </details>
+      <details class="fold" id="numbers">
+        <summary><h2>The numbers in the chart</h2><span>As a table</span></summary>
+        <div class="inside">
+<div class="scroll"><table><caption>Each December, then every month of the last year</caption><thead><tr><th scope="col">Month</th><th scope="col" class="n">Gold</th><th scope="col" class="n">Bond yield after inflation</th></tr></thead><tbody><tr><th scope="row">December 2007</th><td class="n">$803</td><td class="n">1.79%</td></tr><tr><th scope="row">December 2008</th><td class="n">$816</td><td class="n">2.17%</td></tr><tr><th scope="row">December 2009</th><td class="n">$1,135</td><td class="n">1.36%</td></tr><tr><th scope="row">December 2010</th><td class="n">$1,391</td><td class="n">1.04%</td></tr><tr><th scope="row">December 2011</th><td class="n">$1,640</td><td class="n">-0.03%</td></tr><tr><th scope="row">December 2012</th><td class="n">$1,685</td><td class="n">-0.76%</td></tr><tr><th scope="row">December 2013</th><td class="n">$1,222</td><td class="n">0.74%</td></tr><tr><th scope="row">December 2014</th><td class="n">$1,201</td><td class="n">0.51%</td></tr><tr><th scope="row">December 2015</th><td class="n">$1,076</td><td class="n">0.73%</td></tr><tr><th scope="row">December 2016</th><td class="n">$1,157</td><td class="n">0.56%</td></tr><tr><th scope="row">December 2017</th><td class="n">$1,264</td><td class="n">0.50%</td></tr><tr><th scope="row">December 2018</th><td class="n">$1,250</td><td class="n">1.02%</td></tr><tr><th scope="row">December 2019</th><td class="n">$1,479</td><td class="n">0.14%</td></tr><tr><th scope="row">December 2020</th><td class="n">$1,858</td><td class="n">-0.98%</td></tr><tr><th scope="row">December 2021</th><td class="n">$1,790</td><td class="n">-0.99%</td></tr><tr><th scope="row">December 2022</th><td class="n">$1,798</td><td class="n">1.36%</td></tr><tr><th scope="row">December 2023</th><td class="n">$2,026</td><td class="n">1.84%</td></tr><tr><th scope="row">December 2024</th><td class="n">$2,648</td><td class="n">2.09%</td></tr><tr><th scope="row">November 2025</th><td class="n">$4,087</td><td class="n">1.83%</td></tr><tr><th scope="row">December 2025</th><td class="n">$4,309</td><td class="n">1.90%</td></tr><tr><th scope="row">January 2026</th><td class="n">$4,753</td><td class="n">1.91%</td></tr><tr><th scope="row">February 2026</th><td class="n">$5,020</td><td class="n">1.82%</td></tr><tr><th scope="row">March 2026</th><td class="n">$4,856</td><td class="n">1.91%</td></tr><tr><th scope="row">April 2026</th><td class="n">$4,721</td><td class="n">1.94%</td></tr><tr><th scope="row">May 2026</th><td class="n">$4,587</td><td class="n">2.04%</td></tr><tr><th scope="row">June 2026</th><td class="n">$4,228</td><td class="n">2.18%</td></tr><tr><th scope="row">July 2026</th><td class="n">$4,073</td><td class="n">2.35%</td></tr><tr><th scope="row">August 2026</th><td class="n">$4,411</td><td class="n">2.40%</td></tr><tr><th scope="row">September 2026</th><td class="n">$4,319</td><td class="n">2.64%</td></tr><tr><th scope="row">October 2026</th><td class="n">$4,105</td><td class="n">2.78%</td></tr><tr><th scope="row">November 2026</th><td class="n">$3,821</td><td class="n">2.77%</td></tr></tbody></table></div>
+        </div>
+      </details>
+      <details class="fold" id="left-out">
+        <summary><h2>What this note leaves out</h2><span>What could change the answer</span></summary>
+        <div class="inside">
+          <ul class="left-out">
+            <li>Daily prices. Gold's highest day was in late January 2026, above the monthly averages used here.</li>
+            <li>Buying by central banks that is not reported. The World Gold Council includes an estimate.</li>
+            <li>The dollar's value, which also moves gold.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="fold" id="sources">
+        <summary><h2>Sources</h2><span>Each number, with a link</span></summary>
+        <div class="inside">
+          <p class="small">Read between December 31, 2026 and January 1, 2027.</p>
+          <ul class="sources">
+          <li>Gold bought by central banks, January to September 2026: 675 tonnes. <a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026">World Gold Council, Gold Demand Trends, third quarter of 2026</a></li>
+          <li>All gold demand in the same nine months: 3,881 tonnes. <a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026">World Gold Council, Gold Demand Trends, third quarter of 2026</a></li>
+          <li>Central bank buying in 2021: 450 tonnes. <a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2022/central-banks">World Gold Council, Gold Demand Trends, full year 2022</a></li>
+          <li>Central bank buying in 2022, corrected a year later: 1,082 tonnes. <a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2023/central-banks">World Gold Council, Gold Demand Trends, full year 2023</a></li>
+          <li>Change in the gold held by funds in November 2026: −21 tonnes. <a href="https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/12">World Gold Council, gold fund flows, December 2026</a></li>
+          <li>Of which January to March: 58 tonnes. <a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026">World Gold Council, Gold Demand Trends, third quarter of 2026</a></li>
+          <li>Rise in the gold held by funds, January to November 2026: 225 tonnes. <a href="https://www.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/12">World Gold Council, gold fund flows, December 2026</a></li>
+          <li>Monthly prices of gas and gold. <a href="https://www.worldbank.org/en/research/commodity-markets">World Bank Commodity Price Data</a>, updated December 2, 2026 (CC BY 4.0)</li>
+          <li>10-year inflation-protected Treasury yield, daily. Federal Reserve. <a href="https://fred.stlouisfed.org/series/DFII10">FRED, series DFII10</a></li>
+          </ul>
+        </div>
+      </details>
+    </section>
+    <nav class="next" aria-label="Next note"><a href="stocks.html"><span>Next: Markets</span> Are US stocks cheap, or are profits too high?</a></nav>
+    <p class="small">This is a study project, not investment, tax or legal advice. Do not buy or sell anything because of it.</p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../tax-disclosure-explorer/">Next project: Tax Disclosure Explorer</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>
