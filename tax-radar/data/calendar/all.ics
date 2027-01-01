@@ -5,23 +5,6 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:Tax Radar: all upcoming dates
 BEGIN:VEVENT
-UID:effective-2026-26615-2026-12-31@tax-radar.invalid
-DTSTAMP:20261231T000000Z
-DTSTART;VALUE=DATE:20261231
-DTEND;VALUE=DATE:20270101
-SUMMARY:Takes effect: Limitation on Deduction for Business Interest Expens
- e
-DESCRIPTION:T.D. 10067: Limitation on Deduction for Business Interest Expe
- nse\nThe document says: Effective date: These regulations are effective o
- n December 31\, 2026.\nCheck the official document before relying on this
-  date. Educational tool\, not tax advice.\nhttps://www.federalregister.go
- v/documents/2026/12/31/2026-26615/limitation-on-deduction-for-business-in
- terest-expense
-URL:https://www.federalregister.gov/documents/2026/12/31/2026-26615/limita
- tion-on-deduction-for-business-interest-expense
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:comments-2026-25927-2027-01-19@tax-radar.invalid
 DTSTAMP:20261218T000000Z
 DTSTART;VALUE=DATE:20270119
