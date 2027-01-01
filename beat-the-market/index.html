@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Did the fund beat the market?</title>
+  <meta name="description" content="A private equity fund earned 15% a year. This page puts each of its payments into the real stock market on the same day and compares the two, for every start year since 1970.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Did the fund beat the market?">
+  <meta property="og:description" content="A private equity fund earned 15% a year. This page puts each of its payments into the real stock market on the same day and compares the two, for every start year since 1970.">
+  <meta property="og:url" content="https://nilesh48.github.io/beat-the-market/">
+  <meta property="og:image" content="https://nilesh48.github.io/beat-the-market/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A fund earned 15% a year. Did it beat the market? One bar for each start year.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="more.css">
+  <script src="folds.js" defer></script>
+  <script src="market.js" defer></script>
+  <script src="model.js" defer></script>
+  <script src="format.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="pictures.js" defer></script>
+  <script src="page.js" defer></script>
+  <script src="index.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Did the fund beat the market?</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover>
+<section><p>Investment banking</p><ul>
+<li><a href="../deal-room/"><b>Deal Room</b> <span>Value a company, then see who can pay the most</span></a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> <span>Find a price that works for both sides</span></a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> <span>Sell a company and see who is repaid</span></a></li>
+</ul></section>
+<section><p>Investment management</p><ul>
+<li><a href="../would-you-lend/"><b>Would you lend?</b> <span>Make the loan, shrink it, or say no</span></a></li>
+<li><a href="../beat-the-market/" aria-current="page"><b>Did the fund beat the market?</b> <span>Test a fund's return against stocks</span></a></li>
+<li><a href="../second-look/"><b>Second Look</b> <span>Correct an old portfolio and watch it change</span></a></li>
+<li><a href="../research-desk/"><b>Research Desk</b> <span>Seven big money questions, answered</span></a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> <span>Work out what a small edge is worth</span></a></li>
+</ul></section>
+<section><p>Econometrics</p><ul>
+<li><a href="../econometrics-lab/"><b>Econometrics Lab</b> <span>Three questions where the easy answer is wrong</span></a></li>
+</ul></section>
+<section><p>Tax</p><ul>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> <span>Split a fund's sale between its partners</span></a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> <span>Five calculators for investments and tax</span></a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> <span>Look up what a company paid in income tax</span></a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> <span>Find the mistake in a set of tax forms</span></a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> <span>See which new tax rules may be about you</span></a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> <span>See if a zone fund beats paying the tax now</span></a></li>
+</ul></section>
+<section><p>Games</p><ul>
+<li><a href="../dollar-run/"><b>Dollar Run</b> <span>A tax town, a globe and a coin</span></a></li>
+</ul></section>
+</div></nav>
+
+  <main id="main" tabindex="-1">
+    <header class="cover"><div class="wrap">
+      <p class="which">Investment management: choosing funds</p>
+      <h1>A fund earned 15% a year. Did it beat the stock market?</h1>
+      <p class="lead">In plain words: a private equity fund buys whole companies and sells them years later. This page puts each of the fund's payments into the stock market on the same day, and compares what investors end up with.</p>
+    </div></header>
+    <div class="wrap">
+    <nav class="tabs" aria-label="Pages of this project">
+      <a href="./" aria-current="page">The answer</a>
+      <a href="tricks.html">Looking better</a>
+      <a href="after-tax.html">After tax</a>
+      <a href="report.html">Fund review</a>
+    </nav>
+
+    <section class="reply" aria-labelledby="answer">
+      <div>
+        <h2 class="over" id="answer">The short answer</h2>
+        <p class="headline">It depends on the year it started. The same fund beat the market in 34 of 47 start years, and lost in 13.</p>
+        <p class="more">The fund is invented. Its payments are the same every time: 15% a year, after fees. Only the market around it changes, and those returns are real. Started in 1996, investors ended 81% ahead of the market. Started in 1991, they ended 17% behind.</p>
+      </div>
+      <figure>
+        <figcaption>What the fund gave for each $1 the market would have given, by start year</figcaption>
+        <p class="key"><span class="k-fact k-block">The fund gave more</span> <span class="k-other k-block">The market gave more</span></p>
+        <div class="chart" id="chart"></div>
+      </figure>
+    </section>
+
+    <section aria-labelledby="try">
+      <h2 id="try">Try it: move the same fund through time</h2>
+      <div class="desk" id="desk">
+        <div class="asks">
+          <div class="field"><div class="ask"><label for="start">The fund starts in</label><output for="start" id="start-says"></output></div><input type="range" id="start" min="1970" max="2016" step="1" value="2016" data-kind="year" aria-describedby="start-hint"><p class="hint" id="start-hint">From 1970 to 2016, the last year that leaves 10 full years of market returns.</p></div>
+          <p class="picks"><button type="button" id="pick-best" data-pick="best">Best start year</button><button type="button" id="pick-worst" data-pick="worst">Worst start year</button></p>
+          <div class="field"><div class="ask"><label for="return">The fund earns a year, after fees</label><output for="return" id="return-says"></output></div><input type="range" id="return" min="5" max="25" step="1" value="15" data-kind="percent" aria-describedby="return-hint"><p class="hint" id="return-hint">The yearly return that the manager reports (IRR).</p></div>
+          <div class="field"><div class="ask"><label for="years">Look at it after</label><output for="years" id="years-says"></output></div><input type="range" id="years" min="6" max="12" step="1" value="10" data-kind="years" aria-describedby="years-hint"><p class="hint" id="years-hint">After 12 years everything is sold. Before that, part of the value is an estimate.</p></div>
+          <div class="field"><div class="ask"><label for="extra">Extra you want on top of the market</label><output for="extra" id="extra-says"></output></div><input type="range" id="extra" min="0" max="5" step="1" value="0" data-kind="points" aria-describedby="extra-hint"><p class="hint" id="extra-hint">Pay for risk, and for money you cannot take out. Your choice: no formula gives it.</p></div>
+          <p><button type="button" id="reset" data-reset>Back to the first numbers</button></p>
+          <div>
+            <p class="key"><span class="k-model k-block">Your start year</span> <span class="k-fact k-block">The fund gave more</span> <span class="k-other k-block">The market gave more</span></p>
+            <div class="chart" id="live"></div>
+            <p class="hint after" id="live-says"></p>
+          </div>
+          <p class="hint">The fund, the market and these five measures are also in a spreadsheet with live formulas: <a class="file" href="beat-the-market-model.xlsx" download>download the Excel model</a>.</p>
+        </div>
+        <div class="answer">
+          <div id="result" role="status"></div>
+          <noscript><p>Changing the numbers needs JavaScript. The answer above and the tables below do not.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Three reasons</h2>
+      <ol class="reasons">
+        <li><h3>15% is not high or low by itself</h3><p>In the ten years from 1991 to 2000 the stock market earned 17.3% a year. In the ten years from 1996 to 2005 it earned 9.1%. A fund that reports 15% was behind the first and far ahead of the second.</p></li>
+        <li><h3>Same day, same dollars</h3><p>Money goes into a fund in pieces and comes back in pieces. So each piece is compared with the same dollars in the market from the same day. The result has a name: public market equivalent, or PME. Above 1.00 the fund did better.</p></li>
+        <li><h3>Ahead by 5% is not 5% a year</h3><p>The fund that started in 2016 has a PME of 1.05×. That is the whole gain of ten years. As a yearly rate it is 0.9 points on top of the market. This rate is called Direct Alpha.</p></li>
+      </ol>
+    </section>
+    </div>
+
+    <section class="doubt"><div class="wrap">
+      <div>
+        <h2>The best case against</h2>
+        <p>The stock market may be the wrong thing to compare with. Companies in such funds are often smaller and carry more loans than listed ones. One study of 6,000 real funds found that the average buyout fund gave 1.19 times the big US companies in the S&amp;P 500, but only 0.96 times small, cheap shares.</p>
+      </div>
+      <div>
+        <h2>What would change the answer</h2>
+        <p>A PME of 1.00 pays nothing for locking up money for ten years. An investor who wants 3 points a year on top of the market would be satisfied in 18 of 47 start years, not 34.</p>
+        <p class="when">Three of the 13 losing years are too close to call: 1974, 1976 and 1993 are within 1%.</p>
+      </div>
+    </div></section>
+
+    <div class="wrap">
+    <p class="links">A yearly return can also rise without one extra dollar: see <a href="tricks.html">three ways to look better</a>. And tax changes the result for each investor: see <a href="after-tax.html">after tax</a>.</p>
+
+    <section class="deeper" id="deeper">
+      <div class="deeper-head"><div><h2>Go deeper</h2><p>The full working, the invented fund, and what this cannot tell you.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="method">
+        <summary><h2>How the numbers are worked out</h2><span>Each measure, with the fund that started in 2016</span></summary>
+        <div class="inside">
+          <h3>When money moves</h3>
+          <p>Every payment happens on the last day of a quarter, after the market closes. The first is on March 31 of the start year. A fund looked at after ten years is looked at on December 31 of its tenth year, which is the end of quarter 40. So a payment on March 31, 2016 earns the market's return from April 2016 to December 2025.</p>
+          <h3>Yearly return (IRR)</h3>
+          <p>The one rate at which all payments in and out, and the value left, are worth nothing together. It is found by quarter, with every quarter the same length: 3.556% a quarter is 15.0% a year. Programs that count days give a slightly different number.</p>
+          <h3>Money multiple (TVPI) and cash paid back (DPI)</h3>
+          <p class="formula">TVPI = (paid out $167.5 million + value left $35.5 million) ÷ paid in $100.2 million = 2.03×<br>DPI = $167.5 million ÷ $100.2 million = 1.67×</p>
+          <h3>Against the market (KS-PME)</h3>
+          <p>Kaplan and Schoar's method. Each payment grows with the market from its day to the last day. Then money out is divided by money in. For example, the $9.00 million paid in on March 31, 2016 becomes 9.00 × 3.9260 = $35.33 million. The $21.08 million paid out on March 31, 2021 becomes 21.08 × 1.7465 = $36.82 million.</p>
+          <p class="formula">KS-PME = (paid out, moved $265.2 million + value left $35.5 million) ÷ paid in, moved $287.6 million = 1.05×<br>In dollars: $300.7 million − $287.6 million = $13.1 million ahead</p>
+          <p>Payments in and out on the same day are both counted in full. They are not set off against each other.</p>
+          <h3>Extra a year (Direct Alpha)</h3>
+          <p>The method of Gredil, Griffiths and Stucke. Take the payments after they have been moved with the market, and find their yearly return. The market is already taken out, so what is left is the extra: 0.221% a quarter, +0.9% a year. It is zero when KS-PME is 1.00.</p>
+          <p>It is not the yearly return less the market's return. The market earned 14.7% a year over the ten years from 2016 to 2025, and 15.0 less that is only 0.3 points. But the fund did not hold all the money for all ten years. A fund with this pattern needed 14.0% a year to match the market on the same days.</p>
+          <p>An older method, by Long and Nickels (1996), gives the market the same payments in and out and compares the two yearly returns. It can break when a fund pays out a lot, because the market account can fall below zero.</p>
+          <div class="scroll"><table class="lines"><caption>Every payment, for the fund that started in 2016, in millions of dollars</caption><thead><tr><th scope="col">Date</th><th scope="col" class="n">Paid in</th><th scope="col" class="n">Paid out</th><th scope="col" class="n">Market to the end</th><th scope="col" class="n">Paid in, moved</th><th scope="col" class="n">Paid out, moved</th></tr></thead><tbody><tr><th scope="row">Mar 31, 2016</th><td class="n">9.00</td><td class="n">0</td><td class="n">× 3.9260</td><td class="n">35.33</td><td class="n">0</td></tr><tr><th scope="row">Jun 30, 2016</th><td class="n">0.50</td><td class="n">0</td><td class="n">× 3.8222</td><td class="n">1.91</td><td class="n">0</td></tr><tr><th scope="row">Sep 30, 2016</th><td class="n">9.00</td><td class="n">0</td><td class="n">× 3.6470</td><td class="n">32.82</td><td class="n">0</td></tr><tr><th scope="row">Dec 31, 2016</th><td class="n">0.50</td><td class="n">0</td><td class="n">× 3.4845</td><td class="n">1.74</td><td class="n">0</td></tr><tr><th scope="row">Mar 31, 2017</th><td class="n">9.00</td><td class="n">0</td><td class="n">× 3.2918</td><td class="n">29.63</td><td class="n">0</td></tr><tr><th scope="row">Jun 30, 2017</th><td class="n">0.50</td><td class="n">0</td><td class="n">× 3.1919</td><td class="n">1.60</td><td class="n">0</td></tr><tr><th scope="row">Sep 30, 2017</th><td class="n">9.00</td><td class="n">0</td><td class="n">× 3.0435</td><td class="n">27.39</td><td class="n">0</td></tr><tr><th scope="row">Dec 31, 2017</th><td class="n">0.50</td><td class="n">0</td><td class="n">× 2.8487</td><td class="n">1.42</td><td class="n">0</td></tr><tr><th scope="row">Mar 31, 2018</th><td class="n">9.00</td><td class="n">0</td><td class="n">× 2.8580</td><td class="n">25.72</td><td class="n">0</td></tr><tr><th scope="row">Jun 30, 2018</th><td class="n">0.50</td><td class="n">0</td><td class="n">× 2.7512</td><td class="n">1.38</td><td class="n">0</td></tr><tr><th scope="row">Sep 30, 2018</th><td class="n">9.00</td><td class="n">0</td><td class="n">× 2.5631</td><td class="n">23.07</td><td class="n">0</td></tr><tr><th scope="row">Dec 31, 2018</th><td class="n">0.50</td><td class="n">0</td><td class="n">× 2.9991</td><td class="n">1.50</td><td class="n">0</td></tr><tr><th scope="row">Mar 31, 2019</th><td class="n">9.00</td><td class="n">0</td><td class="n">× 2.6322</td><td class="n">23.69</td><td class="n">0</td></tr><tr><th scope="row">Jun 30, 2019</th><td class="n">0.50</td><td class="n">0</td><td class="n">× 2.5268</td><td class="n">1.26</td><td class="n">0</td></tr><tr><th scope="row">Sep 30, 2019</th><td class="n">9.00</td><td class="n">0</td><td class="n">× 2.5123</td><td class="n">22.61</td><td class="n">0</td></tr><tr><th scope="row">Dec 31, 2019</th><td class="n">0.50</td><td class="n">0</td><td class="n">× 2.2966</td><td class="n">1.15</td><td class="n">0</td></tr><tr><th scope="row">Mar 31, 2020</th><td class="n">9.00</td><td class="n">0</td><td class="n">× 2.8779</td><td class="n">25.90</td><td class="n">0</td></tr><tr><th scope="row">Jun 30, 2020</th><td class="n">0.50</td><td class="n">0</td><td class="n">× 2.3419</td><td class="n">1.17</td><td class="n">0</td></tr><tr><th scope="row">Sep 30, 2020</th><td class="n">9.00</td><td class="n">0</td><td class="n">× 2.1332</td><td class="n">19.20</td><td class="n">0</td></tr><tr><th scope="row">Dec 31, 2020</th><td class="n">0.50</td><td class="n">0</td><td class="n">× 1.8512</td><td class="n">0.93</td><td class="n">0</td></tr><tr><th scope="row">Mar 31, 2021</th><td class="n">0.43</td><td class="n">21.08</td><td class="n">× 1.7465</td><td class="n">0.74</td><td class="n">36.82</td></tr><tr><th scope="row">Jun 30, 2021</th><td class="n">0.38</td><td class="n">0</td><td class="n">× 1.6151</td><td class="n">0.62</td><td class="n">0</td></tr><tr><th scope="row">Sep 30, 2021</th><td class="n">0.38</td><td class="n">22.31</td><td class="n">× 1.6192</td><td class="n">0.62</td><td class="n">36.13</td></tr><tr><th scope="row">Dec 31, 2021</th><td class="n">0.34</td><td class="n">0</td><td class="n">× 1.4937</td><td class="n">0.51</td><td class="n">0</td></tr><tr><th scope="row">Mar 31, 2022</th><td class="n">0.34</td><td class="n">0</td><td class="n">× 1.5798</td><td class="n">0.54</td><td class="n">0</td></tr><tr><th scope="row">Jun 30, 2022</th><td class="n">0.34</td><td class="n">0</td><td class="n">× 1.9081</td><td class="n">0.65</td><td class="n">0</td></tr><tr><th scope="row">Sep 30, 2022</th><td class="n">0.34</td><td class="n">20.74</td><td class="n">× 1.9871</td><td class="n">0.68</td><td class="n">41.21</td></tr><tr><th scope="row">Dec 31, 2022</th><td class="n">0.30</td><td class="n">0</td><td class="n">× 1.8641</td><td class="n">0.55</td><td class="n">0</td></tr><tr><th scope="row">Mar 31, 2023</th><td class="n">0.30</td><td class="n">48.41</td><td class="n">× 1.7332</td><td class="n">0.52</td><td class="n">83.90</td></tr><tr><th scope="row">Jun 30, 2023</th><td class="n">0.26</td><td class="n">0</td><td class="n">× 1.5950</td><td class="n">0.41</td><td class="n">0</td></tr><tr><th scope="row">Sep 30, 2023</th><td class="n">0.26</td><td class="n">4.49</td><td class="n">× 1.6477</td><td class="n">0.42</td><td class="n">7.40</td></tr><tr><th scope="row">Dec 31, 2023</th><td class="n">0.21</td><td class="n">0</td><td class="n">× 1.4709</td><td class="n">0.31</td><td class="n">0</td></tr><tr><th scope="row">Mar 31, 2024</th><td class="n">0.21</td><td class="n">0</td><td class="n">× 1.3341</td><td class="n">0.28</td><td class="n">0</td></tr><tr><th scope="row">Jun 30, 2024</th><td class="n">0.21</td><td class="n">0</td><td class="n">× 1.2876</td><td class="n">0.27</td><td class="n">0</td></tr><tr><th scope="row">Sep 30, 2024</th><td class="n">0.21</td><td class="n">22.84</td><td class="n">× 1.2143</td><td class="n">0.26</td><td class="n">27.73</td></tr><tr><th scope="row">Dec 31, 2024</th><td class="n">0.17</td><td class="n">0</td><td class="n">× 1.1759</td><td class="n">0.20</td><td class="n">0</td></tr><tr><th scope="row">Mar 31, 2025</th><td class="n">0.17</td><td class="n">16.86</td><td class="n">× 1.2393</td><td class="n">0.21</td><td class="n">20.90</td></tr><tr><th scope="row">Jun 30, 2025</th><td class="n">0.13</td><td class="n">0</td><td class="n">× 1.1103</td><td class="n">0.14</td><td class="n">0</td></tr><tr><th scope="row">Sep 30, 2025</th><td class="n">0.13</td><td class="n">10.80</td><td class="n">× 1.0239</td><td class="n">0.13</td><td class="n">11.05</td></tr><tr><th scope="row">Dec 31, 2025</th><td class="n">0.09</td><td class="n">0</td><td class="n">× 1.0000</td><td class="n">0.09</td><td class="n">0</td></tr><tr><th scope="row">Value left</th><td class="n"></td><td class="n">35.50</td><td class="n">× 1.0000</td><td class="n"></td><td class="n">35.50</td></tr><tr><th scope="row">Total</th><td class="n">100.19</td><td class="n">203.04</td><td class="n"></td><td class="n">287.56</td><td class="n">300.66</td></tr></tbody></table></div>
+        </div>
+      </details>
+      <details class="fold" id="fund">
+        <summary><h2>The invented fund</h2><span>Ten companies, fees and who gets paid first</span></summary>
+        <div class="inside">
+          <p>The Quillmere Fund is invented, and so are its companies. Investors promise $100 million. In the first five years the fund buys ten companies for $8.5 million each, two a year. It sells each one after 4.5 to 7 years.</p>
+          <div class="scroll"><table><caption>The ten companies, after ten years, in millions of dollars</caption><thead><tr><th scope="col">Company</th><th scope="col" class="n">Bought</th><th scope="col" class="n">Sold</th><th scope="col" class="n">Cost</th><th scope="col" class="n">Value</th><th scope="col" class="n">Times cost</th></tr></thead><tbody><tr><th scope="row">Car parts maker</th><td class="n">Mar 31, 2016</td><td class="n">Mar 31, 2021</td><td class="n">8.5</td><td class="n">21.1</td><td class="n">2.48×</td></tr><tr><th scope="row">School software</th><td class="n">Sep 30, 2016</td><td class="n">Mar 31, 2023</td><td class="n">8.5</td><td class="n">48.4</td><td class="n">5.70×</td></tr><tr><th scope="row">Dental clinics</th><td class="n">Mar 31, 2017</td><td class="n">Sep 30, 2021</td><td class="n">8.5</td><td class="n">22.3</td><td class="n">2.63×</td></tr><tr><th scope="row">Furniture chain</th><td class="n">Sep 30, 2017</td><td class="n">Sep 30, 2023</td><td class="n">8.5</td><td class="n">4.5</td><td class="n">0.53×</td></tr><tr><th scope="row">Pet food brand</th><td class="n">Mar 31, 2018</td><td class="n">Sep 30, 2022</td><td class="n">8.5</td><td class="n">20.7</td><td class="n">2.44×</td></tr><tr><th scope="row">Truck repair shops</th><td class="n">Sep 30, 2018</td><td class="n">Mar 31, 2025</td><td class="n">8.5</td><td class="n">21.0</td><td class="n">2.47×</td></tr><tr><th scope="row">Payroll service</th><td class="n">Mar 31, 2019</td><td class="n">Sep 30, 2024</td><td class="n">8.5</td><td class="n">32.9</td><td class="n">3.87×</td></tr><tr><th scope="row">Bakery supplier</th><td class="n">Sep 30, 2019</td><td class="n">Sep 30, 2025</td><td class="n">8.5</td><td class="n">13.4</td><td class="n">1.58×</td></tr><tr><th scope="row">Medical testing lab</th><td class="n">Mar 31, 2020</td><td class="n">Still owned</td><td class="n">8.5</td><td class="n">24.2</td><td class="n">2.84×</td></tr><tr><th scope="row">Water filter maker</th><td class="n">Sep 30, 2020</td><td class="n">Still owned</td><td class="n">8.5</td><td class="n">20.2</td><td class="n">2.38×</td></tr><tr><th scope="row">All ten</th><td class="n"></td><td class="n"></td><td class="n">85.0</td><td class="n">228.8</td><td class="n">2.69×</td></tr></tbody></table></div>
+          <p>All companies grow at one rate, plus or minus a fixed number of points for each company. The tool looks for the growth that gives investors exactly the yearly return you choose after fees. For 15% that growth is 19.9% a year before fees. So the payments do not depend on the start year.</p>
+          <p><strong>Yearly fee.</strong> 2% of the $100 million promised for five years, then 2% of the cost of the companies still owned. It is paid at the end of each quarter: $15.2 million in all.</p>
+          <p><strong>Share of the profit for the manager (carried interest).</strong> The whole fund is looked at together. First, investors get back all they paid in, plus 8% a year (the preferred return). Then the manager gets everything until it has 20% of all profit. Then investors get 80% and the manager 20%. In all: $25.7 million, of which $16.9 million is paid and $8.9 million belongs to companies not yet sold.</p>
+          <div class="scroll"><table class="lines"><caption>How each sale is shared, in millions of dollars</caption><thead><tr><th scope="col">Date</th><th scope="col" class="n">Sale</th><th scope="col" class="n">Back to investors, with 8%</th><th scope="col" class="n">Manager catches up</th><th scope="col" class="n">Shared 80/20</th><th scope="col" class="n">Investors get</th><th scope="col" class="n">Manager gets</th></tr></thead><tbody><tr><th scope="row">Mar 31, 2021</th><td class="n">21.08</td><td class="n">21.08</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">21.08</td><td class="n">0.00</td></tr><tr><th scope="row">Sep 30, 2021</th><td class="n">22.31</td><td class="n">22.31</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">22.31</td><td class="n">0.00</td></tr><tr><th scope="row">Sep 30, 2022</th><td class="n">20.74</td><td class="n">20.74</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">20.74</td><td class="n">0.00</td></tr><tr><th scope="row">Mar 31, 2023</th><td class="n">48.41</td><td class="n">48.41</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">48.41</td><td class="n">0.00</td></tr><tr><th scope="row">Sep 30, 2023</th><td class="n">4.49</td><td class="n">4.49</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">4.49</td><td class="n">0.00</td></tr><tr><th scope="row">Sep 30, 2024</th><td class="n">32.93</td><td class="n">20.65</td><td class="n">9.55</td><td class="n">2.74</td><td class="n">22.84</td><td class="n">10.09</td></tr><tr><th scope="row">Mar 31, 2025</th><td class="n">20.99</td><td class="n">0.34</td><td class="n">0.00</td><td class="n">20.65</td><td class="n">16.86</td><td class="n">4.13</td></tr><tr><th scope="row">Sep 30, 2025</th><td class="n">13.43</td><td class="n">0.26</td><td class="n">0.00</td><td class="n">13.17</td><td class="n">10.80</td><td class="n">2.64</td></tr></tbody></table></div>
+          <p>Simplified on purpose: no money from the manager itself, no other fund costs, no repayment of the manager's share if later sales go badly (a clawback), and no money kept for new purchases.</p>
+        </div>
+      </details>
+      <details class="fold" id="every-year">
+        <summary><h2>Every start year</h2><span>The numbers in the chart, as a table</span></summary>
+        <div class="inside">
+          <div class="scroll"><table><caption>The same fund for each start year</caption><thead><tr><th scope="col">Started</th><th scope="col" class="n">Market a year</th><th scope="col" class="n">KS-PME</th><th scope="col" class="n">Direct Alpha</th><th scope="col" class="n">Ahead or behind, $ million</th></tr></thead><tbody><tr><th scope="row">1970</th><td class="n">6.1%</td><td class="n">1.61×</td><td class="n">+10.5%</td><td class="n">+102.2</td></tr><tr><th scope="row">1971</th><td class="n">9.1%</td><td class="n">1.43×</td><td class="n">+8.0%</td><td class="n">+95.2</td></tr><tr><th scope="row">1972</th><td class="n">7.2%</td><td class="n">1.31×</td><td class="n">+5.9%</td><td class="n">+64.5</td></tr><tr><th scope="row">1973</th><td class="n">7.6%</td><td class="n">1.23×</td><td class="n">+4.4%</td><td class="n">+58.0</td></tr><tr><th scope="row">1974</th><td class="n">12.2%</td><td class="n">1.00×</td><td class="n">0.0%</td><td class="n">−0.2</td></tr><tr><th scope="row">1975</th><td class="n">16.3%</td><td class="n">1.09×</td><td class="n">+1.8%</td><td class="n">+24.4</td></tr><tr><th scope="row">1976</th><td class="n">15.8%</td><td class="n">1.00×</td><td class="n">0.0%</td><td class="n">−0.7</td></tr><tr><th scope="row">1977</th><td class="n">14.8%</td><td class="n">0.99×</td><td class="n">−0.2%</td><td class="n">−3.4</td></tr><tr><th scope="row">1978</th><td class="n">15.4%</td><td class="n">0.89×</td><td class="n">−2.2%</td><td class="n">−32.0</td></tr><tr><th scope="row">1979</th><td class="n">16.4%</td><td class="n">0.90×</td><td class="n">−2.1%</td><td class="n">−29.6</td></tr><tr><th scope="row">1980</th><td class="n">16.9%</td><td class="n">0.87×</td><td class="n">−2.7%</td><td class="n">−42.8</td></tr><tr><th scope="row">1981</th><td class="n">12.9%</td><td class="n">0.90×</td><td class="n">−2.0%</td><td class="n">−27.3</td></tr><tr><th scope="row">1982</th><td class="n">16.7%</td><td class="n">0.91×</td><td class="n">−1.9%</td><td class="n">−29.4</td></tr><tr><th scope="row">1983</th><td class="n">15.5%</td><td class="n">1.03×</td><td class="n">+0.6%</td><td class="n">+8.5</td></tr><tr><th scope="row">1984</th><td class="n">14.4%</td><td class="n">1.04×</td><td class="n">+0.8%</td><td class="n">+11.0</td></tr><tr><th scope="row">1985</th><td class="n">13.9%</td><td class="n">1.13×</td><td class="n">+2.4%</td><td class="n">+29.3</td></tr><tr><th scope="row">1986</th><td class="n">14.3%</td><td class="n">1.10×</td><td class="n">+2.0%</td><td class="n">+27.2</td></tr><tr><th scope="row">1987</th><td class="n">14.7%</td><td class="n">1.08×</td><td class="n">+1.7%</td><td class="n">+24.1</td></tr><tr><th scope="row">1988</th><td class="n">17.7%</td><td class="n">1.01×</td><td class="n">+0.3%</td><td class="n">+4.4</td></tr><tr><th scope="row">1989</th><td class="n">18.3%</td><td class="n">0.96×</td><td class="n">−0.8%</td><td class="n">−14.0</td></tr><tr><th scope="row">1990</th><td class="n">18.0%</td><td class="n">0.90×</td><td class="n">−2.0%</td><td class="n">−39.8</td></tr><tr><th scope="row">1991</th><td class="n">17.3%</td><td class="n">0.83×</td><td class="n">−3.7%</td><td class="n">−54.9</td></tr><tr><th scope="row">1992</th><td class="n">12.5%</td><td class="n">0.89×</td><td class="n">−2.2%</td><td class="n">−27.7</td></tr><tr><th scope="row">1993</th><td class="n">8.8%</td><td class="n">1.00×</td><td class="n">−0.1%</td><td class="n">−0.6</td></tr><tr><th scope="row">1994</th><td class="n">10.7%</td><td class="n">1.17×</td><td class="n">+2.8%</td><td class="n">+31.3</td></tr><tr><th scope="row">1995</th><td class="n">11.9%</td><td class="n">1.31×</td><td class="n">+4.9%</td><td class="n">+52.6</td></tr><tr><th scope="row">1996</th><td class="n">9.1%</td><td class="n">1.81×</td><td class="n">+11.9%</td><td class="n">+120.1</td></tr><tr><th scope="row">1997</th><td class="n">8.6%</td><td class="n">1.77×</td><td class="n">+12.2%</td><td class="n">+117.1</td></tr><tr><th scope="row">1998</th><td class="n">6.3%</td><td class="n">1.75×</td><td class="n">+12.6%</td><td class="n">+113.9</td></tr><tr><th scope="row">1999</th><td class="n">−0.6%</td><td class="n">1.68×</td><td class="n">+11.2%</td><td class="n">+66.6</td></tr><tr><th scope="row">2000</th><td class="n">−0.4%</td><td class="n">1.62×</td><td class="n">+10.1%</td><td class="n">+78.0</td></tr><tr><th scope="row">2001</th><td class="n">2.5%</td><td class="n">1.46×</td><td class="n">+7.6%</td><td class="n">+69.0</td></tr><tr><th scope="row">2002</th><td class="n">3.8%</td><td class="n">1.72×</td><td class="n">+10.8%</td><td class="n">+101.5</td></tr><tr><th scope="row">2003</th><td class="n">7.9%</td><td class="n">1.68×</td><td class="n">+10.5%</td><td class="n">+100.6</td></tr><tr><th scope="row">2004</th><td class="n">8.2%</td><td class="n">1.73×</td><td class="n">+12.3%</td><td class="n">+133.0</td></tr><tr><th scope="row">2005</th><td class="n">8.1%</td><td class="n">1.47×</td><td class="n">+8.6%</td><td class="n">+96.2</td></tr><tr><th scope="row">2006</th><td class="n">7.5%</td><td class="n">1.34×</td><td class="n">+6.5%</td><td class="n">+69.0</td></tr><tr><th scope="row">2007</th><td class="n">7.4%</td><td class="n">1.18×</td><td class="n">+3.5%</td><td class="n">+40.0</td></tr><tr><th scope="row">2008</th><td class="n">8.9%</td><td class="n">1.03×</td><td class="n">+0.6%</td><td class="n">+8.7</td></tr><tr><th scope="row">2009</th><td class="n">13.4%</td><td class="n">1.03×</td><td class="n">+0.5%</td><td class="n">+6.8</td></tr><tr><th scope="row">2010</th><td class="n">13.6%</td><td class="n">1.07×</td><td class="n">+1.3%</td><td class="n">+17.5</td></tr><tr><th scope="row">2011</th><td class="n">14.2%</td><td class="n">1.09×</td><td class="n">+1.8%</td><td class="n">+26.4</td></tr><tr><th scope="row">2012</th><td class="n">16.7%</td><td class="n">1.05×</td><td class="n">+0.9%</td><td class="n">+14.6</td></tr><tr><th scope="row">2013</th><td class="n">12.4%</td><td class="n">1.18×</td><td class="n">+3.3%</td><td class="n">+37.9</td></tr><tr><th scope="row">2014</th><td class="n">11.7%</td><td class="n">1.11×</td><td class="n">+2.2%</td><td class="n">+27.4</td></tr><tr><th scope="row">2015</th><td class="n">12.9%</td><td class="n">1.07×</td><td class="n">+1.5%</td><td class="n">+20.2</td></tr><tr><th scope="row">2016</th><td class="n">14.7%</td><td class="n">1.05×</td><td class="n">+0.9%</td><td class="n">+13.1</td></tr></tbody></table></div>
+          <p>Market a year is the average yearly return of the stock market over the ten calendar years, with dividends put back in.</p>
+        </div>
+      </details>
+      <details class="fold" id="broken">
+        <summary><h2>When the yearly return breaks</h2><span>No answer, or more than one</span></summary>
+        <div class="inside">
+          <p>A yearly return (IRR) is the answer to an equation. Some payments have more than one answer, and some have none. The tool looks at every rate from −99.99% to 1,000,000% a year. If it does not find exactly one, it says so and shows no number.</p>
+          <p><strong>More than one.</strong> Pay $100, get $230 a year later, pay $132 a year after that. Both 10% and 20% a year are correct. Neither one tells you anything. If the market earns 8% a year, the PME is 1.00×: one answer.</p>
+          <p><strong>None.</strong> Pay $100, get $150 a year later, pay $100 a year after that. No rate fits. The PME is 1.05×.</p>
+          <p>Direct Alpha is also a yearly return, so it can break in the same way. KS-PME cannot: it is one sum divided by another. <a href="../what-you-keep/irr.html">What was the return?</a> lets you type in payments and see every rate that fits.</p>
+        </div>
+      </details>
+      <details class="fold" id="studies">
+        <summary><h2>What studies of real funds found</h2><span>Three papers, and why they differ</span></summary>
+        <div class="inside">
+          <p><strong>About the same as the market.</strong> Kaplan and Schoar (2005) found that the average fund, after fees, returned about as much as the S&amp;P 500, with large differences between funds.</p>
+          <p><strong>Better than big companies, not better than small, cheap ones.</strong> Hendrix and Medhat (2024) studied 6,000 private funds in North America from 1980 to 2022. The average buyout fund has a KS-PME of 1.19 against the S&amp;P 500 and 0.96 against small, cheap shares. The authors work for a firm that sells funds of listed shares.</p>
+          <p><strong>A good last fund says little about the next one.</strong> Harris, Jenkinson, Kaplan and Stucke (2023) used only what investors could know when the next fund was raised. For buyout funds, mainly after 2000, they found little sign that good results repeat.</p>
+        </div>
+      </details>
+      <details class="fold" id="left-out">
+        <summary><h2>What this leaves out</h2><span>The limits of the method and of the example</span></summary>
+        <div class="inside">
+          <ul class="left-out">
+            <li><strong>Risk.</strong> KS-PME does not ask how much risk the fund took. Loans inside the companies make good years better and bad years worse. In good years that looks like skill.</li>
+            <li><strong>Money you cannot take out.</strong> Index fund shares can be sold any day. A fund share cannot. The slider lets you ask for extra pay. It does not say how much is right.</li>
+            <li><strong>The choice of market.</strong> This uses all US companies on the big exchanges, weighted by size. Another index gives another answer.</li>
+            <li><strong>The estimate.</strong> Until the last company is sold, part of every measure except DPI rests on a valuation.</li>
+            <li><strong>One pattern.</strong> Real funds differ in size, speed and luck. Here one pattern is moved through time, so the chart shows the market's history and not the history of funds.</li>
+            <li><strong>Overlap.</strong> Start years next to each other share nine of ten market years. 47 bars are not 47 separate tests.</li>
+            <li><strong>Costs of the index fund.</strong> Its fee and trading costs are left out. Tax is on its <a href="after-tax.html">own page</a>.</li>
+            <li><strong>Waiting money.</strong> Investors must keep cash ready for the next call. What that cash earns is not counted.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="fold" id="sources">
+        <summary><h2>Sources</h2><span>The data and the methods</span></summary>
+        <div class="inside">
+          <p class="small">Opened on January 1, 2027, unless a line says otherwise.</p>
+          <ul class="sources">
+            <li>Market returns: Fama/French 3 Factors, monthly, July 1926 to October 2026. The market's total return is Mkt-RF plus RF. <a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html">Ken French Data Library</a>. Copyright 2026 Eugene F. Fama and Kenneth R. French. What is in it: <a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_factors.html">US companies on the NYSE, AMEX and NASDAQ, weighted by size</a>.</li>
+            <li>KS-PME: Kaplan and Schoar, Private Equity Performance: Returns, Persistence, and Capital Flows, Journal of Finance 60, 2005. <a href="https://econpapers.repec.org/RePEc:bla:jfinan:v:60:y:2005:i:4:p:1791-1823">Summary page</a>. Only the summary was opened, not the full paper.</li>
+            <li>The formulas for KS-PME and Direct Alpha as used here, and the averages for 6,000 funds: Hendrix and Medhat, <a href="https://www.dimensional.com/chmedia/389443/source/understanding-private-fund-performance.pdf">Understanding Private Fund Performance</a>, July 2024, pages 3, 10 and 11.</li>
+            <li>Direct Alpha: Gredil, Griffiths and Stucke, Benchmarking Private Equity: The Direct Alpha Method, 2014 and 2023. The paper's own page refused to open. Its formula was read in a <a href="https://www.gpif.go.jp/en/investment/20230516_workingpaper_en.pdf">working paper of Japan's public pension fund</a>, 2023, page 7.</li>
+            <li>Long and Nickels, A Private Investment Benchmark, 1996. Not opened. Described in the same paper by Hendrix and Medhat and by the <a href="https://rpc.cfainstitute.org/blogs/enterprising-investor/2014/evaluating-private-equity-performance-pme-vs-direct-alpha">CFA Institute's blog</a>, 2014.</li>
+            <li>Results that do not repeat: Harris, Jenkinson, Kaplan and Stucke, <a href="https://ora.ox.ac.uk/objects/uuid:af763da4-c1af-419f-8c86-9004859e92c4/files/r1831ck692">Has persistence persisted in private equity?</a>, Journal of Corporate Finance 81, 2023.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>This is a study project, not investment, tax or legal advice. The fund and its companies are invented.</p>
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../second-look/">Next project: Second Look</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>

@@ -142,7 +142,7 @@ export function frame(current) {
     el("p", {}, "A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Nilesh has not yet reviewed the tax judgments. ",
       el("a", { href: "method.html" }, "How the numbers are made")),
     el("nav", { class: "onward", "aria-label": "More projects" },
-      el("a", { href: "../second-look/" }, "Next project: Second Look"), el("a", { href: "../" }, "All projects"))));
+      el("a", { href: "../ai-tax-reviewer/" }, "Next project: K-1 Review Benchmark"), el("a", { href: "../" }, "All projects"))));
 }
 
 export function fail(where, error) {

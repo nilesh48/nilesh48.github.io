@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>After tax, did the fund still win?</title>
+  <meta name="description" content="A person in the US, a US endowment and a foreign company put the same money into the same fund. What does each one keep, compared with an index fund? Code sections included.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="After tax, did the fund still win?">
+  <meta property="og:description" content="A person in the US, a US endowment and a foreign company put the same money into the same fund. What does each one keep, compared with an index fund? Code sections included.">
+  <meta property="og:url" content="https://nilesh48.github.io/beat-the-market/after-tax.html">
+  <meta property="og:image" content="https://nilesh48.github.io/beat-the-market/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A fund earned 15% a year. Did it beat the market? One bar for each start year.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="more.css">
+  <script src="folds.js" defer></script>
+  <script src="market.js" defer></script>
+  <script src="model.js" defer></script>
+  <script src="format.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="pictures.js" defer></script>
+  <script src="page.js" defer></script>
+  <script src="tax.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Did the fund beat the market?</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover>
+<section><p>Investment banking</p><ul>
+<li><a href="../deal-room/"><b>Deal Room</b> <span>Value a company, then see who can pay the most</span></a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> <span>Find a price that works for both sides</span></a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> <span>Sell a company and see who is repaid</span></a></li>
+</ul></section>
+<section><p>Investment management</p><ul>
+<li><a href="../would-you-lend/"><b>Would you lend?</b> <span>Make the loan, shrink it, or say no</span></a></li>
+<li><a href="../beat-the-market/" aria-current="true"><b>Did the fund beat the market?</b> <span>Test a fund's return against stocks</span></a></li>
+<li><a href="../second-look/"><b>Second Look</b> <span>Correct an old portfolio and watch it change</span></a></li>
+<li><a href="../research-desk/"><b>Research Desk</b> <span>Seven big money questions, answered</span></a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> <span>Work out what a small edge is worth</span></a></li>
+</ul></section>
+<section><p>Econometrics</p><ul>
+<li><a href="../econometrics-lab/"><b>Econometrics Lab</b> <span>Three questions where the easy answer is wrong</span></a></li>
+</ul></section>
+<section><p>Tax</p><ul>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> <span>Split a fund's sale between its partners</span></a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> <span>Five calculators for investments and tax</span></a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> <span>Look up what a company paid in income tax</span></a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> <span>Find the mistake in a set of tax forms</span></a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> <span>See which new tax rules may be about you</span></a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> <span>See if a zone fund beats paying the tax now</span></a></li>
+</ul></section>
+<section><p>Games</p><ul>
+<li><a href="../dollar-run/"><b>Dollar Run</b> <span>A tax town, a globe and a coin</span></a></li>
+</ul></section>
+</div></nav>
+
+  <main id="main" tabindex="-1">
+    <header class="cover"><div class="wrap">
+      <p class="which">The same fund, started in 2016</p>
+      <h1>After tax, did the fund still win?</h1>
+      <p class="lead">In plain words: three investors put the same money into the same fund. US tax treats each one differently. An index fund is taxed too, so the fair question is who ends up with more after tax on both sides.</p>
+    </div></header>
+    <div class="wrap">
+    <nav class="tabs" aria-label="Pages of this project">
+      <a href="./">The answer</a>
+      <a href="tricks.html">Looking better</a>
+      <a href="after-tax.html" aria-current="page">After tax</a>
+      <a href="report.html">Fund review</a>
+    </nav>
+
+    <section class="reply" aria-labelledby="answer">
+      <div>
+        <h2 class="over" id="answer">The short answer</h2>
+        <p class="headline">Not for everyone. Before tax the fund ended 5% ahead of an index fund. After tax, a person in the US is 2% behind.</p>
+        <p class="more">A US endowment pays almost no tax on either one and stays 3% ahead. A foreign company is 5% ahead, because the US taxes its index fund dividends but not its gain on shares.</p>
+      </div>
+      <figure>
+        <figcaption>What the fund gave for each $1 an index fund would have given</figcaption>
+        <p class="key"><span class="k-other k-block">Before tax</span> <span class="k-fact k-block">After tax, ahead</span> <span class="k-model k-block">After tax, behind</span></p>
+        <div class="chart" id="chart"></div>
+      </figure>
+    </section>
+
+    <section aria-labelledby="try">
+      <h2 id="try">Try it: change the fund and its income</h2>
+      <div class="desk" id="desk">
+        <div class="asks">
+          <div class="field"><div class="ask"><label for="return">The fund earns a year, before tax</label><output for="return" id="return-says"></output></div><input type="range" id="return" min="5" max="25" step="1" value="15" data-kind="percent" aria-describedby="return-hint"><p class="hint" id="return-hint">After the manager's fees.</p></div>
+          <div class="field"><div class="ask"><label for="start">The fund starts in</label><output for="start" id="start-says"></output></div><input type="range" id="start" min="1970" max="2016" step="1" value="2016" data-kind="year" aria-describedby="start-hint"><p class="hint" id="start-hint">The market's returns are real. Today's tax rules are used for every year.</p></div>
+          <div class="field"><div class="ask"><label for="business">Part of the profit that is business income</label><output for="business" id="business-says"></output></div><input type="range" id="business" min="0" max="50" step="5" value="10" data-kind="percent" aria-describedby="business-hint"><p class="hint" id="business-hint">The rest is gain on shares. See the next part for why this matters.</p></div>
+          <div class="field"><div class="ask"><label for="dividends">The index fund pays out a year</label><output for="dividends" id="dividends-says"></output></div><input type="range" id="dividends" min="0" max="5" step="0.5" value="2" data-kind="percent1" aria-describedby="dividends-hint"><p class="hint" id="dividends-hint">Dividends, as part of the market's total return. A choice.</p></div>
+          <p><button type="button" id="reset" data-reset>Back to the first numbers</button></p>
+          <div><p class="key"><span class="k-other k-block">Before tax</span> <span class="k-fact k-block">After tax, ahead</span> <span class="k-model k-block">After tax, behind</span></p><div class="chart" id="live"></div></div>
+        </div>
+        <div class="answer"><div id="result" role="status"></div>
+          <noscript><p>Changing the numbers needs JavaScript. The answer above and the tables below do not.</p></noscript></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Three investors, three reasons</h2>
+      <ol class="reasons">
+        <li><h3>A person in the US pays at every sale</h3><p>Long-term gain is taxed at 20%, plus 3.8% net investment income tax. In the fund, tax falls due each time a company is sold. In the index fund, most of it waits until the end and keeps growing. Also, $15.2 million of the fund's fees cannot be deducted, so tax is paid on money that was never received.</p></li>
+        <li><h3>An endowment pays only on business income</h3><p>Dividends and gains are tax-free for it. The exception is unrelated business taxable income (UBTI): profit from a business taxed as a partnership, or income earned with the fund's own loans. That is taxed at 21%.</p></li>
+        <li><h3>A foreign company pays on the opposite things</h3><p>The US does not tax its gain on shares. It takes 30% of its dividends. Business income counts as effectively connected income (ECI): 21%, then a branch tax of 30% on the rest. Together that is 44.7%, unless a treaty lowers it.</p></li>
+      </ol>
+    </section>
+    </div>
+
+    <section class="doubt"><div class="wrap">
+      <div>
+        <h2>The best case against</h2>
+        <p>Real investors plan. A person can use losses from elsewhere, or keep the index fund for life and never pay tax on its gain. Foreign and tax-free investors often invest through a company in between (a blocker), which changes who pays. This page shows the plain case, before any planning.</p>
+      </div>
+      <div>
+        <h2>What would change the answer</h2>
+        <p>To draw level after tax, a person in the US needed 15.6% a year from this fund before tax. Without tax, 14.0% was enough. And over all 47 start years, the fund wins 34 times before tax and 27 times after this person's tax.</p>
+      </div>
+    </div></section>
+
+    <div class="wrap">
+    <p class="links">For the detail behind this page: the <a href="../fund-tax-engine/">Fund Tax Engine</a> works out each partner's income from a fund's sales, line by line. <a href="../what-you-keep/">What do you keep?</a> does the same for an index fund and other investments, with states, brackets and holding periods.</p>
+
+    <section class="deeper" id="deeper">
+      <div class="deeper-head"><div><h2>Go deeper</h2><p>The rules with their Code sections, and the working.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="rules">
+        <summary><h2>The tax rules used</h2><span>Each rate with its Code section</span></summary>
+        <div class="inside">
+          <div class="scroll"><table class="law"><caption>US federal income tax, top rates, for the years 2026 and later</caption>
+            <thead><tr><th scope="col">Investor</th><th scope="col">Gain on shares, through the fund</th><th scope="col">Business income, through the fund</th><th scope="col">Index fund</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Person in the US</th><td><strong>23.8%</strong>: 20%, section <a href="https://www.law.cornell.edu/uscode/text/26/1">1(h)(1)(D)</a>, plus 3.8%, section <a href="https://www.law.cornell.edu/uscode/text/26/1411">1411(a)(1)</a></td><td><strong>40.8%</strong>: 37%, section 1(j)(2), plus 3.8%, for an owner who does not work in the business</td><td>Dividends 23.8%, section 1(h)(11). Gain 23.8% at the sale</td></tr>
+              <tr><th scope="row">US endowment</th><td><strong>0%</strong>: section <a href="https://www.law.cornell.edu/uscode/text/26/512">512(b)(5)</a></td><td><strong>21%</strong>: sections 512(c)(1), <a href="https://www.law.cornell.edu/uscode/text/26/511">511(a)(1)</a> and <a href="https://www.law.cornell.edu/uscode/text/26/11">11(b)</a>. Income earned with loans: sections 512(b)(4) and <a href="https://www.law.cornell.edu/uscode/text/26/514">514</a></td><td>Dividends 0%, section 512(b)(1). Gain 0%, section 512(b)(5)</td></tr>
+              <tr><th scope="row">Foreign company</th><td><strong>0%</strong>: section <a href="https://www.law.cornell.edu/uscode/text/26/881">881(a)</a> does not list it, and trading in shares for one's own account is not a US business, section <a href="https://www.law.cornell.edu/uscode/text/26/864">864(b)(2)</a></td><td><strong>44.7%</strong>: 21%, sections <a href="https://www.law.cornell.edu/uscode/text/26/875">875(1)</a>, <a href="https://www.law.cornell.edu/uscode/text/26/882">882(a)(1)</a> and 11(b), then 30% of the other 79%, section <a href="https://www.law.cornell.edu/uscode/text/26/884">884(a)</a></td><td>Dividends 30%, section 881(a)(1). Gain 0%</td></tr>
+            </tbody></table></div>
+          <p><strong>Income keeps its kind.</strong> A fund is a partnership. It pays no income tax itself. Each investor is taxed on a share of each item, and a long-term gain of the fund is a long-term gain of the investor: section <a href="https://www.law.cornell.edu/uscode/text/26/702">702(a)(2) and (b)</a>.</p>
+          <p><strong>Fees.</strong> A person cannot deduct the cost of investing: section <a href="https://www.law.cornell.edu/uscode/text/26/67">67(h)</a>, made permanent by Public Law 119-21, section 70110. The page gives no deduction for fees to the other two either. For them it matters little, because most of their gain is not taxed.</p>
+          <p><strong>A business sold by the fund.</strong> For a foreign company, gain on a partnership that runs a US business is ECI as well: section 864(c)(8). For an endowment, such a gain is usually tax-free under section 512(b)(5) unless it was bought with loans. So the right share on the slider can differ between the two.</p>
+        </div>
+      </details>
+      <details class="fold" id="method">
+        <summary><h2>How the numbers are worked out</h2><span>One fair comparison, step by step</span></summary>
+        <div class="inside">
+          <p><strong>Through the fund.</strong> Each payment out is reduced by the tax on that day's gain. What is left goes into the index fund until December 31, 2025. On that day everything is sold and the last tax is paid. The value still in the fund counts as sold at its estimate.</p>
+          <p><strong>Through the index fund.</strong> The same payments in go into the index fund on the same days. Dividends are taxed when they are paid and the rest is put back in. The gain is taxed on December 31, 2025.</p>
+          <p><strong>After-tax PME</strong> is the first amount divided by the second. With no tax it is exactly the KS-PME of the first page, 1.05×.</p>
+          <div class="scroll"><table><caption>Started in 2016, looked at after ten years, in millions of dollars</caption><thead><tr><th scope="col"></th><th scope="col" class="n">Before tax</th><th scope="col" class="n">Person in the US</th><th scope="col" class="n">US endowment</th><th scope="col" class="n">Foreign company</th></tr></thead><tbody><tr><th scope="row">Gain that is counted for tax</th><td class="n">118.0</td><td class="n">118.0</td><td class="n">118.0</td><td class="n">118.0</td></tr><tr><th scope="row">Average rate on it</th><td class="n">0.0%</td><td class="n">25.5%</td><td class="n">2.1%</td><td class="n">4.5%</td></tr><tr><th scope="row">Tax on the fund</th><td class="n">0.0</td><td class="n">30.1</td><td class="n">2.5</td><td class="n">5.3</td></tr><tr><th scope="row">Yearly return after tax (IRR)</th><td class="n">15.0%</td><td class="n">11.3%</td><td class="n">14.7%</td><td class="n">14.4%</td></tr><tr><th scope="row">Ends with, through the fund</th><td class="n">300.7</td><td class="n">234.5</td><td class="n">296.8</td><td class="n">288.3</td></tr><tr><th scope="row">Ends with, through the index fund</th><td class="n">287.6</td><td class="n">239.9</td><td class="n">287.6</td><td class="n">275.2</td></tr><tr><th scope="row">Against the index fund (after-tax PME)</th><td class="n">1.05×</td><td class="n">0.98×</td><td class="n">1.03×</td><td class="n">1.05×</td></tr></tbody></table></div>
+          <div class="scroll"><table class="lines"><caption>Tax for a person in the US, sale by sale, in millions of dollars</caption><thead><tr><th scope="col">Date</th><th scope="col" class="n">Gain on the sale</th><th scope="col" class="n">Manager's share</th><th scope="col" class="n">Counted for tax</th><th scope="col" class="n">Tax at 25.5%</th></tr></thead><tbody><tr><th scope="row">Mar 31, 2021</th><td class="n">12.58</td><td class="n">0.00</td><td class="n">12.58</td><td class="n">3.21</td></tr><tr><th scope="row">Sep 30, 2021</th><td class="n">13.81</td><td class="n">0.00</td><td class="n">13.81</td><td class="n">3.52</td></tr><tr><th scope="row">Sep 30, 2022</th><td class="n">12.24</td><td class="n">0.00</td><td class="n">12.24</td><td class="n">3.12</td></tr><tr><th scope="row">Mar 31, 2023</th><td class="n">39.91</td><td class="n">0.00</td><td class="n">39.91</td><td class="n">10.18</td></tr><tr><th scope="row">Sep 30, 2023</th><td class="n">−4.01</td><td class="n">0.00</td><td class="n">−4.01</td><td class="n">0.00</td></tr><tr><th scope="row">Sep 30, 2024</th><td class="n">24.43</td><td class="n">10.09</td><td class="n">14.34</td><td class="n">2.63</td></tr><tr><th scope="row">Mar 31, 2025</th><td class="n">12.49</td><td class="n">4.13</td><td class="n">8.36</td><td class="n">2.13</td></tr><tr><th scope="row">Sep 30, 2025</th><td class="n">4.93</td><td class="n">2.64</td><td class="n">2.30</td><td class="n">0.59</td></tr><tr><th scope="row">Value left, Dec 31, 2025</th><td class="n">27.36</td><td class="n">8.85</td><td class="n">18.50</td><td class="n">4.72</td></tr><tr><th scope="row">Total</th><td class="n">143.75</td><td class="n">25.71</td><td class="n">118.04</td><td class="n">30.10</td></tr></tbody></table></div>
+          <p>The gain counted for tax is $118.0 million, but investors made only $102.9 million. The difference is the $15.2 million of fees. Tax for this person is 25.5% of the gain: 90% of it at 23.8% and 10% at 40.8%. Of each $100 of profit, $71 is left. In the index fund it is $75.</p>
+          <p>A loss on a sale is used against later gains in the fund. It gives no money back on its own.</p>
+        </div>
+      </details>
+      <details class="fold" id="left-out">
+        <summary><h2>What this leaves out</h2><span>Read this before you use a number</span></summary>
+        <div class="inside">
+          <ul class="left-out">
+            <li><strong>State tax, tax at home and treaties.</strong> A treaty can lower the 30% on dividends and the branch tax. Foreign governments have their own rule, section <a href="https://www.law.cornell.edu/uscode/text/26/892">892</a>.</li>
+            <li><strong>Yearly business income.</strong> Here it is taxed when a company is sold. In life it is taxed each year, even if no cash is paid out.</li>
+            <li><strong>The 20% deduction for business income</strong>, section <a href="https://www.law.cornell.edu/uscode/text/26/199A">199A</a>, which can lower the 40.8%.</li>
+            <li><strong>Large university endowments</strong> pay a further tax of 1.4%, 4% or 8% on net investment income, section <a href="https://www.law.cornell.edu/uscode/text/26/4968">4968</a>. It would fall on both the fund and the index fund.</li>
+            <li><strong>Holding for life.</strong> When an owner dies, the heirs start again at the value on that day, section <a href="https://www.law.cornell.edu/uscode/text/26/1014">1014</a>(a)(1), so the gain on an index fund may never be taxed.</li>
+            <li><strong>Trusts.</strong> An endowment that is a trust pays the rates for trusts on UBTI, section 511(b)(1), not 21%.</li>
+            <li><strong>US real estate.</strong> A foreign company pays tax on gain from companies that mostly own US real estate, section <a href="https://www.law.cornell.edu/uscode/text/26/897">897</a>.</li>
+            <li><strong>Timing of the manager's share.</strong> The manager is counted as taking its share of the gain when it is paid. A real fund agreement can allocate it earlier.</li>
+            <li><strong>Old tax rates.</strong> Earlier start years use today's rules. This shows how the rule works, not what people paid then.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="fold" id="sources">
+        <summary><h2>Sources</h2><span>The Internal Revenue Code</span></summary>
+        <div class="inside">
+          <p class="small">Title 26 of the US Code, in the edition of the Legal Information Institute at Cornell Law School. Each section linked in the table and the lists above was opened on January 1, 2027.</p>
+          <ul class="sources">
+            <li>The market data and the methods: see the <a href="./#sources">first page</a>.</li>
+            <li>The 2% of dividends and the 10% of business income are choices, not data.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>This is a study project, not investment, tax or legal advice. The fund and its companies are invented.</p>
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../second-look/">Next project: Second Look</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>

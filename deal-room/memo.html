@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Which offer should the board take? Deal Room</title>
+  <meta name="description" content="A two-page memo to the board of an invented company: the advice, the range of value, both offers, the main risks, and what would change the advice.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Which offer should the board take? Deal Room">
+  <meta property="og:description" content="A two-page memo to the board of an invented company: the advice, the range of value, both offers, the main risks, and what would change the advice.">
+  <meta property="og:url" content="https://nilesh48.github.io/deal-room/memo.html">
+  <meta property="og:image" content="https://nilesh48.github.io/deal-room/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Deal Room. What is this company worth, and who can pay the most for it?">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <script src="folds.js" defer></script>
+  <script src="model.js" defer></script>
+  <script src="format.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="room.js" defer></script>
+</head>
+<body data-page="memo" class="memo">
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Deal Room</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover>
+<section><p>Investment banking</p><ul>
+<li><a href="../deal-room/" aria-current="true"><b>Deal Room</b> <span>Value a company, then see who can pay the most</span></a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> <span>Find a price that works for both sides</span></a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> <span>Sell a company and see who is repaid</span></a></li>
+</ul></section>
+<section><p>Investment management</p><ul>
+<li><a href="../would-you-lend/"><b>Would you lend?</b> <span>Make the loan, shrink it, or say no</span></a></li>
+<li><a href="../beat-the-market/"><b>Did the fund beat the market?</b> <span>Test a fund's return against stocks</span></a></li>
+<li><a href="../second-look/"><b>Second Look</b> <span>Correct an old portfolio and watch it change</span></a></li>
+<li><a href="../research-desk/"><b>Research Desk</b> <span>Seven big money questions, answered</span></a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> <span>Work out what a small edge is worth</span></a></li>
+</ul></section>
+<section><p>Econometrics</p><ul>
+<li><a href="../econometrics-lab/"><b>Econometrics Lab</b> <span>Three questions where the easy answer is wrong</span></a></li>
+</ul></section>
+<section><p>Tax</p><ul>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> <span>Split a fund's sale between its partners</span></a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> <span>Five calculators for investments and tax</span></a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> <span>Look up what a company paid in income tax</span></a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> <span>Find the mistake in a set of tax forms</span></a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> <span>See which new tax rules may be about you</span></a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> <span>See if a zone fund beats paying the tax now</span></a></li>
+</ul></section>
+<section><p>Games</p><ul>
+<li><a href="../dollar-run/"><b>Dollar Run</b> <span>A tax town, a globe and a coin</span></a></li>
+</ul></section>
+</div></nav>
+
+  <main id="main" tabindex="-1">
+    <header class="cover"><div class="wrap">
+      <p class="which">Deal Room, part 5. Memo to the board of the company for sale</p>
+      <h1>Which offer should the board take?</h1>
+      <p class="lead">In plain words: neither one yet. Both first offers are below what the company is worth, and one bidder has room to pay more. This is the memo that says so, short enough to print.</p>
+    </div></header>
+    <div class="wrap">
+    <nav class="tabs" aria-label="Pages of this project">
+      <a href="./">The answer</a>
+      <a href="statements.html">Statements</a>
+      <a href="value.html">Value</a>
+      <a href="fund.html">The fund's bid</a>
+      <a href="rival.html">The rival's bid</a>
+      <a href="memo.html" aria-current="page">Board memo</a>
+    </nav>
+    <noscript><p class="small end">The charts, tables and sliders need JavaScript. The text works without it.</p></noscript>
+<article class="paper">
+      <p class="no-print"><button type="button" id="print">Print this memo</button></p>
+      <dl class="head">
+        <dt>To</dt><dd>The board of directors, Tarnwick Pump Services (an invented company)</dd>
+        <dt>From</dt><dd>Deal Room, a study project</dd>
+        <dt>Subject</dt><dd>Two offers to buy the company</dd>
+        <dt>Date</dt><dd>January 1, 2027. Values are as of December 31, 2026</dd>
+      </dl>
+      <p class="advice">Turn down both first offers. Ask Brindlecrest for about $270 million, keep Thistlemoor in the process, and do not sell below $253 million.</p>
+
+      <h2>Why</h2>
+      <p>The company is worth about $253 to $267 million. Brindlecrest offers $250 and can pay up to about $276, because it can cut $5 million of yearly costs and its owners accept a lower return than a fund does. Thistlemoor offers $215 and cannot go above about $222 if it wants 20% a year. At $270 million, Brindlecrest would still gain about $6 million, so the request is firm but not foolish.</p>
+
+      <h2>What the company is worth</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="What the company is worth"><table>
+        <thead><tr><th scope="col">Method, in millions of dollars</th><th scope="col" class="n">Low</th><th scope="col" class="n">Middle</th><th scope="col" class="n">High</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Future cash, discounted at 10.9% (DCF)</th><td class="n">$227</td><td class="n">$253</td><td class="n">$287</td></tr>
+          <tr><th scope="row">Six listed companies, 7.5× to 8.9× 2027 EBITDA</th><td class="n">$246</td><td class="n">$267</td><td class="n">$291</td></tr>
+          <tr><th scope="row">Six past deals, 7.7× to 8.6× 2026 EBITDA</th><td class="n">$243</td><td class="n">$255</td><td class="n">$272</td></tr>
+          <tr><th scope="row">What a fund can pay for 25% to 20% a year (LBO)</th><td class="n">$206</td><td class="n"></td><td class="n">$222</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>The two offers</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="The two offers"><table>
+        <thead><tr><th scope="col"></th><th scope="col">Brindlecrest, listed rival</th><th scope="col">Thistlemoor, private equity fund</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">First offer</th><td>$250 million, 7.9× 2026 EBITDA</td><td>$215 million, 6.8× 2026 EBITDA</td></tr>
+          <tr><th scope="row">Highest price we expect</th><td>$276 million</td><td>$222 million</td></tr>
+          <tr><th scope="row">To the owners now, after net debt of $10.5</th><td>$239.5 million, 40% of it in Brindlecrest shares</td><td>$204.5 million in cash, of which managers put back $5.0</td></tr>
+          <tr><th scope="row">What the buyer earns</th><td>9.8% on the price in 2029, and rising. Earnings per share up 7.4%</td><td>22.0% a year, 2.7 times its money</td></tr>
+          <tr><th scope="row">What it depends on</th><td>Savings, and its own share price</td><td>$150 million of loans, 4.75 times EBITDA</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>Main risks</h2>
+      <ul>
+        <li><strong>The savings may not come.</strong> Without them Brindlecrest's highest price drops to $248 million, below our floor.</li>
+        <li><strong>Part of the price is shares.</strong> If Brindlecrest's share price falls by 20% before closing, a $270 million offer is worth $22 million less. Ask for a collar or for more cash.</li>
+        <li><strong>A rival takes longer to clear.</strong> Both deals are large enough to need a notice to the US competition agencies, but only one joins two companies in the same trade. Ask for a fee if that deal is blocked.</li>
+        <li><strong>The fund needs lenders.</strong> In 2027, EBITDA would be only 2.3× the interest. Ask for signed loan commitments.</li>
+        <li><strong>Our own forecast may be too smooth.</strong> Each point of EBITDA margin moves the cash flow value by about $20 million.</li>
+      </ul>
+
+      <h2>What would change this advice</h2>
+      <ul>
+        <li><strong>Turn to Thistlemoor</strong> only if it accepts less. At 15% a year it could pay $242 million, still below our floor. It would also have to count on selling at 9 times EBITDA to reach $260 million.</li>
+        <li><strong>Do not sell now</strong> if no one pays $253 million. The company does well on its own, with about $18 million of cash for the owners in 2027.</li>
+        <li><strong>Ask for more</strong> if Treasury yields fall. At 4% instead of 5.06%, the cash flow value would be $275 million.</li>
+      </ul>
+
+      <h2>Basis</h2>
+      <p>One linked model: three statements, a cash flow value, multiples, a buyout and a merger. Tarnwick and both bidders are invented, and so are the comparable companies and deals. Tax rules are those for 2026 and 2027, with a combined rate of 24.95%. The owners' own tax is not included.</p>
+    </article>
+
+    <section class="deeper" id="deeper">
+      <div class="deeper-head"><div><h2>Go deeper</h2><p>Where the numbers in the memo come from.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="from"><summary><h2>Where each number comes from</h2><span>One page for each part of the memo</span></summary><div class="inside">
+        <ul class="left-out">
+          <li>Value: the <a href="value.html">value page</a>. The floor of $253 million is the lowest of the three middle values.</li>
+          <li>Thistlemoor: the <a href="fund.html">fund's bid</a>. Brindlecrest: the <a href="rival.html">rival's bid</a>.</li>
+          <li>Everything with live formulas: the <a href="deal-room-model.xlsx">Excel model</a>.</li>
+        </ul>
+        <p>The memo shows the first numbers and does not follow the sliders on the other pages.</p>
+      </div></details>
+      <details class="fold" id="ask"><summary><h2>Why ask for $270 and not for $276 million?</h2><span>A note on bargaining</span></summary><div class="inside">
+        <p>$276 million is our estimate of the price at which Brindlecrest gains nothing. No careful buyer pays that. At $270 million the sellers get 58% of the value of the savings. That is a lot, and it leaves Brindlecrest a reason to sign. The estimate is also uncertain, so asking for the last dollar could end the talks.</p>
+      </div></details>
+      <details class="fold" id="sources"><summary><h2>Sources</h2><span>Rules the memo relies on</span></summary><div class="inside">
+        <p class="small">Each page was opened on January 1, 2027.</p>
+<ul class="sources">
+<li>Yield on the 10-year US Treasury bond, December 30, 2026: 5.06%. <a href="https://fred.stlouisfed.org/series/DGS10">Federal Reserve, H.15, through FRED</a></li>
+<li>Extra return that investors ask for US shares (equity risk premium), December 1, 2026: 4.62% over a Treasury yield of 4.96%. The same page gives 3.55% to 6.08% for other ways to measure it. <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm">Aswath Damodaran, NYU Stern School of Business</a></li>
+<li>Federal income tax rate of a corporation: 21%. <a href="https://www.law.cornell.edu/uscode/text/26/11">Internal Revenue Code, section 11(b)</a></li>
+<li>Kentucky income tax rate of a corporation: 5%. <a href="https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55419">Kentucky Revised Statutes, section 141.040(2)</a></li>
+<li>Interest is deductible up to 30% of adjusted taxable income. Depreciation and amortization are added back. The rest carries forward. <a href="https://www.law.cornell.edu/uscode/text/26/163">Internal Revenue Code, section 163(j)(1), (2) and (8)(A)(v), as changed by Pub. L. 119-21, section 70303</a></li>
+<li>Size of a deal above which a notice to the US competition agencies is generally needed, 2026: $133.9 million. It is adjusted each year. <a href="https://www.ftc.gov/enforcement/competition-matters/2026/01/new-hsr-thresholds-filing-fees-2026">US Federal Trade Commission</a></li>
+</ul>
+      </div></details>
+    </section>
+    <nav class="next" aria-label="Back to the start"><a href="./"><span>Back to the answer</span> What is this company worth, and who can pay the most for it?</a></nav>
+    <p class="small end">This is a study project, not investment, tax or legal advice.</p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../deal-table/">Next project: Deal Table</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>

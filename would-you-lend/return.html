@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>What does the lender earn for the risk? Would you lend?</title>
+  <meta name="description" content="About 10.6% a year if all goes well, 7.9% after the losses to expect. Six sliders show when the risk is no longer worth it.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="What does the lender earn for the risk? Would you lend?">
+  <meta property="og:description" content="About 10.6% a year if all goes well, 7.9% after the losses to expect. Six sliders show when the risk is no longer worth it.">
+  <meta property="og:url" content="https://nilesh48.github.io/would-you-lend/return.html">
+  <meta property="og:image" content="https://nilesh48.github.io/would-you-lend/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Would you lend? In a recession the $120 million loan runs out of cash, and the $90 million loan does not.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="lend.css">
+  <script src="folds.js" defer></script>
+  <script src="model.js" defer></script>
+  <script src="format.js" defer></script>
+  <script src="tables.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="lend.js" defer></script>
+</head>
+<body class="return-page">
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Would you lend?</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover>
+<section><p>Investment banking</p><ul>
+<li><a href="../deal-room/"><b>Deal Room</b> <span>Value a company, then see who can pay the most</span></a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> <span>Find a price that works for both sides</span></a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> <span>Sell a company and see who is repaid</span></a></li>
+</ul></section>
+<section><p>Investment management</p><ul>
+<li><a href="../would-you-lend/" aria-current="true"><b>Would you lend?</b> <span>Make the loan, shrink it, or say no</span></a></li>
+<li><a href="../beat-the-market/"><b>Did the fund beat the market?</b> <span>Test a fund's return against stocks</span></a></li>
+<li><a href="../second-look/"><b>Second Look</b> <span>Correct an old portfolio and watch it change</span></a></li>
+<li><a href="../research-desk/"><b>Research Desk</b> <span>Seven big money questions, answered</span></a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> <span>Work out what a small edge is worth</span></a></li>
+</ul></section>
+<section><p>Econometrics</p><ul>
+<li><a href="../econometrics-lab/"><b>Econometrics Lab</b> <span>Three questions where the easy answer is wrong</span></a></li>
+</ul></section>
+<section><p>Tax</p><ul>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> <span>Split a fund's sale between its partners</span></a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> <span>Five calculators for investments and tax</span></a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> <span>Look up what a company paid in income tax</span></a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> <span>Find the mistake in a set of tax forms</span></a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> <span>See which new tax rules may be about you</span></a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> <span>See if a zone fund beats paying the tax now</span></a></li>
+</ul></section>
+<section><p>Games</p><ul>
+<li><a href="../dollar-run/"><b>Dollar Run</b> <span>A tax town, a globe and a coin</span></a></li>
+</ul></section>
+</div></nav>
+
+  <main id="main" tabindex="-1">
+    <header class="cover"><div class="wrap">
+      <p class="which">The lender's side</p>
+      <h1>What does the lender earn for the risk?</h1>
+      <p class="lead">In plain words: a lender can never earn more than the interest and a small discount, but it can lose the whole loan. This page puts both sides into one number.</p>
+    </div></header>
+    <div class="wrap">
+    <nav class="tabs" aria-label="Would you lend?">
+      <a href="./">The answer</a>
+      <a href="cases.html">Three cases</a>
+      <a href="return.html" aria-current="page">What the lender earns</a>
+      <a href="memo.html">The memo</a>
+    </nav>
+
+    <section class="reply" aria-labelledby="answer">
+      <div>
+        <h2 class="over" id="answer">The short answer</h2>
+        <p class="headline">About 10.6% a year if all goes well, and 7.9% after the losses to expect.</p>
+        <p class="more">That is 3.0 points more than a US Treasury bond. The $120 million loan pays the same rate, but it would fail more often and give back less. After losses it keeps 5.9%, only 1.0 points more.</p>
+      </div>
+      <figure>
+        <figcaption>Who gets what when the company is sold, in millions of dollars</figcaption>
+        <div class="chart" id="chart" data-chart="payoff"></div>
+        <p class="figure-note">With the $90 million loan, after selling costs of 5%. The lender's line stops rising at $90 million. Everything above it goes to the owners.</p>
+      </figure>
+    </section>
+
+    <section aria-labelledby="try">
+      <h2 id="try">Try it: is the risk worth it?</h2>
+      <div class="desk">
+        <div class="asks" data-tool="return">
+          <div class="field"><div class="ask"><label for="spread">Interest over the base rate (spread)</label><output for="spread" id="spread-says"></output></div><input type="range" id="spread" min="3" max="9" step="0.25" value="5.75" data-kind="points"></div>
+          <div class="field"><div class="ask"><label for="base">Base rate (SOFR)</label><output for="base" id="base-says"></output></div><input type="range" id="base" min="0" max="8" step="0.1" value="4.2" data-kind="percent1" aria-describedby="base-hint"><p class="hint" id="base-hint">The loan counts at least 1.00%.</p></div>
+          <div class="field"><div class="ask"><label for="discount">Discount on the first day (OID)</label><output for="discount" id="discount-says"></output></div><input type="range" id="discount" min="0" max="5" step="0.25" value="2" data-kind="percent2" aria-describedby="discount-hint"><p class="hint" id="discount-hint">We hand over $98 for each $100 owed.</p></div>
+          <div class="field"><div class="ask"><label for="life">Years until the loan is repaid</label><output for="life" id="life-says"></output></div><input type="range" id="life" min="1" max="5" step="1" value="4" data-kind="years" aria-describedby="life-hint"><p class="hint" id="life-hint">Our assumption. Many loans are repaid before the fifth year, when the company is sold again.</p></div>
+          <div class="field"><div class="ask"><label for="chance">Chance of default in a year</label><output for="chance" id="chance-says"></output></div><input type="range" id="chance" min="0" max="20" step="0.1" value="5.3" data-kind="percent1" aria-describedby="chance-hint"><p class="hint" id="chance-hint">5.3% is the history of companies rated B2. Our assumption: this company, with $90 million of debt, is like them.</p></div>
+          <div class="field"><div class="ask"><label for="back">Share of the loan that comes back after a default</label><output for="back" id="back-says"></output></div><input type="range" id="back" min="0" max="100" step="1" value="49" data-kind="percent" aria-describedby="back-hint"><p class="hint" id="back-hint">49% is a sale in the worst year of our very bad case.</p></div>
+          <p class="buttons"><button type="button" data-set='{"chance":7.2,"back":35}'>Show the $120 million loan</button> <button type="button" id="reset">Back to the first numbers</button></p>
+        </div>
+        <div class="answer" id="result" role="status"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Why a lender looks down, not up</h2>
+      <ol class="reasons">
+        <li><h3>The gain has a ceiling</h3><p>In the best case the $90 million loan earns $37.6 million over four years. In the worst case it loses the $88.2 million that was handed over. If the company doubles in value, the lender earns nothing extra.</p></li>
+        <li><h3>One bad loan eats two good ones</h3><p>A default loses 51% of the loan. A good loan earns about 5.7 points a year more than a Treasury bond. So it takes the extra income of 2.2 good loans, each held for four years, to pay for one bad one.</p></li>
+        <li><h3>Size changes both parts of the loss</h3><p>More debt makes a default more likely, and it leaves less for each dollar owed. Sold at the worst point of the very bad case, the company pays back 49% of a $90 million loan and 35% of a $120 million loan.</p></li>
+      </ol>
+    </section>
+    </div>
+
+    <section class="doubt"><div class="wrap">
+      <div>
+        <h2>The best case against</h2>
+        <p>Our loss may be too high. From 2005 to 2023, US direct loans lost 1.41% a year on average, about half of our 2.7%. On that number the lender would keep 9.2%. But the same note from the Federal Reserve says that this market, at its present size, has not yet been through a long time of stress.</p>
+      </div>
+      <div>
+        <h2>This view is wrong if</h2>
+        <p><strong>more than 11.2% of loans like this one fail each year, about one in 9.</strong> This is the break-even default rate. Above it, a US Treasury bond pays more after losses, with no work and almost no risk.</p>
+        <p class="when">For the $120 million loan the line is 8.8%</p>
+      </div>
+    </div></section>
+
+    <div class="wrap">
+    <p class="links">Where does the 49% come from? From the same order of payment as in <a href="../who-gets-paid-first/">Who gets paid first?</a>: our loan is first in line, so it takes the whole price of a bad sale, and the price is still too low.</p>
+
+    <section class="deeper" id="deeper">
+      <div class="deeper-head"><div><h2>Go deeper</h2><p>The working, the tables and the limits.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="yield">
+        <summary><h2>How the yield is worked out</h2><span>Base rate, spread and discount</span></summary>
+        <div class="inside">
+        <p>The loan pays 4.20% + 5.75 points = 9.95% a year on the full amount. But the lender handed over only $98 for each $100, and gets $100 back. Over four years that adds 0.64 points a year. Together: 10.59%. This is the yearly return (internal rate of return) of paying $98, receiving $9.95 a year for four years, and $100 at the end.</p>
+        <p>Early repayments from spare cash are left out here. They would raise the yield a little, because the discount is earned sooner.</p>
+        </div>
+      </details>
+      <details class="fold" id="loss">
+        <summary><h2>How the loss is worked out</h2><span>Chance of default times share lost</span></summary>
+        <div class="inside">
+        <p>Expected loss = chance of default in a year × share of the loan that is lost. Professionals call the two parts PD (probability of default) and LGD (loss given default). Here: 5.3% × 51% = 2.7% a year.</p>
+        <div class="scroll"><table><caption>Companies that had defaulted, by Moody's rating</caption><thead><tr><th scope="col">After</th><th scope="col" class="n">1 year</th><th scope="col" class="n">2 years</th><th scope="col" class="n">3 years</th><th scope="col" class="n">4 years</th><th scope="col" class="n">5 years</th></tr></thead><tbody><tr><th scope="row">B1</th><td class="n">2.7%</td><td class="n">6.7%</td><td class="n">10.9%</td><td class="n">14.7%</td><td class="n">18.5%</td></tr><tr><th scope="row">B2</th><td class="n">4.0%</td><td class="n">9.8%</td><td class="n">15.1%</td><td class="n">19.7%</td><td class="n">23.4%</td></tr><tr><th scope="row">B3</th><td class="n">6.5%</td><td class="n">13.6%</td><td class="n">20.2%</td><td class="n">25.7%</td><td class="n">30.4%</td></tr></tbody></table></div>
+        <p>19.7% after four years is the same as 5.3% in each year. For B3 it is 7.2%. Which rating this company would get is our assumption. The Federal Reserve note says that 85% of private borrowers are estimated at single B, the group that holds B1, B2 and B3.</p>
+        <div class="scroll"><table><caption>What a lender gets back after a default</caption><thead><tr><th scope="col"></th><th scope="col" class="n">Share of the loan</th></tr></thead><tbody><tr><th scope="row">First-lien bank loans, Moody's history</th><td class="n">64%</td></tr><tr><th scope="row">This loan, sold in our very bad case</th><td class="n">49%</td></tr><tr><th scope="row">Private direct loans, price at the date of default</th><td class="n">34%</td></tr></tbody></table></div>
+        <p>Our 49% is not an average. It is one harsh sale, and it happens to lie between the two published numbers.</p>
+        </div>
+      </details>
+      <details class="fold" id="both">
+        <summary><h2>The two loans side by side</h2><span>Same interest, different risk</span></summary>
+        <div class="inside">
+        <div class="scroll"><table><caption>Both loans, for each year</caption><thead><tr><th scope="col"></th><th scope="col" class="n">$90 million</th><th scope="col" class="n">$120 million</th></tr></thead><tbody><tr><th scope="row">Yield if everything is paid</th><td class="n">10.6%</td><td class="n">10.6%</td></tr><tr><th scope="row">Yearly chance of default<small>history of companies rated B2 and B3</small></th><td class="n">5.3%</td><td class="n">7.2%</td></tr><tr><th scope="row">Share lost in a default<small>sale in the worst year of the very bad case</small></th><td class="n">51%</td><td class="n">65%</td></tr><tr><th scope="row">Expected loss</th><td class="n">2.7%</td><td class="n">4.7%</td></tr><tr class="total"><th scope="row">Left after losses</th><td class="n">7.9%</td><td class="n">5.9%</td></tr><tr><th scope="row">More than a US Treasury bond</th><td class="n">3.0 points</td><td class="n">1.0 points</td></tr><tr><th scope="row">Break-even chance of default<small>at this chance, a Treasury bond pays the same</small></th><td class="n">11.2%</td><td class="n">8.8%</td></tr></tbody></table></div>
+        </div>
+      </details>
+      <details class="fold" id="tree">
+        <summary><h2>A stricter way to count</h2><span>Year by year, with the lost interest</span></summary>
+        <div class="inside">
+        <p>The short formula forgets one thing: a loan that fails also stops paying interest. If we follow the loan year by year, and let it fail each year with a chance of 5.3%, the lender earns 7.4% a year instead of 7.9%. Over four years 20% of such loans fail. We show the short formula first because it is simple. It is a little too kind.</p>
+        </div>
+      </details>
+      <details class="fold" id="left-out">
+        <summary><h2>What this leaves out</h2><span>What could change the number</span></summary>
+        <div class="inside">
+        <ul class="left-out">
+          <li>The costs of the fund that lends, its own borrowing, and the investors' taxes.</li>
+          <li>Fees for early repayment, which a contract may ask for in the first years.</li>
+          <li>Bad luck that comes together. Loans fail in groups, in recessions, and an average hides that.</li>
+          <li>Time. Getting money back after a default can take years. The model counts it at once.</li>
+          <li>The history is from rated companies, mostly larger than this one, up to 2019. It is not a record of private loans.</li>
+        </ul>
+        </div>
+      </details>
+      <details class="fold" id="sources">
+        <summary><h2>Sources</h2><span>Each outside number, with a link</span></summary>
+        <div class="inside">
+        <p class="small">Read on January 1, 2027. Everything about the company and the deal is invented.</p>
+        <ul class="sources">
+          <li>SOFR, the overnight dollar rate, on December 30, 2026: 4.20%. <a href="https://www.newyorkfed.org/markets/reference-rates/sofr">Federal Reserve Bank of New York</a></li>
+          <li>US Treasury, five years, yield on December 30, 2026: 4.87%. <a href="https://fred.stlouisfed.org/series/DGS5">Federal Reserve, through FRED, series DGS5</a></li>
+          <li>Moody's history of companies rated B1, B2 and B3: 14.7%, 19.7% and 25.7% had defaulted after four years. First-lien bank loans got back 64.07%. Both from Moody's annual default study of 2019. <a href="https://content.naic.org/sites/default/files/industry-ssg-clo-beta-test-scenarios-abc.pdf">National Association of Insurance Commissioners, test scenarios for CLOs</a></li>
+          <li>Price of a private direct loan at the date of default: 33.7% of the amount owed. Syndicated loans: 54.4%. <a href="https://www.federalreserve.gov/econres/notes/feds-notes/private-credit-characteristics-and-risks-accessible-20240223.htm">Federal Reserve, FEDS Notes, February 23, 2024, figure 15, from KBRA DLD</a></li>
+          <li>Average yearly credit loss on direct loans, 2005 to 2023: 1.41%. High-yield bonds 1.49%, leveraged loans 0.94%. <a href="https://www.federalreserve.gov/econres/notes/feds-notes/private-credit-growth-and-monetary-policy-transmission-accessible-20240802.htm">Federal Reserve, FEDS Notes, August 2, 2024, figure 5</a></li>
+          <li>The private credit market, at its present size, has not yet been through a long time of stress. <a href="https://www.federalreserve.gov/econres/notes/feds-notes/private-credit-growth-and-monetary-policy-transmission-20240802.html">Federal Reserve, FEDS Notes, August 2, 2024, text</a></li>
+          <li>US private credit loans made in 2025, middle loan: debt of 5.0 times EBITDA, 5.00 points over SOFR, five years. Average interest coverage 2.2 times. 85% of the borrowers were estimated at single B. <a href="https://www.federalreserve.gov/econres/notes/feds-notes/private-credit-and-leveraged-loan-markets-similarities-differences-and-substitution-20260811.html">Federal Reserve, FEDS Notes, August 11, 2026, table 1</a></li>
+        </ul>
+        </div>
+      </details>
+    </section>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <p>This is a study project, not investment, tax or legal advice.</p>
+    <nav class="onward" aria-label="More projects"><a href="../beat-the-market/">Next project: Did the fund beat the market?</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>

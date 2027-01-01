@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Should a lender give this company a $120 million loan?</title>
+  <meta name="description" content="An invented door maker wants $120 million. Move six sliders and see the year a covenant breaks and the year the cash runs out.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Should a lender give this company a $120 million loan?">
+  <meta property="og:description" content="An invented door maker wants $120 million. Move six sliders and see the year a covenant breaks and the year the cash runs out.">
+  <meta property="og:url" content="https://nilesh48.github.io/would-you-lend/">
+  <meta property="og:image" content="https://nilesh48.github.io/would-you-lend/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Would you lend? In a recession the $120 million loan runs out of cash, and the $90 million loan does not.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="lend.css">
+  <script src="folds.js" defer></script>
+  <script src="model.js" defer></script>
+  <script src="format.js" defer></script>
+  <script src="tables.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="lend.js" defer></script>
+</head>
+<body class="index-page">
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Would you lend?</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover>
+<section><p>Investment banking</p><ul>
+<li><a href="../deal-room/"><b>Deal Room</b> <span>Value a company, then see who can pay the most</span></a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> <span>Find a price that works for both sides</span></a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> <span>Sell a company and see who is repaid</span></a></li>
+</ul></section>
+<section><p>Investment management</p><ul>
+<li><a href="../would-you-lend/" aria-current="page"><b>Would you lend?</b> <span>Make the loan, shrink it, or say no</span></a></li>
+<li><a href="../beat-the-market/"><b>Did the fund beat the market?</b> <span>Test a fund's return against stocks</span></a></li>
+<li><a href="../second-look/"><b>Second Look</b> <span>Correct an old portfolio and watch it change</span></a></li>
+<li><a href="../research-desk/"><b>Research Desk</b> <span>Seven big money questions, answered</span></a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> <span>Work out what a small edge is worth</span></a></li>
+</ul></section>
+<section><p>Econometrics</p><ul>
+<li><a href="../econometrics-lab/"><b>Econometrics Lab</b> <span>Three questions where the easy answer is wrong</span></a></li>
+</ul></section>
+<section><p>Tax</p><ul>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> <span>Split a fund's sale between its partners</span></a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> <span>Five calculators for investments and tax</span></a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> <span>Look up what a company paid in income tax</span></a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> <span>Find the mistake in a set of tax forms</span></a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> <span>See which new tax rules may be about you</span></a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> <span>See if a zone fund beats paying the tax now</span></a></li>
+</ul></section>
+<section><p>Games</p><ul>
+<li><a href="../dollar-run/"><b>Dollar Run</b> <span>A tax town, a globe and a coin</span></a></li>
+</ul></section>
+</div></nav>
+
+  <main id="main" tabindex="-1">
+    <header class="cover"><div class="wrap">
+      <p class="which">Private credit. An invented company, tested on January 1, 2027</p>
+      <h1>Should a lender give this company a $120 million loan?</h1>
+      <p class="lead">In plain words: a buyer wants to buy a company that makes the roll-up doors on the backs of delivery trucks, mostly with borrowed money. This page tests if the company could still pay in a bad year.</p>
+    </div></header>
+    <div class="wrap">
+    <nav class="tabs" aria-label="Would you lend?">
+      <a href="./" aria-current="page">The answer</a>
+      <a href="cases.html">Three cases</a>
+      <a href="return.html">What the lender earns</a>
+      <a href="memo.html">The memo</a>
+    </nav>
+
+    <section class="reply" aria-labelledby="answer">
+      <div>
+        <h2 class="over" id="answer">The short answer</h2>
+        <p class="headline">Yes, but $90 million, not $120 million, and with two protections.</p>
+        <p class="more">In a recession the $120 million loan runs out of cash in year 4. The $90 million loan gets through. Even if the company had to be sold at the worst moment of that recession, the lender would get all of its money back.</p>
+        <p class="more"><strong>Protection one:</strong> two tests every three months that ring early (covenants). <strong>Protection two:</strong> the owners take nothing out until the loan is repaid.</p>
+      </div>
+      <figure>
+        <figcaption>Cash the company makes for its lender each year, against what each loan needs, in millions of dollars</figcaption>
+        <div class="chart" id="chart" data-chart="both"></div>
+        <p class="figure-note">The recession starts in year 2. In year 3 that year's cash covers neither loan. With the smaller loan, the company has $10.5 million saved by then.</p>
+      </figure>
+    </section>
+
+    <section aria-labelledby="try">
+      <h2 id="try">Try it: you are the lender</h2>
+      <div class="desk">
+        <div class="asks" data-tool="index">
+          <div class="field"><div class="ask"><label for="loan">The loan</label><output for="loan" id="loan-says"></output></div><input type="range" id="loan" min="60" max="140" step="5" value="120" data-kind="loan" aria-describedby="loan-hint"><p class="hint" id="loan-hint">The buyer asks for $120 million, which is 5.0 times yearly profit.</p></div>
+          <div class="field"><div class="ask"><label for="fall">Sales fall by</label><output for="fall" id="fall-says"></output></div><input type="range" id="fall" min="0" max="60" step="1" value="25" data-kind="percent" aria-describedby="fall-hint"><p class="hint" id="fall-hint">Against the plan. 25% is our recession.</p></div>
+          <div class="field"><div class="ask"><label for="years">The fall lasts</label><output for="years" id="years-says"></output></div><input type="range" id="years" min="1" max="4" step="1" value="2" data-kind="years" aria-describedby="years-hint"><p class="hint" id="years-hint">It starts in year 2. In the year after it, half of the fall is still there.</p></div>
+          <div class="field"><div class="ask"><label for="lost">Profit margin lost</label><output for="lost" id="lost-says"></output></div><input type="range" id="lost" min="0" max="10" step="0.5" value="5" data-kind="points" aria-describedby="lost-hint"><p class="hint" id="lost-hint">The plan is 15% of sales.</p></div>
+          <div class="field"><div class="ask"><label for="spread">Interest over the base rate (spread)</label><output for="spread" id="spread-says"></output></div><input type="range" id="spread" min="3" max="9" step="0.25" value="5.75" data-kind="points" aria-describedby="spread-hint"><p class="hint" id="spread-hint">The middle private loan in 2025 paid 5 points.</p></div>
+          <div class="field"><div class="ask"><label for="base">Base rate (SOFR)</label><output for="base" id="base-says"></output></div><input type="range" id="base" min="0" max="8" step="0.1" value="4.2" data-kind="percent1" aria-describedby="base-hint"><p class="hint" id="base-hint">It was 4.20% on December 30, 2026. The loan counts at least 1.00%.</p></div>
+          <p class="buttons"><button type="button" data-set='{"loan":90}'>Lend $90 million instead</button> <button type="button" data-set='{"fall":40,"years":3,"lost":8}'>Make it very bad</button> <button type="button" id="reset">Back to the first numbers</button></p>
+          <p class="hint">Both protections are switched on for every loan size. The deeper the fall, the lower the price in a sale: 7 times profit at 25%, 6 times at 40% or more.</p>
+        </div>
+        <div class="answer" id="result" role="status"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Three reasons</h2>
+      <ol class="reasons">
+        <li><h3>Bad years are normal in this business</h3><p>Three of every five dollars come from doors for new trucks. US truck sales fell 33% from 1999 to 2001, 63% from 2006 to 2009 and 22% in 2020. Our recession takes 35% off new-truck doors.</p></li>
+        <li><h3>The smaller loan survives losing the biggest customer</h3><p>One maker of truck bodies buys 28% of the doors. With $120 million of debt, sales can stay 19% below the plan before the cash is gone. With $90 million it is 33%.</p></li>
+        <li><h3>A tax limit takes cash when it is short</h3><p>In year 2 of the recession the bigger loan puts the company $5.2 million in the red, and it still owes $0.7 million of income tax. Only $3.8 million of its $12.1 million of interest counts as a cost for tax.</p></li>
+      </ol>
+    </section>
+    </div>
+
+    <section class="doubt"><div class="wrap">
+      <div>
+        <h2>The best case against</h2>
+        <p>Another lender may say yes. 5.0 times profit is exactly the middle of US private loans made in 2025. If the plan holds, our caution gives up about $16 million of interest in five years. Our low point is also harsh: the lowest profit and a low price at the same time. If a buyer still paid 8 times profit in a recession, the same tests would allow $100 million.</p>
+      </div>
+      <div>
+        <h2>This view is wrong if</h2>
+        <p><strong>replacement doors are really 60% of sales, not 40%.</strong> Forklifts hit doors in good years and bad. A recession would then take 20% of sales, not 25%, and the same tests would allow $105 million.</p>
+        <p class="when">Check it first, in the company's own sales records</p>
+      </div>
+    </div></section>
+
+    <div class="wrap">
+    <p class="links">Next: follow the cash line by line in <a href="cases.html">three cases</a>, see <a href="return.html">what the lender earns</a>, or read the <a href="memo.html">two-page memo</a>. Who is repaid first when a company is sold for too little is a page of its own: <a href="../who-gets-paid-first/">Who gets paid first?</a></p>
+
+    <section class="deeper" id="deeper">
+      <div class="deeper-head"><div><h2>Go deeper</h2><p>The working, the tables and the limits.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="size">
+        <summary><h2>How the loan was sized</h2><span>Two tests on the recession, and the smaller answer wins</span></summary>
+        <div class="inside">
+        <p>A lender does not size a loan on the good years. It asks how much debt the company can carry in a recession. We used two tests.</p>
+        <p><strong>Cash.</strong> In no year may the bank account fall below the $5 million it starts with. The largest loan that passes is $102.9 million.</p>
+        <p><strong>Value.</strong> If the company is sold in its worst recession year, at 7 times that year's profit and after 5% of selling costs, the sale must repay the whole loan. The largest loan that passes is $91.8 million.</p>
+        <p>The smaller answer decides. Rounded down to the next $5 million, that is <strong>$90 million</strong>: 3.75 times profit, and 47% of the price.</p>
+        <p>The result moves with the assumptions. With a price of 6.5 times profit in the recession it is $85 million. With a fall of 30% and a margin 6 points lower it is $75 million.</p>
+        </div>
+      </details>
+      <details class="fold" id="company">
+        <summary><h2>The company and the request</h2><span>Every number we assumed</span></summary>
+        <div class="inside">
+        <p>Latchford Door Company is invented. It makes the roll-up doors on delivery trucks in Nebraska and sells them to the firms that build truck bodies. Doors get hit, so 40% of sales are replacement doors and parts.</p>
+        <ul class="left-out">
+          <li><strong>Sales:</strong> $160 million in the last twelve months, with 28% from one customer. The plan is 3% growth a year.</li>
+          <li><strong>Profit before interest, tax, depreciation and amortization (EBITDA):</strong> $24 million, or 15% of sales. The seller's papers say $26.5 million, because they count $2.5 million of savings that nobody has made yet. We do not count them. On the seller's number the loan looks like 4.5 times profit. On ours it is 5.0 times.</li>
+          <li><strong>Price:</strong> $192 million, which is 8 times EBITDA.</li>
+          <li><strong>Equipment:</strong> 3% of sales each year. <strong>Inventory and unpaid bills (working capital):</strong> each extra dollar of sales ties up 15 cents.</li>
+          <li><strong>The loan:</strong> first in line (senior secured), five years, 1% repaid each year. It pays SOFR plus 5.75 points, 9.95% today, and SOFR counts as at least 1.00% (the floor). The lender hands over $98 for each $100 owed. The missing $2 is the original issue discount (OID).</li>
+          <li><strong>Spare cash:</strong> half repays the loan early (cash sweep). The buyer wants the other half for the owners. We want it to stay in the company.</li>
+          <li><strong>Recession:</strong> new-truck doors fall 35% and replacement doors 10%, so sales fall 25% for two years. The margin loses 5 points. <strong>Very bad case:</strong> 60% and 10%, so 40% for three years, and 8 points.</li>
+        </ul>
+        </div>
+      </details>
+      <details class="fold" id="first-day">
+        <summary><h2>Where the money comes from, and would the buyer accept</h2><span>Sources and uses, and the owners' own return</span></summary>
+        <div class="inside">
+        <div class="scroll"><table><caption>The first day, in millions of dollars</caption><thead><tr><th scope="col"></th><th scope="col" class="n">$90 million loan</th><th scope="col" class="n">$120 million loan</th></tr></thead><tbody><tr><th scope="row">Price: 8 times profit</th><td class="n">$192.0</td><td class="n">$192.0</td></tr><tr><th scope="row">Lawyers, banks and other deal costs</th><td class="n">$5.0</td><td class="n">$5.0</td></tr><tr><th scope="row">Discount kept by the lender (OID)</th><td class="n">$1.8</td><td class="n">$2.4</td></tr><tr><th scope="row">Cash left in the company</th><td class="n">$5.0</td><td class="n">$5.0</td></tr><tr class="total"><th scope="row">Uses</th><td class="n">$203.8</td><td class="n">$204.4</td></tr><tr><th scope="row">The loan</th><td class="n">$90.0</td><td class="n">$120.0</td></tr><tr><th scope="row">Money from the new owners (equity)</th><td class="n">$113.8</td><td class="n">$84.4</td></tr><tr class="total"><th scope="row">Sources</th><td class="n">$203.8</td><td class="n">$204.4</td></tr></tbody></table></div>
+        <p>With our loan the owners must bring $113.8 million instead of $84.4 million. That is a large extra amount, but it costs them little return. If the plan holds and they sell after five years at the price they paid, they earn 10.2% a year with our loan and 10.9% with the bigger one. A loan at 9.95% adds almost nothing when the company itself earns about the same.</p>
+        </div>
+      </details>
+      <details class="fold" id="tax">
+        <summary><h2>The tax limit, line by line</h2><span>Section 163(j), at the worst moment</span></summary>
+        <div class="inside">
+        <p><strong>In one line:</strong> in the recession the limit adds $6.9 million to the tax bills of five years with the $120 million loan. Without it, that loan would just get through, with $2.7 million in the bank at the lowest point.</p>
+        <div class="scroll"><table><caption>Year 2 of the recession, in millions of dollars</caption><thead><tr><th scope="col"></th><th scope="col" class="n">$90 million loan</th><th scope="col" class="n">$120 million loan</th></tr></thead><tbody><tr><th scope="row">EBITDA</th><td class="n">$12.7</td><td class="n">$12.7</td></tr><tr><th scope="row">Equipment of the year, and wear on older equipment</th><td class="n">−$5.8</td><td class="n">−$5.8</td></tr><tr><th scope="row">Interest, with one year of the discount</th><td class="n">−$8.9</td><td class="n">−$12.1</td></tr><tr class="total"><th scope="row">Profit before tax</th><td class="n">−$2.0</td><td class="n">−$5.2</td></tr><tr><th scope="row">Interest that counts: 30% of EBITDA</th><td class="n">$3.8</td><td class="n">$3.8</td></tr><tr><th scope="row">Income that is taxed</th><td class="n">$3.1</td><td class="n">$3.1</td></tr><tr class="total"><th scope="row">Tax at 24.15%</th><td class="n">$0.75</td><td class="n">$0.75</td></tr><tr><th scope="row">Tax without the limit</th><td class="n">$0.00</td><td class="n">$0.00</td></tr><tr><th scope="row">Interest carried to later years<small>with what was left from year 1</small></th><td class="n">$7.0</td><td class="n">$13.3</td></tr></tbody></table></div>
+        <p><strong>The rule.</strong> For tax years that begin after December 31, 2024, a company can deduct interest up to 30% of its taxable profit before interest, depreciation and amortization. So the limit shrinks with profit, while the interest bill stays. What is over the limit carries forward without an end date. In this recession it is not used within five years: with our loan $14.3 million is still waiting at the end.</p>
+        <p><strong>The rates.</strong> 21% federal, and 3.99% in Nebraska for tax years that begin in 2027 or later. State tax is deductible from federal income, so together they are 21% + 3.99% × 79% = 24.15%.</p>
+        <p><strong>Simplified.</strong> The buyer buys shares, so the price itself brings no tax deductions. A purchase of assets would, and the tax would be lower. Profit in the books stands in for taxable profit. Equipment is deducted in the year it is bought. The state follows the federal rules. The discount counts as interest, spread evenly over five years, while the law spreads it by yield.</p>
+        </div>
+      </details>
+      <details class="fold" id="trucks">
+        <summary><h2>How bad can it get</h2><span>What US truck sales did in earlier falls</span></summary>
+        <div class="inside">
+        <div class="scroll"><table><caption>US sales of trucks above 14,000 pounds, in thousands</caption><thead><tr><th scope="col">From the top to the bottom</th><th scope="col" class="n">Before</th><th scope="col" class="n">After</th><th scope="col" class="n">Change</th></tr></thead><tbody><tr><th scope="row">1999 to 2001</th><td class="n">521</td><td class="n">350</td><td class="n">−33%</td></tr><tr><th scope="row">2006 to 2009</th><td class="n">545</td><td class="n">200</td><td class="n">−63%</td></tr><tr><th scope="row">2019 to 2020</th><td class="n">527</td><td class="n">410</td><td class="n">−22%</td></tr><tr><th scope="row">2023 to 2025</th><td class="n">507</td><td class="n">416</td><td class="n">−18%</td></tr></tbody></table></div>
+        <p>The last fall is recent. In the first eleven months of 2026, sales were 2% above the same months of 2025. So this company is not borrowing at the top of its market. That helps, and it is not proof that the bottom is behind it.</p>
+        </div>
+      </details>
+      <details class="fold" id="left-out">
+        <summary><h2>What this leaves out</h2><span>What could change the answer</span></summary>
+        <div class="inside">
+        <ul class="left-out">
+          <li>A revolving credit line. Most companies have one. It would bridge a short gap, and its lender may be repaid before us.</li>
+          <li>Months. The model moves in whole years. Real interest and real tests come every three months, so a test would ring earlier than shown.</li>
+          <li>A changing base rate. SOFR stays at 4.20% for five years. One point more, and the $120 million loan runs out of cash in year 3. With two points more, the $90 million loan still gets through.</li>
+          <li>What people would do: cut costs, sell a building, add money, agree new terms. The model shows only what happens if nobody acts.</li>
+          <li>Where missing money comes from. After the cash runs out, the numbers below zero show what is missing.</li>
+          <li>Finer tax points: interest that belongs in the cost of inventory, the yearly limit on old carryforwards after a change of owner (section 382), deductions for deal costs, and other states.</li>
+          <li>The value of inventory, machines and the building on their own. Value here is a multiple of profit.</li>
+        </ul>
+        </div>
+      </details>
+      <details class="fold" id="sources">
+        <summary><h2>Sources</h2><span>Each outside number, with a link</span></summary>
+        <div class="inside">
+        <p class="small">Read on January 1, 2027. Everything about the company and the deal is invented.</p>
+        <ul class="sources">
+          <li>SOFR, the overnight dollar rate, on December 30, 2026: 4.20%. <a href="https://www.newyorkfed.org/markets/reference-rates/sofr">Federal Reserve Bank of New York</a></li>
+          <li>US private credit loans made in 2025, middle loan: debt of 5.0 times EBITDA, 5.00 points over SOFR, five years. Average interest coverage 2.2 times. 85% of the borrowers were estimated at single B. <a href="https://www.federalreserve.gov/econres/notes/feds-notes/private-credit-and-leveraged-loan-markets-similarities-differences-and-substitution-20260811.html">Federal Reserve, FEDS Notes, August 11, 2026, table 1</a></li>
+          <li>US sales of trucks above 14,000 pounds, monthly, 1999 to November 2026. <a href="https://fred.stlouisfed.org/series/HTRUCKSNSA">US Bureau of Economic Analysis, through FRED, series HTRUCKSNSA</a></li>
+          <li>Limit on interest deductions: 30% of adjusted taxable income, and the rest carries forward. Section 163(j)(1), (2) and (8). <a href="https://uscode.house.gov/us/usc/t26/s163/">US Code</a></li>
+          <li>Depreciation and amortization are added back for tax years that begin after December 31, 2024. Updated August 19, 2026. <a href="https://www.irs.gov/newsroom/questions-and-answers-about-the-limitation-on-the-deduction-for-business-interest-expense">US Internal Revenue Service, questions and answers on section 163(j)</a></li>
+          <li>Federal corporate tax rate: 21%. Section 11(b). <a href="https://uscode.house.gov/us/usc/t26/s11/">US Code</a></li>
+          <li>Nebraska corporate tax rate for tax years that begin on or after January 1, 2027: 3.99%. <a href="https://revenue.nebraska.gov/sites/default/files/doc/research/Revenue_Sources_2025.pdf">Nebraska Department of Revenue, Nebraska Revenue Sources, October 2025, page 1</a></li>
+          <li>Equipment acquired after January 19, 2025 is deducted in full in its first year. Section 168(k). <a href="https://uscode.house.gov/us/usc/t26/s168/">US Code</a></li>
+          <li>A carried-forward loss can offset at most 80% of a later year's income. Section 172(a)(2). <a href="https://uscode.house.gov/us/usc/t26/s172/">US Code</a></li>
+        </ul>
+        </div>
+      </details>
+    </section>
+    <p class="links"><a class="file" href="would-you-lend-model.xlsx" download>Download the Excel model</a></p>
+    <p class="small">The workbook has live formulas. Change a blue number and every sheet follows. It gives the same results as this page.</p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <p>This is a study project, not investment, tax or legal advice.</p>
+    <nav class="onward" aria-label="More projects"><a href="../beat-the-market/">Next project: Did the fund beat the market?</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>

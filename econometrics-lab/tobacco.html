@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Did California's tobacco law cut cigarette sales? | Econometrics Lab</title>
+  <meta name="description" content="By 2000 Californians bought about 27 fewer packs a year than they would have without the 1989 law. A stand-in built from other states shows how much of the fall the law can claim.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Did California's tobacco law cut cigarette sales? | Econometrics Lab">
+  <meta property="og:description" content="By 2000 Californians bought about 27 fewer packs a year than they would have without the 1989 law. A stand-in built from other states shows how much of the fall the law can claim.">
+  <meta property="og:url" content="https://nilesh48.github.io/econometrics-lab/tobacco.html">
+  <meta property="og:image" content="https://nilesh48.github.io/econometrics-lab/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Econometrics Lab. Three questions where the easy answer is wrong.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <script src="folds.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="model.js" defer></script>
+  <script src="format.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-note="tobacco">
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Econometrics Lab</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover>
+<section><p>Investment banking</p><ul>
+<li><a href="../deal-room/"><b>Deal Room</b> <span>Value a company, then see who can pay the most</span></a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> <span>Find a price that works for both sides</span></a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> <span>Sell a company and see who is repaid</span></a></li>
+</ul></section>
+<section><p>Investment management</p><ul>
+<li><a href="../would-you-lend/"><b>Would you lend?</b> <span>Make the loan, shrink it, or say no</span></a></li>
+<li><a href="../beat-the-market/"><b>Did the fund beat the market?</b> <span>Test a fund's return against stocks</span></a></li>
+<li><a href="../second-look/"><b>Second Look</b> <span>Correct an old portfolio and watch it change</span></a></li>
+<li><a href="../research-desk/"><b>Research Desk</b> <span>Seven big money questions, answered</span></a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> <span>Work out what a small edge is worth</span></a></li>
+</ul></section>
+<section><p>Econometrics</p><ul>
+<li><a href="../econometrics-lab/" aria-current="true"><b>Econometrics Lab</b> <span>Three questions where the easy answer is wrong</span></a></li>
+</ul></section>
+<section><p>Tax</p><ul>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> <span>Split a fund's sale between its partners</span></a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> <span>Five calculators for investments and tax</span></a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> <span>Look up what a company paid in income tax</span></a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> <span>Find the mistake in a set of tax forms</span></a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> <span>See which new tax rules may be about you</span></a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> <span>See if a zone fund beats paying the tax now</span></a></li>
+</ul></section>
+<section><p>Games</p><ul>
+<li><a href="../dollar-run/"><b>Dollar Run</b> <span>A tax town, a globe and a coin</span></a></li>
+</ul></section>
+</div></nav>
+
+  <main id="main" tabindex="-1">
+    <header class="cover"><div class="wrap">
+      <p class="which">Study 1 of 3. Cause and effect</p>
+      <h1>Did California's tobacco law cut cigarette sales?</h1>
+      <p class="lead">In plain words: sales were falling everywhere. This study builds a stand-in for California out of other states, and asks how much of the fall the law can claim.</p>
+    </div></header>
+    <div class="wrap">
+    <nav class="tabs" aria-label="Studies"><a href="./">All three</a><a href="tobacco.html" aria-current="page">Cigarette tax</a><a href="recession.html">Recessions</a><a href="rules.html">Investing rules</a></nav>
+
+    <section class="reply" aria-labelledby="answer">
+      <div>
+        <h2 class="over" id="answer">The short answer</h2>
+        <p class="headline">Yes, but it explains only about half of the fall: 26.5 packs a person by 2000.</p>
+        <p class="more">In January 1989 California added 25 cents of tax to each pack and paid for campaigns against smoking. Sales fell from 90.1 packs a person in 1988 to 41.6 in 2000, a drop of 48.5. The stand-in, with no such law, fell too.</p>
+      </div>
+      <figure>
+        <figcaption>Packs sold per person each year</figcaption>
+        <div class="chart" id="chart"></div>
+      </figure>
+    </section>
+
+    <section aria-labelledby="try-state">
+      <h2 id="try-state">Try it: pretend another state had the law</h2>
+      <p class="prose">A good test asks the same question where the answer should be “nothing happened”. Pick a state.</p>
+      <div class="chart" id="state-chart"></div>
+      <div class="desk" data-tool="state">
+        <div class="asks">
+          <div class="field"><label class="pick" for="state">State</label><select id="state" aria-describedby="state-hint"><option value="AL">Alabama</option><option value="AR">Arkansas</option><option value="CA">California, which had the law</option><option value="CO">Colorado</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="GA" selected>Georgia</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MN">Minnesota</option><option value="MS">Mississippi</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NV">Nevada</option><option value="NH">New Hampshire</option><option value="NM">New Mexico</option><option value="NC">North Carolina</option><option value="ND">North Dakota</option><option value="OH">Ohio</option><option value="OK">Oklahoma</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SC">South Carolina</option><option value="SD">South Dakota</option><option value="TN">Tennessee</option><option value="TX">Texas</option><option value="UT">Utah</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option><option value="WY">Wyoming</option></select><p class="hint" id="state-hint">38 states that had no such law, and California.</p></div>
+          <p><button type="button">Back to the first numbers</button></p>
+        </div>
+        <div class="answer" role="status"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="try-tax">
+      <h2 id="try-tax">Try it: raise the tax</h2>
+      <p class="prose">California in 2019: a pack cost $8.14, of which $2.87 was state tax. What happens to sales, and to the tax money?</p>
+      <div class="desk" data-tool="tax">
+        <div class="asks">
+          <div class="field"><div class="ask"><label for="more">Add to the tax on each pack</label><output for="more" id="more-says"></output></div><input type="range" id="more" min="0" max="5" step="0.25" value="1" data-kind="dollars" aria-describedby="more-hint"><p class="hint" id="more-hint">The example assumes that shops pass all of it on to the buyer.</p></div><div class="field"><div class="ask"><label for="response">If the price rises 10%, people buy</label><output for="response" id="response-says"></output></div><input type="range" id="response" min="0.1" max="1.8" step="0.1" value="0.4" data-kind="response" aria-describedby="response-hint"><p class="hint" id="response-hint">Most studies of rich countries find 4% in the first years, and about 8% in the long run.</p></div>
+          <p><button type="button">Back to the first numbers</button></p>
+        </div>
+        <div class="answer" role="status"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Three reasons</h2>
+      <ol class="reasons"><li><h3>The stand-in was a good copy</h3><p>From 1970 to 1988 it missed California's real sales by only 1.7 packs a year. The two lines part when the law starts.</p></li><li><h3>Pretending elsewhere finds little</h3><p>The same sum for 38 states without such a law finds a bigger break in only 2. Luck alone would do this well about 3 times in 39.</p></li><li><h3>A published study agrees</h3><p>Three economists asked this in 2010, with more data. They found about 26 packs by 2000 and almost 20 a year on average. This study finds 26.5 and 19.5.</p></li></ol>
+      <p class="links"><b>Methods:</b> synthetic control, placebo tests in other states and years, leave-one-out test, panel regression with fixed effects, instrumental variable, clustered standard errors.</p>
+    </section>
+    </div>
+
+    <section class="doubt"><div class="wrap">
+      <div><h2>The best case against</h2><p>California was already changing in its own way. Run the same test as if the law had started in 1981, and a gap of 8.7 packs appears by 1988, before any law. So part of the 26.5 packs may be California, not the law.</p><p class="when">And the law was more than a tax: it also paid for campaigns against smoking, and cities added smoke-free rules. The gap belongs to the whole package.</p></div>
+      <div><h2>This answer is wrong if</h2><p><strong>a better stand-in closes the gap.</strong> Someone with data on income, age and habits could build one. If its gap in 2000 were under 10 packs, this answer would be wrong.</p></div>
+    </div></section>
+
+    <div class="wrap">
+    <section class="deeper" id="deeper">
+      <div class="deeper-head"><div><h2>Go deeper</h2><p>The method, the numbers and where each one comes from.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="method">
+        <summary><h2>How the stand-in is built</h2><span>And how to tell a real effect from luck</span></summary>
+        <div class="inside">
+          <p><strong>The problem.</strong> Nobody can see California in 2000 without the law. Comparing before and after is wrong, because sales fell in every state. Comparing with one other state is a matter of taste.</p>
+          <p><strong>The stand-in.</strong> Take the other states and give each a share, none below zero, adding up to 100%. Choose the shares whose mix comes closest to California's sales in the 19 years before the law. Then let the same mix run on to 2000. Economists call this a synthetic control.</p>
+          <p><strong>The shares.</strong> Utah 39%, Montana 23%, Nevada 21%, Connecticut 11%, New Hampshire 4%, Colorado 2%. The computer chose them. Nobody picked them by hand.</p>
+          <p><strong>Who was not allowed in.</strong> The eleven states that the 2010 study left out, because they ran large tobacco programs or raised their tax by 50 cents or more, and Washington, DC.</p>
+          <p><strong>The test.</strong> For each state, divide the usual gap after 1989 by the usual miss before. California's gap grew 12.4 times. That is number 3 of 39, behind Missouri and Virginia. So the chance of a break this large by luck is about 3 in 39, or 0.08. In the 2010 study California came first: 1 in 39.</p>
+          <p><strong>Is one state doing all the work?</strong> Leave out each state in the mix, one at a time, and the gap in 2000 stays between 24.9 and 28.4 packs.</p>
+        </div>
+      </details>
+      <details class="fold" id="panel">
+        <summary><h2>What a tax does in all states</h2><span>50 years, every state</span></summary>
+        <div class="inside">
+          <p>A second look uses every state, not only California: 50 states and Washington, DC, for 50 years, 2,550 rows. Each estimate compares a state with itself over time, after taking out what happened everywhere in the same year (state and year fixed effects). The ± gives a 95% range that allows for any pattern inside a state (clustered standard errors).</p>
+          <div class="scroll"><table><caption>What a tax and a price do, in all states</caption><thead><tr><th scope="col"></th><th scope="col" class="n">1970 to 2019</th><th scope="col" class="n">1985 to 2000</th><th scope="col" class="n">1996 to 2019</th></tr></thead><tbody><tr><th scope="row">Added to the price by $1 of state tax</th><td class="n">$1.18 (±0.08)</td><td class="n">$1.04 (±0.09)</td><td class="n">$1.05 (±0.07)</td></tr><tr><th scope="row">Change in packs for 1% on the price</th><td class="n">−1.24% (±0.34)</td><td class="n">−0.86% (±0.23)</td><td class="n">−0.88% (±0.26)</td></tr><tr><th scope="row">The same, using only price changes that come from the tax</th><td class="n">−1.72% (±0.41)</td><td class="n">−1.96% (±0.34)</td><td class="n">−1.44% (±0.33)</td></tr><tr><th scope="row">Effect of the cheapest neighbor's price, 1% higher</th><td class="n">0.11% (±0.39)</td><td class="n">−0.10% (±0.36)</td><td class="n">0.17% (±0.38)</td></tr></tbody></table></div>
+          <p><strong>Buyers pay the tax.</strong> A dollar of tax adds about a dollar to the price.</p>
+          <p><strong>The response is larger than in published studies.</strong> Those center on −0.4% in the first years, and about twice that in the long run. Ours run from −0.88% to −1.96%. We do not read them as the effect of price alone. States that raised the tax were often states where smoking was already going out of fashion, and the data counts packs on which tax was paid, not cigarettes smoked. That is why this study leads with the stand-in and not with the regression.</p>
+          <p><strong>Buying across the border.</strong> If people drove to a cheaper state, a higher price next door should raise sales at home. The estimate is small, and its range includes zero. This data cannot settle it.</p>
+          <p><strong>In professional words:</strong> two-way fixed effects, log packs on log real price; the third row is two-stage least squares with the real state tax as the instrument (first-stage F 455).</p>
+        </div>
+      </details>
+      <details class="fold" id="numbers">
+        <summary><h2>The numbers in the chart</h2><span>As a table</span></summary>
+        <div class="inside">
+<div class="scroll"><table><caption>Packs sold per person in California</caption><thead><tr><th scope="col">Year</th><th scope="col" class="n">Sold</th><th scope="col" class="n">Stand-in</th><th scope="col" class="n">Gap</th></tr></thead><tbody><tr><th scope="row">1970</th><td class="n">123.0</td><td class="n">117.4</td><td class="n">5.6</td></tr><tr><th scope="row">1971</th><td class="n">121.0</td><td class="n">119.8</td><td class="n">1.2</td></tr><tr><th scope="row">1972</th><td class="n">123.5</td><td class="n">124.6</td><td class="n">−1.1</td></tr><tr><th scope="row">1973</th><td class="n">124.4</td><td class="n">124.4</td><td class="n">0.0</td></tr><tr><th scope="row">1974</th><td class="n">126.7</td><td class="n">126.5</td><td class="n">0.2</td></tr><tr><th scope="row">1975</th><td class="n">127.1</td><td class="n">126.8</td><td class="n">0.3</td></tr><tr><th scope="row">1976</th><td class="n">128.0</td><td class="n">128.4</td><td class="n">−0.4</td></tr><tr><th scope="row">1977</th><td class="n">126.4</td><td class="n">126.9</td><td class="n">−0.5</td></tr><tr><th scope="row">1978</th><td class="n">126.1</td><td class="n">126.0</td><td class="n">0.1</td></tr><tr><th scope="row">1979</th><td class="n">121.9</td><td class="n">122.9</td><td class="n">−1.0</td></tr><tr><th scope="row">1980</th><td class="n">120.2</td><td class="n">120.2</td><td class="n">0.0</td></tr><tr><th scope="row">1981</th><td class="n">118.6</td><td class="n">119.7</td><td class="n">−1.1</td></tr><tr><th scope="row">1982</th><td class="n">115.4</td><td class="n">116.5</td><td class="n">−1.1</td></tr><tr><th scope="row">1983</th><td class="n">110.8</td><td class="n">111.0</td><td class="n">−0.2</td></tr><tr><th scope="row">1984</th><td class="n">104.8</td><td class="n">103.4</td><td class="n">1.4</td></tr><tr><th scope="row">1985</th><td class="n">102.8</td><td class="n">103.2</td><td class="n">−0.4</td></tr><tr><th scope="row">1986</th><td class="n">99.7</td><td class="n">99.7</td><td class="n">0.0</td></tr><tr><th scope="row">1987</th><td class="n">97.5</td><td class="n">100.5</td><td class="n">−3.0</td></tr><tr><th scope="row">1988</th><td class="n">90.1</td><td class="n">92.0</td><td class="n">−1.9</td></tr><tr><th scope="row">1989</th><td class="n">82.4</td><td class="n">90.8</td><td class="n">−8.4</td></tr><tr><th scope="row">1990</th><td class="n">77.8</td><td class="n">87.0</td><td class="n">−9.2</td></tr><tr><th scope="row">1991</th><td class="n">68.7</td><td class="n">81.4</td><td class="n">−12.7</td></tr><tr><th scope="row">1992</th><td class="n">67.5</td><td class="n">81.2</td><td class="n">−13.7</td></tr><tr><th scope="row">1993</th><td class="n">63.4</td><td class="n">80.9</td><td class="n">−17.5</td></tr><tr><th scope="row">1994</th><td class="n">58.6</td><td class="n">80.6</td><td class="n">−22.0</td></tr><tr><th scope="row">1995</th><td class="n">56.4</td><td class="n">79.2</td><td class="n">−22.8</td></tr><tr><th scope="row">1996</th><td class="n">54.5</td><td class="n">78.4</td><td class="n">−23.9</td></tr><tr><th scope="row">1997</th><td class="n">53.8</td><td class="n">79.9</td><td class="n">−26.1</td></tr><tr><th scope="row">1998</th><td class="n">52.3</td><td class="n">75.5</td><td class="n">−23.2</td></tr><tr><th scope="row">1999</th><td class="n">47.2</td><td class="n">74.6</td><td class="n">−27.4</td></tr><tr><th scope="row">2000</th><td class="n">41.6</td><td class="n">68.1</td><td class="n">−26.5</td></tr></tbody></table></div>
+        </div>
+      </details>
+      <details class="fold" id="left-out">
+        <summary><h2>What this study leaves out</h2><span>What could change the answer</span></summary>
+        <div class="inside">
+<ul class="left-out"><li>Income, age and the price of beer, which the 2010 study used to choose the shares.</li><li>Smoking itself. The data counts packs taxed in the state, so cigarettes bought elsewhere are missing.</li><li>The years after 2000. Many states passed strong laws later, so the stand-in stops being a fair one.</li><li>Health, and whether the tax was a good idea. The study only asks what it did to sales.</li></ul>
+        </div>
+      </details>
+      <details class="fold" id="sources">
+        <summary><h2>Sources</h2><span>Data and published work</span></summary>
+        <div class="inside">
+<ul class="sources"><li>Packs, prices and taxes by state and year: <a href="https://data.cdc.gov/d/7nwe-3aj9">The Tax Burden on Tobacco, 1970-2019, Centers for Disease Control and Prevention (data by Orzechowski and Walker)</a>.</li><li>Consumer prices, to compare dollars of different years: <a href="https://fred.stlouisfed.org/series/CPIAUCSL">Consumer Price Index (CPIAUCSL), FRED, Federal Reserve Bank of St. Louis</a>.</li><li>The method, the states left out and the published result: <a href="https://doi.org/10.1198/jasa.2009.ap08746">Abadie, Diamond and Hainmueller, Synthetic Control Methods for Comparative Case Studies, Journal of the American Statistical Association 105, 2010</a>. Also describes the law: 25 cents a pack from January 1989, campaigns and local rules.</li><li>How buyers respond to price in published studies: <a href="https://cancercontrol.cancer.gov/sites/default/files/2020-06/m21_4.pdf">National Cancer Institute, Monograph 21, chapter 4</a>.</li></ul>
+        </div>
+      </details>
+    </section>
+    <nav class="next" aria-label="Next study"><a href="recession.html"><span>Next: Forecasting</span> Can interest rates see a recession coming?</a></nav>
+    <p class="small end">This is a study project, not investment, tax or legal advice. Do not buy or sell anything because of it.</p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../fund-tax-engine/">Next project: Fund Tax Engine</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>

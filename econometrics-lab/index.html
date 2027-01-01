@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Econometrics Lab: three questions where the easy answer is wrong</title>
+  <meta name="description" content="A tobacco law, a recession warning and five investing rules, tested with public data. Each answer says how sure it is.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Econometrics Lab: three questions where the easy answer is wrong">
+  <meta property="og:description" content="A tobacco law, a recession warning and five investing rules, tested with public data. Each answer says how sure it is.">
+  <meta property="og:url" content="https://nilesh48.github.io/econometrics-lab/">
+  <meta property="og:image" content="https://nilesh48.github.io/econometrics-lab/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Econometrics Lab. Three questions where the easy answer is wrong.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <script src="folds.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="model.js" defer></script>
+  <script src="format.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-note="index">
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Econometrics Lab</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover>
+<section><p>Investment banking</p><ul>
+<li><a href="../deal-room/"><b>Deal Room</b> <span>Value a company, then see who can pay the most</span></a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> <span>Find a price that works for both sides</span></a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> <span>Sell a company and see who is repaid</span></a></li>
+</ul></section>
+<section><p>Investment management</p><ul>
+<li><a href="../would-you-lend/"><b>Would you lend?</b> <span>Make the loan, shrink it, or say no</span></a></li>
+<li><a href="../beat-the-market/"><b>Did the fund beat the market?</b> <span>Test a fund's return against stocks</span></a></li>
+<li><a href="../second-look/"><b>Second Look</b> <span>Correct an old portfolio and watch it change</span></a></li>
+<li><a href="../research-desk/"><b>Research Desk</b> <span>Seven big money questions, answered</span></a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> <span>Work out what a small edge is worth</span></a></li>
+</ul></section>
+<section><p>Econometrics</p><ul>
+<li><a href="../econometrics-lab/" aria-current="page"><b>Econometrics Lab</b> <span>Three questions where the easy answer is wrong</span></a></li>
+</ul></section>
+<section><p>Tax</p><ul>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> <span>Split a fund's sale between its partners</span></a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> <span>Five calculators for investments and tax</span></a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> <span>Look up what a company paid in income tax</span></a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> <span>Find the mistake in a set of tax forms</span></a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> <span>See which new tax rules may be about you</span></a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> <span>See if a zone fund beats paying the tax now</span></a></li>
+</ul></section>
+<section><p>Games</p><ul>
+<li><a href="../dollar-run/"><b>Dollar Run</b> <span>A tax town, a globe and a coin</span></a></li>
+</ul></section>
+</div></nav>
+
+  <main id="main" tabindex="-1">
+    <header class="cover"><div class="wrap">
+      <p class="which">Cause, forecast and luck</p>
+      <h1>Econometrics Lab</h1>
+      <p class="lead">In plain words: numbers can fool you. Here are three famous questions, tested with public data, with a clear answer and how sure it is.</p>
+    </div></header>
+    <div class="wrap">
+    <nav class="tabs" aria-label="Studies"><a href="./" aria-current="page">All three</a><a href="tobacco.html">Cigarette tax</a><a href="recession.html">Recessions</a><a href="rules.html">Investing rules</a></nav>
+
+    <section class="chain-head" aria-labelledby="chain">
+      <h2 id="chain">Three questions where the easy answer is wrong</h2>
+      <p class="prose">Econometrics is the work of getting an honest answer out of messy data. Each study gives a short answer, lets you change it, shows how sure it is, and says what would prove it wrong.</p>
+      <p class="key"><span class="k-fact">What happened</span> <span class="k-model">What a model says</span></p>
+    </section>
+    <ol class="chain">
+      <li><a href="tobacco.html">
+        <span class="topic">Cause and effect</span>
+        <span class="ask-it">Did California's tobacco law cut cigarette sales?</span>
+        <span class="figure"><b class="number">−26.5</b><span class="means">packs a person by 2000, out of a fall of 48.5</span></span>
+        <span class="short">Sales fell everywhere. A stand-in built from other states shows that the law explains about half of the fall.</span>
+        <span class="chart mini" data-mini="tobacco" aria-hidden="true"></span>
+      </a></li>
+      <li><a href="recession.html">
+        <span class="topic">Forecasting</span>
+        <span class="ask-it">Can interest rates see a recession coming?</span>
+        <span class="figure"><b class="number">7 of 7</b><span class="means">recessions since 1973 came after a warning</span></span>
+        <span class="short">Then the model stated a 71% chance for 2024, and nothing came. Tested with only what was known at the time.</span>
+        <span class="chart mini" data-mini="recession" aria-hidden="true"></span>
+      </a></li>
+      <li><a href="rules.html">
+        <span class="topic">Markets</span>
+        <span class="ask-it">Do famous investing rules still work once everyone knows them?</span>
+        <span class="figure"><b class="number">4.9% → 1.8%</b><span class="means">a year, before and after the papers came out</span></span>
+        <span class="short">Five famous rules lost about two thirds of their return. A large published study found almost the same.</span>
+        <span class="chart mini" data-mini="rules" aria-hidden="true"></span>
+      </a></li>
+    </ol>
+
+    <section aria-labelledby="checked">
+      <h2 id="checked">Checked against published work</h2>
+      <div class="scroll"><table><caption>Each study first had to match a published result</caption><thead><tr><th scope="col">Study</th><th scope="col">Published</th><th scope="col">This study</th><th scope="col">Method</th></tr></thead><tbody><tr><th scope="row"><a href="tobacco.html">Cigarette tax</a></th><td>About 26 packs by 2000, almost 20 a year on average</td><td>26.5 packs, 19.5 a year</td><td>Synthetic control</td></tr><tr><th scope="row"><a href="recession.html">Recessions</a></th><td>The New York Fed's monthly chances since 1960</td><td>The same, within 0.03 percentage points</td><td>Probit</td></tr><tr><th scope="row"><a href="rules.html">Investing rules</a></th><td>Returns 58% lower after publication, 97 rules</td><td>64% lower, five rules</td><td>Long-short returns, block bootstrap</td></tr></tbody></table></div>
+    </section>
+
+    <section class="deeper" id="deeper">
+      <div class="deeper-head"><div><h2>Go deeper</h2><p>What the three studies have in common.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="traps">
+        <summary><h2>Five traps, and how each study avoids them</h2><span>The short course</span></summary>
+        <div class="inside">
+          <ul class="left-out">
+            <li><strong>Before and after is not cause and effect.</strong> Something else may have changed too. The cure: a stand-in that did not get the treatment.</li>
+            <li><strong>A model that has seen the answer looks wise.</strong> The cure: test it with only what was known at the time.</li>
+            <li><strong>Many rows can hold few facts.</strong> Neighboring months, and years in the same state, repeat each other. The cure: errors that allow for it.</li>
+            <li><strong>The best of many tries looks better than it is.</strong> The cure: judge the whole group, and say how many were tried.</li>
+            <li><strong>“Not proven” is not “no effect”.</strong> The cure: show the range, and how much data a real answer would need.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="fold" id="made">
+        <summary><h2>How it was made</h2><span>Code, data and checks</span></summary>
+        <div class="inside">
+          <p>The estimates are written out in Python, without a statistics package. The tests then repeat them with statsmodels, a package that researchers use, and the two agree. The pages do the small sums for the sliders in your browser. All data is public and named under each study.</p>
+        </div>
+      </details>
+    </section>
+    
+    <p class="small end">This is a study project, not investment, tax or legal advice. Do not buy or sell anything because of it.</p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../fund-tax-engine/">Next project: Fund Tax Engine</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>

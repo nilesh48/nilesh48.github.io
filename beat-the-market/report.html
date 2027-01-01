@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Fund review: Quillmere Fund (invented)</title>
+  <meta name="description" content="A one-page review of an invented private equity fund, written for a meeting about investing with the manager again. Figures, what they say, what they cannot say, questions, and a clear view.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fund review: Quillmere Fund (invented)">
+  <meta property="og:description" content="A one-page review of an invented private equity fund, written for a meeting about investing with the manager again. Figures, what they say, what they cannot say, questions, and a clear view.">
+  <meta property="og:url" content="https://nilesh48.github.io/beat-the-market/report.html">
+  <meta property="og:image" content="https://nilesh48.github.io/beat-the-market/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A fund earned 15% a year. Did it beat the market? One bar for each start year.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="more.css">
+  <script src="folds.js" defer></script>
+  <script src="market.js" defer></script>
+  <script src="model.js" defer></script>
+  <script src="format.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="pictures.js" defer></script>
+  <script src="page.js" defer></script>
+  <script src="report.js" defer></script>
+</head>
+<body class="review">
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Did the fund beat the market?</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover>
+<section><p>Investment banking</p><ul>
+<li><a href="../deal-room/"><b>Deal Room</b> <span>Value a company, then see who can pay the most</span></a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> <span>Find a price that works for both sides</span></a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> <span>Sell a company and see who is repaid</span></a></li>
+</ul></section>
+<section><p>Investment management</p><ul>
+<li><a href="../would-you-lend/"><b>Would you lend?</b> <span>Make the loan, shrink it, or say no</span></a></li>
+<li><a href="../beat-the-market/" aria-current="true"><b>Did the fund beat the market?</b> <span>Test a fund's return against stocks</span></a></li>
+<li><a href="../second-look/"><b>Second Look</b> <span>Correct an old portfolio and watch it change</span></a></li>
+<li><a href="../research-desk/"><b>Research Desk</b> <span>Seven big money questions, answered</span></a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> <span>Work out what a small edge is worth</span></a></li>
+</ul></section>
+<section><p>Econometrics</p><ul>
+<li><a href="../econometrics-lab/"><b>Econometrics Lab</b> <span>Three questions where the easy answer is wrong</span></a></li>
+</ul></section>
+<section><p>Tax</p><ul>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> <span>Split a fund's sale between its partners</span></a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> <span>Five calculators for investments and tax</span></a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> <span>Look up what a company paid in income tax</span></a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> <span>Find the mistake in a set of tax forms</span></a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> <span>See which new tax rules may be about you</span></a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> <span>See if a zone fund beats paying the tax now</span></a></li>
+</ul></section>
+<section><p>Games</p><ul>
+<li><a href="../dollar-run/"><b>Dollar Run</b> <span>A tax town, a globe and a coin</span></a></li>
+</ul></section>
+</div></nav>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+    <div class="noprint"><nav class="tabs" aria-label="Pages of this project">
+      <a href="./">The answer</a>
+      <a href="tricks.html">Looking better</a>
+      <a href="after-tax.html">After tax</a>
+      <a href="report.html" aria-current="page">Fund review</a>
+    </nav></div>
+    <article class="sheet">
+      <header>
+        <div><p class="facts">Fund review for the re-investment meeting. All figures after fees.</p><h1>Quillmere Fund: should we invest again?</h1></div>
+        <p class="facts">Invented fund. Started 2016, $100 million.<br>Values at December 31, 2025.</p>
+      </header>
+
+      <div class="view">
+        <h2>View: not yet. Invest again only at half the size, and only after the first three questions are answered.</h2>
+        <p>In plain words: the fund was good, and the market was nearly as good. The fund earned 15% a year, and 14.0% was enough to match an index fund on the same days. Investors ended $13.1 million ahead, which is 0.9 points a year for ten years of money they could not take out. One company made the difference. That is not enough proof of skill to invest the full amount again.</p>
+      </div>
+
+      <section aria-labelledby="figures">
+        <h2 id="figures">The figures, and what they say</h2>
+        <div class="scroll"><table>
+          <thead><tr><th scope="col">Measure</th><th scope="col" class="n">Value</th><th scope="col">What it says</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Yearly return (IRR)</th><td class="n big">15.0%</td><td>High. But 14.0% a year was enough to match the market with the same payment days.</td></tr>
+            <tr><th scope="row">Money multiple (TVPI)</th><td class="n big">2.03×</td><td>$100.2 million paid in became $167.5 million in cash and $35.5 million of value left.</td></tr>
+            <tr><th scope="row">Cash paid back (DPI)</th><td class="n big">1.67×</td><td>Investors already have their money back, and 17% of the total value is still an estimate.</td></tr>
+            <tr><th scope="row">Against the market (KS-PME)</th><td class="n big">1.05×</td><td>5% more than the same payments in the market. With 3 points a year of extra pay for waiting, it is 0.90×: behind.</td></tr>
+            <tr><th scope="row">Extra a year (Direct Alpha)</th><td class="n big">+0.9%</td><td>The fund earned this much a year on top of the market.</td></tr>
+          </tbody></table></div>
+      </section>
+
+      <div class="two">
+        <section aria-labelledby="behind">
+          <h2 id="behind">What is behind them</h2>
+          <ul>
+            <li>School software made $39.9 million, 28% of the gain of all ten companies. Had it only returned its cost, investors would have earned 10.9% a year and ended 16% behind the market.</li>
+            <li>One company lost money: the furniture chain came back at 0.53× its cost.</li>
+            <li>Two companies are not sold. If they sell for 20% less than their value, KS-PME is 1.02×. At 37% less, the lead over the market is gone.</li>
+            <li>After US tax, a person in the top bracket is 2% behind an index fund. An endowment is 3% ahead. See <a href="after-tax.html">after tax</a>.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="cash">
+          <h2 id="cash">Money in and money out, $ million</h2>
+          <div class="chart" id="chart"></div>
+          <p class="key"><span class="k-other k-block">Paid in</span> <span class="k-fact k-block">Paid out</span> <span class="k-fact k-open">Still owned</span></p>
+        </section>
+      </div>
+
+      <div class="two">
+        <section aria-labelledby="questions">
+          <h2 id="questions">Questions for the manager</h2>
+          <ol>
+            <li>Who found School software, and does that person stay for the next fund?</li>
+            <li>How did past sale prices compare with your own values six months before?</li>
+            <li>How much of each company's gain came from higher profit, a higher price for the same profit, and repaid loans?</li>
+            <li>Did you use a credit line? What is the yearly return without it?</li>
+            <li>What will the two companies left bring, and when?</li>
+            <li>How large is the next fund? Can the same team invest twice the money just as well?</li>
+          </ol>
+        </section>
+        <section aria-labelledby="cannot">
+          <h2 id="cannot">What the figures cannot say</h2>
+          <ul>
+            <li>How much risk was taken. Loans in the companies make a good decade look like skill.</li>
+            <li>What locked-up money should earn. The 3 points are our choice.</li>
+            <li>Whether the market is the right comparison. Small listed companies may be closer.</li>
+            <li>Whether it will happen again. Research finds little sign that good buyout results repeat, mainly for funds after 2000.</li>
+          </ul>
+        </section>
+      </div>
+
+      <section aria-labelledby="change">
+        <h2 id="change">What would change this view</h2>
+        <p>Full size: the lead holds without School software, or the manager shows the same edge in an earlier fund. No: the person who found it leaves, or past sales came in below the manager's own values.</p>
+      </section>
+      <p class="small">Method: payments on the last day of each quarter; market is all US listed companies, dividends included (<a href="./#sources">Ken French Data Library</a>). Sources for the research: <a href="./#studies">first page</a>. The fund, its companies and this meeting are invented.</p>
+    </article>
+    <p class="noprint end"><button type="button" id="print">Print this page</button></p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>This is a study project, not investment, tax or legal advice. The fund and its companies are invented.</p>
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../second-look/">Next project: Second Look</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>

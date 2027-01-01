@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>What is the company worth on its own? Deal Room</title>
+  <meta name="description" content="A discounted cash flow with the cost of capital built up step by step from sourced market rates, checked against multiples of invented listed companies and past deals.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="What is the company worth on its own? Deal Room">
+  <meta property="og:description" content="A discounted cash flow with the cost of capital built up step by step from sourced market rates, checked against multiples of invented listed companies and past deals.">
+  <meta property="og:url" content="https://nilesh48.github.io/deal-room/value.html">
+  <meta property="og:image" content="https://nilesh48.github.io/deal-room/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Deal Room. What is this company worth, and who can pay the most for it?">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <script src="folds.js" defer></script>
+  <script src="model.js" defer></script>
+  <script src="format.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="room.js" defer></script>
+</head>
+<body data-page="value">
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Deal Room</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover>
+<section><p>Investment banking</p><ul>
+<li><a href="../deal-room/" aria-current="true"><b>Deal Room</b> <span>Value a company, then see who can pay the most</span></a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> <span>Find a price that works for both sides</span></a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> <span>Sell a company and see who is repaid</span></a></li>
+</ul></section>
+<section><p>Investment management</p><ul>
+<li><a href="../would-you-lend/"><b>Would you lend?</b> <span>Make the loan, shrink it, or say no</span></a></li>
+<li><a href="../beat-the-market/"><b>Did the fund beat the market?</b> <span>Test a fund's return against stocks</span></a></li>
+<li><a href="../second-look/"><b>Second Look</b> <span>Correct an old portfolio and watch it change</span></a></li>
+<li><a href="../research-desk/"><b>Research Desk</b> <span>Seven big money questions, answered</span></a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> <span>Work out what a small edge is worth</span></a></li>
+</ul></section>
+<section><p>Econometrics</p><ul>
+<li><a href="../econometrics-lab/"><b>Econometrics Lab</b> <span>Three questions where the easy answer is wrong</span></a></li>
+</ul></section>
+<section><p>Tax</p><ul>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> <span>Split a fund's sale between its partners</span></a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> <span>Five calculators for investments and tax</span></a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> <span>Look up what a company paid in income tax</span></a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> <span>Find the mistake in a set of tax forms</span></a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> <span>See which new tax rules may be about you</span></a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> <span>See if a zone fund beats paying the tax now</span></a></li>
+</ul></section>
+<section><p>Games</p><ul>
+<li><a href="../dollar-run/"><b>Dollar Run</b> <span>A tax town, a globe and a coin</span></a></li>
+</ul></section>
+</div></nav>
+
+  <main id="main" tabindex="-1">
+    <header class="cover"><div class="wrap">
+      <p class="which">Deal Room, part 2. Cash flow value and multiples</p>
+      <h1>What is the company worth on its own?</h1>
+      <p class="lead">In plain words: a company is worth the cash it will bring in, counted in today's money. A second opinion comes from what buyers pay for similar companies. This page does both, and checks one against the other.</p>
+    </div></header>
+    <div class="wrap">
+    <nav class="tabs" aria-label="Pages of this project">
+      <a href="./">The answer</a>
+      <a href="statements.html">Statements</a>
+      <a href="value.html" aria-current="page">Value</a>
+      <a href="fund.html">The fund's bid</a>
+      <a href="rival.html">The rival's bid</a>
+      <a href="memo.html">Board memo</a>
+    </nav>
+    <noscript><p class="small end">The charts, tables and sliders need JavaScript. The text works without it.</p></noscript>
+<section class="reply" aria-labelledby="answer">
+      <div>
+        <h2 class="over" id="answer">The short answer</h2>
+        <p class="headline">Its future cash is worth $253 million today. Similar companies point to $255 to $267 million.</p>
+        <p class="more">That is 8.0× the 2026 EBITDA of $31.5 million (profit before interest, tax, depreciation and amortization). Listed companies trade at 8.1× the EBITDA expected for 2027. Past deals closed at 8.1× the last 12 months.</p>
+      </div>
+      <figure>
+        <figcaption>Three ways to value the company, in millions of dollars</figcaption>
+        <div class="chart" id="chart"></div>
+        <p class="key"><span class="k-fact">Low to high</span> <span class="k-line">Middle</span></p>
+      </figure>
+    </section>
+
+    <section aria-labelledby="try">
+      <h2 id="try">Try it: change the cost of money</h2>
+      <div class="desk">
+        <div class="asks">
+          <div class="field"><div class="ask"><label for="treasury">Yield on the 10-year Treasury bond</label><output for="treasury" id="treasury-says"></output></div><input type="range" id="treasury" min="3" max="7" step="0.01" value="5.06" data-kind="percent2" aria-describedby="treasury-hint"><p class="hint" id="treasury-hint">5.06% on December 30, 2026.</p></div>
+          <div class="field"><div class="ask"><label for="extraRisk">Extra return for a small private company</label><output for="extraRisk" id="extraRisk-says"></output></div><input type="range" id="extraRisk" min="0" max="4" step="0.5" value="2" data-kind="points" aria-describedby="extraRisk-hint"><p class="hint" id="extraRisk-hint">A judgment. No free official source gives this number.</p></div>
+          <div class="field"><div class="ask"><label for="longGrowth">Growth for ever, after 2031</label><output for="longGrowth" id="longGrowth-says"></output></div><input type="range" id="longGrowth" min="1" max="4" step="0.25" value="2.5" data-kind="percent" aria-describedby="longGrowth-hint"><p class="hint" id="longGrowth-hint">Fed officials expect the US economy to grow about 4.2% a year in the long run, inflation included. This stays well below.</p></div>
+          <div class="field"><div class="ask"><label for="exitMultiple">Or: a sale at the end of 2031, for this many times EBITDA</label><output for="exitMultiple" id="exitMultiple-says"></output></div><input type="range" id="exitMultiple" min="6" max="10" step="0.5" value="8" data-kind="times" aria-describedby="exitMultiple-hint"><p class="hint" id="exitMultiple-hint">Near the middle of today's listed companies and past deals.</p></div>
+          <div class="field"><div class="ask"><label for="growth">Revenue grows each year until 2031 by</label><output for="growth" id="growth-says"></output></div><input type="range" id="growth" min="0" max="8" step="0.5" value="4" data-kind="percent" aria-describedby="growth-hint"><p class="hint" id="growth-hint">It grew 4.4% in 2025 and 4.2% in 2026.</p></div>
+          <p><button type="button" id="reset">Back to the first numbers</button></p>
+        </div>
+        <div class="answer" id="result" role="status"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="rate">
+      <h2 id="rate">The cost of capital, step by step</h2>
+      <div class="reply">
+        <div>
+          <p>A buyer could put the money somewhere else. The return it gives up is the cost of capital.</p>
+          <p class="more"><strong>Owners' money.</strong> Start with the Treasury yield, 5.06%. Shares carry more risk: 4.62% a year on average (the equity risk premium), times a beta of 1.15. Add 2 points because the company is small and nobody can sell its shares quickly. Cost of equity: 12.38%.</p>
+          <p class="more"><strong>Lenders' money.</strong> The Treasury yield plus 1.84 points, the extra for bonds rated BB, is 6.90%. Interest lowers tax, so it really costs 5.18%.</p>
+          <p class="more"><strong>The mix.</strong> 80% owners' money and 20% loans: 10.94%. Bankers call it the weighted average cost of capital (WACC).</p>
+        </div>
+        <figure>
+          <figcaption>Percent a year. It follows the sliders</figcaption>
+          <div class="chart" id="rate-chart"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Three things to see</h2>
+      <ol class="reasons">
+        <li><h3>Most of the value is far away</h3><p>69% of it is cash after 2031 (the terminal value). That is normal, and it is why the long-run numbers deserve more attention than next year's.</p></li>
+        <li><h3>Two ways to the far value, one check</h3><p>Growing 2.5% a year for ever equals a sale at 7.4× EBITDA. A sale at 8.0× equals growing 3.3% for ever. Both are believable, so neither is hiding a mistake.</p></li>
+        <li><h3>Rivals paid more in the past</h3><p>In the six past deals, funds paid 7.6× EBITDA on average and rivals 8.7×. The deals are invented, and built to show what bankers expect: a rival pays for savings too.</p></li>
+      </ol>
+    </section>
+    </div>
+
+    <section class="doubt"><div class="wrap">
+      <div>
+        <h2>The best case against</h2>
+        <p>One judgment moves the answer more than all the careful sums. The 2 extra points for a small private company have no free official source. Without them the cost of capital is 9.3% and the value $290 million. With 4 points it is $227 million.</p>
+      </div>
+      <div>
+        <h2>Why it is still useful</h2>
+        <p><strong>The two other methods do not use that number at all.</strong> They give $255 and $267 million. Two extra points bring the cash flow value into line with them. Zero or four would not.</p>
+      </div>
+    </div></section>
+
+    <div class="wrap">
+    <section class="deeper" id="deeper">
+      <div class="deeper-head"><div><h2>Go deeper</h2><p>Every year, every multiple, and the formulas.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="cash"><summary><h2>Discounted cash flow, year by year</h2><span>It follows the sliders</span></summary><div class="inside">
+        <div class="scroll" id="dcf-table" tabindex="0" role="region" aria-label="Discounted cash flow"></div>
+        <div class="scroll" id="end-table" tabindex="0" role="region" aria-label="Value after 2031"></div>
+        <p><strong>Middle of the year.</strong> Cash comes in all year long, not on December 31. So the cash of 2027 is discounted for half a year, that of 2028 for one and a half, and so on (the mid-year convention).</p>
+        <p><strong>Growth for ever.</strong> In 2032 the after-tax operating profit is $24.2 million. To keep growing 2.5%, the company's own assets of $61.4 million must grow too, which costs $1.5 million. That leaves $22.6 million. Divided by 10.94% − 2.50%, and moved forward half a year because this cash too comes mid-year, it is worth $282.6 million at the end of 2031.</p>
+        <p><strong>A sale.</strong> 8.0 times the 2031 EBITDA of $38.3 million is $306.6 million. A sale happens on one day, so it gets no half year.</p>
+        <p><strong>The value</strong> used on all pages is the average of the two: $246.3 and $260.6 give $253.5 million.</p>
+      </div></details>
+      <details class="fold" id="listed"><summary><h2>Six listed companies</h2><span>Trading comparables, invented</span></summary><div class="inside">
+        <div class="scroll" id="peers-table" tabindex="0" role="region" aria-label="Six listed companies"></div>
+        <p>Value means enterprise value (EV): all shares plus loans less cash. The middle half of the six multiples, times the EBITDA expected for 2027 ($32.8 million), gives $246 to $291 million.</p>
+        <p><strong>Cross-checks.</strong> By revenue the middle is $276 million, by earnings $286 million. Revenue flatters Tarnwick less than its margin deserves, so EBITDA leads here.</p>
+        <p><strong>Beta</strong> says how much a share moves with the market. Loans make shares jumpier, so each beta is first cleaned of its company's loans. The middle one, 0.97, is then loaded with Tarnwick's 20% of loans: 0.97 × (1 + (1 − 24.95%) × 20 ÷ 80) = 1.15.</p>
+      </div></details>
+      <details class="fold" id="past"><summary><h2>Six past deals</h2><span>Precedent transactions, invented</span></summary><div class="inside">
+        <div class="scroll" id="deals-table" tabindex="0" role="region" aria-label="Six past deals"></div>
+        <p>The middle half of the multiples, times the 2026 EBITDA of $31.5 million, gives $243 to $272 million. Prices in deals usually include something extra for control of the company.</p>
+      </div></details>
+      <details class="fold" id="left-out"><summary><h2>What is left out</h2><span>And which way it pulls</span></summary><div class="inside">
+        <ul class="left-out">
+          <li>The mix of 20% loans is a fixed goal. If it followed the value, the sum would run in a circle.</li>
+          <li>The equity risk premium is one estimate out of several. At 3.55%, the lowest on the same page, the value is $274 million. At 6.08%, the highest, it is $231.</li>
+          <li>Listed shares can be sold in seconds, and a private company cannot. No discount is taken from the multiples for that. It would lower that bar.</li>
+          <li>Interest is assumed to be fully deductible in the cost of capital. At 20% loans the limit of section 163(j) is far away.</li>
+        </ul>
+      </div></details>
+      <details class="fold" id="sources"><summary><h2>Sources</h2><span>Market rates and tax rules</span></summary><div class="inside">
+        <p class="small">Each page was opened on January 1, 2027.</p>
+<ul class="sources">
+<li>Yield on the 10-year US Treasury bond, December 30, 2026: 5.06%. <a href="https://fred.stlouisfed.org/series/DGS10">Federal Reserve, H.15, through FRED</a></li>
+<li>Extra return that investors ask for US shares (equity risk premium), December 1, 2026: 4.62% over a Treasury yield of 4.96%. The same page gives 3.55% to 6.08% for other ways to measure it. <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm">Aswath Damodaran, NYU Stern School of Business</a></li>
+<li>Extra interest on bonds rated BB, January 2026: 1.84 points. <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html">Aswath Damodaran, NYU Stern School of Business</a></li>
+<li>Long-run growth of the US economy, 2.2%, and inflation, 2.0%, in the median view of Fed officials, December 9, 2026. <a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm">Federal Reserve, Summary of Economic Projections</a></li>
+<li>Federal income tax rate of a corporation: 21%. <a href="https://www.law.cornell.edu/uscode/text/26/11">Internal Revenue Code, section 11(b)</a></li>
+<li>State income tax is deducted before federal tax. <a href="https://www.law.cornell.edu/uscode/text/26/164">Internal Revenue Code, section 164(a)(3)</a></li>
+<li>Kentucky income tax rate of a corporation: 5%. <a href="https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55419">Kentucky Revised Statutes, section 141.040(2)</a></li>
+<li>Interest is deductible up to 30% of adjusted taxable income. Depreciation and amortization are added back. The rest carries forward. <a href="https://www.law.cornell.edu/uscode/text/26/163">Internal Revenue Code, section 163(j)(1), (2) and (8)(A)(v), as changed by Pub. L. 119-21, section 70303</a></li>
+</ul>
+      </div></details>
+    </section>
+    <nav class="next" aria-label="Next page"><a href="fund.html"><span>Next: The fund's bid</span> How much can a private equity fund pay?</a></nav>
+    <p class="small end">This is a study project, not investment, tax or legal advice.</p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../deal-table/">Next project: Deal Table</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>

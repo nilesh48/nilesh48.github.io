@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Where does the company&#x27;s money go? Deal Room</title>
+  <meta name="description" content="Income statement, balance sheet and cash flow statement of an invented company, three past years and five forecast years, linked so that the check lines stay at zero while you move the sliders.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Where does the company&#x27;s money go? Deal Room">
+  <meta property="og:description" content="Income statement, balance sheet and cash flow statement of an invented company, three past years and five forecast years, linked so that the check lines stay at zero while you move the sliders.">
+  <meta property="og:url" content="https://nilesh48.github.io/deal-room/statements.html">
+  <meta property="og:image" content="https://nilesh48.github.io/deal-room/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Deal Room. What is this company worth, and who can pay the most for it?">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <script src="folds.js" defer></script>
+  <script src="model.js" defer></script>
+  <script src="format.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="room.js" defer></script>
+</head>
+<body data-page="statements">
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Deal Room</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover>
+<section><p>Investment banking</p><ul>
+<li><a href="../deal-room/" aria-current="true"><b>Deal Room</b> <span>Value a company, then see who can pay the most</span></a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> <span>Find a price that works for both sides</span></a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> <span>Sell a company and see who is repaid</span></a></li>
+</ul></section>
+<section><p>Investment management</p><ul>
+<li><a href="../would-you-lend/"><b>Would you lend?</b> <span>Make the loan, shrink it, or say no</span></a></li>
+<li><a href="../beat-the-market/"><b>Did the fund beat the market?</b> <span>Test a fund's return against stocks</span></a></li>
+<li><a href="../second-look/"><b>Second Look</b> <span>Correct an old portfolio and watch it change</span></a></li>
+<li><a href="../research-desk/"><b>Research Desk</b> <span>Seven big money questions, answered</span></a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> <span>Work out what a small edge is worth</span></a></li>
+</ul></section>
+<section><p>Econometrics</p><ul>
+<li><a href="../econometrics-lab/"><b>Econometrics Lab</b> <span>Three questions where the easy answer is wrong</span></a></li>
+</ul></section>
+<section><p>Tax</p><ul>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> <span>Split a fund's sale between its partners</span></a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> <span>Five calculators for investments and tax</span></a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> <span>Look up what a company paid in income tax</span></a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> <span>Find the mistake in a set of tax forms</span></a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> <span>See which new tax rules may be about you</span></a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> <span>See if a zone fund beats paying the tax now</span></a></li>
+</ul></section>
+<section><p>Games</p><ul>
+<li><a href="../dollar-run/"><b>Dollar Run</b> <span>A tax town, a globe and a coin</span></a></li>
+</ul></section>
+</div></nav>
+
+  <main id="main" tabindex="-1">
+    <header class="cover"><div class="wrap">
+      <p class="which">Deal Room, part 1. Three linked statements</p>
+      <h1>Where does the company's money go?</h1>
+      <p class="lead">In plain words: one report shows the profit, one shows what the company owns and owes, and one shows the cash. A change in one must show up in the others. If it does not, the model is wrong.</p>
+    </div></header>
+    <div class="wrap">
+    <nav class="tabs" aria-label="Pages of this project">
+      <a href="./">The answer</a>
+      <a href="statements.html" aria-current="page">Statements</a>
+      <a href="value.html">Value</a>
+      <a href="fund.html">The fund's bid</a>
+      <a href="rival.html">The rival's bid</a>
+      <a href="memo.html">Board memo</a>
+    </nav>
+    <noscript><p class="small end">The charts, tables and sliders need JavaScript. The text works without it.</p></noscript>
+<section class="reply" aria-labelledby="answer">
+      <div>
+        <h2 class="over" id="answer">The short answer</h2>
+        <p class="headline">Of $32.8 million of EBITDA in 2027, $17.6 million is left for the owners.</p>
+        <p class="more">EBITDA is profit before interest, tax, depreciation and amortization. Tarnwick needs little equipment and has a small loan, so the largest bites are new equipment and income tax. Working capital is the money tied up in unpaid bills and parts. This is the cash that both bidders want to buy.</p>
+      </div>
+      <figure>
+        <figcaption>From EBITDA to the owners' cash, 2027, in millions of dollars</figcaption>
+        <div class="chart" id="chart"></div>
+      </figure>
+    </section>
+
+    <section aria-labelledby="try">
+      <h2 id="try">Try it: the two checks must stay at zero</h2>
+      <div class="desk">
+        <div class="asks">
+          <div class="field"><div class="ask"><label for="growth">Revenue grows each year by</label><output for="growth" id="growth-says"></output></div><input type="range" id="growth" min="0" max="10" step="0.5" value="4" data-kind="percent" aria-describedby="growth-hint"><p class="hint" id="growth-hint">It grew 4.4% in 2025 and 4.2% in 2026.</p></div>
+          <div class="field"><div class="ask"><label for="margin">EBITDA for each $100 of revenue</label><output for="margin" id="margin-says"></output></div><input type="range" id="margin" min="10" max="20" step="0.5" value="15" data-kind="percent" aria-describedby="margin-hint"><p class="hint" id="margin-hint">15% in 2026. Overheads take up the change.</p></div>
+          <div class="field"><div class="ask"><label for="receivableDays">Customers pay after</label><output for="receivableDays" id="receivableDays-says"></output></div><input type="range" id="receivableDays" min="45" max="70" step="1" value="57" data-kind="days" aria-describedby="receivableDays-hint"><p class="hint" id="receivableDays-hint">57 days in 2026.</p></div>
+          <div class="field"><div class="ask"><label for="capexShare">New equipment for each $100 of revenue</label><output for="capexShare" id="capexShare-says"></output></div><input type="range" id="capexShare" min="2" max="5" step="0.1" value="3" data-kind="percent" aria-describedby="capexShare-hint"><p class="hint" id="capexShare-hint">3% in 2026. Bankers call this capital expenditure, or capex.</p></div>
+          <div class="field"><div class="ask"><label for="payout">Share of profit paid to the owners</label><output for="payout" id="payout-says"></output></div><input type="range" id="payout" min="0" max="100" step="5" value="75" data-kind="percent" aria-describedby="payout-hint"><p class="hint" id="payout-hint">About 76% in 2026.</p></div>
+          <p><button type="button" id="reset">Back to the first numbers</button></p>
+        </div>
+        <div class="answer" id="result" role="status"><div class="chart" id="live"></div></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="three">
+      <h2 id="three">The three statements</h2>
+      <p class="prose">White columns are the past. Shaded columns are the forecast, and they follow the sliders. On a phone, swipe the table sideways.</p>
+      <div class="scroll" id="income" tabindex="0" role="region" aria-label="Income statement"></div>
+      <div class="scroll" id="cash" tabindex="0" role="region" aria-label="Cash flow statement"></div>
+      <div class="scroll" id="balance" tabindex="0" role="region" aria-label="Balance sheet"></div>
+    </section>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Three links that hold it together</h2>
+      <ol class="reasons">
+        <li><h3>Profit becomes equity</h3><p>Net income starts the cash flow statement. What is not paid out stays in the company and adds to the owners' equity.</p></li>
+        <li><h3>Equipment wears out slowly</h3><p>New equipment costs cash at once. In the profit it appears little by little, as depreciation. The balance sheet keeps the difference.</p></li>
+        <li><h3>A sale is not yet cash</h3><p>If customers took 10 days longer to pay, the 2027 profit would not change. But cash from operations would fall by $6.0 million.</p></li>
+      </ol>
+    </section>
+    </div>
+
+    <section class="doubt"><div class="wrap">
+      <div>
+        <h2>The best case against</h2>
+        <p>Two checks at zero prove that the statements agree with each other. They do not prove that the forecast is right. A wrong growth rate balances just as well as a good one.</p>
+      </div>
+      <div>
+        <h2>What to test first</h2>
+        <p><strong>The margin.</strong> If EBITDA fell from 15% to 11% of revenue, the cash left in 2027 would fall from $17.6 to $11.1 million. A slower year of growth matters far less.</p>
+      </div>
+    </div></section>
+
+    <div class="wrap">
+    <section class="deeper" id="deeper">
+      <div class="deeper-head"><div><h2>Go deeper</h2><p>How each line is forecast, the tax, and a classic interview question.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="method"><summary><h2>How each line is forecast</h2><span>Rules, in the order they are worked out</span></summary><div class="inside">
+        <ul class="left-out">
+          <li><strong>Revenue</strong> grows 4% a year from $210.0 million in 2026. That gives $218.4 million in 2027.</li>
+          <li><strong>Cost of services</strong> is 64.5% of revenue: mechanics, parts and vans. <strong>Overheads</strong> take the rest, down to the EBITDA margin.</li>
+          <li><strong>Depreciation</strong> is 2.7% of revenue and <strong>new equipment</strong> 3.0%.</li>
+          <li><strong>Receivables</strong> are 57 days of revenue. <strong>Inventory</strong> is 28.5 days and <strong>payables</strong> 36 days of the cost of services. <strong>Accrued costs</strong> are 4.3% of revenue.</li>
+          <li><strong>Interest</strong> is 7% of the loan at the start of the year. The loan falls by $2.0 million a year.</li>
+          <li><strong>Dividends</strong> are 75% of net income, if at least $5.0 million of cash stays. If cash would fall below that, the company draws on a credit line first.</li>
+        </ul>
+      </div></details>
+      <details class="fold" id="tax"><summary><h2>The income tax of 2027</h2><span>Step by step</span></summary><div class="inside">
+        <p>The federal rate is 21%. Kentucky takes 5%, and that tax is deducted before the federal one. Together: 5% + 21% × (100% − 5%) = 24.95%.</p>
+        <p>Operating profit $26.9 − interest $1.3 = $25.6 million of profit before tax. At 24.95% the tax is $6.4 million.</p>
+        <p>The limit on interest, section 163(j), is 30% of EBITDA: $9.8 million. Tarnwick pays $1.3 million, so the limit does not matter yet. It will for the <a href="fund.html#limit-part">fund</a>.</p>
+        <p><strong>A simplification.</strong> Tax depreciation is set equal to book depreciation. The law allows most new equipment to be deducted at once. If Tarnwick did that in 2027 and also kept the depreciation on its older equipment, its tax would be up to $1.6 million lower that year, and higher in later years. It is a delay, not a saving, and every bidder would get it. So it is left out.</p>
+      </div></details>
+      <details class="fold" id="interview"><summary><h2>If depreciation rises by $10 million, what happens?</h2><span>The classic interview question</span></summary><div class="inside">
+        <p>Assume the depreciation is deductible. With a tax rate of 24.95%:</p>
+        <ul class="left-out">
+          <li><strong>Income statement:</strong> profit before tax falls by $10.0 million, tax by $2.5, net income by $7.5.</li>
+          <li><strong>Cash flow:</strong> net income is $7.5 lower, but depreciation of $10.0 is added back. Cash rises by $2.5 million. That is the tax saved.</li>
+          <li><strong>Balance sheet:</strong> cash is up $2.5, equipment down $10.0, so assets fall by $7.5. Equity falls by the same $7.5. It balances.</li>
+        </ul>
+      </div></details>
+      <details class="fold" id="left-out"><summary><h2>What is left out</h2><span>And why</span></summary><div class="inside">
+        <ul class="left-out">
+          <li>Interest on the cash in the bank, leases, pensions and pay in shares. Tarnwick is kept simple so that every link can be seen.</li>
+          <li>Deferred tax. It starts to matter once someone buys the company: see the <a href="rival.html#tax-part">rival's bid</a>.</li>
+          <li>Seasons and quarters. Year-end balances can hide a tight month.</li>
+        </ul>
+      </div></details>
+      <details class="fold" id="sources"><summary><h2>Sources</h2><span>The tax rules</span></summary><div class="inside">
+        <p class="small">Each page was opened on January 1, 2027.</p>
+<ul class="sources">
+<li>Federal income tax rate of a corporation: 21%. <a href="https://www.law.cornell.edu/uscode/text/26/11">Internal Revenue Code, section 11(b)</a></li>
+<li>State income tax is deducted before federal tax. <a href="https://www.law.cornell.edu/uscode/text/26/164">Internal Revenue Code, section 164(a)(3)</a></li>
+<li>Kentucky income tax rate of a corporation: 5%. <a href="https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55419">Kentucky Revised Statutes, section 141.040(2)</a></li>
+<li>Interest is deductible up to 30% of adjusted taxable income. Depreciation and amortization are added back. The rest carries forward. <a href="https://www.law.cornell.edu/uscode/text/26/163">Internal Revenue Code, section 163(j)(1), (2) and (8)(A)(v), as changed by Pub. L. 119-21, section 70303</a></li>
+<li>The add-back applies to tax years that begin after December 31, 2024. Companies with yearly receipts of $32 million or less are free of the limit in 2026. <a href="https://www.irs.gov/newsroom/questions-and-answers-about-the-limitation-on-the-deduction-for-business-interest-expense">US Internal Revenue Service</a></li>
+<li>Most new equipment can be deducted in full in its first year, for equipment acquired after January 19, 2025. <a href="https://www.irs.gov/newsroom/treasury-irs-issue-guidance-on-the-additional-first-year-depreciation-deduction-amended-as-part-of-the-one-big-beautiful-bill">US Internal Revenue Service, IR-2026-06</a></li>
+</ul>
+        <p>All figures of the company are invented.</p>
+      </div></details>
+    </section>
+    <nav class="next" aria-label="Next page"><a href="value.html"><span>Next: Value</span> What is the company worth on its own?</a></nav>
+    <p class="small end">This is a study project, not investment, tax or legal advice.</p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../deal-table/">Next project: Deal Table</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>

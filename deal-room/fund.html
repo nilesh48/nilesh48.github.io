@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>How much can a private equity fund pay? Deal Room</title>
+  <meta name="description" content="A leveraged buyout model with two layers of loans, a cash sweep, the limit on interest deductions, the yearly return and the highest price at a 20% goal.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How much can a private equity fund pay? Deal Room">
+  <meta property="og:description" content="A leveraged buyout model with two layers of loans, a cash sweep, the limit on interest deductions, the yearly return and the highest price at a 20% goal.">
+  <meta property="og:url" content="https://nilesh48.github.io/deal-room/fund.html">
+  <meta property="og:image" content="https://nilesh48.github.io/deal-room/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Deal Room. What is this company worth, and who can pay the most for it?">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <script src="folds.js" defer></script>
+  <script src="model.js" defer></script>
+  <script src="format.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="room.js" defer></script>
+</head>
+<body data-page="fund">
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Deal Room</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover>
+<section><p>Investment banking</p><ul>
+<li><a href="../deal-room/" aria-current="true"><b>Deal Room</b> <span>Value a company, then see who can pay the most</span></a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> <span>Find a price that works for both sides</span></a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> <span>Sell a company and see who is repaid</span></a></li>
+</ul></section>
+<section><p>Investment management</p><ul>
+<li><a href="../would-you-lend/"><b>Would you lend?</b> <span>Make the loan, shrink it, or say no</span></a></li>
+<li><a href="../beat-the-market/"><b>Did the fund beat the market?</b> <span>Test a fund's return against stocks</span></a></li>
+<li><a href="../second-look/"><b>Second Look</b> <span>Correct an old portfolio and watch it change</span></a></li>
+<li><a href="../research-desk/"><b>Research Desk</b> <span>Seven big money questions, answered</span></a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> <span>Work out what a small edge is worth</span></a></li>
+</ul></section>
+<section><p>Econometrics</p><ul>
+<li><a href="../econometrics-lab/"><b>Econometrics Lab</b> <span>Three questions where the easy answer is wrong</span></a></li>
+</ul></section>
+<section><p>Tax</p><ul>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> <span>Split a fund's sale between its partners</span></a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> <span>Five calculators for investments and tax</span></a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> <span>Look up what a company paid in income tax</span></a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> <span>Find the mistake in a set of tax forms</span></a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> <span>See which new tax rules may be about you</span></a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> <span>See if a zone fund beats paying the tax now</span></a></li>
+</ul></section>
+<section><p>Games</p><ul>
+<li><a href="../dollar-run/"><b>Dollar Run</b> <span>A tax town, a globe and a coin</span></a></li>
+</ul></section>
+</div></nav>
+
+  <main id="main" tabindex="-1">
+    <header class="cover"><div class="wrap">
+      <p class="which">Deal Room, part 3. A leveraged buyout (LBO)</p>
+      <h1>How much can a private equity fund pay?</h1>
+      <p class="lead">In plain words: Thistlemoor Partners, an invented fund, would buy the company mostly with loans, use its cash to repay them, and sell it in five years. This page works out what that earns, and the highest price that still earns enough.</p>
+    </div></header>
+    <div class="wrap">
+    <nav class="tabs" aria-label="Pages of this project">
+      <a href="./">The answer</a>
+      <a href="statements.html">Statements</a>
+      <a href="value.html">Value</a>
+      <a href="fund.html" aria-current="page">The fund's bid</a>
+      <a href="rival.html">The rival's bid</a>
+      <a href="memo.html">Board memo</a>
+    </nav>
+    <noscript><p class="small end">The charts, tables and sliders need JavaScript. The text works without it.</p></noscript>
+<section class="reply" aria-labelledby="answer">
+      <div>
+        <h2 class="over" id="answer">The short answer</h2>
+        <p class="headline">Up to $222 million, if it wants 20% a year. At its first offer of $215 million it would earn 22.0%.</p>
+        <p class="more">The fund and the managers put in $78 million. Lenders put in $150 million. Five years later the owners get back $212 million, 2.7 times their money (the multiple of money, or MOIC). Spread over five years, that is 22.0% a year (the internal rate of return, or IRR).</p>
+      </div>
+      <figure>
+        <figcaption>What the fund earns a year, for each price it could pay</figcaption>
+        <div class="chart" id="chart"></div>
+      </figure>
+    </section>
+
+    <section aria-labelledby="try">
+      <h2 id="try">Try it: be the fund</h2>
+      <div class="desk">
+        <div class="asks">
+          <div class="field"><div class="ask"><label for="fundBid">Price for the whole company</label><output for="fundBid" id="fundBid-says"></output></div><input type="range" id="fundBid" min="170" max="300" step="1" value="215" data-kind="million" aria-describedby="fundBid-hint"><p class="hint" id="fundBid-hint">The first offer is $215 million.</p></div>
+          <div class="field"><div class="ask"><label for="seniorTimes">Senior loan, for each $1 of EBITDA</label><output for="seniorTimes" id="seniorTimes-says"></output></div><input type="range" id="seniorTimes" min="1" max="5" step="0.25" value="3.5" data-kind="times" aria-describedby="seniorTimes-hint"><p class="hint" id="seniorTimes-hint">The senior loan is repaid first. The junior notes of 1.25 times EBITDA come on top.</p></div>
+          <div class="field"><div class="ask"><label for="exitMultiple">Sale in 2031, for this many times EBITDA</label><output for="exitMultiple" id="exitMultiple-says"></output></div><input type="range" id="exitMultiple" min="5" max="11" step="0.5" value="8" data-kind="times" aria-describedby="exitMultiple-hint"><p class="hint" id="exitMultiple-hint">8 is near the middle of today's multiples.</p></div>
+          <div class="field"><div class="ask"><label for="growth">Revenue grows each year by</label><output for="growth" id="growth-says"></output></div><input type="range" id="growth" min="0" max="8" step="0.5" value="4" data-kind="percent" aria-describedby="growth-hint"><p class="hint" id="growth-hint">It grew 4.4% in 2025 and 4.2% in 2026.</p></div>
+          <div class="field"><div class="ask"><label for="target">Yearly return the fund wants</label><output for="target" id="target-says"></output></div><input type="range" id="target" min="15" max="30" step="1" value="20" data-kind="percent" aria-describedby="target-hint"><p class="hint" id="target-hint">20% is this study's assumption.</p></div>
+          <p><button type="button" id="reset">Back to the first numbers</button></p>
+        </div>
+        <div class="answer" id="result" role="status"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="grid">
+      <h2 id="grid">Two things decide the return</h2>
+      <p class="prose">How fast the company grows, and what the next buyer pays. A check mark means that the fund reaches its goal. The frame shows where the sliders are.</p>
+      <div class="scroll" id="return-grid" tabindex="0" role="region" aria-label="Return by sale multiple and growth"></div>
+    </section>
+
+    <section aria-labelledby="money">
+      <h2 id="money">Where the money comes from, and where it goes</h2>
+      <div class="pair" id="sources-uses"></div>
+    </section>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Three reasons it stops there</h2>
+      <ol class="reasons">
+        <li><h3>Loans are expensive</h3><p>The senior loan costs 8.95% and the junior notes 11.56%. In 2027, EBITDA is only 2.3× the interest. More loans would leave too little to repay them.</p></li>
+        <li><h3>Tax law limits the help</h3><p>Interest can be deducted only up to 30% of EBITDA. In 2027, $4.6 million is over the limit. It adds $1.1 million to that year's tax, and can be used later.</p></li>
+        <li><h3>Price works against return</h3><p>Loans depend on profit, not on price. So every extra dollar of price is the owners' own dollar. At $235 million the return falls to 16.5% a year, at $255 million to 12.2%.</p></li>
+      </ol>
+    </section>
+    </div>
+
+    <section class="doubt"><div class="wrap">
+      <div>
+        <h2>The best case against</h2>
+        <p>A third of the gain comes from luck with the next buyer. The fund pays 6.8× EBITDA and expects to sell at 8.0×. If it can only sell at the multiple it paid, its highest price for 20% a year is not $222 but $194 million.</p>
+      </div>
+      <div>
+        <h2>Where the gain comes from</h2>
+        <p>Of $134 million, growth brings $47, repaid loans $50 and the higher multiple $45. Fees take $8. <strong>Only the first two are work. The third is a bet on the market.</strong></p>
+      </div>
+    </div></section>
+
+    <div class="wrap">
+    <section class="deeper" id="deeper">
+      <div class="deeper-head"><div><h2>Go deeper</h2><p>The loans, the tax limit, and the highest price by hand.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="loans-part"><summary><h2>The loans, year by year</h2><span>Debt schedule with a cash sweep</span></summary><div class="inside">
+        <div class="scroll" id="loans" tabindex="0" role="region" aria-label="The loans, year by year"></div>
+        <p>Interest is worked out on the balance at the start of each year. Using the average of the year would be a little more exact, but then interest depends on repayment and repayment on interest. That is a circular reference, and many models break on it. This choice makes interest slightly too high, so it is on the careful side.</p>
+        <p>The senior loan must be repaid by 1% of its first amount each year. All spare cash above $5.0 million goes to it too (a 100% cash sweep). The junior notes are repaid at the sale.</p>
+      </div></details>
+      <details class="fold" id="limit-part"><summary><h2>The tax limit on interest</h2><span>Section 163(j), with the carryforward</span></summary><div class="inside">
+        <div class="scroll" id="limit" tabindex="0" role="region" aria-label="The limit on interest"></div>
+        <p>For tax years that begin after 2024, depreciation and amortization are added back again, so the base is close to EBITDA. From 2022 to 2024 they were not, and the limit was tighter. Interest over the limit is not lost: it carries forward with no end date.</p>
+        <p>In the first years the limit costs cash. In 2031 some of the old interest is used. Over the whole deal it lowers the fund's highest price by only $1.4 million. A tax that is paid early and comes back later is a small cost. Whoever buys in 2031 gets $11.4 million of unused interest, worth up to $2.8 million of tax. The model gives the fund nothing for it. After a change of owner, section 382 also limits its use.</p>
+        <p>Assumed: the company the fund sets up and Tarnwick file one federal return, and Kentucky follows the federal limit.</p>
+      </div></details>
+      <details class="fold" id="highest"><summary><h2>The highest price, by hand</h2><span>No trial and error needed</span></summary><div class="inside">
+        <ul class="left-out">
+          <li>In 2031 the company is sold for 8.0 × $38.3 = $306.6 million. After $94.3 million of loans less cash, $212.3 million is left.</li>
+          <li>To earn 20% a year for five years, money must grow 2.488 times. So the owners can put in $212.3 ÷ 2.488 = $85.3 million.</li>
+          <li>Add the loans of $149.6. Take off $5.0 of cash for the company and $3.7 of loan fees. That leaves $226.2 million for the price and the advisers.</li>
+          <li>Advisers take 2% of the price: $226.2 ÷ 1.02 = $221.8 million.</li>
+        </ul>
+      </div></details>
+      <details class="fold" id="sooner-part"><summary><h2>If the fund sells sooner</h2><span>After three, four or five years</span></summary><div class="inside">
+        <div class="scroll" id="sooner" tabindex="0" role="region" aria-label="If the fund sells sooner"></div>
+        <p>A quick sale at a higher multiple gives a high yearly return on less money. That is why funds look at both numbers.</p>
+      </div></details>
+      <details class="fold" id="balance-part"><summary><h2>The balance sheet after the purchase</h2><span>It balances too</span></summary><div class="inside">
+        <div class="scroll" id="fund-balance" tabindex="0" role="region" aria-label="Balance sheet after the purchase"></div>
+        <p>The deferred tax asset is the tax value of interest carried forward, at 24.95%. It is counted in full, because the base case starts to use it in 2031. Under accounting rules a part that will probably never be used needs a valuation allowance. That is a judgment to review.</p>
+      </div></details>
+      <details class="fold" id="left-out"><summary><h2>What is left out</h2><span>And which way it pulls</span></summary><div class="inside">
+        <ul class="left-out">
+          <li>A share of the gain for the managers (an option pool). It would lower the fund's return.</li>
+          <li>Savings or price rises that a fund might plan. They would raise its bid. So would a second purchase added to the first.</li>
+          <li>A change in the overnight rate. The senior loan's rate moves with it in real life.</li>
+          <li>Fees to sell the company in 2031, and the fund's own yearly fee.</li>
+          <li>Rules in the loan contract (covenants). A bank would act long before the cash runs out.</li>
+        </ul>
+      </div></details>
+      <details class="fold" id="sources"><summary><h2>Sources</h2><span>Rates and tax rules</span></summary><div class="inside">
+        <p class="small">Each page was opened on January 1, 2027.</p>
+<ul class="sources">
+<li>Yield on the 10-year US Treasury bond, December 30, 2026: 5.06%. <a href="https://fred.stlouisfed.org/series/DGS10">Federal Reserve, H.15, through FRED</a></li>
+<li>Overnight dollar rate (SOFR), December 30, 2026: 4.20%. The model keeps the same distance from the Treasury yield, 0.86 points. <a href="https://fred.stlouisfed.org/series/SOFR">Federal Reserve Bank of New York, through FRED</a></li>
+<li>Federal income tax rate of a corporation: 21%. <a href="https://www.law.cornell.edu/uscode/text/26/11">Internal Revenue Code, section 11(b)</a></li>
+<li>State income tax is deducted before federal tax. <a href="https://www.law.cornell.edu/uscode/text/26/164">Internal Revenue Code, section 164(a)(3)</a></li>
+<li>Kentucky income tax rate of a corporation: 5%. <a href="https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55419">Kentucky Revised Statutes, section 141.040(2)</a></li>
+<li>Interest is deductible up to 30% of adjusted taxable income. Depreciation and amortization are added back. The rest carries forward. <a href="https://www.law.cornell.edu/uscode/text/26/163">Internal Revenue Code, section 163(j)(1), (2) and (8)(A)(v), as changed by Pub. L. 119-21, section 70303</a></li>
+<li>The add-back applies to tax years that begin after December 31, 2024. Companies with yearly receipts of $32 million or less are free of the limit in 2026. <a href="https://www.irs.gov/newsroom/questions-and-answers-about-the-limitation-on-the-deduction-for-business-interest-expense">US Internal Revenue Service</a></li>
+<li>After a change of owner, interest carried forward is limited in the same way as losses. <a href="https://www.law.cornell.edu/uscode/text/26/382">Internal Revenue Code, section 382(d)(3)</a></li>
+<li>Costs of issuing debt are not interest for this limit. <a href="https://www.govinfo.gov/content/pkg/FR-2020-09-14/html/2020-16531.htm">Treasury Decision 9905, Federal Register, September 14, 2020</a></li>
+<li>Costs that help a purchase of shares are added to their cost, not deducted. <a href="https://www.law.cornell.edu/cfr/text/26/1.263(a)-5">Treasury Regulation section 1.263(a)-5</a></li>
+</ul>
+        <p>Assumptions of this study: the senior loan costs 4.75 points more than the overnight rate, the junior notes 6.5 points more than the Treasury yield, loan fees are 2.5%, advisers' fees 2%, and managers keep $5.0 million in the company.</p>
+      </div></details>
+    </section>
+    <nav class="next" aria-label="Next page"><a href="rival.html"><span>Next: The rival's bid</span> Can a deal lift earnings per share and still be bad?</a></nav>
+    <p class="small end">This is a study project, not investment, tax or legal advice.</p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../deal-table/">Next project: Deal Table</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>

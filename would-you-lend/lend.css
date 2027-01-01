@@ -1,0 +1,96 @@
+/* What this project adds to the shared look. */
+:root { --need: #5d6770; }
+@media (prefers-color-scheme: dark) { :root { --need: #a3adb6; } }
+.doubt { background: #17395c; }
+.k-need, .k-small { --c: var(--need); }
+.chart .line.k-need { stroke-dasharray: 9 4; }
+.chart .line.k-small { stroke-dasharray: 2 4; stroke-width: 3; }
+.key .k-need::before { background: repeating-linear-gradient(90deg, var(--c) 0 8px, transparent 8px 11px); }
+.key .k-small::before { background: repeating-linear-gradient(90deg, var(--c) 0 3px, transparent 3px 6px); }
+.figure-note { margin-top: 10px; font-size: 0.9375rem; color: var(--soft); text-wrap: pretty; }
+.over + .headline + .more strong { white-space: nowrap; }
+
+tr.total > * { font-weight: 700; border-top-color: var(--control); }
+tr.soft > * { color: var(--soft); }
+th small { display: block; font-weight: 400; font-size: 0.875rem; line-height: 1.35; color: var(--soft); }
+td .fail { color: var(--bad); }
+table.wide { min-width: 44rem; }
+tbody th { min-width: 8rem; }
+thead th.n { white-space: normal; }
+@media (max-width: 34rem) {
+  .answer { padding: 18px 14px; }
+  .answer table, .memo table, .scroll table { font-size: 0.875rem; }
+  td.n, th.n { padding-left: 8px; }
+  tbody th { min-width: 0; padding-right: 4px; }
+  table.wide tbody th { min-width: 8rem; }
+  td .fail { letter-spacing: -0.02em; }
+}
+.answer .scroll { margin-inline: 0; padding-inline: 0; }
+.answer table { font-size: 0.9375rem; }
+.answer .chart { margin-top: 16px; }
+.answer .chart .halo { stroke: var(--tint); }
+.answer .tip { background: var(--ground); }
+.answer > p { margin-top: 10px; text-wrap: pretty; }
+.answer > .headline { margin-top: 0; }
+.answer .key { margin-top: 18px; }
+.wide-answer .desk { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 60em) {
+  .wide-answer .desk { grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); }
+}
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.takeaway { padding: 16px 0 0; max-width: 62ch; font-size: 1.125rem; text-wrap: pretty; }
+
+/* The five tests, each in one sentence */
+.five { display: grid; margin: 24px 0 0; border-top: 2px solid var(--ink); }
+.five > div { display: grid; gap: 4px 40px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.five dt { font-size: 1.25rem; font-weight: 750; line-height: 1.2; letter-spacing: -0.015em; }
+.five dt small { display: block; margin-top: 4px; font-size: 0.9375rem; font-weight: 400; letter-spacing: 0; line-height: 1.35; color: var(--soft); }
+.five dd + dd { font-size: 0.9375rem; color: var(--soft); }
+@media (min-width: 56em) { .five > div { grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 5fr); } }
+
+.more + .more { margin-top: 12px; }
+.file { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--control); border-radius: 4px; font-weight: 600; text-decoration: none; }
+.file:hover { background: var(--tint); }
+
+/* The memo: a page on screen, two pages on paper */
+.cover.low { padding-block: clamp(22px, 3vw, 40px); }
+.cover.low h1 { font-size: clamp(2.125rem, 1.3rem + 3vw, 3.75rem); }
+.memo { max-width: 56rem; margin: clamp(28px, 4vw, 48px) auto 0; }
+.memo h2 { font-size: 1.25rem; letter-spacing: -0.015em; line-height: 1.2; }
+.memo section { margin-top: 28px; }
+.memo section > p, .memo section > ul { margin-top: 6px; text-wrap: pretty; }
+.memo ul { display: grid; gap: 6px; padding-left: 1.15em; }
+.memo table { font-size: 0.9375rem; margin-top: 8px; }
+.memo td, .memo th { padding-block: 6px; }
+.head { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 4px 12px; padding-block: 14px; border-block: 2px solid var(--ink); }
+.head dt { color: var(--soft); }
+.head dd { font-weight: 600; }
+.memo .decision { margin-top: 20px; padding: 18px 20px; background: var(--tint); border-left: 5px solid var(--model); }
+.memo .decision p + p { margin-top: 8px; }
+.pair { display: grid; gap: 0 36px; }
+@media (min-width: 52em) { .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.memo .pair section { margin-top: 28px; }
+
+@media print {
+  @page { size: letter; margin: 0.55in 0.65in; }
+  .memo-page { font-size: 8.9pt; line-height: 1.34; }
+  .memo-page .cover, .memo-page footer, .memo-page .off-paper { display: none; }
+  .memo-page .wrap { max-width: none; padding: 0; }
+  .memo-page .memo { max-width: none; margin: 0; }
+  .memo-page .memo h2 { font-size: 11pt; }
+  .memo-page .memo section, .memo-page .memo .pair section { margin-top: 9pt; }
+  .memo-page .memo section > p, .memo-page .memo section > ul { margin-top: 2pt; }
+  .memo-page .memo ul { gap: 1.5pt; }
+  .memo-page .memo table { font-size: 8.4pt; margin-top: 2pt; }
+  .memo-page .memo td, .memo-page .memo th { padding-block: 2.2pt; }
+  .memo-page .memo thead th { font-size: 8pt; }
+  .memo-page .memo .next-sheet { break-before: page; margin-top: 0; }
+  .memo-page .memo caption { padding-bottom: 1pt; }
+  .memo-page .memo th small { font-size: 7.8pt; }
+  .memo-page .scroll { overflow: visible; margin: 0; padding: 0; }
+  .memo-page .head { padding-block: 5pt; gap: 0 8pt; }
+  .memo-page .memo .decision { margin-top: 7pt; padding: 7pt 10pt; }
+  .memo-page .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20pt; }
+  .memo-page .on-paper { display: block !important; }
+}
+.on-paper { display: none; }

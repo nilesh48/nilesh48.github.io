@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Do famous investing rules still work once everyone knows them? | Econometrics Lab</title>
+  <meta name="description" content="Five famous stock rules earned 4.9% a year before their papers came out and 1.8% after.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Do famous investing rules still work once everyone knows them? | Econometrics Lab">
+  <meta property="og:description" content="Five famous stock rules earned 4.9% a year before their papers came out and 1.8% after.">
+  <meta property="og:url" content="https://nilesh48.github.io/econometrics-lab/rules.html">
+  <meta property="og:image" content="https://nilesh48.github.io/econometrics-lab/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Econometrics Lab. Three questions where the easy answer is wrong.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <script src="folds.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="model.js" defer></script>
+  <script src="format.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-note="rules">
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Econometrics Lab</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover>
+<section><p>Investment banking</p><ul>
+<li><a href="../deal-room/"><b>Deal Room</b> <span>Value a company, then see who can pay the most</span></a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> <span>Find a price that works for both sides</span></a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> <span>Sell a company and see who is repaid</span></a></li>
+</ul></section>
+<section><p>Investment management</p><ul>
+<li><a href="../would-you-lend/"><b>Would you lend?</b> <span>Make the loan, shrink it, or say no</span></a></li>
+<li><a href="../beat-the-market/"><b>Did the fund beat the market?</b> <span>Test a fund's return against stocks</span></a></li>
+<li><a href="../second-look/"><b>Second Look</b> <span>Correct an old portfolio and watch it change</span></a></li>
+<li><a href="../research-desk/"><b>Research Desk</b> <span>Seven big money questions, answered</span></a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> <span>Work out what a small edge is worth</span></a></li>
+</ul></section>
+<section><p>Econometrics</p><ul>
+<li><a href="../econometrics-lab/" aria-current="true"><b>Econometrics Lab</b> <span>Three questions where the easy answer is wrong</span></a></li>
+</ul></section>
+<section><p>Tax</p><ul>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> <span>Split a fund's sale between its partners</span></a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> <span>Five calculators for investments and tax</span></a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> <span>Look up what a company paid in income tax</span></a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> <span>Find the mistake in a set of tax forms</span></a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> <span>See which new tax rules may be about you</span></a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> <span>See if a zone fund beats paying the tax now</span></a></li>
+</ul></section>
+<section><p>Games</p><ul>
+<li><a href="../dollar-run/"><b>Dollar Run</b> <span>A tax town, a globe and a coin</span></a></li>
+</ul></section>
+</div></nav>
+
+  <main id="main" tabindex="-1">
+    <header class="cover"><div class="wrap">
+      <p class="which">Study 3 of 3. Markets</p>
+      <h1>Do famous investing rules still work once everyone knows them?</h1>
+      <p class="lead">In plain words: researchers found simple rules that beat the market in the past. Then they published them. This study asks what the rules earned after everyone could read them.</p>
+    </div></header>
+    <div class="wrap">
+    <nav class="tabs" aria-label="Studies"><a href="./">All three</a><a href="tobacco.html">Cigarette tax</a><a href="recession.html">Recessions</a><a href="rules.html" aria-current="page">Investing rules</a></nav>
+
+    <section class="reply" aria-labelledby="answer">
+      <div>
+        <h2 class="over" id="answer">The short answer</h2>
+        <p class="headline">Much less. Five famous rules earned 4.9% a year before their papers came out, and 1.8% after.</p>
+        <p class="more">That is a fall of 64%. The best-known study of this question, with 97 rules, found 58%. After the papers, the data fits anything from −0.3% to 4.2% a year, so we cannot even rule out zero.</p>
+      </div>
+      <figure>
+        <figcaption>Average of the five rules, gains added up</figcaption>
+        <div class="chart" id="chart"></div>
+      </figure>
+    </section>
+
+    <section aria-labelledby="try-rule">
+      <h2 id="try-rule">Try it: pick a rule and a year</h2>
+      <p class="prose">The chart adds up the rule's gains month by month. Move the year, and see how easily a different cut changes the story.</p>
+      <div class="chart" id="rule-chart"></div>
+      <div class="desk" data-tool="rule">
+        <div class="asks">
+          <div class="field"><label class="pick" for="rule">Rule</label><select id="rule" aria-describedby="rule-hint"><option value="size">Size: small companies minus big ones</option><option value="value" selected>Value: cheap companies minus expensive ones</option><option value="momentum">Momentum: recent winners minus recent losers</option><option value="investment">Slow growth: companies that grow slowly minus those that grow fast</option><option value="profit">Profitability: very profitable companies minus weak ones</option></select><p class="hint" id="rule-hint">Each rule buys one group of stocks and sells the other.</p></div><div class="field"><div class="ask"><label for="year">Cut the history after</label><output for="year" id="year-says"></output></div><input type="range" id="year" min="1970" max="2020" step="1" value="1992" data-kind="plain" aria-describedby="year-hint"><p class="hint" id="year-hint">It starts at the year of the best-known paper.</p></div><div class="field"><div class="ask"><label for="cost">Trading costs each year</label><output for="cost" id="cost-says"></output></div><input type="range" id="cost" min="0" max="4" step="0.1" value="0" data-kind="percent1" aria-describedby="cost-hint"><p class="hint" id="cost-hint">The published returns leave out all costs. Real ones are never zero.</p></div>
+          <p><button type="button">Back to the first numbers</button></p>
+        </div>
+        <div class="answer" role="status"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Three reasons</h2>
+      <ol class="reasons"><li><h3>People read, then they trade</h3><p>Once a pattern is public, buyers push up the price of the cheap stocks and the gain shrinks. A study of 97 such patterns puts this part of the fall at about a third of the early return.</p></li><li><h3>Some of it was luck</h3><p>Out of many patterns tried, the ones that get published are those that looked best. The same study found returns 26% lower in the years after the paper's data ended, even before it was published.</p></li><li><h3>It takes a lifetime to be sure</h3><p>The value rule earned 2.3% a year after 1992, with large swings. To tell that apart from zero, you would need about 200 years of data. We have 34.</p></li></ol>
+      <p class="links"><b>Methods:</b> long-short factor returns, before and after comparison, Newey-West standard errors, block bootstrap of related series, power calculation.</p>
+    </section>
+    </div>
+
+    <section class="doubt"><div class="wrap">
+      <div><h2>The best case against</h2><p>A bad stretch is not a death. Value lost to expensive stocks for most of the 2010s, and rules have come back before. The range after the papers reaches 4.2% a year, not far below the old average.</p><p class="when">If the gain is a payment for real risk, and not a mistake in prices, readers cannot make it go away.</p></div>
+      <div><h2>This answer is wrong if</h2><p><strong>the five rules together earn more than 4.9% a year from 2027 to 2031.</strong> Then the old returns were back, and the fading was a bad stretch.</p><p class="when">Check it in January 2032</p></div>
+    </div></section>
+
+    <div class="wrap">
+    <section class="deeper" id="deeper">
+      <div class="deeper-head"><div><h2>Go deeper</h2><p>The method, the numbers and where each one comes from.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="numbers">
+        <summary><h2>The five rules</h2><span>As a table</span></summary>
+        <div class="inside">
+<div class="scroll"><table><caption>Return a year, with a 95% range</caption><thead><tr><th scope="col">Rule</th><th scope="col">What it does</th><th scope="col">Paper</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Size</th><td>Small companies minus big ones</td><td>1981</td><td>3.5% (±3.5)</td><td>0.1% (±2.8)</td></tr><tr><th scope="row">Value</th><td>Cheap companies minus expensive ones</td><td>1992</td><td>5.3% (±3.3)</td><td>2.3% (±4.8)</td></tr><tr><th scope="row">Momentum</th><td>Recent winners minus recent losers</td><td>1993</td><td>8.8% (±3.4)</td><td>4.2% (±5.6)</td></tr><tr><th scope="row">Slow growth</th><td>Companies that grow slowly minus those that grow fast</td><td>2008</td><td>4.0% (±2.5)</td><td>0.6% (±3.9)</td></tr><tr><th scope="row">Profitability</th><td>Very profitable companies minus weak ones</td><td>2013</td><td>3.2% (±2.6)</td><td>1.8% (±4.8)</td></tr></tbody></table></div>
+<p>Averages of the five: 4.9% before and 1.8% after. 95% ranges from redrawn history: 3.8% to 6.2%, and −0.3% to 4.2%.</p>
+        </div>
+      </details>
+      <details class="fold" id="method">
+        <summary><h2>How the numbers are worked out</h2><span>And why the range is wide</span></summary>
+        <div class="inside">
+          <p><strong>The data.</strong> Monthly returns of US stocks from the Ken French Data Library, to October 2026. Size and value start in July 1926, momentum in January 1927, the other two in July 1963.</p>
+          <p><strong>Before and after.</strong> “Before” ends in December of the year the best-known paper came out. “After” starts the next month. Papers were often known earlier, and older data is included that the authors did not use, so the cut is rough. The sliders let you move it.</p>
+          <p><strong>The range for one rule.</strong> Neighboring months are related, so the usual error is too small. We use the Newey and West error with 12 months.</p>
+          <p><strong>All five together.</strong> The rules move together, so they are not five separate proofs. We redraw whole months in one-year pieces, 2,000 times, and keep the rules side by side (a block bootstrap). In 1% of the redraws there is no fall at all.</p>
+          <p><strong>Why not one rule at a time?</strong> None of the five falls is certain on its own. Each range before overlaps the range after. Only together is the pattern clear. Reporting the one rule that broke most would be the same mistake that made some of these rules look so good.</p>
+          <p><strong>Years needed.</strong> ((1.96 + 0.84) × yearly risk ÷ yearly gain)². This gives a 95% test that finds a real gain four times in five. For value after 1992: about 200 years.</p>
+        </div>
+      </details>
+      <details class="fold" id="left-out">
+        <summary><h2>What this study leaves out</h2><span>What could change the answer</span></summary>
+        <div class="inside">
+<ul class="left-out"><li>Trading costs, taxes and the cost of selling borrowed stocks. All would lower the returns, before and after.</li><li>Hundreds of other rules. These five are the famous ones, and famous is not a random choice.</li><li>Other countries.</li><li>Whether to use a rule today. The study measures the past.</li></ul>
+        </div>
+      </details>
+      <details class="fold" id="sources">
+        <summary><h2>Sources</h2><span>Data and published work</span></summary>
+        <div class="inside">
+<ul class="sources"><li>Monthly returns: <a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html">Kenneth R. French Data Library</a>, files made from the October 2026 database.</li><li>97 patterns, 26% and 58% lower returns: <a href="https://doi.org/10.1111/jofi.12365">McLean and Pontiff, Does Academic Research Destroy Stock Return Predictability?, Journal of Finance 71, 2016</a>.</li><li>Size: <a href="https://doi.org/10.1016/0304-405X(81)90018-0">Banz, The relationship between return and market value of common stocks, 1981</a>.</li><li>Value: <a href="https://doi.org/10.1111/j.1540-6261.1992.tb04398.x">Fama and French, The Cross-Section of Expected Stock Returns, 1992</a>.</li><li>Momentum: <a href="https://doi.org/10.1111/j.1540-6261.1993.tb04702.x">Jegadeesh and Titman, Returns to Buying Winners and Selling Losers, 1993</a>.</li><li>Slow growth: <a href="https://doi.org/10.1111/j.1540-6261.2008.01370.x">Cooper, Gulen and Schill, Asset Growth and the Cross-Section of Stock Returns, 2008</a>.</li><li>Profitability: <a href="https://doi.org/10.1016/j.jfineco.2013.01.003">Novy-Marx, The other side of value: The gross profitability premium, 2013</a>.</li><li>The error for related months: <a href="https://doi.org/10.2307/1913610">Newey and West, Econometrica 55, 1987</a>.</li></ul>
+        </div>
+      </details>
+    </section>
+    <nav class="next" aria-label="Next study"><a href="./"><span>Back to the start</span> All three studies</a></nav>
+    <p class="small end">This is a study project, not investment, tax or legal advice. Do not buy or sell anything because of it.</p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../fund-tax-engine/">Next project: Fund Tax Engine</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>

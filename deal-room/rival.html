@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Can a deal lift earnings per share and still be a bad deal? Deal Room</title>
+  <meta name="description" content="A merger model with a mix of cash, loans and shares, goodwill and deferred tax, cost savings, earnings per share before and after, and the return on the price against the cost of capital.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Can a deal lift earnings per share and still be a bad deal? Deal Room">
+  <meta property="og:description" content="A merger model with a mix of cash, loans and shares, goodwill and deferred tax, cost savings, earnings per share before and after, and the return on the price against the cost of capital.">
+  <meta property="og:url" content="https://nilesh48.github.io/deal-room/rival.html">
+  <meta property="og:image" content="https://nilesh48.github.io/deal-room/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Deal Room. What is this company worth, and who can pay the most for it?">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <script src="folds.js" defer></script>
+  <script src="model.js" defer></script>
+  <script src="format.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="room.js" defer></script>
+</head>
+<body data-page="rival">
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Deal Room</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover>
+<section><p>Investment banking</p><ul>
+<li><a href="../deal-room/" aria-current="true"><b>Deal Room</b> <span>Value a company, then see who can pay the most</span></a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> <span>Find a price that works for both sides</span></a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> <span>Sell a company and see who is repaid</span></a></li>
+</ul></section>
+<section><p>Investment management</p><ul>
+<li><a href="../would-you-lend/"><b>Would you lend?</b> <span>Make the loan, shrink it, or say no</span></a></li>
+<li><a href="../beat-the-market/"><b>Did the fund beat the market?</b> <span>Test a fund's return against stocks</span></a></li>
+<li><a href="../second-look/"><b>Second Look</b> <span>Correct an old portfolio and watch it change</span></a></li>
+<li><a href="../research-desk/"><b>Research Desk</b> <span>Seven big money questions, answered</span></a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> <span>Work out what a small edge is worth</span></a></li>
+</ul></section>
+<section><p>Econometrics</p><ul>
+<li><a href="../econometrics-lab/"><b>Econometrics Lab</b> <span>Three questions where the easy answer is wrong</span></a></li>
+</ul></section>
+<section><p>Tax</p><ul>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> <span>Split a fund's sale between its partners</span></a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> <span>Five calculators for investments and tax</span></a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> <span>Look up what a company paid in income tax</span></a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> <span>Find the mistake in a set of tax forms</span></a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> <span>See which new tax rules may be about you</span></a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> <span>See if a zone fund beats paying the tax now</span></a></li>
+</ul></section>
+<section><p>Games</p><ul>
+<li><a href="../dollar-run/"><b>Dollar Run</b> <span>A tax town, a globe and a coin</span></a></li>
+</ul></section>
+</div></nav>
+
+  <main id="main" tabindex="-1">
+    <header class="cover"><div class="wrap">
+      <p class="which">Deal Room, part 4. A merger model</p>
+      <h1>Can a deal lift earnings per share and still be a bad deal?</h1>
+      <p class="lead">In plain words: Brindlecrest Industrial, an invented listed rival, wants to buy Tarnwick. Its managers like deals that raise the profit behind each share. This page shows why that is the wrong test, and how much the rival can really pay.</p>
+    </div></header>
+    <div class="wrap">
+    <nav class="tabs" aria-label="Pages of this project">
+      <a href="./">The answer</a>
+      <a href="statements.html">Statements</a>
+      <a href="value.html">Value</a>
+      <a href="fund.html">The fund's bid</a>
+      <a href="rival.html" aria-current="page">The rival's bid</a>
+      <a href="memo.html">Board memo</a>
+    </nav>
+    <noscript><p class="small end">The charts, tables and sliders need JavaScript. The text works without it.</p></noscript>
+<section class="reply" aria-labelledby="answer">
+      <div>
+        <h2 class="over" id="answer">The short answer</h2>
+        <p class="headline">Yes. At a price of $330 million, earnings per share rise by 1.0%, and the rival's owners lose $55 million.</p>
+        <p class="more">The deal adds value only up to $276 million. But it lifts 2029 earnings per share up to $343 million. Bankers call a deal that lifts earnings per share accretive. Between those two prices, a deal is accretive and still bad.</p>
+      </div>
+      <figure>
+        <figcaption>Two tests for the same deal, by price in millions of dollars</figcaption>
+        <div class="chart" id="chart"></div>
+      </figure>
+    </section>
+
+    <section aria-labelledby="try">
+      <h2 id="try">Try it: be the rival</h2>
+      <div class="desk">
+        <div class="asks">
+          <div class="field"><div class="ask"><label for="rivalBid">Price for the whole company</label><output for="rivalBid" id="rivalBid-says"></output></div><input type="range" id="rivalBid" min="200" max="400" step="1" value="250" data-kind="million" aria-describedby="rivalBid-hint"><p class="hint" id="rivalBid-hint">The first offer is $250 million. Try 330.</p></div>
+          <div class="field"><div class="ask"><label for="savings">Yearly costs the rival can cut</label><output for="savings" id="savings-says"></output></div><input type="range" id="savings" min="0" max="12" step="0.5" value="5" data-kind="million1" aria-describedby="savings-hint"><p class="hint" id="savings-hint">30% of it in 2027, 70% in 2028, all of it from 2029.</p></div>
+          <div class="field"><div class="ask"><label for="cashPart">Paid with cash the rival has</label><output for="cashPart" id="cashPart-says"></output></div><input type="range" id="cashPart" min="0" max="50" step="5" value="20" data-kind="percent" aria-describedby="cashPart-hint"><p class="hint" id="cashPart-hint">That cash now earns the overnight rate of 4.20%.</p></div>
+          <div class="field"><div class="ask"><label for="debtPart">Paid with new loans</label><output for="debtPart" id="debtPart-says"></output></div><input type="range" id="debtPart" min="0" max="50" step="5" value="40" data-kind="percent" aria-describedby="debtPart-hint"><p class="hint" id="debtPart-hint">The rest is paid in new shares at $42.</p></div>
+          <div class="field"><div class="ask"><label for="growth">Tarnwick grows each year by</label><output for="growth" id="growth-says"></output></div><input type="range" id="growth" min="0" max="8" step="0.5" value="4" data-kind="percent" aria-describedby="growth-hint"><p class="hint" id="growth-hint">It grew 4.4% in 2025 and 4.2% in 2026.</p></div>
+          <p><button type="button" id="reset">Back to the first numbers</button></p>
+        </div>
+        <div class="answer" id="result" role="status"><div class="chart" id="live"></div></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="prices">
+      <h2 id="prices">The same deal at seven prices</h2>
+      <p class="prose">Look at the rows where the first column says plus and the second says minus.</p>
+      <div class="scroll" id="ladder" tabindex="0" role="region" aria-label="The same deal at seven prices"></div>
+    </section>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Three reasons the two tests disagree</h2>
+      <ol class="reasons">
+        <li><h3>Loans look cheap</h3><p>New loans cost the rival 5.2% after tax. Anything that earns more than that lifts earnings per share. But a business like Tarnwick must earn 10.9%, because its profit is far less sure than a loan payment.</p></li>
+        <li><h3>Shares look cheap too</h3><p>The rival's shares trade at 16.2 times earnings. So a new share has to bring in only 6.2% a year to leave earnings per share unchanged. That is not what the owners of the shares expect to earn.</p></li>
+        <li><h3>The return tells the truth</h3><p>At $330 million, Tarnwick earns 7.5% on the price in 2029 (return on invested capital, or ROIC), savings included. That is more than 5.2%, so it looks good. It is far less than 10.9%, so it is bad.</p></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="tax-part">
+      <h2 id="tax-part">Why tax adds to goodwill</h2>
+      <p class="tax-note">When a buyer purchases the shares, the tax values of the company's assets stay as they were, while the accounts raise those assets to today's value. So $78.2 million of future expense in the accounts will never be deductible, and the accounts record the tax on it at once: a deferred tax liability of $78.2 × 24.95% = $19.5 million, which raises goodwill by the same amount.</p>
+      <p class="prose">The rival pays no extra tax because of this. It only gets no new deductions (no step-up). Goodwill itself gets no deferred tax, because it is not deductible here. With an election under section 338(h)(10), where the seller qualifies, the tax values would rise instead. The <a href="../deal-table/">Deal Table</a> prices that choice.</p>
+    </section>
+    </div>
+
+    <section class="doubt"><div class="wrap">
+      <div>
+        <h2>The best case against</h2>
+        <p>Earnings per share are not useless. They are simple, hard to dress up, and the market reacts to them. And the value test needs a forecast of savings for ever. If half of the $5 million never comes, the rival's highest price falls from $276 to $262 million.</p>
+      </div>
+      <div>
+        <h2>What the seller should see</h2>
+        <p><strong>Every dollar above $253 million is paid out of savings.</strong> At $270 million the sellers would get 58% of what the savings are worth, and the rival would keep the rest and all of the risk.</p>
+      </div>
+    </div></section>
+
+    <div class="wrap">
+    <section class="deeper" id="deeper">
+      <div class="deeper-head"><div><h2>Go deeper</h2><p>The money, the split of the price, and earnings per share line by line.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="money-part"><summary><h2>Where the money comes from, and where it goes</h2><span>Sources and uses</span></summary><div class="inside">
+        <div class="pair" id="rival-sources"></div>
+        <p>After the deal, Tarnwick's old owners hold 7.5% of the rival. They share its luck, good or bad.</p>
+      </div></details>
+      <details class="fold" id="split-part"><summary><h2>What the price buys</h2><span>Intangibles, deferred tax and goodwill</span></summary><div class="inside">
+        <div class="scroll" id="price-split" tabindex="0" role="region" aria-label="What the price buys"></div>
+        <p>Goodwill is what is left when every asset has its value. It is not written off year by year, but tested for loss. Customer relationships and the brand are, over 12 and 15 years.</p>
+      </div></details>
+      <details class="fold" id="share-part"><summary><h2>Earnings per share, year by year</h2><span>Before and after the deal</span></summary><div class="inside">
+        <div class="scroll" id="per-share" tabindex="0" role="region" aria-label="Earnings per share"></div>
+        <p>At the first offer, the first year is slightly up (+0.5%), because most savings come later and getting them costs money first. From 2028 it rises. Fees to advisers are an expense on the closing day, December 31, 2026, so they are not in these years.</p>
+      </div></details>
+      <details class="fold" id="even-part"><summary><h2>Savings needed to break even</h2><span>And why that is easy</span></summary><div class="inside">
+        <p>At the first offer of $250 million, 2029 earnings per share would rise even without any savings. At $330 million the rival needs $3.7 million a year to keep them level, and expects $5.0.</p>
+        <p>To break even on value at $330 million, it needs far more: about $14.6 million a year.</p>
+      </div></details>
+      <details class="fold" id="worth-part"><summary><h2>How the highest price is worked out</h2><span>Value, plus savings, less costs</span></summary><div class="inside">
+        <ul class="left-out">
+          <li>Value of the company on its own: $253.5 million, from the <a href="value.html">cash flow page</a>.</li>
+          <li>Savings of $5.0 million a year, after tax, for ever and with no growth: $32.7 million today.</li>
+          <li>The cost of getting them, 1.25 times one year's savings, after tax: $4.3 million.</li>
+          <li>Together $281.9 million. Advisers take 2% of the price, so the highest price is $281.9 ÷ 1.02 = $276.3 million.</li>
+        </ul>
+        <p>The cost of capital is Tarnwick's, not the rival's. A safe buyer does not make a risky business safe.</p>
+      </div></details>
+      <details class="fold" id="left-out"><summary><h2>What is left out</h2><span>And which way it pulls</span></summary><div class="inside">
+        <ul class="left-out">
+          <li>Repaying the new loans. They stay the same, so earnings per share after 2027 are a little too low.</li>
+          <li>Fees for the new loans and shares, and a rise of inventory to its market value.</li>
+          <li>How the share price moves on the news. A falling price would make the new shares more expensive for the rival.</li>
+          <li>The limit on interest, section 163(j), is checked and does not bite: in 2027 there are $37 million of room.</li>
+          <li>Sales lost to customers who do not like the merger. That is a real cost of many mergers.</li>
+        </ul>
+      </div></details>
+      <details class="fold" id="sources"><summary><h2>Sources</h2><span>Rates, tax and accounting rules</span></summary><div class="inside">
+        <p class="small">Each page was opened on January 1, 2027.</p>
+<ul class="sources">
+<li>Yield on the 10-year US Treasury bond, December 30, 2026: 5.06%. <a href="https://fred.stlouisfed.org/series/DGS10">Federal Reserve, H.15, through FRED</a></li>
+<li>Overnight dollar rate (SOFR), December 30, 2026: 4.20%. The model keeps the same distance from the Treasury yield, 0.86 points. <a href="https://fred.stlouisfed.org/series/SOFR">Federal Reserve Bank of New York, through FRED</a></li>
+<li>Extra interest on bonds rated BB, January 2026: 1.84 points. <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ratings.html">Aswath Damodaran, NYU Stern School of Business</a></li>
+<li>Federal income tax rate of a corporation: 21%. <a href="https://www.law.cornell.edu/uscode/text/26/11">Internal Revenue Code, section 11(b)</a></li>
+<li>State income tax is deducted before federal tax. <a href="https://www.law.cornell.edu/uscode/text/26/164">Internal Revenue Code, section 164(a)(3)</a></li>
+<li>Kentucky income tax rate of a corporation: 5%. <a href="https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=55419">Kentucky Revised Statutes, section 141.040(2)</a></li>
+<li>Interest is deductible up to 30% of adjusted taxable income. Depreciation and amortization are added back. The rest carries forward. <a href="https://www.law.cornell.edu/uscode/text/26/163">Internal Revenue Code, section 163(j)(1), (2) and (8)(A)(v), as changed by Pub. L. 119-21, section 70303</a></li>
+<li>Costs that help a purchase of shares are added to their cost, not deducted. <a href="https://www.law.cornell.edu/cfr/text/26/1.263(a)-5">Treasury Regulation section 1.263(a)-5</a></li>
+<li>Only with an election is a purchase of shares taxed as if the company had sold and bought back its assets. <a href="https://www.law.cornell.edu/uscode/text/26/338">Internal Revenue Code, section 338(a) and (h)(10)</a></li>
+<li>Bought goodwill, customer lists and brands are deducted over 15 years, if their tax value was bought too. <a href="https://www.law.cornell.edu/uscode/text/26/197">Internal Revenue Code, section 197</a></li>
+<li>In the accounts, the buyer's deal costs are an expense (now in ASC 805). <a href="https://storage.fasb.org/fas141r.pdf">Financial Accounting Standards Board, Statement 141(R), paragraph 59</a></li>
+<li>A deferred tax liability is recorded for differences between book and tax values in a purchase, but not for goodwill that is not deductible (now in ASC 740 and 805). <a href="https://storage.fasb.org/fas109.pdf">Financial Accounting Standards Board, Statement 109, paragraph 30</a></li>
+</ul>
+        <p>Invented: the rival's share price of $42.00, its 30 million shares, its net income of $78.0 million for 2027, growing 5% a year, and its EBITDA of $165.0 million.</p>
+      </div></details>
+    </section>
+    <nav class="next" aria-label="Next page"><a href="memo.html"><span>Next: Board memo</span> Which offer should the board take?</a></nav>
+    <p class="small end">This is a study project, not investment, tax or legal advice.</p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../deal-table/">Next project: Deal Table</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>

@@ -37,7 +37,7 @@ body {
   overflow-x: clip;
 }
 
-p, h1, h2, ul { margin: 0; padding: 0; }
+p, h1, h2, h3, ul { margin: 0; padding: 0; }
 
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 3px; }
@@ -66,16 +66,28 @@ h1 { grid-column: 1 / -1; font-size: clamp(3.6rem, 10.6vw, 12.5rem); font-weight
 .intro p { max-width: 36em; color: var(--soft); text-wrap: pretty; }
 .intro .lead { color: var(--ink); font-size: 1.3125rem; line-height: 1.35; }
 
-/* The directory: every project by name, right under the introduction. The order is the
-   order of the page, of the menu on every project, and of "Next project". */
+/* The directory: every project by name, right under the introduction. The sections and their
+   order are those of the page, of the menu on every project, and of "Next project". */
 
-.list { margin: 0 var(--edge); padding: 12px 0 14px; border-top: 3px solid var(--ink); }
-.list ol { list-style: none; margin: 0; padding: 0; counter-reset: project; columns: 3; column-gap: clamp(20px, 2.6vw, 44px); }
-.list li { position: relative; padding: 6px 0 7px 2.1rem; line-height: 1.3; counter-increment: project; break-inside: avoid; }
-.list li::before { content: counter(project); position: absolute; left: 0; font-size: 1.125rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--soft); }
-.list li > a { font-size: 1.125rem; font-weight: 700; text-decoration: none; }
-.list li > a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; gap: 26px clamp(24px, 3.4vw, 56px); margin: 0 var(--edge); padding: 16px 0 30px; border-top: 3px solid var(--ink); }
+.in-banking { grid-area: 1 / 1; } .in-econometrics { grid-area: 2 / 1; } .in-games { grid-area: 3 / 1; }
+.in-investing { grid-area: 1 / 2 / span 3; } .in-tax { grid-area: 1 / 3 / span 3; }
+.list .name { font-size: 1.5rem; font-weight: 780; line-height: 1.1; letter-spacing: -0.025em; }
+.list .name a { text-decoration: none; }
+.list .name a::after { content: "\00a0\2193"; font-weight: 500; }
+.list ul { list-style: none; margin-top: 4px; }
+.list li { padding: 6px 0 5px; line-height: 1.3; }
+.list li > a { font-size: 1.0625rem; font-weight: 650; }
+.list li > a, .list .name a { text-decoration: none; }
+.list li > a:hover, .list .name a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .list span { display: block; font-size: 0.9375rem; color: var(--soft); }
+
+/* A section: its name, and one line on what the projects in it are about */
+
+.part { scroll-margin-top: 0; }
+.opening { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 10px clamp(28px, 5vw, 80px); align-items: end; margin: 0 var(--edge); padding: clamp(40px, 5vw, 76px) 0 clamp(20px, 2.4vw, 34px); }
+.opening h2 { font-size: clamp(2.5rem, 1.6rem + 3.8vw, 5.25rem); font-weight: 800; line-height: 0.92; letter-spacing: -0.045em; }
+.opening p { max-width: 30em; font-size: 1.3125rem; line-height: 1.35; padding-bottom: 0.3em; text-wrap: pretty; }
 
 /* Every project: one link that covers the whole piece */
 
@@ -86,20 +98,20 @@ svg .head { font-weight: 650; }
 svg .small { font-size: 16px; }
 svg .big { font-size: 34px; font-weight: 800; letter-spacing: -0.03em; }
 
-article h2 { font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.75rem); font-weight: 780; line-height: 1.05; letter-spacing: -0.03em; }
-article h2 a { text-decoration: none; }
-article h2 a::before { content: ""; position: absolute; inset: 0; }
-article h2 a::after { content: "\00a0\2192"; font-weight: 500; }
-article:hover h2 a { text-decoration: underline; text-decoration-thickness: 3px; }
-article h2 a:focus-visible { outline: none; }
-article h2 a:focus-visible::before { outline: 3px solid var(--focus); outline-offset: -3px; }
-.edge h2 a:focus-visible::before, .dealt h2 a:focus-visible::before, .kept h2 a:focus-visible::before, .desk h2 a:focus-visible::before { outline-color: #ffffff; }
+article h3 { font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.75rem); font-weight: 780; line-height: 1.05; letter-spacing: -0.03em; }
+article h3 a { text-decoration: none; }
+article h3 a::before { content: ""; position: absolute; inset: 0; }
+article h3 a::after { content: "\00a0\2192"; font-weight: 500; }
+article:hover h3 a { text-decoration: underline; text-decoration-thickness: 3px; }
+article h3 a:focus-visible { outline: none; }
+article h3 a:focus-visible::before { outline: 3px solid var(--focus); outline-offset: -3px; }
+.edge h3 a:focus-visible::before, .dealt h3 a:focus-visible::before, .kept h3 a:focus-visible::before, .desk h3 a:focus-visible::before { outline-color: #ffffff; }
 
 .question { font-size: 1.25rem; line-height: 1.35; font-weight: 600; text-wrap: pretty; }
 .plain { text-wrap: pretty; }
 .source { font-size: 0.9375rem; color: var(--soft); }
 
-/* 1. Fund Tax Engine */
+/* Fund Tax Engine */
 
 .flow .one { fill: var(--ink); }
 .flow .dollar { fill: var(--ground); font-size: 62px; font-weight: 800; letter-spacing: -0.04em; }
@@ -112,7 +124,7 @@ article h2 a:focus-visible::before { outline: 3px solid var(--focus); outline-of
 .flow .p5 .r { opacity: 0.72; }
 .tall, .names { display: none; }
 
-.fund .words, .edge .words, .kept .words, .game .words {
+.fund .words, .edge .words, .kept .words, .game .words, .lab .words {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   gap: 14px clamp(28px, 5vw, 80px);
@@ -128,7 +140,16 @@ article h2 a:focus-visible::before { outline: 3px solid var(--focus); outline-of
 .drafts p { max-width: 74em; }
 .drafts strong { color: var(--ink); }
 
-/* 2. Deal Table */
+/* Deal Room */
+
+.room { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 32px clamp(28px, 5vw, 80px); align-items: center; padding: 0 var(--edge) clamp(44px, 5vw, 80px); }
+.room .words { display: grid; gap: 12px; align-content: start; max-width: 40em; }
+.field .range { fill: var(--blue); }
+.field .middle { stroke: #ffffff; stroke-width: 3; }
+.field .stops { stroke: var(--orange); stroke-width: 3; stroke-dasharray: 3 7; stroke-linecap: round; }
+.field .dot { fill: var(--orange); }
+
+/* Deal Table */
 
 .dealt {
   display: grid;
@@ -149,7 +170,7 @@ article h2 a:focus-visible::before { outline: 3px solid var(--focus); outline-of
 .deal .need { stroke: #14100d; stroke-width: 3; stroke-dasharray: 3 7; stroke-linecap: round; fill: none; }
 .deal .need.in { stroke: #f47230; }
 
-/* 3. Who gets paid first? */
+/* Who gets paid first? */
 
 .layers {
   display: grid;
@@ -164,7 +185,7 @@ article h2 a:focus-visible::before { outline: 3px solid var(--focus); outline-of
 .steps .value { stroke: currentColor; stroke-width: 3; }
 .steps .stop { fill: var(--orange); stroke: var(--ground); stroke-width: 4; }
 
-/* 4. What do you keep? */
+/* What do you keep? */
 
 .kept { margin-top: clamp(48px, 6vw, 92px); padding: clamp(32px, 4vw, 60px) var(--edge) clamp(40px, 5vw, 72px); background: #0b5c4b; color: #ffffff; }
 .kept .head { font-size: 1.125rem; font-weight: 650; }
@@ -177,7 +198,7 @@ article h2 a:focus-visible::before { outline: 3px solid var(--focus); outline-of
 .coins .tax { fill: none; stroke: #ffffff; stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; opacity: 0.75; }
 .coins .rim { fill: none; stroke: #0b5c4b; stroke-width: 2.5; opacity: 0.35; }
 
-/* 5. Research Desk: blue is what happened, orange what a model says */
+/* Research Desk: blue is what happened, orange what a model says */
 
 .desk {
   display: grid;
@@ -200,7 +221,7 @@ article h2 a:focus-visible::before { outline: 3px solid var(--focus); outline-of
 .board path.fact { stroke: #4a9cf5; } .board path.model { stroke: #f47230; }
 .board rect.fact { fill: #4a9cf5; } .board rect.other { fill: #6d7881; }
 
-/* 6 to 10. Five smaller pieces */
+/* Smaller pieces, side by side */
 
 .five {
   display: grid;
@@ -209,19 +230,23 @@ article h2 a:focus-visible::before { outline: 3px solid var(--focus); outline-of
   padding: clamp(48px, 6vw, 92px) var(--edge);
 }
 .five article { grid-column: span 2; display: grid; gap: 10px; align-content: start; }
-.five article:nth-child(-n + 2) { grid-column: span 3; }
-.five h2 { font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem); }
+.four article { grid-column: span 3; }
+.five h3 { font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem); }
 .five svg { margin-bottom: 14px; }
 .five .question { font-size: 1.125rem; }
 
 .dots { fill: none; stroke-linecap: round; stroke-width: 11.5; }
 .dots.a { stroke: var(--blue); } .dots.b { stroke: var(--orange); } .dots.z { stroke: var(--soft); }
-.companies .after { font-size: 18px; font-weight: 650; letter-spacing: 0; }
+.companies .after, .wins .after { font-size: 18px; font-weight: 650; letter-spacing: 0; }
 
 .holdings path { fill: none; stroke-width: 2.5; stroke-linecap: round; }
 .holdings .cool { stroke: var(--blue); } .holdings circle.cool { fill: var(--blue); }
 .holdings .hot { stroke: var(--orange); } .holdings path.hot { stroke-width: 7; } .holdings circle.hot { fill: var(--orange); r: 8px; }
 .holdings path.cool { opacity: 0.55; }
+
+.cash path { fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.cash .cool { stroke: var(--blue); } .cash .hot { stroke: var(--orange); } .cash circle.hot { fill: var(--orange); stroke: none; }
+.cash .axis { stroke: var(--ink); stroke-width: 1.5; }
 
 .errors .hit { fill: var(--blue); }
 .errors .tick { fill: none; stroke: #ffffff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
@@ -235,7 +260,7 @@ article h2 a:focus-visible::before { outline: 3px solid var(--focus); outline-of
 .years .down { fill: var(--orange); } .years .up { fill: var(--blue); }
 .years .axis { stroke: var(--ink); stroke-width: 1.5; }
 
-/* 11. The 2% Edge */
+/* The 2% Edge */
 
 .edge { background: #155a98; color: #ffffff; }
 .edge .source { color: #d5e4f2; }
@@ -248,10 +273,26 @@ article h2 a:focus-visible::before { outline: 3px solid var(--focus); outline-of
 .table .trail { fill: #f47230; opacity: 0.75; }
 .table .ball { fill: #f47230; }
 
-/* 12. Dollar Run. One door to each game. */
+/* Econometrics Lab: three studies, each with a door of its own */
+
+.lab .words { padding: 0 var(--edge) clamp(24px, 3vw, 40px); }
+.studies { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 60px); padding: 0 var(--edge) clamp(20px, 3vw, 44px); }
+.studies a { display: block; color: inherit; text-decoration: none; }
+.studies svg { overflow: visible; border-bottom: 1.5px solid var(--ink); }
+.studies path { fill: none; stroke-width: 3; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.studies .fact { stroke: var(--blue); } .studies .model { stroke: var(--orange); }
+.studies .event { stroke: var(--soft); stroke-width: 1.5; stroke-dasharray: 2 5; }
+.studies .band { fill: var(--line); }
+.studies strong { display: block; margin-top: 16px; font-size: clamp(2rem, 3.2vw, 3.25rem); font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+.studies span { display: block; margin-top: 6px; color: var(--soft); }
+.studies b { display: block; margin-top: 10px; font-size: 1.1875rem; line-height: 1.25; text-wrap: balance; }
+.studies a:hover b { text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* Dollar Run. One door to each game. */
 
 .game .words { padding: clamp(48px, 6vw, 92px) var(--edge) clamp(28px, 3.4vw, 48px); }
 .worlds { list-style: none; display: grid; grid-template-columns: 5.4fr 5fr 3.2fr; gap: 4px; }
+.worlds a, .studies a { position: relative; z-index: 1; } /* above the link that covers the whole piece */
 .worlds a { display: block; color: inherit; text-decoration: none; }
 .worlds img { display: block; width: 100%; height: clamp(220px, 26vw, 460px); object-fit: cover; object-position: 50% 60%; }
 .worlds li:nth-child(3) img { object-position: 70% 50%; }
@@ -270,20 +311,21 @@ footer a { font-weight: 600; }
 /* Tablets */
 
 @media (max-width: 1000px) {
-  .five article, .five article:nth-child(-n + 2) { grid-column: span 3; }
-  .five article:nth-child(5) { grid-column: span 6; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 60px); }
-  .five article:nth-child(5) svg { grid-row: 1 / span 4; margin: 0; }
+  .five article { grid-column: span 3; }
+  .three article:nth-child(3) { grid-column: span 6; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 60px); }
+  .three article:nth-child(3) svg { grid-row: 1 / span 4; margin: 0; }
   .wide text { font-size: 22px; }
-  .dealt, .layers, .desk { grid-template-columns: minmax(0, 1fr); }
+  .room, .dealt, .layers, .desk { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Phones */
 
 @media (max-width: 760px) {
-  .list ol { columns: 1; }
-  .list li > a { display: block; padding: 4px 0; margin: -4px 0; }
+  .list { grid-template-rows: none; }
+  .list > section { grid-area: auto; }
+  .list li > a, .list .name a { display: block; padding: 4px 0; margin: -4px 0; }
   .drafts { display: block; }
-  .intro, .fund .words, .edge .words, .kept .words, .game .words { grid-template-columns: minmax(0, 1fr); }
+  .list, .opening, .studies, .intro, .fund .words, .edge .words, .kept .words, .game .words, .lab .words { grid-template-columns: minmax(0, 1fr); }
   .board li { grid-template-columns: minmax(0, 1fr) 4.5rem auto; gap: 0 14px; }
   .board strong { font-size: 1.625rem; }
   .board svg { height: 40px; }
@@ -304,8 +346,9 @@ footer a { font-weight: 600; }
   .names li::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 7px; background: var(--c); }
   .five { grid-template-columns: minmax(0, 1fr); }
   .five article, .five article:nth-child(n) { grid-column: auto; grid-template-columns: minmax(0, 1fr); }
-  .five article:nth-child(5) svg { grid-row: auto; margin-bottom: 14px; }
+  .three article:nth-child(3) svg { grid-row: auto; margin-bottom: 14px; }
   .deal .head, .steps .head { font-size: 25px; }
+  .field .head { font-size: 21px; }
 }
 
 /* Only for tools/preview-card.html, the picture shown with a shared link */

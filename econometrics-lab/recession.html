@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Can interest rates see a recession coming? | Econometrics Lab</title>
+  <meta name="description" content="An old warning sign came before all 7 US recessions since 1973. Then it gave its loudest alarm in 40 years, for 2024, and no recession followed.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Can interest rates see a recession coming? | Econometrics Lab">
+  <meta property="og:description" content="An old warning sign came before all 7 US recessions since 1973. Then it gave its loudest alarm in 40 years, for 2024, and no recession followed.">
+  <meta property="og:url" content="https://nilesh48.github.io/econometrics-lab/recession.html">
+  <meta property="og:image" content="https://nilesh48.github.io/econometrics-lab/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Econometrics Lab. Three questions where the easy answer is wrong.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <script src="folds.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="model.js" defer></script>
+  <script src="format.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-note="recession">
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Econometrics Lab</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover>
+<section><p>Investment banking</p><ul>
+<li><a href="../deal-room/"><b>Deal Room</b> <span>Value a company, then see who can pay the most</span></a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> <span>Find a price that works for both sides</span></a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> <span>Sell a company and see who is repaid</span></a></li>
+</ul></section>
+<section><p>Investment management</p><ul>
+<li><a href="../would-you-lend/"><b>Would you lend?</b> <span>Make the loan, shrink it, or say no</span></a></li>
+<li><a href="../beat-the-market/"><b>Did the fund beat the market?</b> <span>Test a fund's return against stocks</span></a></li>
+<li><a href="../second-look/"><b>Second Look</b> <span>Correct an old portfolio and watch it change</span></a></li>
+<li><a href="../research-desk/"><b>Research Desk</b> <span>Seven big money questions, answered</span></a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> <span>Work out what a small edge is worth</span></a></li>
+</ul></section>
+<section><p>Econometrics</p><ul>
+<li><a href="../econometrics-lab/" aria-current="true"><b>Econometrics Lab</b> <span>Three questions where the easy answer is wrong</span></a></li>
+</ul></section>
+<section><p>Tax</p><ul>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> <span>Split a fund's sale between its partners</span></a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> <span>Five calculators for investments and tax</span></a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> <span>Look up what a company paid in income tax</span></a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> <span>Find the mistake in a set of tax forms</span></a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> <span>See which new tax rules may be about you</span></a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> <span>See if a zone fund beats paying the tax now</span></a></li>
+</ul></section>
+<section><p>Games</p><ul>
+<li><a href="../dollar-run/"><b>Dollar Run</b> <span>A tax town, a globe and a coin</span></a></li>
+</ul></section>
+</div></nav>
+
+  <main id="main" tabindex="-1">
+    <header class="cover"><div class="wrap">
+      <p class="which">Study 2 of 3. Forecasting</p>
+      <h1>Can interest rates see a recession coming?</h1>
+      <p class="lead">In plain words: lending money for ten years usually pays more than lending it for three months. When it pays less, a recession has often followed. This study tests that sign using only what was known at the time.</p>
+    </div></header>
+    <div class="wrap">
+    <nav class="tabs" aria-label="Studies"><a href="./">All three</a><a href="tobacco.html">Cigarette tax</a><a href="recession.html" aria-current="page">Recessions</a><a href="rules.html">Investing rules</a></nav>
+
+    <section class="reply" aria-labelledby="answer">
+      <div>
+        <h2 class="over" id="answer">The short answer</h2>
+        <p class="headline">Often. It warned before all 7 recessions since 1973. Then it gave its loudest alarm in 40 years, and nothing came.</p>
+        <p class="more">For May 2024 the model stated a chance of 71%. No recession has been dated since 2020. Today the chance for a year ahead is about 12% to 16%, depending on the years used.</p>
+      </div>
+      <figure>
+        <figcaption>Chance of a recession, stated a year before. Gray: recessions</figcaption>
+        <div class="chart" id="chart"></div>
+      </figure>
+    </section>
+
+    <section aria-labelledby="try-spread">
+      <h2 id="try-spread">Try it: set the gap between the two rates</h2>
+      <p class="prose">Long rate minus short rate. Below zero means that short loans pay more.</p>
+      <div class="desk" data-tool="spread">
+        <div class="asks">
+          <div class="field"><div class="ask"><label for="spread">Ten-year rate minus three-month rate</label><output for="spread" id="spread-says"></output></div><input type="range" id="spread" min="-2" max="4" step="0.05" value="0.75" data-kind="points" aria-describedby="spread-hint"><p class="hint" id="spread-hint">It was 0.75 points in November 2026. In the middle of 2023 it was about −1.5.</p></div>
+          <p><button type="button">Back to the first numbers</button></p>
+        </div>
+        <div class="answer" role="status"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="try-alarm">
+      <h2 id="try-alarm">Try it: how loud must the alarm be?</h2>
+      <p class="prose">A model gives a chance. Someone still has to decide when to worry. Move the line and watch the trade: fewer false alarms, more missed recessions.</p>
+      <div class="chart" id="alarm-chart"></div>
+      <div class="desk" data-tool="alarm">
+        <div class="asks">
+          <div class="field"><div class="ask"><label for="cut">Sound the alarm at</label><output for="cut" id="cut-says"></output></div><input type="range" id="cut" min="10" max="70" step="1" value="25" data-kind="percent" aria-describedby="cut-hint"><p class="hint" id="cut-hint">We chose 25% after seeing the results, which flatters the model. That is a common trap.</p></div>
+          <p><button type="button">Back to the first numbers</button></p>
+        </div>
+        <div class="answer" role="status"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Three reasons</h2>
+      <ol class="reasons"><li><h3>The signal makes sense</h3><p>The central bank moves short rates. It lifts them to slow prices, which also slows the economy. Long rates show what lenders expect later. Short above long means: tight now, weaker later.</p></li><li><h3>The sums match the source</h3><p>The New York Fed publishes the same model every month. For all 815 months, this study's copy agrees with theirs to within 0.03 percentage points.</p></li><li><h3>There is little to learn from</h3><p>803 months sound like a lot. They hold only 9 recessions. Treat each month as a new fact, and the error looks 3.6 times smaller than it is.</p></li></ol>
+      <p class="links"><b>Methods:</b> probit, expanding-window test with only past data, Brier score, block bootstrap, replication of a published model.</p>
+    </section>
+    </div>
+
+    <section class="doubt"><div class="wrap">
+      <div><h2>The best case against</h2><p>One miss does not break a model. A chance of 71% still means “no recession” in 3 of 10 such cases. And the record before 2024 is hard to explain by luck.</p><p class="when">New York Fed economists made a similar point about doubt: their estimate of April 2025 was 51%, with a 68% range from 39% to 64%.</p></div>
+      <div><h2>This answer is wrong if</h2><p><strong>a recession begins while the model is calm.</strong> For the months from December 2026 to November 2027, the New York Fed's version states chances of only 12% to 21%. If one of those months is later dated as a recession, “often” was too kind.</p><p class="when">Check it on December 31, 2028</p></div>
+    </div></section>
+
+    <div class="wrap">
+    <section class="deeper" id="deeper">
+      <div class="deeper-head"><div><h2>Go deeper</h2><p>The method, the numbers and where each one comes from.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="method">
+        <summary><h2>How the model works</h2><span>With one number worked out</span></summary>
+        <div class="inside">
+          <p><strong>The signal.</strong> Each month, take the yield of ten-year US government bonds minus that of three-month bills, both on the same basis (bond equivalent).</p>
+          <p><strong>The model.</strong> A probit: chance of a recession 12 months later = area under the bell curve up to a + b × gap. With the New York Fed's years, a = −0.5333 and b = −0.6333. With all years to November 2026, a = −0.7740 and b = −0.5520.</p>
+          <p><strong>A worked number.</strong> Gap 0.75: −0.774 + (−0.552 × 0.75) = −1.188. The area to the left of that point is 11.7%.</p>
+          <p><strong>The honest test.</strong> A model that has seen the whole story looks wise. So for each month since 1973 it was fitted again with only older months, and with recessions that were already dated: we wait 12 extra months, because the dates are announced late. An alarm counts only if it came before the recession began.</p>
+          <p><strong>Better than guessing?</strong> The average squared miss (Brier score) is 0.089. Always naming the usual share of recession months gives 0.105. Lower is better, so the model helps, but not by much.</p>
+          <p><strong>How sure?</strong> Cut history into five-year pieces, draw them again at random, fit the model each time, 400 times (a block bootstrap). The usual error of b is 0.057. The redrawn one is 0.208.</p>
+        </div>
+      </details>
+      <details class="fold" id="numbers">
+        <summary><h2>Recessions and alarms</h2><span>As tables</span></summary>
+        <div class="inside">
+<div class="scroll"><table><caption>Highest chance stated before each recession began</caption><thead><tr><th scope="col">Recession</th><th scope="col" class="n">Stated chance</th></tr></thead><tbody><tr><th scope="row">December 1973 to March 1975</th><td class="n">78%</td></tr><tr><th scope="row">February 1980 to July 1980</th><td class="n">55%</td></tr><tr><th scope="row">August 1981 to November 1982</th><td class="n">99%</td></tr><tr><th scope="row">August 1990 to March 1991</th><td class="n">31%</td></tr><tr><th scope="row">April 2001 to November 2001</th><td class="n">42%</td></tr><tr><th scope="row">January 2008 to June 2009</th><td class="n">41%</td></tr><tr><th scope="row">March 2020 to April 2020</th><td class="n">27%</td></tr></tbody></table></div>
+<div class="scroll"><table><caption>Recessions called, and false alarms, by alarm level</caption><thead><tr><th scope="col">Alarm at</th><th scope="col" class="n">Called</th><th scope="col" class="n">Missed</th><th scope="col" class="n">False alarms</th></tr></thead><tbody><tr><th scope="row">20%</th><td class="n">7 of 7</td><td class="n">none</td><td class="n">2</td></tr><tr><th scope="row">25%</th><td class="n">7 of 7</td><td class="n">none</td><td class="n">2</td></tr><tr><th scope="row">30%</th><td class="n">6 of 7</td><td class="n">2020</td><td class="n">1</td></tr><tr><th scope="row">40%</th><td class="n">5 of 7</td><td class="n">1990, 2020</td><td class="n">1</td></tr><tr><th scope="row">50%</th><td class="n">3 of 7</td><td class="n">1990, 2001, 2008, 2020</td><td class="n">1</td></tr></tbody></table></div>
+        </div>
+      </details>
+      <details class="fold" id="left-out">
+        <summary><h2>What this study leaves out</h2><span>What could change the answer</span></summary>
+        <div class="inside">
+<ul class="left-out"><li>Everything except two interest rates: jobs, credit, company profits, prices.</li><li>Changes in how the central bank works. The model assumes that a gap of one point means the same in 1975 and in 2025.</li><li>Real-time data revisions are not a problem here: interest rates are not revised. The dates of recessions are announced late, and we allow 12 months for that. Some took longer.</li><li>How deep a recession is. The 2020 one came from a pandemic, which no interest rate could see. Counting it as “called” is generous.</li></ul>
+        </div>
+      </details>
+      <details class="fold" id="sources">
+        <summary><h2>Sources</h2><span>Data and published work</span></summary>
+        <div class="inside">
+<ul class="sources"><li>Ten-year yield: <a href="https://fred.stlouisfed.org/series/GS10">10-Year Treasury (GS10), FRED, Federal Reserve Bank of St. Louis</a>. Three-month bill: <a href="https://fred.stlouisfed.org/series/TB3MS">3-Month Treasury Bill (TB3MS), FRED, Federal Reserve Bank of St. Louis</a>. Both monthly, read January 1, 2027.</li><li>Recession months, from the dates of the National Bureau of Economic Research: <a href="https://fred.stlouisfed.org/series/USREC">NBER based Recession Indicators (USREC), FRED, Federal Reserve Bank of St. Louis</a>. No month since April 2020 is marked, through November 2026.</li><li>The published model and its monthly figures: <a href="https://www.newyorkfed.org/research/capital_markets/ycfaq">Federal Reserve Bank of New York, The Yield Curve as a Leading Indicator</a>.</li><li>The first version of the model: <a href="https://doi.org/10.1162/003465398557320">Estrella and Mishkin, Predicting U.S. Recessions, Review of Economics and Statistics 80, 1998</a>.</li><li>The range around the estimate: <a href="https://libertystreeteconomics.newyorkfed.org/2025/05/how-uncertain-is-the-estimated-probability-of-a-future-recession">Liberty Street Economics, Federal Reserve Bank of New York, May 2025</a>.</li></ul>
+        </div>
+      </details>
+    </section>
+    <nav class="next" aria-label="Next study"><a href="rules.html"><span>Next: Investing</span> Do famous investing rules still work once everyone knows them?</a></nav>
+    <p class="small end">This is a study project, not investment, tax or legal advice. Do not buy or sell anything because of it.</p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../fund-tax-engine/">Next project: Fund Tax Engine</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>
