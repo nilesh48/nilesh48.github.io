@@ -71,7 +71,7 @@ h1 { grid-column: 1 / -1; font-size: clamp(3.6rem, 10.6vw, 12.5rem); font-weight
 
 .list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; gap: 26px clamp(24px, 3.4vw, 56px); margin: 0 var(--edge); padding: 16px 0 30px; border-top: 3px solid var(--ink); }
 .in-banking { grid-area: 1 / 1; } .in-econometrics { grid-area: 2 / 1; } .in-games { grid-area: 3 / 1; }
-.in-investing { grid-area: 1 / 2 / span 3; } .in-tax { grid-area: 1 / 3 / span 3; }
+.in-investing { grid-area: 1 / 2; } .in-probability { grid-area: 2 / 2 / span 2; } .in-tax { grid-area: 1 / 3 / span 3; }
 .list .name { font-size: 1.5rem; font-weight: 780; line-height: 1.1; letter-spacing: -0.025em; }
 .list .name a { text-decoration: none; }
 .list .name a::after { content: "\00a0\2193"; font-weight: 500; }
@@ -277,10 +277,12 @@ article h3 a:focus-visible::before { outline: 3px solid var(--focus); outline-of
 
 .lab .words { padding: 0 var(--edge) clamp(24px, 3vw, 40px); }
 .studies { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 60px); padding: 0 var(--edge) clamp(20px, 3vw, 44px); }
+.studies.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(24px, 2.6vw, 44px); }
 .studies a { display: block; color: inherit; text-decoration: none; }
 .studies svg { overflow: visible; border-bottom: 1.5px solid var(--ink); }
 .studies path { fill: none; stroke-width: 3; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .studies .fact { stroke: var(--blue); } .studies .model { stroke: var(--orange); }
+.studies .other { stroke: var(--soft); } .studies .yes { fill: var(--blue); } .studies .no { fill: var(--orange); }
 .studies .event { stroke: var(--soft); stroke-width: 1.5; stroke-dasharray: 2 5; }
 .studies .band { fill: var(--line); }
 .studies strong { display: block; margin-top: 16px; font-size: clamp(2rem, 3.2vw, 3.25rem); font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
@@ -316,6 +318,7 @@ footer a { font-weight: 600; }
   .three article:nth-child(3) svg { grid-row: 1 / span 4; margin: 0; }
   .wide text { font-size: 22px; }
   .room, .dealt, .layers, .desk { grid-template-columns: minmax(0, 1fr); }
+  .studies.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Phones */
@@ -325,7 +328,7 @@ footer a { font-weight: 600; }
   .list > section { grid-area: auto; }
   .list li > a, .list .name a { display: block; padding: 4px 0; margin: -4px 0; }
   .drafts { display: block; }
-  .list, .opening, .studies, .intro, .fund .words, .edge .words, .kept .words, .game .words, .lab .words { grid-template-columns: minmax(0, 1fr); }
+  .list, .opening, .studies, .studies.four, .intro, .fund .words, .edge .words, .kept .words, .game .words, .lab .words { grid-template-columns: minmax(0, 1fr); }
   .board li { grid-template-columns: minmax(0, 1fr) 4.5rem auto; gap: 0 14px; }
   .board strong { font-size: 1.625rem; }
   .board svg { height: 40px; }

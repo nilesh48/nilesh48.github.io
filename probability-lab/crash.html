@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>How rare is a very bad day on the stock market? | Probability Lab</title>
+  <meta name="description" content="The US market has fallen 5% or more on 67 days since 1926. The bell curve expects one such day in about 2,800 years.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How rare is a very bad day on the stock market? | Probability Lab">
+  <meta property="og:description" content="The US market has fallen 5% or more on 67 days since 1926. The bell curve expects one such day in about 2,800 years.">
+  <meta property="og:url" content="https://nilesh48.github.io/probability-lab/crash.html">
+  <meta property="og:image" content="https://nilesh48.github.io/probability-lab/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Probability Lab. Four questions where common sense goes wrong.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <script src="folds.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="model.js" defer></script>
+  <script src="format.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-note="crash">
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Probability Lab</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover>
+<section><p>Investment banking</p><ul>
+<li><a href="../deal-room/"><b>Deal Room</b> <span>Value a company, then see who can pay the most</span></a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> <span>Find a price that works for both sides</span></a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> <span>Sell a company and see who is repaid</span></a></li>
+</ul></section>
+<section><p>Investment management</p><ul>
+<li><a href="../would-you-lend/"><b>Would you lend?</b> <span>Make the loan, shrink it, or say no</span></a></li>
+<li><a href="../beat-the-market/"><b>Did the fund beat the market?</b> <span>Test a fund's return against stocks</span></a></li>
+<li><a href="../second-look/"><b>Second Look</b> <span>Correct an old portfolio and watch it change</span></a></li>
+<li><a href="../research-desk/"><b>Research Desk</b> <span>Seven big money questions, answered</span></a></li>
+</ul></section>
+<section><p>Econometrics</p><ul>
+<li><a href="../econometrics-lab/"><b>Econometrics Lab</b> <span>Three questions where the easy answer is wrong</span></a></li>
+</ul></section>
+<section><p>Probability and statistics</p><ul>
+<li><a href="../probability-lab/" aria-current="true"><b>Probability Lab</b> <span>Four questions where common sense goes wrong</span></a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> <span>Work out what a small edge is worth</span></a></li>
+</ul></section>
+<section><p>Tax</p><ul>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> <span>Split a fund's sale between its partners</span></a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> <span>Five calculators for investments and tax</span></a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> <span>Look up what a company paid in income tax</span></a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> <span>Find the mistake in a set of tax forms</span></a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> <span>See which new tax rules may be about you</span></a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> <span>See if a zone fund beats paying the tax now</span></a></li>
+</ul></section>
+<section><p>Games</p><ul>
+<li><a href="../dollar-run/"><b>Dollar Run</b> <span>A tax town, a globe and a coin</span></a></li>
+</ul></section>
+</div></nav>
+
+  <main id="main" tabindex="-1">
+    <header class="cover"><div class="wrap">
+      <p class="which">Study 2 of 4. Market risk</p>
+      <h1>How rare is a very bad day on the stock market?</h1>
+      <p class="lead">In plain words: many models of risk use the bell curve, the same curve that fits people's heights. This study counts a hundred years of real days and asks if the curve fits.</p>
+    </div></header>
+    <div class="wrap">
+    <nav class="tabs" aria-label="Studies"><a href="./">All four</a><a href="loans.html">Loans</a><a href="crash.html" aria-current="page">Market crashes</a><a href="alarm.html">Fraud alarms</a><a href="receipts.html">Tax receipts</a></nav>
+
+    <section class="reply" aria-labelledby="answer">
+      <div>
+        <h2 class="over" id="answer">The short answer</h2>
+        <p class="headline">Much less rare than the bell curve says. A fall of 5% or more came on 67 days since 1926. The curve expects one in about 2,800 years.</p>
+        <p class="more">On October 19, 1987, the US market fell 17.4% in one day. For the bell curve, that is as good as impossible. The curve also expects more small falls than really came: 4,385 days of 1% or more, where 2,765 came. Real markets have more quiet days and more wild ones.</p>
+      </div>
+      <figure>
+        <figcaption>Days with a fall of this size or more, 1926 to 2026</figcaption>
+        <div class="chart" id="chart"></div>
+      </figure>
+    </section>
+
+    <section aria-labelledby="try-fall">
+      <h2 id="try-fall">Try it: pick the size of the fall</h2>
+      <p class="prose">Blue counts the days that really came. Orange is what the bell curve expects, with the same average and the same spread. Each step up the chart is ten times as many days.</p>
+      <div class="chart" id="fall-chart"></div>
+      <div class="desk" data-tool="fall">
+        <div class="asks">
+          <div class="field"><div class="ask"><label for="size">The market falls in one day by</label><output for="size" id="size-says"></output></div><input type="range" id="size" min="1" max="12" step="0.5" value="5" data-kind="down" aria-describedby="size-hint"><p class="hint" id="size-hint">A 1% fall comes about once every two weeks.</p></div>
+          <p><button type="button">Back to the first numbers</button></p>
+        </div>
+        <div class="answer" role="status"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="try-limit">
+      <h2 id="try-limit">Try it: set a limit that should rarely break</h2>
+      <p class="prose">Banks state a number each day: “we should lose more than this on only 1 day in 100.” Here are three ways to set it, using only what was known the day before. Which one keeps its promise?</p>
+      <div class="chart" id="limit-chart"></div>
+      <div class="desk" data-tool="limit">
+        <div class="asks">
+          <div class="field"><label class="pick" for="kind">How the limit is set</label><select id="kind" aria-describedby="kind-hint"><option value="steady" selected>All days so far, bell curve</option><option value="recent">Recent days count more, bell curve</option><option value="shape">Recent days count more, real shape</option></select><p class="hint" id="kind-hint">“Real shape” takes the worst days as they came, not as a curve says.</p></div><div class="field"><label class="pick" for="share">The promise</label><select id="share" aria-describedby="share-hint"><option value="0.01" selected>It breaks on 1 day in 100</option><option value="0.05">It breaks on 5 days in 100</option></select><p class="hint" id="share-hint">US bank rules use 1 in 100.</p></div>
+          <p><button type="button">Back to the first numbers</button></p>
+        </div>
+        <div class="answer" role="status"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Three reasons</h2>
+      <ol class="reasons"><li><h3>Bad days come in groups</h3><p>After a fall of 3% or more, another one follows within a month in 64% of cases. From any day at all, it is 11%. The bell curve here assumes that each day starts fresh.</p></li><li><h3>The shape is wrong too</h3><p>Even when the risk is updated every day, a bell-curve limit that should break on 1% of days breaks on 2.1%. Use the shape of the real days, and it breaks on 0.9%.</p></li><li><h3>Others found the same</h3><p>Big falls get rare slowly: twice the size is only about 9 times as rare. A well-known study of stock indexes in 1999 put this number, the tail exponent, at about 3. This study gets 3.1.</p></li></ol>
+      <p class="links"><b>Methods:</b> normal distribution against real returns, tail exponent (Hill), value at risk, backtest with Kupiec's test, moving volatility, filtered historical simulation.</p>
+    </section>
+    </div>
+
+    <section class="doubt"><div class="wrap">
+      <div><h2>The best case against</h2><p>Nobody careful uses one bell curve for a whole century. Risk changes, and a model that follows recent days and keeps their real shape does well here: 226 breaks since 1929, where 254 were promised.</p><p class="when">So the lesson is not that models fail. It is that this shortcut fails.</p></div>
+      <div><h2>This answer is wrong if</h2><p><strong>falls of 5% go away for good.</strong> The longest wait so far was about 25 years, from May 28, 1962 to October 19, 1987. People had time to forget. Then came the worst day of all.</p><p class="when">Since 2000 there have been 23 such days.</p></div>
+    </div></section>
+
+    <div class="wrap">
+    <section class="deeper" id="deeper">
+      <div class="deeper-head"><div><h2>Go deeper</h2><p>The method, the numbers and where each one comes from.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="numbers">
+        <summary><h2>The numbers</h2><span>As tables</span></summary>
+        <div class="inside">
+<div class="scroll"><table><caption>Days with a fall of this size or more, from July 1, 1926 to October 30, 2026</caption><thead><tr><th scope="col">Fall</th><th scope="col" class="n">Real days</th><th scope="col" class="n">Bell curve expects</th></tr></thead><tbody><tr><th scope="row">1% or more</th><td class="n">2,765</td><td class="n">4,385</td></tr><tr><th scope="row">2% or more</th><td class="n">806</td><td class="n">761</td></tr><tr><th scope="row">3% or more</th><td class="n">281</td><td class="n">62</td></tr><tr><th scope="row">4% or more</th><td class="n">125</td><td class="n">2.28</td></tr><tr><th scope="row">5% or more</th><td class="n">67</td><td class="n">0.04</td></tr><tr><th scope="row">6% or more</th><td class="n">35</td><td class="n">almost never</td></tr><tr><th scope="row">8% or more</th><td class="n">13</td><td class="n">almost never</td></tr><tr><th scope="row">10% or more</th><td class="n">4</td><td class="n">almost never</td></tr></tbody></table></div>
+<div class="scroll"><table><caption>The ten worst days</caption><thead><tr><th scope="col">Day</th><th scope="col" class="n">Fall</th></tr></thead><tbody><tr><th scope="row">October 19, 1987</th><td class="n">−17.4%</td></tr><tr><th scope="row">March 16, 2020</th><td class="n">−12.0%</td></tr><tr><th scope="row">October 29, 1929</th><td class="n">−11.5%</td></tr><tr><th scope="row">October 28, 1929</th><td class="n">−11.2%</td></tr><tr><th scope="row">November 6, 1929</th><td class="n">−9.6%</td></tr><tr><th scope="row">March 12, 2020</th><td class="n">−9.6%</td></tr><tr><th scope="row">July 21, 1933</th><td class="n">−9.2%</td></tr><tr><th scope="row">December 1, 2008</th><td class="n">−9.0%</td></tr><tr><th scope="row">October 15, 2008</th><td class="n">−8.8%</td></tr><tr><th scope="row">July 20, 1933</th><td class="n">−8.5%</td></tr></tbody></table></div>
+<div class="scroll"><table><caption>Limits that should break on 1 day in 100: 25,360 days since 1929</caption><thead><tr><th scope="col">How the limit is set</th><th scope="col" class="n">Breaks</th><th scope="col" class="n">Share of days</th><th scope="col" class="n">Years with 10 or more</th></tr></thead><tbody><tr><th scope="row">All days so far, bell curve</th><td class="n">346</td><td class="n">1.4%</td><td class="n">13</td></tr><tr><th scope="row">Recent days count more, bell curve</th><td class="n">537</td><td class="n">2.1%</td><td class="n">11</td></tr><tr><th scope="row">Recent days count more, real shape</th><td class="n">226</td><td class="n">0.9%</td><td class="n">0</td></tr></tbody></table></div>
+        </div>
+      </details>
+      <details class="fold" id="method">
+        <summary><h2>How the numbers are worked out</h2><span>The curve, the limits and the test</span></summary>
+        <div class="inside">
+          <p><strong>The data.</strong> 26,360 trading days, from July 1, 1926 to October 30, 2026: the return of all US stocks together, with dividends.</p>
+          <p><strong>The bell curve.</strong> The average day is 0.043% and the usual spread (standard deviation) is 1.077%. A 5% fall is then (−5 − 0.043) ÷ 1.077 = −4.68 spreads from the middle. The curve gives that a chance of 1 in 710,000 days, or once in about 2,800 years.</p>
+          <p><strong>Three limits.</strong> Each day's limit uses only earlier days. “Steady” takes the spread of all days so far. “Recent” lets yesterday count for 6% and everything before it for 94%, again and again. “Real shape” divides each old day by the risk of its time, takes the worst 1 in 100 of those, and multiplies by today's risk.</p>
+          <p><strong>Is it just luck?</strong> A limit that keeps its promise breaks on about 254 of 25,360 days. The count for “recent” is 537. Kupiec's test says that luck alone almost never gives a number so far off. For “real shape” it is 226, and luck would be that far off or more in 8% of cases.</p>
+          <p><strong>In professional words:</strong> value-at-risk backtest with a parametric normal model, a RiskMetrics-style moving volatility (0.94) and filtered historical simulation. Hill estimator for the tail, with the largest 250 falls. With 100 or 500 falls it is 3.3 or 2.9.</p>
+        </div>
+      </details>
+      <details class="fold" id="left-out">
+        <summary><h2>What this study leaves out</h2><span>What could change the answer</span></summary>
+        <div class="inside">
+<ul class="left-out"><li>Falls during the day that were gone by the evening.</li><li>Other markets: bonds, currencies, single stocks. Single stocks are wilder.</li><li>How deep the loss is once the limit breaks. Newer bank rules ask for that as well (expected shortfall).</li><li>Any forecast. The study says how often bad days come, not when the next one will.</li></ul>
+        </div>
+      </details>
+      <details class="fold" id="sources">
+        <summary><h2>Sources</h2><span>Data and published work</span></summary>
+        <div class="inside">
+<ul class="sources"><li>Daily returns of the US market: <a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html">Kenneth R. French Data Library</a>, file F-F_Research_Data_Factors_daily, made from the October 2026 database. The market return is Mkt-RF plus RF.</li><li>The tail exponent of about 3: <a href="https://doi.org/10.1103/PhysRevE.60.5305">Gopikrishnan, Plerou, Amaral, Meyer and Stanley, Scaling of the Distribution of Fluctuations of Financial Market Indices, Physical Review E 60, 1999</a>.</li><li>The test of a limit: <a href="https://doi.org/10.3905/jod.1995.407942">Kupiec, Techniques for Verifying the Accuracy of Risk Measurement Models, Journal of Derivatives 3, 1995</a>.</li><li>The promise of 1 day in 100, and the highest penalty at 10 breaks in 250 days: <a href="https://www.law.cornell.edu/cfr/text/12/217.204">12 CFR 217.204, Table 1</a>.</li></ul>
+        </div>
+      </details>
+    </section>
+    <nav class="next" aria-label="Next study"><a href="alarm.html"><span>Next: Fraud alarms</span> An alarm rings. Is it really fraud?</a></nav>
+    <p class="small end">This is a study project, not investment, tax or legal advice.</p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../two-percent-edge/">Next project: The 2% Edge</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>

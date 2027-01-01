@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Probability Lab: four questions where common sense goes wrong</title>
+  <meta name="description" content="Loans that fail together, market crashes, fraud alarms and tax receipts. Four short studies with public data and sliders.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Probability Lab: four questions where common sense goes wrong">
+  <meta property="og:description" content="Loans that fail together, market crashes, fraud alarms and tax receipts. Four short studies with public data and sliders.">
+  <meta property="og:url" content="https://nilesh48.github.io/probability-lab/">
+  <meta property="og:image" content="https://nilesh48.github.io/probability-lab/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Probability Lab. Four questions where common sense goes wrong.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <script src="folds.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="model.js" defer></script>
+  <script src="format.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-note="index">
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Probability Lab</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover>
+<section><p>Investment banking</p><ul>
+<li><a href="../deal-room/"><b>Deal Room</b> <span>Value a company, then see who can pay the most</span></a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> <span>Find a price that works for both sides</span></a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> <span>Sell a company and see who is repaid</span></a></li>
+</ul></section>
+<section><p>Investment management</p><ul>
+<li><a href="../would-you-lend/"><b>Would you lend?</b> <span>Make the loan, shrink it, or say no</span></a></li>
+<li><a href="../beat-the-market/"><b>Did the fund beat the market?</b> <span>Test a fund's return against stocks</span></a></li>
+<li><a href="../second-look/"><b>Second Look</b> <span>Correct an old portfolio and watch it change</span></a></li>
+<li><a href="../research-desk/"><b>Research Desk</b> <span>Seven big money questions, answered</span></a></li>
+</ul></section>
+<section><p>Econometrics</p><ul>
+<li><a href="../econometrics-lab/"><b>Econometrics Lab</b> <span>Three questions where the easy answer is wrong</span></a></li>
+</ul></section>
+<section><p>Probability and statistics</p><ul>
+<li><a href="../probability-lab/" aria-current="page"><b>Probability Lab</b> <span>Four questions where common sense goes wrong</span></a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> <span>Work out what a small edge is worth</span></a></li>
+</ul></section>
+<section><p>Tax</p><ul>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> <span>Split a fund's sale between its partners</span></a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> <span>Five calculators for investments and tax</span></a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> <span>Look up what a company paid in income tax</span></a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> <span>Find the mistake in a set of tax forms</span></a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> <span>See which new tax rules may be about you</span></a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> <span>See if a zone fund beats paying the tax now</span></a></li>
+</ul></section>
+<section><p>Games</p><ul>
+<li><a href="../dollar-run/"><b>Dollar Run</b> <span>A tax town, a globe and a coin</span></a></li>
+</ul></section>
+</div></nav>
+
+  <main id="main" tabindex="-1">
+    <header class="cover"><div class="wrap">
+      <p class="which">Risk, luck and samples</p>
+      <h1>Probability Lab</h1>
+      <p class="lead">In plain words: people are bad at guessing chances. Here are four questions from banks, markets and tax, with a clear answer and sliders to test it.</p>
+    </div></header>
+    <div class="wrap">
+    <nav class="tabs" aria-label="Studies"><a href="./" aria-current="page">All four</a><a href="loans.html">Loans</a><a href="crash.html">Market crashes</a><a href="alarm.html">Fraud alarms</a><a href="receipts.html">Tax receipts</a></nav>
+
+    <section class="chain-head" aria-labelledby="chain">
+      <h2 id="chain">Four questions where common sense goes wrong</h2>
+      <p class="prose">Probability says how likely something is. Statistics works back from what happened to what is probably true. Banks, markets and tax offices need both every day. Each study gives a short answer, lets you change it, and says what would prove it wrong.</p>
+      <p class="key"><span class="k-fact">What happened</span> <span class="k-model">What a model says</span></p>
+    </section>
+    <ol class="chain">
+      <li><a href="loans.html">
+        <span class="topic">Credit risk</span>
+        <span class="ask-it">If one loan fails, will the others fail too?</span>
+        <span class="figure"><b class="number">1 in 93</b><span class="means">years, if loans are linked. One by one: 1 in 19 million</span></span>
+        <span class="short">How often more than 15 of 100 loans fail. A small link between loans makes the impossible year a normal part of a century.</span>
+        <span class="chart mini" data-mini="loans" aria-hidden="true"></span>
+      </a></li>
+      <li><a href="crash.html">
+        <span class="topic">Market risk</span>
+        <span class="ask-it">How rare is a very bad day on the stock market?</span>
+        <span class="figure"><b class="number">67 days</b><span class="means">with a fall of 5% or more since 1926</span></span>
+        <span class="short">The bell curve expects one such day in about 2,800 years. It fits people's heights. It does not fit markets.</span>
+        <span class="chart mini" data-mini="crash" aria-hidden="true"></span>
+      </a></li>
+      <li><a href="alarm.html">
+        <span class="topic">Fraud and tax</span>
+        <span class="ask-it">An alarm rings. Is it really fraud?</span>
+        <span class="figure"><b class="number">65 of 100</b><span class="means">tax returns that the IRS stopped in 2017 were honest</span></span>
+        <span class="short">The filters were right about more than 99% of honest returns. Both are true, because almost everyone is honest.</span>
+        <span class="chart mini" data-mini="alarm" aria-hidden="true"></span>
+      </a></li>
+      <li><a href="receipts.html">
+        <span class="topic">Tax and sampling</span>
+        <span class="ask-it">Must you check all 10,000 receipts?</span>
+        <span class="figure"><b class="number">900</b><span class="means">receipts are enough, if chosen well. Blindly: 3,000</span></span>
+        <span class="short">The IRS accepts a random sample if its margin of error is small. How you pick matters more than how many you read.</span>
+        <span class="chart mini" data-mini="receipts" aria-hidden="true"></span>
+      </a></li>
+    </ol>
+
+    <section aria-labelledby="checked">
+      <h2 id="checked">Checked against rules and published work</h2>
+      <div class="scroll"><table><caption>What each study was checked against</caption><thead><tr><th scope="col">Study</th><th scope="col">Checked against</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><a href="loans.html">Loans</a></th><td>The bank capital formula (Basel): share of loans that fails in the worst year of 1,000</td><td>The same: 22.5%</td></tr><tr><th scope="row"><a href="crash.html">Market crashes</a></th><td>A 1999 study of stock indexes: tail exponent of about 3</td><td>3.1</td></tr><tr><th scope="row"><a href="alarm.html">Fraud alarms</a></th><td>The figures of the US Treasury's inspector for 2017</td><td>35 real alarms in 100. One million made-up returns, counted one by one, give the same</td></tr><tr><th scope="row"><a href="receipts.html">Tax receipts</a></th><td>The promise of the IRS method: the low limit is under the truth in 95% of samples</td><td>95.7% of 5,000 samples</td></tr></tbody></table></div>
+    </section>
+
+    <section class="deeper" id="deeper">
+      <div class="deeper-head"><div><h2>Go deeper</h2><p>What the four studies have in common.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="traps">
+        <summary><h2>Four mistakes, and the cure for each</h2><span>The short course</span></summary>
+        <div class="inside">
+          <ul class="left-out">
+            <li><strong>“They will not all fail at once.”</strong> They can, if something moves them all. Look for what they share.</li>
+            <li><strong>“It has never happened, so it will not.”</strong> A rare thing stays away for a long time, and then comes. Look at the shape of the worst days, not the average.</li>
+            <li><strong>“The test is 99% right, so the alarm is 99% right.”</strong> First ask how common the thing is.</li>
+            <li><strong>“A bigger pile needs a bigger sample.”</strong> Hardly. It needs a better-chosen one.</li>
+          </ul>
+        </div>
+      </details>
+      <details class="fold" id="made">
+        <summary><h2>How it was made</h2><span>Code, data and checks</span></summary>
+        <div class="inside">
+          <p>The calculations are written in Python, and written again for the sliders in your browser. The tests compare the two, and then repeat the main results in a third way, by drawing random numbers and counting. Three studies use public data. The fourth uses invented receipts, because real ones are private.</p>
+        </div>
+      </details>
+    </section>
+    
+    <p class="small end">This is a study project, not investment, tax or legal advice.</p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../two-percent-edge/">Next project: The 2% Edge</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>

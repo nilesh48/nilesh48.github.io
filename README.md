@@ -18,13 +18,19 @@ The website of Nilesh K, a US tax professional: <https://nilesh48.github.io/>
 | [Did the fund beat the market?](https://nilesh48.github.io/beat-the-market/) | A fund's return, compared with the same money in the stock market |
 | [Second Look](https://nilesh48.github.io/second-look/) | A 2021 portfolio spreadsheet, checked again |
 | [Research Desk](https://nilesh48.github.io/research-desk/) | Seven money questions on oil, gas, interest rates, gold, stocks, a buyout and startups, with a date to check each answer |
-| [The 2% Edge](https://nilesh48.github.io/two-percent-edge/) | What a small edge is worth, in table tennis and in investment decisions |
 
 ## Econometrics
 
 | Project | What it answers |
 |---|---|
 | [Econometrics Lab](https://nilesh48.github.io/econometrics-lab/) | Three studies with public data: a tobacco law, a recession warning and five investing rules |
+
+## Probability and statistics
+
+| Project | What it answers |
+|---|---|
+| [Probability Lab](https://nilesh48.github.io/probability-lab/) | Four studies of chance: loans that fail together, market crashes, fraud alarms and tax receipts |
+| [The 2% Edge](https://nilesh48.github.io/two-percent-edge/) | What a small edge is worth, in table tennis and in investment decisions |
 
 ## Tax
 

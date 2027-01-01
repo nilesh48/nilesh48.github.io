@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Must you check all 10,000 receipts? | Probability Lab</title>
+  <meta name="description" content="An invented company needs 900 well-chosen receipts out of 10,000 to satisfy the IRS sampling rule. Picked blindly, it needs 3,000.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Must you check all 10,000 receipts? | Probability Lab">
+  <meta property="og:description" content="An invented company needs 900 well-chosen receipts out of 10,000 to satisfy the IRS sampling rule. Picked blindly, it needs 3,000.">
+  <meta property="og:url" content="https://nilesh48.github.io/probability-lab/receipts.html">
+  <meta property="og:image" content="https://nilesh48.github.io/probability-lab/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Probability Lab. Four questions where common sense goes wrong.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <script src="folds.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="model.js" defer></script>
+  <script src="format.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-note="receipts">
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Probability Lab</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover>
+<section><p>Investment banking</p><ul>
+<li><a href="../deal-room/"><b>Deal Room</b> <span>Value a company, then see who can pay the most</span></a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> <span>Find a price that works for both sides</span></a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> <span>Sell a company and see who is repaid</span></a></li>
+</ul></section>
+<section><p>Investment management</p><ul>
+<li><a href="../would-you-lend/"><b>Would you lend?</b> <span>Make the loan, shrink it, or say no</span></a></li>
+<li><a href="../beat-the-market/"><b>Did the fund beat the market?</b> <span>Test a fund's return against stocks</span></a></li>
+<li><a href="../second-look/"><b>Second Look</b> <span>Correct an old portfolio and watch it change</span></a></li>
+<li><a href="../research-desk/"><b>Research Desk</b> <span>Seven big money questions, answered</span></a></li>
+</ul></section>
+<section><p>Econometrics</p><ul>
+<li><a href="../econometrics-lab/"><b>Econometrics Lab</b> <span>Three questions where the easy answer is wrong</span></a></li>
+</ul></section>
+<section><p>Probability and statistics</p><ul>
+<li><a href="../probability-lab/" aria-current="true"><b>Probability Lab</b> <span>Four questions where common sense goes wrong</span></a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> <span>Work out what a small edge is worth</span></a></li>
+</ul></section>
+<section><p>Tax</p><ul>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> <span>Split a fund's sale between its partners</span></a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> <span>Five calculators for investments and tax</span></a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> <span>Look up what a company paid in income tax</span></a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> <span>Find the mistake in a set of tax forms</span></a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> <span>See which new tax rules may be about you</span></a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> <span>See if a zone fund beats paying the tax now</span></a></li>
+</ul></section>
+<section><p>Games</p><ul>
+<li><a href="../dollar-run/"><b>Dollar Run</b> <span>A tax town, a globe and a coin</span></a></li>
+</ul></section>
+</div></nav>
+
+  <main id="main" tabindex="-1">
+    <header class="cover"><div class="wrap">
+      <p class="which">Study 4 of 4. Tax and sampling</p>
+      <h1>Must you check all 10,000 receipts?</h1>
+      <p class="lead">In plain words: a company wants the full deduction for its staff parties, but nobody marked which receipts were parties. Reading 10,000 receipts takes weeks. The US tax office (IRS) accepts a random sample, if it is good enough.</p>
+    </div></header>
+    <div class="wrap">
+    <nav class="tabs" aria-label="Studies"><a href="./">All four</a><a href="loans.html">Loans</a><a href="crash.html">Market crashes</a><a href="alarm.html">Fraud alarms</a><a href="receipts.html" aria-current="page">Tax receipts</a></nav>
+
+    <section class="reply" aria-labelledby="answer">
+      <div>
+        <h2 class="over" id="answer">The short answer</h2>
+        <p class="headline">No. In this invented company, 900 well&#8209;chosen receipts are enough. Picked blindly, it takes 3,000.</p>
+        <p class="more">The company spent $1,098,335 on meals, and $284,875 of that was for staff parties. It does not know that second number. A sample gives an estimate and a margin of error. If the margin is 10% or less, the IRS accepts the estimate. If not, the company must claim less.</p>
+      </div>
+      <figure>
+        <figcaption>Margin of error, by number of receipts read</figcaption>
+        <div class="chart" id="chart"></div>
+      </figure>
+    </section>
+
+    <section aria-labelledby="try-draws">
+      <h2 id="try-draws">Try it: draw 40 samples</h2>
+      <p class="prose">Each line is one random sample of the same 10,000 receipts: the dot is the estimate, and the line shows how far off it may be. The company draws only once. Here you see 40 versions of its luck.</p>
+      <div class="chart" id="draws-chart"></div>
+      <div class="desk" data-tool="draws">
+        <div class="asks">
+          <div class="field"><div class="ask"><label for="read">Receipts read</label><output for="read" id="read-says"></output></div><input type="range" id="read" min="200" max="3000" step="50" value="400" data-kind="plain" aria-describedby="read-hint"><p class="hint" id="read-hint">Try 400 first. Then 900.</p></div><div class="field"><label class="pick" for="how">How they are picked</label><select id="how" aria-describedby="how-hint"><option value="size" selected>Every large one, and some of each size</option><option value="plain">Blindly, any receipt</option></select><p class="hint" id="how-hint">“Large” means $700 or more. There are 75.</p></div>
+          <p><button type="button">Back to the first numbers</button></p>
+        </div>
+        <div class="answer" role="status"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="try-rule">
+      <h2 id="try-rule">Try it: what may go on the tax return?</h2>
+      <p class="prose">The IRS rule is simple. A sharp estimate counts in full. A blurry one is cut down.</p>
+      <div class="desk" data-tool="rule">
+        <div class="asks">
+          <div class="field"><div class="ask"><label for="margin">Margin of error of your sample</label><output for="margin" id="margin-says"></output></div><input type="range" id="margin" min="2" max="25" step="0.5" value="13" data-kind="percent1" aria-describedby="margin-hint"><p class="hint" id="margin-hint">Half of a 90% range, as a share of the estimate.</p></div><div class="field"><div class="ask"><label for="estimate">Your estimate</label><output for="estimate" id="estimate-says"></output></div><input type="range" id="estimate" min="50000" max="500000" step="5000" value="285000" data-kind="dollars" aria-describedby="estimate-hint"><p class="hint" id="estimate-hint">The money spent on staff parties, worked out from the sample.</p></div>
+          <p><button type="button">Back to the first numbers</button></p>
+        </div>
+        <div class="answer" role="status"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Three reasons</h2>
+      <ol class="reasons"><li><h3>Read every large one</h3><p>Only 75 receipts are $700 or more. They hold 16% of the party money. Read them all, and they cannot cause any error. That leaves luck only among the small ones.</p></li><li><h3>Random means you can say how sure</h3><p>A sample picked by hand may be right, but nobody can say how right. Here 5,000 random samples were drawn. The low limit was below the truth in 96% of them. The method promises 95%.</p></li><li><h3>The size of the pile hardly matters</h3><p>Picked blindly, this pile needs about 2,740 receipts. A pile ten times as large would need about 3,600, not ten times as many. What counts is how different the receipts are.</p></li></ol>
+      <p class="links"><b>Methods:</b> stratified random sampling, one-sided confidence limits, relative precision, coverage test by repeated sampling, Rev. Proc. 2011-42.</p>
+    </section>
+    </div>
+
+    <section class="doubt"><div class="wrap">
+      <div><h2>The best case against</h2><p>Sampling is the second-best answer. The IRS rule says so: a sample is generally not right if better evidence is easy to get. One extra box in the expense software, “Is this a staff party?”, would beat every sample in this study.</p><p class="when">And the IRS must allow sampling for the item at all. It does for this one.</p></div>
+      <div><h2>This answer is wrong if</h2><p><strong>real receipts are wilder than these.</strong> The receipts here are invented. If a few huge parties hide under many small receipts, 900 is not enough. The sample itself would show it: the margin would come out above 10%, and the company would have to read more or accept less.</p></div>
+    </div></section>
+
+    <div class="wrap">
+    <section class="deeper" id="deeper">
+      <div class="deeper-head"><div><h2>Go deeper</h2><p>The method, the numbers and where each one comes from.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="method">
+        <summary><h2>How the sample works</h2><span>And what the IRS accepts</span></summary>
+        <div class="inside">
+          <p><strong>The tax question.</strong> In the US, food and drink for business are usually 50% deductible. Parties and outings mainly for the staff are an exception: they are fully deductible. So each dollar moved from “meal” to “staff party” adds 50 cents of deduction. The receipts do not say which is which. Somebody has to read them.</p>
+          <p><strong>By size.</strong> Put the receipts in four groups by dollars. Read every one of $700 or more. In each other group read at least 100, and more where there is more money. Work out each group on its own, and add them up.</p>
+          <div class="scroll"><table><caption>One plan: 770 receipts</caption><thead><tr><th scope="col">Group</th><th scope="col" class="n">Receipts</th><th scope="col" class="n">Dollars</th><th scope="col" class="n">Staff parties</th><th scope="col" class="n">Read</th></tr></thead><tbody><tr><th scope="row">Under $60</th><td class="n">4,273</td><td class="n">$139,832</td><td class="n">$7,299</td><td class="n">154</td></tr><tr><th scope="row">$60 to $199</th><td class="n">4,358</td><td class="n">$477,953</td><td class="n">$74,112</td><td class="n">285</td></tr><tr><th scope="row">$200 to $699</th><td class="n">1,294</td><td class="n">$404,830</td><td class="n">$158,001</td><td class="n">256</td></tr><tr><th scope="row">$700 or more</th><td class="n">75</td><td class="n">$75,720</td><td class="n">$45,463</td><td class="n">75</td></tr></tbody></table></div>
+          <p><strong>The margin.</strong> For each group: receipts × (receipts − read) × spread² ÷ read. Add these up, take the root, and multiply by 1.645. Divide by the estimate. This is the “relative precision” of the IRS rule.</p>
+          <p><strong>What the IRS accepts.</strong> Margin 10% or less: the estimate. 15% or more: only the low limit, the estimate minus the margin. In between, a number that slides from one to the other.</p>
+          <p><strong>Why 900 and not 770?</strong> With 770 receipts the margin should be just 10%, so about half of all samples would miss it. With 900, 5,000 of 5,000 samples passed. Picked blindly, 3,000 receipts passed in 96% of cases.</p>
+          <p><strong>In professional words:</strong> stratified random sampling with a certainty stratum, the mean estimator of Rev. Proc. 2011-42 (Appendix C) and its 95% one-sided limit.</p>
+        </div>
+      </details>
+      <details class="fold" id="numbers">
+        <summary><h2>The numbers in the chart</h2><span>As a table</span></summary>
+        <div class="inside">
+<div class="scroll"><table><caption>Margin of error to expect</caption><thead><tr><th scope="col">Receipts read</th><th scope="col" class="n">Picked blindly</th><th scope="col" class="n">By size</th></tr></thead><tbody><tr><th scope="row">200</th><td class="n">43.0%</td><td class="n">26.9%</td></tr><tr><th scope="row">400</th><td class="n">30.1%</td><td class="n">16.1%</td></tr><tr><th scope="row">600</th><td class="n">24.3%</td><td class="n">11.8%</td></tr><tr><th scope="row">770</th><td class="n">21.3%</td><td class="n">9.9%</td></tr><tr><th scope="row">900</th><td class="n">19.5%</td><td class="n">8.9%</td></tr><tr><th scope="row">1,500</th><td class="n">14.6%</td><td class="n">6.1%</td></tr><tr><th scope="row">2,000</th><td class="n">12.3%</td><td class="n">4.8%</td></tr><tr><th scope="row">3,000</th><td class="n">9.4%</td><td class="n">3.1%</td></tr></tbody></table></div>
+        </div>
+      </details>
+      <details class="fold" id="left-out">
+        <summary><h2>What this study leaves out</h2><span>What could change the answer</span></summary>
+        <div class="inside">
+<ul class="left-out"><li>Three other ways to estimate. The rule names four, and generally wants the one with the smallest error. This study uses the first (the mean).</li><li>Receipts that cannot be found or read. A real plan must say beforehand how to count them.</li><li>The paperwork: a written plan before the first receipt is picked, the random numbers, and a record of every decision.</li><li>The rules for meals in an office canteen, and parties only for top staff. Those are not fully deductible.</li></ul>
+        </div>
+      </details>
+      <details class="fold" id="sources">
+        <summary><h2>Sources</h2><span>The tax rules</span></summary>
+        <div class="inside">
+<ul class="sources"><li>The rule for samples: <a href="https://www.irs.gov/pub/irs-drop/rp-11-42.pdf">IRS, Rev. Proc. 2011-42</a>, sections 4.02 and 4.03 and Appendix C.</li><li>Sampling for meals: <a href="https://www.irs.gov/irb/2004-20_IRB">IRS, Rev. Proc. 2004-29, Internal Revenue Bulletin 2004-20</a>.</li><li>Half for meals, all for staff parties: <a href="https://www.law.cornell.edu/uscode/text/26/274">26 U.S. Code 274(n)(1), (n)(2)(A) and (e)(4)</a>.</li><li>The 10,000 receipts are invented by lab/receipts.py. No real company is in them.</li></ul>
+        </div>
+      </details>
+    </section>
+    <nav class="next" aria-label="Next study"><a href="./"><span>Back to the start</span> All four studies</a></nav>
+    <p class="small end">This is a study project, not investment, tax or legal advice.</p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../two-percent-edge/">Next project: The 2% Edge</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>

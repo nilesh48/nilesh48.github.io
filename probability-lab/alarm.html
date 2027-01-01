@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>An alarm rings. Is it really fraud? | Probability Lab</title>
+  <meta name="description" content="In 2017, 65 of every 100 tax returns that the IRS stopped as identity theft were honest. Yet the filters were right about more than 99% of honest returns.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="An alarm rings. Is it really fraud? | Probability Lab">
+  <meta property="og:description" content="In 2017, 65 of every 100 tax returns that the IRS stopped as identity theft were honest. Yet the filters were right about more than 99% of honest returns.">
+  <meta property="og:url" content="https://nilesh48.github.io/probability-lab/alarm.html">
+  <meta property="og:image" content="https://nilesh48.github.io/probability-lab/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Probability Lab. Four questions where common sense goes wrong.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <script src="folds.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="model.js" defer></script>
+  <script src="format.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-note="alarm">
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Probability Lab</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover>
+<section><p>Investment banking</p><ul>
+<li><a href="../deal-room/"><b>Deal Room</b> <span>Value a company, then see who can pay the most</span></a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> <span>Find a price that works for both sides</span></a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> <span>Sell a company and see who is repaid</span></a></li>
+</ul></section>
+<section><p>Investment management</p><ul>
+<li><a href="../would-you-lend/"><b>Would you lend?</b> <span>Make the loan, shrink it, or say no</span></a></li>
+<li><a href="../beat-the-market/"><b>Did the fund beat the market?</b> <span>Test a fund's return against stocks</span></a></li>
+<li><a href="../second-look/"><b>Second Look</b> <span>Correct an old portfolio and watch it change</span></a></li>
+<li><a href="../research-desk/"><b>Research Desk</b> <span>Seven big money questions, answered</span></a></li>
+</ul></section>
+<section><p>Econometrics</p><ul>
+<li><a href="../econometrics-lab/"><b>Econometrics Lab</b> <span>Three questions where the easy answer is wrong</span></a></li>
+</ul></section>
+<section><p>Probability and statistics</p><ul>
+<li><a href="../probability-lab/" aria-current="true"><b>Probability Lab</b> <span>Four questions where common sense goes wrong</span></a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> <span>Work out what a small edge is worth</span></a></li>
+</ul></section>
+<section><p>Tax</p><ul>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> <span>Split a fund's sale between its partners</span></a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> <span>Five calculators for investments and tax</span></a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> <span>Look up what a company paid in income tax</span></a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> <span>Find the mistake in a set of tax forms</span></a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> <span>See which new tax rules may be about you</span></a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> <span>See if a zone fund beats paying the tax now</span></a></li>
+</ul></section>
+<section><p>Games</p><ul>
+<li><a href="../dollar-run/"><b>Dollar Run</b> <span>A tax town, a globe and a coin</span></a></li>
+</ul></section>
+</div></nav>
+
+  <main id="main" tabindex="-1">
+    <header class="cover"><div class="wrap">
+      <p class="which">Study 3 of 4. Fraud and tax</p>
+      <h1>An alarm rings. Is it really fraud?</h1>
+      <p class="lead">In plain words: when almost everyone is honest, even a good alarm rings mostly for honest people. This study shows why, with the filters that the US tax office (IRS) uses against stolen identities.</p>
+    </div></header>
+    <div class="wrap">
+    <nav class="tabs" aria-label="Studies"><a href="./">All four</a><a href="loans.html">Loans</a><a href="crash.html">Market crashes</a><a href="alarm.html" aria-current="page">Fraud alarms</a><a href="receipts.html">Tax receipts</a></nav>
+
+    <section class="reply" aria-labelledby="answer">
+      <div>
+        <h2 class="over" id="answer">The short answer</h2>
+        <p class="headline">Usually not. Of every 100 tax returns that the IRS stopped in 2017, 65 were honest.</p>
+        <p class="more">And yet the filters were good: they left more than 99 of every 100 honest returns alone. Both are true at once. Honest returns are so many that even a small slip among them outnumbers all the thieves.</p>
+      </div>
+      <figure>
+        <figcaption>100 returns that were stopped in 2017</figcaption>
+        <div class="chart" id="chart"></div>
+      </figure>
+    </section>
+
+    <section aria-labelledby="try-bayes">
+      <h2 id="try-bayes">Try it: 1,000,000 tax returns</h2>
+      <p class="prose">The first numbers are close to those of the IRS filters in 2017. Make fakes more common, or the alarm better, and count again.</p>
+      <div class="chart" id="bayes-chart"></div>
+      <div class="desk" data-tool="bayes">
+        <div class="asks">
+          <div class="field"><div class="ask"><label for="rate">Fake returns</label><output for="rate" id="rate-says"></output></div><input type="range" id="rate" min="0.5" max="100" step="0.5" value="5" data-kind="ofthousand" aria-describedby="rate-hint"><p class="hint" id="rate-hint">Most people are honest. This slider matters most.</p></div><div class="field"><div class="ask"><label for="caught">Share of fakes that the alarm catches</label><output for="caught" id="caught-says"></output></div><input type="range" id="caught" min="50" max="100" step="1" value="88" data-kind="percent" aria-describedby="caught-hint"><p class="hint" id="caught-hint">In 2014 the IRS caught about 88%, counted in dollars.</p></div><div class="field"><div class="ask"><label for="wrong">Share of honest returns stopped by mistake</label><output for="wrong" id="wrong-says"></output></div><input type="range" id="wrong" min="0" max="5" step="0.1" value="0.8" data-kind="percent1" aria-describedby="wrong-hint"><p class="hint" id="wrong-hint">It sounds tiny. It is a tiny part of almost everyone.</p></div>
+          <p><button type="button">Back to the first numbers</button></p>
+        </div>
+        <div class="answer" role="status"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="try-worth">
+      <h2 id="try-worth">Try it: is it still worth it?</h2>
+      <p class="prose">A false alarm is not free. The refund of an honest person is late, by 46 days on average in early 2017, and they must prove who they are. What is that worth?</p>
+      <div class="desk" data-tool="worth">
+        <div class="asks">
+          <div class="field"><div class="ask"><label for="cost">Cost of one false alarm</label><output for="cost" id="cost-says"></output></div><input type="range" id="cost" min="0" max="12000" step="100" value="500" data-kind="dollars" aria-describedby="cost-hint"><p class="hint" id="cost-hint">The wait, the calls, the worry. Nobody knows the true number, so choose one.</p></div>
+          <p><button type="button">Back to the first numbers</button></p>
+        </div>
+        <div class="answer" role="status"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Three reasons</h2>
+      <ol class="reasons"><li><h3>Almost everyone is honest</h3><p>The IRS received 152.2 million individual returns in 2017. The filters found 670,857 fakes, fewer than 5 in every 1,000. Being wrong about 0.8% of the honest ones already makes about 1.25 million false alarms.</p></li><li><h3>Two questions sound the same</h3><p>“If a return is fake, will the alarm ring?” Yes, in about 88 of 100 cases. “If the alarm rings, is the return fake?” Only in about 35 of 100. Mixing up the two is a very common mistake.</p></li><li><h3>The same trap is everywhere</h3><p>Checks for money laundering, tests for a rare illness, software that looks for cheating: when the thing is rare, most alarms are false, even if the test is good. Always ask how common it is first.</p></li></ol>
+      <p class="links"><b>Methods:</b> Bayes' rule, base rates, false positives, cost and benefit of a decision threshold.</p>
+    </section>
+    </div>
+
+    <section class="doubt"><div class="wrap">
+      <div><h2>The best case against</h2><p>The 65% is not a law of nature. The same program had 19.8% false alarms in 2014 and 36.2% in 2015. The IRS changes its filters all the time, because thieves change too. Fewer false alarms would be easy: stop fewer returns, and pay more thieves.</p><p class="when">A high share of false alarms can be a sensible choice. It should be a choice, and not a surprise.</p></div>
+      <div><h2>This answer is wrong if</h2><p><strong>a filter for something this rare can ring mostly for real fraud, and still catch most of it.</strong> It would have to be wrong about fewer than 4 in every 1,000 honest returns, half as often as in 2017, while it catches as much.</p></div>
+    </div></section>
+
+    <div class="wrap">
+    <section class="deeper" id="deeper">
+      <div class="deeper-head"><div><h2>Go deeper</h2><p>The method, the numbers and where each one comes from.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="method">
+        <summary><h2>How the numbers are worked out</h2><span>By counting, with no formula</span></summary>
+        <div class="inside">
+          <p><strong>Count, do not calculate.</strong> Take 1,000,000 returns. Say that 5,000 are fake. The alarm catches 88% of them: 4,400. It also rings for 0.8% of the 995,000 honest ones: 7,960. So it rings 12,360 times, and 4,400 ÷ 12,360 = 36% of the alarms are real. That is all of Bayes' rule.</p>
+          <p><strong>The real figures for 2017.</strong> The program found 670,857 fakes, and 65% of the returns it stopped were honest. So it stopped about 670,857 ÷ 0.35 = 1,920,000 returns, and about 1,250,000 of them were honest. Divided by 151.5 million honest returns, that is 0.82%.</p>
+          <p><strong>Is it worth it?</strong> The program kept $8.9 billion from thieves, or $13,300 for each fake. Spread over the false alarms, that is $7,100 each. If a false alarm costs an honest person less than that, the country as a whole gains. The honest person still loses.</p>
+          <p><strong>How many fakes get through?</strong> Nobody can know for sure. For 2014 the IRS estimated $22.5 billion stopped and $3.1 billion paid: 22.5 ÷ (22.5 + 3.1) = 88%.</p>
+          <p><strong>In professional words:</strong> base rate, sensitivity, specificity and positive predictive value.</p>
+        </div>
+      </details>
+      <details class="fold" id="numbers">
+        <summary><h2>What the base rate does</h2><span>As a table</span></summary>
+        <div class="inside">
+<div class="scroll"><table><caption>The same alarm, with fakes more or less common (1,000,000 returns)</caption><thead><tr><th scope="col">Fakes</th><th scope="col" class="n">Real alarms</th><th scope="col" class="n">False alarms</th><th scope="col" class="n">Share that is real</th></tr></thead><tbody><tr><th scope="row">1 in 1,000</th><td class="n">880</td><td class="n">7,992</td><td class="n">10%</td></tr><tr><th scope="row">5 in 1,000</th><td class="n">4,400</td><td class="n">7,960</td><td class="n">36%</td></tr><tr><th scope="row">20 in 1,000</th><td class="n">17,600</td><td class="n">7,840</td><td class="n">69%</td></tr><tr><th scope="row">100 in 1,000</th><td class="n">88,000</td><td class="n">7,200</td><td class="n">92%</td></tr><tr><th scope="row">500 in 1,000</th><td class="n">440,000</td><td class="n">4,000</td><td class="n">99%</td></tr></tbody></table></div>
+        </div>
+      </details>
+      <details class="fold" id="left-out">
+        <summary><h2>What this study leaves out</h2><span>What could change the answer</span></summary>
+        <div class="inside">
+<ul class="left-out"><li>How the filters work. The IRS does not say, and should not.</li><li>Who gets stopped. Some honest groups may be stopped more often than others. The source does not show it.</li><li>Returns counted as fake because nobody answered the letter. Some of those people may have been honest.</li><li>Later years. The report covers 2017, and the filters change every year.</li></ul>
+        </div>
+      </details>
+      <details class="fold" id="sources">
+        <summary><h2>Sources</h2><span>Official reports</span></summary>
+        <div class="inside">
+<ul class="sources"><li>Returns stopped, fakes found, money saved, false alarms and days of waiting in 2017: <a href="https://www.oversight.gov/sites/default/files/oig-reports/201940004fr.pdf">Treasury Inspector General for Tax Administration, report 2019-40-004, October 17, 2018</a>, pages 5 and 6.</li><li>Returns received in 2017: <a href="https://www.taxpayeradvocate.irs.gov/wp-content/uploads/2020/10/JRC19_Volume1_2018Review.pdf">National Taxpayer Advocate, Review of the 2018 Filing Season</a>.</li><li>False alarms in 2014 and 2015: <a href="https://www.taxpayeradvocate.irs.gov/wp-content/uploads/2020/08/ARC15_Volume1_Most-Serious-Problems.pdf">National Taxpayer Advocate, 2015 Annual Report to Congress, Most Serious Problems</a>.</li><li>Money stopped and paid in 2014: <a href="https://www.gao.gov/products/gao-16-508">US Government Accountability Office, GAO-16-508</a>. The IRS's own estimates, which are uncertain.</li></ul>
+        </div>
+      </details>
+    </section>
+    <nav class="next" aria-label="Next study"><a href="receipts.html"><span>Next: Tax receipts</span> Must you check all 10,000 receipts?</a></nav>
+    <p class="small end">This is a study project, not investment, tax or legal advice.</p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../two-percent-edge/">Next project: The 2% Edge</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>

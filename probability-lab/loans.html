@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>If one loan fails, will the others fail too? | Probability Lab</title>
+  <meta name="description" content="More than 15 failures in 100 loans: a 1-in-19 million year if loans fail one by one, and a 1-in-93 year if they are linked.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="If one loan fails, will the others fail too? | Probability Lab">
+  <meta property="og:description" content="More than 15 failures in 100 loans: a 1-in-19 million year if loans fail one by one, and a 1-in-93 year if they are linked.">
+  <meta property="og:url" content="https://nilesh48.github.io/probability-lab/loans.html">
+  <meta property="og:image" content="https://nilesh48.github.io/probability-lab/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Probability Lab. Four questions where common sense goes wrong.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <script src="folds.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="model.js" defer></script>
+  <script src="format.js" defer></script>
+  <script src="chart.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-note="loans">
+  <a class="skip" href="#main">Skip to the page</a>
+  <nav class="site-bar" aria-label="Portfolio"><a href="../">Nilesh K's projects</a><a class="here" href="./">Probability Lab</a><button type="button" popovertarget="all-projects">All projects</button>
+<div class="all-projects" id="all-projects" popover>
+<section><p>Investment banking</p><ul>
+<li><a href="../deal-room/"><b>Deal Room</b> <span>Value a company, then see who can pay the most</span></a></li>
+<li><a href="../deal-table/"><b>Deal Table</b> <span>Find a price that works for both sides</span></a></li>
+<li><a href="../who-gets-paid-first/"><b>Who gets paid first?</b> <span>Sell a company and see who is repaid</span></a></li>
+</ul></section>
+<section><p>Investment management</p><ul>
+<li><a href="../would-you-lend/"><b>Would you lend?</b> <span>Make the loan, shrink it, or say no</span></a></li>
+<li><a href="../beat-the-market/"><b>Did the fund beat the market?</b> <span>Test a fund's return against stocks</span></a></li>
+<li><a href="../second-look/"><b>Second Look</b> <span>Correct an old portfolio and watch it change</span></a></li>
+<li><a href="../research-desk/"><b>Research Desk</b> <span>Seven big money questions, answered</span></a></li>
+</ul></section>
+<section><p>Econometrics</p><ul>
+<li><a href="../econometrics-lab/"><b>Econometrics Lab</b> <span>Three questions where the easy answer is wrong</span></a></li>
+</ul></section>
+<section><p>Probability and statistics</p><ul>
+<li><a href="../probability-lab/" aria-current="true"><b>Probability Lab</b> <span>Four questions where common sense goes wrong</span></a></li>
+<li><a href="../two-percent-edge/"><b>The 2% Edge</b> <span>Work out what a small edge is worth</span></a></li>
+</ul></section>
+<section><p>Tax</p><ul>
+<li><a href="../fund-tax-engine/"><b>Fund Tax Engine</b> <span>Split a fund's sale between its partners</span></a></li>
+<li><a href="../what-you-keep/"><b>What do you keep?</b> <span>Five calculators for investments and tax</span></a></li>
+<li><a href="../tax-disclosure-explorer/"><b>Tax Disclosure Explorer</b> <span>Look up what a company paid in income tax</span></a></li>
+<li><a href="../ai-tax-reviewer/"><b>K-1 Review Benchmark</b> <span>Find the mistake in a set of tax forms</span></a></li>
+<li><a href="../tax-radar/"><b>Tax Radar</b> <span>See which new tax rules may be about you</span></a></li>
+<li><a href="../opportunity-zone-planner/"><b>Opportunity Zone Planner</b> <span>See if a zone fund beats paying the tax now</span></a></li>
+</ul></section>
+<section><p>Games</p><ul>
+<li><a href="../dollar-run/"><b>Dollar Run</b> <span>A tax town, a globe and a coin</span></a></li>
+</ul></section>
+</div></nav>
+
+  <main id="main" tabindex="-1">
+    <header class="cover"><div class="wrap">
+      <p class="which">Study 1 of 4. Credit risk</p>
+      <h1>If one loan fails, will the others fail too?</h1>
+      <p class="lead">In plain words: a bank lends to many people, so that one failure does not hurt. That works only if loans fail one by one. This study asks what happens when they fail together.</p>
+    </div></header>
+    <div class="wrap">
+    <nav class="tabs" aria-label="Studies"><a href="./">All four</a><a href="loans.html" aria-current="page">Loans</a><a href="crash.html">Market crashes</a><a href="alarm.html">Fraud alarms</a><a href="receipts.html">Tax receipts</a></nav>
+
+    <section class="reply" aria-labelledby="answer">
+      <div>
+        <h2 class="over" id="answer">The short answer</h2>
+        <p class="headline">Often, yes. A small link turns a 1-in-19 million year into a 1-in-93 year.</p>
+        <p class="more">Take 100 loans. Each has a 3% chance of failing in a year. More than 15 failures looks impossible if each loan has its own luck. Now let good and bad times move them all, as much as the bank rules assume. Then it happens about once in a century.</p>
+      </div>
+      <figure>
+        <figcaption>Business loans that US banks wrote off, a year. Gray: recessions</figcaption>
+        <div class="chart" id="chart"></div>
+      </figure>
+    </section>
+
+    <section aria-labelledby="try-pool">
+      <h2 id="try-pool">Try it: how safe is the cushion?</h2>
+      <p class="prose">A bank bundles 100 loans and sells a “safe” piece. The cushion is the number of failures that other investors absorb first. The safe piece is hurt only after that. Watch what a small link does.</p>
+      <div class="chart" id="pool-chart"></div>
+      <div class="desk" data-tool="pool">
+        <div class="asks">
+          <div class="field"><div class="ask"><label for="fail">Chance that one loan fails in a year</label><output for="fail" id="fail-says"></output></div><input type="range" id="fail" min="1" max="10" step="0.5" value="3" data-kind="percent1" aria-describedby="fail-hint"><p class="hint" id="fail-hint">S&amp;P counted 3.7% in 2023 and 3.9% in 2024 for weaker companies worldwide.</p></div><div class="field"><div class="ask"><label for="link">Link between the loans</label><output for="link" id="link-says"></output></div><input type="range" id="link" min="0" max="0.5" step="0.01" value="0.15" data-kind="two" aria-describedby="link-hint"><p class="hint" id="link-hint">0: each loan has its own luck. 1: all fail together.</p></div><div class="field"><div class="ask"><label for="cushion">Failures before the safe piece is hurt</label><output for="cushion" id="cushion-says"></output></div><input type="range" id="cushion" min="5" max="30" step="1" value="15" data-kind="plain" aria-describedby="cushion-hint"><p class="hint" id="cushion-hint">More cushion is safer, and costs more.</p></div>
+          <p><button type="button">Back to the first numbers</button></p>
+        </div>
+        <div class="answer" role="status"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="try-story">
+      <h2 id="try-story">Try it: live through 50 years</h2>
+      <p class="prose">The same 100 loans, twice. Once each loan rolls its own dice. Once good and bad times move them all.</p>
+      <div class="chart" id="story-chart"></div>
+      <div class="desk" data-tool="story">
+        <div class="asks">
+          <div class="field"><div class="ask"><label for="story">Which 50 years</label><output for="story" id="story-says"></output></div><input type="range" id="story" min="1" max="20" step="1" value="1" data-kind="number" aria-describedby="story-hint"><p class="hint" id="story-hint">Each number is a different made-up history.</p></div><div class="field"><div class="ask"><label for="story-link">Link between the loans</label><output for="story-link" id="story-link-says"></output></div><input type="range" id="story-link" min="0" max="0.5" step="0.01" value="0.15" data-kind="two" aria-describedby="story-link-hint"><p class="hint" id="story-link-hint">At zero, the two lines are the same.</p></div>
+          <p><button type="button">Back to the first numbers</button></p>
+        </div>
+        <div class="answer" role="status"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Three reasons</h2>
+      <ol class="reasons"><li><h3>Real losses come in waves</h3><p>US banks wrote off 0.16% of their business loans in 2022 and 2.30% in 2009, 14 times as much. If millions of loans each had their own luck, the yearly rate would hardly move.</p></li><li><h3>A small link is enough</h3><p>On a scale from 0 to 1, the US data points to a link of 0.08. The average year does not change at all. Only the worst years do, and the cushion is there for the worst years.</p></li><li><h3>It has gone wrong before</h3><p>In 2006 Moody's gave its best grade, triple-A, to many bundles of US home loans. It later cut 73% of them to junk. The official inquiry found that such bundles were much more linked to each other than the rating agencies had estimated.</p></li></ol>
+      <p class="links"><b>Methods:</b> one-factor default model (Vasicek), default correlation, loss distribution of a loan pool, tranche risk, comparison with the Basel formula.</p>
+    </section>
+    </div>
+
+    <section class="doubt"><div class="wrap">
+      <div><h2>The best case against</h2><p>The link is a guess too. It comes from 41 years with only about three bad stretches, and it is not a fixed number. After the crisis Moody's replaced its own link with one two to three times as high. Models of this kind were themselves part of the trouble before 2008. It shows the danger well. It does not measure it well.</p><p class="when">The bank rules use 0.15 here. The US data gives 0.08. With that, the 1-in-93 year becomes 1 in 460.</p></div>
+      <div><h2>This answer is wrong if</h2><p><strong>losses stop coming in waves.</strong> The recession of 2020 came close: with a lot of government help, banks wrote off only 0.52%, less than in an average year (0.76%). If the next recession passes as quietly without that help, loans are less linked than this study says.</p></div>
+    </div></section>
+
+    <div class="wrap">
+    <section class="deeper" id="deeper">
+      <div class="deeper-head"><div><h2>Go deeper</h2><p>The method, the numbers and where each one comes from.</p></div><button type="button" id="open-all">Open every part</button></div>
+      <details class="fold" id="method">
+        <summary><h2>How the model works</h2><span>With one bad year worked out</span></summary>
+        <div class="inside">
+          <p><strong>The model.</strong> Each loan gets a hidden score made of two parts: one shared by all loans (the economy) and one of its own. If the score falls too low, the loan fails. The link is the weight of the shared part. Bankers call it the asset correlation.</p>
+          <p><strong>One bad year, worked out.</strong> Chance of failing 3%, link 0.147. In the worst year out of 1,000, the shared part is 3.09 steps below normal. Then the share that fails is the area under the bell curve up to (−1.881 + √0.147 × 3.090) ÷ √(1 − 0.147) = −0.754, which is 22.5%. The bank capital rules use this same formula.</p>
+          <p><strong>The chance for 100 loans.</strong> For each level of the economy, count failures as if loans were independent. Then take the average over all levels, each with its weight. More than 15 of 100: one year in 19 million with no link, in 460 with a link of 0.08, and in 93 with a link of 0.15.</p>
+          <p><strong>Measuring the link.</strong> Turn each year's loss rate into a default rate, assuming that 40% of a failed loan is lost. Turn that into a point on the bell curve. The more those points move from year to year, the stronger the link: spread² ÷ (1 + spread²) = 0.084. With 30% or 60% lost, it is 0.09 or 0.08.</p>
+          <p><strong>In professional words:</strong> a one-factor Gaussian model (Vasicek), with the asset correlation from a method of moments on probit-transformed default rates. The cushion is the attachment point of the senior tranche.</p>
+        </div>
+      </details>
+      <details class="fold" id="numbers">
+        <summary><h2>The numbers</h2><span>As tables</span></summary>
+        <div class="inside">
+<div class="scroll"><table><caption>Chance that more than this many of 100 loans fail in a year (each has a 3% chance)</caption><thead><tr><th scope="col">Failures</th><th scope="col" class="n">One by one</th><th scope="col" class="n">Link 0.08, from US data</th><th scope="col" class="n">Link 0.15, bank rules</th></tr></thead><tbody><tr><th scope="row">More than 3</th><td class="n">35%</td><td class="n">33%</td><td class="n">31%</td></tr><tr><th scope="row">More than 5</th><td class="n">1 in 12</td><td class="n">15%</td><td class="n">17%</td></tr><tr><th scope="row">More than 10</th><td class="n">1 in 4,700</td><td class="n">1 in 54</td><td class="n">1 in 25</td></tr><tr><th scope="row">More than 15</th><td class="n">1 in 19 million</td><td class="n">1 in 460</td><td class="n">1 in 93</td></tr><tr><th scope="row">More than 20</th><td class="n">1 in 462 billion</td><td class="n">1 in 3,900</td><td class="n">1 in 330</td></tr><tr><th scope="row">More than 25</th><td class="n">1 in 49,047 trillion</td><td class="n">1 in 32,800</td><td class="n">1 in 1,100</td></tr></tbody></table></div>
+<div class="scroll"><table><caption>Business loans written off by US banks, percent a year</caption><thead><tr><th scope="col">Year</th><th scope="col" class="n">Written off</th></tr></thead><tbody><tr><th scope="row">1985</th><td class="n">1.34%</td></tr><tr><th scope="row">1986</th><td class="n">1.49%</td></tr><tr><th scope="row">1987</th><td class="n">1.18%</td></tr><tr><th scope="row">1988</th><td class="n">1.13%</td></tr><tr><th scope="row">1989</th><td class="n">1.03%</td></tr><tr><th scope="row">1990</th><td class="n">1.35%</td></tr><tr><th scope="row">1991</th><td class="n">1.79%</td></tr><tr><th scope="row">1992</th><td class="n">1.43%</td></tr><tr><th scope="row">1993</th><td class="n">0.76%</td></tr><tr><th scope="row">1994</th><td class="n">0.26%</td></tr><tr><th scope="row">1995</th><td class="n">0.22%</td></tr><tr><th scope="row">1996</th><td class="n">0.26%</td></tr><tr><th scope="row">1997</th><td class="n">0.27%</td></tr><tr><th scope="row">1998</th><td class="n">0.39%</td></tr><tr><th scope="row">1999</th><td class="n">0.55%</td></tr><tr><th scope="row">2000</th><td class="n">0.74%</td></tr><tr><th scope="row">2001</th><td class="n">1.38%</td></tr><tr><th scope="row">2002</th><td class="n">1.80%</td></tr><tr><th scope="row">2003</th><td class="n">1.29%</td></tr><tr><th scope="row">2004</th><td class="n">0.56%</td></tr><tr><th scope="row">2005</th><td class="n">0.26%</td></tr><tr><th scope="row">2006</th><td class="n">0.28%</td></tr><tr><th scope="row">2007</th><td class="n">0.47%</td></tr><tr><th scope="row">2008</th><td class="n">0.96%</td></tr><tr><th scope="row">2009</th><td class="n">2.30%</td></tr><tr><th scope="row">2010</th><td class="n">1.74%</td></tr><tr><th scope="row">2011</th><td class="n">0.86%</td></tr><tr><th scope="row">2012</th><td class="n">0.49%</td></tr><tr><th scope="row">2013</th><td class="n">0.30%</td></tr><tr><th scope="row">2014</th><td class="n">0.21%</td></tr><tr><th scope="row">2015</th><td class="n">0.23%</td></tr><tr><th scope="row">2016</th><td class="n">0.43%</td></tr><tr><th scope="row">2017</th><td class="n">0.35%</td></tr><tr><th scope="row">2018</th><td class="n">0.28%</td></tr><tr><th scope="row">2019</th><td class="n">0.35%</td></tr><tr><th scope="row">2020</th><td class="n">0.52%</td></tr><tr><th scope="row">2021</th><td class="n">0.20%</td></tr><tr><th scope="row">2022</th><td class="n">0.16%</td></tr><tr><th scope="row">2023</th><td class="n">0.35%</td></tr><tr><th scope="row">2024</th><td class="n">0.49%</td></tr><tr><th scope="row">2025</th><td class="n">0.56%</td></tr></tbody></table></div>
+        </div>
+      </details>
+      <details class="fold" id="left-out">
+        <summary><h2>What this study leaves out</h2><span>What could change the answer</span></summary>
+        <div class="inside">
+<ul class="left-out"><li>How much of a failed loan is paid back. In the example, a failed loan pays nothing. In real bad years, less is paid back than usual, which makes the waves worse.</li><li>Different loans. Here all 100 are alike. A few large ones would make the cushion weaker.</li><li>Time. A real cushion must last for several years, not one.</li><li>Stronger links. Some shocks hit one trade or one region at once. One shared piece of luck cannot show that.</li></ul>
+        </div>
+      </details>
+      <details class="fold" id="sources">
+        <summary><h2>Sources</h2><span>Data and published work</span></summary>
+        <div class="inside">
+<ul class="sources"><li>Loans written off: <a href="https://fred.stlouisfed.org/series/CORBLACBS">Charge-Off Rate on Business Loans, All Commercial Banks (CORBLACBS), FRED, Federal Reserve Bank of St. Louis</a>. Recessions: <a href="https://fred.stlouisfed.org/series/USREC">NBER based Recession Indicators (USREC), FRED, Federal Reserve Bank of St. Louis</a>. Read January 1, 2027.</li><li>How often weaker companies fail: <a href="https://www.spglobal.com/ratings/en/research/articles/250327-default-transition-and-recovery-2024-annual-global-corporate-default-and-rating-transition-study-13452126">S&amp;P Global Ratings, 2024 Annual Global Corporate Default and Rating Transition Study, March 2025</a>.</li><li>The formula, and the link that the bank rules use (between 0.12 and 0.24): <a href="https://www.bis.org/bcbs/irbriskweight.pdf">Basel Committee on Banking Supervision, An Explanatory Note on the Basel II IRB Risk Weight Functions, July 2005</a>, sections 4 and 5.</li><li>Triple-A bundles of home loans cut to junk, and the links that were assumed: <a href="https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf">Financial Crisis Inquiry Commission, Final Report, January 2011</a>, pages 122 and 146 to 149.</li></ul>
+        </div>
+      </details>
+    </section>
+    <nav class="next" aria-label="Next study"><a href="crash.html"><span>Next: Market crashes</span> How rare is a very bad day on the stock market?</a></nav>
+    <p class="small end">This is a study project, not investment, tax or legal advice.</p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Not yet reviewed by Nilesh.</p>
+    <nav class="onward" aria-label="More projects"><a href="../two-percent-edge/">Next project: The 2% Edge</a><a href="../">All projects</a></nav>
+  </footer>
+</body>
+</html>
