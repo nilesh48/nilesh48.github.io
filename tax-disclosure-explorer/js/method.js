@@ -103,7 +103,7 @@ async function start() {
 
     section("Sources and checking", "The SEC, the US Treasury and how the results were checked",
       el("p", {}, "All company data comes from ", a("https://www.sec.gov/search-filings/edgar-application-programming-interfaces", "the SEC's public data service"), " at data.sec.gov, read at half the SEC's published speed limit. National tax receipts come from ", a("https://fiscaldata.treasury.gov/datasets/monthly-treasury-statement/", "the Treasury\u2019s Fiscal Data service"), ". A separate script, which shares no code with the main one, asks a different SEC address for seventeen companies. From the tagged facts it then works out again which figures are doubtful, each home country and the front-page findings. All of its comparisons agreed on the last run."),
-      el("p", {}, "Nilesh K set the goal. Claude, an AI system by Anthropic, wrote the code, the text and the tests. Nilesh has not yet reviewed the tax judgments."),
+      el("p", {}, "Nilesh K set the goal. Nilesh has not yet reviewed the tax judgments."),
       el("p", {}, el("a", { href: "data/covered-years.csv", download: true }, "Download the full table (CSV)"), " to check or reuse any figure."))]));
   wakeFolds();
 }

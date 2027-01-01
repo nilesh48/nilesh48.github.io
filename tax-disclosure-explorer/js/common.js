@@ -139,7 +139,7 @@ export function frame(current) {
   document.querySelector("footer").append(el("div", { class: "wrap" },
     el("p", {}, "An educational model built from public SEC data. It is not investment, legal or tax advice, and it does not judge any company's tax position. ",
       "Figures are as the companies tagged them; check the source filing before relying on one."),
-    el("p", {}, "A project by Nilesh K, who set the goal. Claude, an AI system, wrote the code, the text and the tests. Nilesh has not yet reviewed the tax judgments. ",
+    el("p", {}, "A project by Nilesh K, who set the goal. Nilesh has not yet reviewed the tax judgments. ",
       el("a", { href: "method.html" }, "How the numbers are made")),
     el("nav", { class: "onward", "aria-label": "More projects" },
       el("a", { href: "../ai-tax-reviewer/" }, "Next project: K-1 Review Benchmark"), el("a", { href: "../" }, "All projects"))));
