@@ -1,18 +1,18 @@
 {
- "last_attempt": "2027-01-01T21:22:33Z",
- "last_success": "2027-01-01T21:22:33Z",
+ "last_attempt": "2027-01-02T00:56:15Z",
+ "last_success": "2027-01-02T00:56:15Z",
  "notices": [],
  "ok": true,
  "problems": [],
  "sources": {
   "federal_register": {
    "error": "",
-   "last_success": "2027-01-01T21:22:33Z",
+   "last_success": "2027-01-02T00:56:15Z",
    "name": "Federal Register"
   },
   "irb": {
    "error": "",
-   "last_success": "2027-01-01T21:22:33Z",
+   "last_success": "2027-01-02T00:56:15Z",
    "name": "Internal Revenue Bulletin"
   }
  }
